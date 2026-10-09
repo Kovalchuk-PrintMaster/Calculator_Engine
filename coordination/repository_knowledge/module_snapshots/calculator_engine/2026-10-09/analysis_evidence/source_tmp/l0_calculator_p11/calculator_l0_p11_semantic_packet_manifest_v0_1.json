@@ -1,0 +1,860 @@
+{
+  "schema_version": "calculator_l0_p11_semantic_packet_manifest_v0_1",
+  "generated_at": "2026-10-09T09:33:50.988015+00:00",
+  "script_id": "forprint_calculator_l0_p11_semantic_packet_builder_v0_1",
+  "packet": {
+    "id": "P11",
+    "name": "runtime_configuration_build_and_dependency_substrate",
+    "status": "PACKET_READY_FOR_SEMANTIC_REVIEW"
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean": true
+  },
+  "primary_file_count": 20,
+  "test_file_count": 0,
+  "primary_files": [
+    ".github/workflows/ci.yml",
+    "apps/api/backend/calculator_engine/__init__.py",
+    "apps/api/backend/calculator_engine/adapters/__init__.py",
+    "apps/api/backend/calculator_engine/app/__init__.py",
+    "apps/api/backend/calculator_engine/app/routers/__init__.py",
+    "apps/api/backend/calculator_engine/domain/__init__.py",
+    "apps/api/backend/calculator_engine/shared/__init__.py",
+    "apps/api/backend/calculator_engine/shared/config.py",
+    "apps/api/backend/calculator_engine/shared/constants.py",
+    "apps/api/backend/calculator_engine/shared/paths.py",
+    "infra/docker/docker-compose.yml",
+    "pyproject.toml",
+    "requirements/admin.txt",
+    "requirements/app.txt",
+    "requirements/dev.txt",
+    "settings/__init__.py",
+    "settings/app_settings.py",
+    "settings/base.toml",
+    "settings/dev.toml",
+    "settings/paths.py"
+  ],
+  "source_records": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "cbfac8ffaeea66b86ab16e4665999472bcb496902e3c058b62dfb4985a41e96a",
+      "size_bytes": 979,
+      "line_count": 44,
+      "term_groups": {
+        "python_runtime": {
+          "python": 11,
+          "3.11": 1,
+          "django": 1,
+          "pytest": 2,
+          "ruff": 2,
+          "black": 2,
+          "mypy": 2
+        },
+        "persistence": {
+          "django": 1
+        },
+        "integration": {},
+        "config": {
+          "env": 2,
+          "path": 2
+        },
+        "build_ci": {
+          "requirements": 3,
+          "install": 4,
+          "lint": 1,
+          "format": 1,
+          "type": 1,
+          "test": 6
+        }
+      },
+      "yaml_like_keys": [
+        "cache",
+        "env",
+        "jobs",
+        "name",
+        "on",
+        "pull_request",
+        "run",
+        "runs-on",
+        "steps",
+        "uses",
+        "with"
+      ]
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "line_count": 0,
+      "term_groups": {
+        "python_runtime": {},
+        "persistence": {},
+        "integration": {},
+        "config": {},
+        "build_ci": {}
+      },
+      "python_inventory": {
+        "imports": [],
+        "functions": [],
+        "top_level_assignments": []
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "line_count": 0,
+      "term_groups": {
+        "python_runtime": {},
+        "persistence": {},
+        "integration": {},
+        "config": {},
+        "build_ci": {}
+      },
+      "python_inventory": {
+        "imports": [],
+        "functions": [],
+        "top_level_assignments": []
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "line_count": 0,
+      "term_groups": {
+        "python_runtime": {},
+        "persistence": {},
+        "integration": {},
+        "config": {},
+        "build_ci": {}
+      },
+      "python_inventory": {
+        "imports": [],
+        "functions": [],
+        "top_level_assignments": []
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "line_count": 0,
+      "term_groups": {
+        "python_runtime": {},
+        "persistence": {},
+        "integration": {},
+        "config": {},
+        "build_ci": {}
+      },
+      "python_inventory": {
+        "imports": [],
+        "functions": [],
+        "top_level_assignments": []
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/domain/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "line_count": 0,
+      "term_groups": {
+        "python_runtime": {},
+        "persistence": {},
+        "integration": {},
+        "config": {},
+        "build_ci": {}
+      },
+      "python_inventory": {
+        "imports": [],
+        "functions": [],
+        "top_level_assignments": []
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/shared/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "line_count": 0,
+      "term_groups": {
+        "python_runtime": {},
+        "persistence": {},
+        "integration": {},
+        "config": {},
+        "build_ci": {}
+      },
+      "python_inventory": {
+        "imports": [],
+        "functions": [],
+        "top_level_assignments": []
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/shared/config.py",
+      "sha256": "ce5e297e71832d73e45d0eba9244d435198726033c7976c6b27f6ae80a5e5514",
+      "size_bytes": 1077,
+      "line_count": 46,
+      "term_groups": {
+        "python_runtime": {},
+        "persistence": {
+          "postgres": 2,
+          "dsn": 2,
+          "migration": 1
+        },
+        "integration": {
+          "redis": 2
+        },
+        "config": {
+          "env": 2,
+          "settings": 15,
+          "config": 6,
+          "path": 1
+        },
+        "build_ci": {}
+      },
+      "python_inventory": {
+        "imports": [
+          "__future__",
+          "settings.app_settings",
+          "typing"
+        ],
+        "functions": [
+          "app_name",
+          "debug",
+          "env",
+          "postgres_dsn",
+          "redis_url"
+        ],
+        "top_level_assignments": [
+          "__all__",
+          "app_config"
+        ]
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/shared/constants.py",
+      "sha256": "aa2cb7fdd56ef52a2f76a2fe973b3669292d6c4f0e6c41e9696ce3391c6368bc",
+      "size_bytes": 177,
+      "line_count": 3,
+      "term_groups": {
+        "python_runtime": {},
+        "persistence": {},
+        "integration": {},
+        "config": {},
+        "build_ci": {}
+      },
+      "python_inventory": {
+        "imports": [],
+        "functions": [],
+        "top_level_assignments": [
+          "DEFAULT_CURRENCY",
+          "SUPPORTED_AUDIENCES"
+        ]
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/shared/paths.py",
+      "sha256": "c250ff545d44296a130b73457412024778b7733326f798b4fa2e703eb02ce3c1",
+      "size_bytes": 561,
+      "line_count": 26,
+      "term_groups": {
+        "python_runtime": {},
+        "persistence": {},
+        "integration": {},
+        "config": {
+          "settings": 2,
+          "path": 13
+        },
+        "build_ci": {}
+      },
+      "python_inventory": {
+        "imports": [
+          "__future__",
+          "pathlib",
+          "settings.paths",
+          "typing"
+        ],
+        "functions": [
+          "logs_dir"
+        ],
+        "top_level_assignments": [
+          "__all__",
+          "app_paths"
+        ]
+      }
+    },
+    {
+      "path": "infra/docker/docker-compose.yml",
+      "sha256": "89faee11e034f2adc753a5a9e79272848175f9dc533b7b88eab121a4bf8d58a0",
+      "size_bytes": 908,
+      "line_count": 33,
+      "term_groups": {
+        "python_runtime": {},
+        "persistence": {
+          "postgres": 13
+        },
+        "integration": {
+          "redis": 7
+        },
+        "config": {
+          "env": 1,
+          "environment": 1
+        },
+        "build_ci": {
+          "test": 2
+        }
+      },
+      "yaml_like_keys": [
+        "POSTGRES_PASSWORD",
+        "POSTGRES_USER",
+        "command",
+        "container_name",
+        "environment",
+        "healthcheck",
+        "image",
+        "interval",
+        "ports",
+        "redis",
+        "restart",
+        "retries",
+        "services",
+        "timeout",
+        "volumes"
+      ]
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "3eecae449b0409654a4a118eefe8700844f19977162a3905f1513f6b268932d2",
+      "size_bytes": 1251,
+      "line_count": 60,
+      "term_groups": {
+        "python_runtime": {
+          "python": 5,
+          "requires-python": 1,
+          "3.11": 2,
+          "pytest": 1,
+          "ruff": 4,
+          "black": 1,
+          "mypy": 1
+        },
+        "persistence": {
+          "alembic": 1
+        },
+        "integration": {},
+        "config": {
+          "env": 1,
+          "settings": 1,
+          "config": 1,
+          "path": 1
+        },
+        "build_ci": {
+          "lint": 3,
+          "type": 1,
+          "test": 6
+        }
+      },
+      "toml_sections": [
+        "[build-system]",
+        "[project]",
+        "[tool.setuptools]",
+        "[tool.setuptools.packages.find]",
+        "[tool.pytest.ini_options]",
+        "[tool.black]",
+        "[tool.ruff]",
+        "[tool.ruff.lint]",
+        "[tool.ruff.lint.isort]",
+        "[tool.ruff.lint.per-file-ignores]",
+        "[tool.mypy]"
+      ]
+    },
+    {
+      "path": "requirements/admin.txt",
+      "sha256": "992942c9b60b0b27d4baf6b5ec201bc4590bd77f304748e9b5d47fe5c456ce29",
+      "size_bytes": 78,
+      "line_count": 4,
+      "term_groups": {
+        "python_runtime": {
+          "python": 1,
+          "django": 2
+        },
+        "persistence": {
+          "django": 2
+        },
+        "integration": {},
+        "config": {
+          "env": 1
+        },
+        "build_ci": {}
+      },
+      "requirements": [
+        "Django>=5.0",
+        "psycopg[binary]>=3.1",
+        "python-dotenv>=1.0",
+        "django-import-export>=4.0"
+      ]
+    },
+    {
+      "path": "requirements/app.txt",
+      "sha256": "554d85b348eded313432e6ac6730d2b6cb369fc8d81d7552050484551874964f",
+      "size_bytes": 3529,
+      "line_count": 72,
+      "term_groups": {
+        "python_runtime": {
+          "python": 3,
+          "uvicorn": 3,
+          "fastapi": 3,
+          "pytest": 1,
+          "ruff": 1,
+          "black": 1
+        },
+        "persistence": {
+          "sqlalchemy": 2,
+          "alembic": 1,
+          "postgres": 3,
+          "dsn": 1,
+          "migration": 1
+        },
+        "integration": {
+          "httpx": 1,
+          "redis": 4
+        },
+        "config": {
+          "env": 8,
+          "environment": 1,
+          "toml": 2,
+          "settings": 4,
+          "config": 2
+        },
+        "build_ci": {
+          "docker": 1,
+          "requirements": 1,
+          "install": 1,
+          "type": 4,
+          "test": 2
+        }
+      },
+      "requirements": [
+        "fastapi>=0.115.0",
+        "uvicorn[standard]>=0.30.0",
+        "SQLAlchemy>=2.0",
+        "pydantic>=2.7",
+        "pydantic-settings>=2.4",
+        "psycopg[binary]>=3.1",
+        "redis>=5.0",
+        "python-dotenv>=1.0"
+      ]
+    },
+    {
+      "path": "requirements/dev.txt",
+      "sha256": "9b61000f15d63716ff12e1c33196fc49752eb7fede4c82cd798854200b81615a",
+      "size_bytes": 2004,
+      "line_count": 48,
+      "term_groups": {
+        "python_runtime": {
+          "python": 1,
+          "fastapi": 3,
+          "pytest": 3,
+          "ruff": 3,
+          "black": 2,
+          "mypy": 1
+        },
+        "persistence": {
+          "sqlalchemy": 1,
+          "alembic": 2
+        },
+        "integration": {
+          "httpx": 2
+        },
+        "config": {
+          "env": 1,
+          "environment": 1,
+          "toml": 2,
+          "config": 2
+        },
+        "build_ci": {
+          "requirements": 2,
+          "pyproject": 2,
+          "install": 1,
+          "lint": 3,
+          "format": 3,
+          "type": 3,
+          "test": 16
+        }
+      },
+      "requirements": [
+        "-r app.txt",
+        "pytest>=8.0.0",
+        "black>=24.0.0",
+        "ruff>=0.5.0",
+        "httpx>=0.27.0",
+        "mypy>=1.10.0       # Static type checker for Python; helps catch bugs pre-runtime.",
+        "pydantic>=2.7      # already in app.txt via -r, but listed here to keep plugin compatibility clear",
+        "alembic>=1.14.0"
+      ]
+    },
+    {
+      "path": "settings/__init__.py",
+      "sha256": "5a15d53a2c49e23adb17eb94d4c514b414286ad1955b72865fcf665460699637",
+      "size_bytes": 289,
+      "line_count": 9,
+      "term_groups": {
+        "python_runtime": {},
+        "persistence": {},
+        "integration": {},
+        "config": {
+          "settings": 3,
+          "config": 1,
+          "path": 1
+        },
+        "build_ci": {}
+      },
+      "python_inventory": {
+        "imports": [],
+        "functions": [],
+        "top_level_assignments": []
+      }
+    },
+    {
+      "path": "settings/app_settings.py",
+      "sha256": "37c8554007e78c9a4bf4f31ced42022ec033c603479c01b30ab30527ade74940",
+      "size_bytes": 3700,
+      "line_count": 113,
+      "term_groups": {
+        "python_runtime": {
+          "python": 3,
+          "3.11": 2
+        },
+        "persistence": {
+          "sqlalchemy": 1,
+          "postgres": 7,
+          "dsn": 9
+        },
+        "integration": {
+          "redis": 9,
+          "s3": 14
+        },
+        "config": {
+          "env": 35,
+          "environment": 2,
+          "toml": 15,
+          "settings": 16,
+          "config": 5,
+          "path": 8
+        },
+        "build_ci": {
+          "test": 1
+        }
+      },
+      "python_inventory": {
+        "imports": [
+          "__future__",
+          "dataclasses",
+          "os",
+          "paths",
+          "tomllib",
+          "typing"
+        ],
+        "functions": [
+          "_apply_env_overrides",
+          "_bool",
+          "_load_toml",
+          "_merge_dicts",
+          "load_settings"
+        ],
+        "top_level_assignments": [
+          "app_name",
+          "cors_allow_origins",
+          "debug",
+          "env",
+          "env_name",
+          "merged",
+          "out",
+          "p",
+          "postgres_dsn",
+          "redis_url",
+          "s3_bucket_backups",
+          "s3_endpoint",
+          "settings"
+        ]
+      }
+    },
+    {
+      "path": "settings/base.toml",
+      "sha256": "10c2c6136f62d2e079be4925305d39da06a88f7cf212868c76bd04d82db7cd65",
+      "size_bytes": 264,
+      "line_count": 9,
+      "term_groups": {
+        "python_runtime": {},
+        "persistence": {
+          "postgres": 2,
+          "dsn": 1
+        },
+        "integration": {
+          "redis": 2,
+          "s3": 3
+        },
+        "config": {
+          "env": 1
+        },
+        "build_ci": {}
+      },
+      "toml_sections": []
+    },
+    {
+      "path": "settings/dev.toml",
+      "sha256": "8fff71e4d9049860bfdc9287640f149b0e2e3df262b908f67fd9f93a84d8e547",
+      "size_bytes": 499,
+      "line_count": 13,
+      "term_groups": {
+        "python_runtime": {},
+        "persistence": {
+          "postgres": 2,
+          "dsn": 1
+        },
+        "integration": {
+          "redis": 2,
+          "s3": 4
+        },
+        "config": {
+          "env": 2
+        },
+        "build_ci": {}
+      },
+      "toml_sections": []
+    },
+    {
+      "path": "settings/paths.py",
+      "sha256": "c1fad54fe380a7d6d281670dafd856ccea5a21127230c21f5dcdfe339c222d8b",
+      "size_bytes": 7228,
+      "line_count": 178,
+      "term_groups": {
+        "python_runtime": {
+          "python": 1,
+          "django": 6
+        },
+        "persistence": {
+          "django": 6,
+          "alembic": 6,
+          "postgres": 6,
+          "dsn": 6
+        },
+        "integration": {
+          "redis": 13
+        },
+        "config": {
+          "env": 13,
+          "settings": 4,
+          "config": 5,
+          "path": 22,
+          "project_root": 16
+        },
+        "build_ci": {
+          "docker": 13,
+          "compose": 8,
+          "requirements": 4,
+          "test": 4
+        }
+      },
+      "python_inventory": {
+        "imports": [
+          "__future__",
+          "dataclasses",
+          "os",
+          "pathlib"
+        ],
+        "functions": [],
+        "top_level_assignments": [
+          "ADMIN_CATALOG_APP",
+          "ADMIN_DJANGO_DIR",
+          "ADMIN_MANAGE_PY",
+          "ADMIN_REQUIREMENTS",
+          "ADMIN_ROOT",
+          "ALEMBIC_DIR",
+          "ALEMBIC_INI",
+          "ALEMBIC_VERSIONS",
+          "API_APP_DIR",
+          "API_BACKEND_ROOT",
+          "API_DJANGO_INFRA",
+          "API_DOMAIN_DIR",
+          "API_PKG_ROOT",
+          "API_REQUIREMENTS",
+          "API_ROUTERS_DIR",
+          "API_SCRIPTS_DIR",
+          "API_SHARED_DIR",
+          "APPS_DIR",
+          "APP_ROOT",
+          "AUTH_LOGS_DIR",
+          "CONFIG_DIR",
+          "DATA_BACKUPS_DIR",
+          "DATA_DIR",
+          "DATA_RAW_DIR",
+          "DATA_SEEDS_DIR",
+          "DB_INFRA_DIR",
+          "DB_LOGS_DIR",
+          "DB_SEEDS_INFRA",
+          "DC_PREFIX",
+          "DOCKER_COMPOSE",
+          "DOCKER_DIR",
+          "DOCS_ARCH_DIR",
+          "DOCS_DB_DIR",
+          "DOCS_DIR",
+          "DOCS_MODULES_DIR",
+          "DOCS_OPS_DIR",
+          "DOCS_PROJECT_CFG",
+          "DOCS_REFERENCE_DIR",
+          "INFRA_DIR",
+          "LOGS_DIR",
+          "PATH",
+          "PG_DB",
+          "PG_DSN",
+          "PG_HOST",
+          "PG_PASS",
+          "PG_PORT",
+          "PG_USER",
+          "PROJECT_ROOT",
+          "REDIS_DB",
+          "REDIS_HOST",
+          "REDIS_PORT",
+          "REDIS_URL",
+          "SRC_ROOT",
+          "TESTS_DIR",
+          "THIS_FILE",
+          "TMP_DIR",
+          "TOOLS_DB_DIR",
+          "TOOLS_DIR",
+          "TOOL_DB_DUMP_SELECT",
+          "TOOL_DB_RESTORE",
+          "_SETTINGS_DIR",
+          "admin_manage",
+          "api_pkg",
+          "backups",
+          "data_dir",
+          "docker_compose",
+          "logs",
+          "pg_dsn",
+          "project_root",
+          "redis_url",
+          "tmp"
+        ]
+      }
+    }
+  ],
+  "dependency_inventory": {
+    "requirements_by_file": {
+      "requirements/admin.txt": [
+        "Django>=5.0",
+        "psycopg[binary]>=3.1",
+        "python-dotenv>=1.0",
+        "django-import-export>=4.0"
+      ],
+      "requirements/app.txt": [
+        "fastapi>=0.115.0",
+        "uvicorn[standard]>=0.30.0",
+        "SQLAlchemy>=2.0",
+        "pydantic>=2.7",
+        "pydantic-settings>=2.4",
+        "psycopg[binary]>=3.1",
+        "redis>=5.0",
+        "python-dotenv>=1.0"
+      ],
+      "requirements/dev.txt": [
+        "-r app.txt",
+        "pytest>=8.0.0",
+        "black>=24.0.0",
+        "ruff>=0.5.0",
+        "httpx>=0.27.0",
+        "mypy>=1.10.0       # Static type checker for Python; helps catch bugs pre-runtime.",
+        "pydantic>=2.7      # already in app.txt via -r, but listed here to keep plugin compatibility clear",
+        "alembic>=1.14.0"
+      ]
+    },
+    "normalized_requirement_names_by_file": {
+      "requirements/admin.txt": [
+        "django",
+        "django-import-export",
+        "psycopg",
+        "python-dotenv"
+      ],
+      "requirements/app.txt": [
+        "fastapi",
+        "psycopg",
+        "pydantic",
+        "pydantic-settings",
+        "python-dotenv",
+        "redis",
+        "sqlalchemy",
+        "uvicorn"
+      ],
+      "requirements/dev.txt": [
+        "-r app.txt",
+        "alembic",
+        "black",
+        "httpx",
+        "mypy",
+        "pydantic",
+        "pytest",
+        "ruff"
+      ]
+    },
+    "normalized_requirement_name_union": [
+      "-r app.txt",
+      "alembic",
+      "black",
+      "django",
+      "django-import-export",
+      "fastapi",
+      "httpx",
+      "mypy",
+      "psycopg",
+      "pydantic",
+      "pydantic-settings",
+      "pytest",
+      "python-dotenv",
+      "redis",
+      "ruff",
+      "sqlalchemy",
+      "uvicorn"
+    ]
+  },
+  "semantic_questions": [
+    "Does the actual CI workflow match docs/ops/ci.md, including ruff/black/mypy/pytest behavior and Python version?",
+    "Does CI execute only current checks, or does it still depend on stale src-layout/SQLAlchemy/Alembic assumptions?",
+    "Which package __init__.py files are true runtime surfaces versus inert scaffolding?",
+    "Does shared/config.py duplicate or conflict with settings/app_settings.py and settings TOML files?",
+    "Does shared/paths.py duplicate or conflict with settings/paths.py?",
+    "Do constants.py audience/currency declarations merely declare names, or do they imply unsupported runtime pricing behavior?",
+    "Which database configuration path is current: Django DATABASES, SQLAlchemy DSN, both, or residual compatibility only?",
+    "Are Alembic/SQLAlchemy dependencies still required by any current runtime path, or only retained legacy substrate?",
+    "Do requirements/admin.txt, app.txt and dev.txt cleanly separate runtime/admin/dev dependencies?",
+    "Do pyproject.toml and requirements files agree on Python version, lint/format/type/test tooling and package metadata?",
+    "Does docker-compose.yml represent current supported runtime composition or an older development substrate?",
+    "Do Redis/S3 settings remain operational dependencies, optional future configuration, or dead residue?",
+    "Do Telegram and Library HTTP integration settings exist in the canonical settings surface, and are they consistent with P09 direct-transport findings?",
+    "Does settings precedence match the old docs/reference/settings.md description or has the implementation diverged?",
+    "Are there hard-coded paths or environment defaults that conflict with current repository/operator expectations?",
+    "Does P11 reveal any dependency or config that would weaken the P10 conclusion that Django migrations are current authority?",
+    "Which files are CURRENT_CANONICAL, CURRENT_USEFUL, HISTORICAL_CONTEXT, SUPERSEDED, CONTRADICTS, UNCERTAIN_NEEDS_RECONCILIATION or CANDIDATE_RETIREMENT?",
+    "What should be REUSE / EXTEND / ADAPT / REPLACE / NEW for the runtime/config/build/dependency substrate?"
+  ],
+  "cross_packet_context": {
+    "P01": "Current pricing is Django MaterialPrice/OperationPrice + build_price_quote; audience/tier declarations must not be mistaken for implemented modifiers.",
+    "P07": "Current FastAPI runtime has 11 routers; setup_logging is not startup-wired; request-id implementations are duplicated.",
+    "P08": "Django ORM + Django migrations are the current persistence generation; SQLAlchemy/Alembic are residual legacy substrate.",
+    "P09": "No Integration Gateway adapter is present; direct Telegram and explicit/manual direct Library HTTP transport currently exist.",
+    "P10": "P10 synthesis is complete; CI/settings/constants truth was explicitly deferred to P11; implementation start remains unauthorized."
+  },
+  "tests_executed": false,
+  "package_install_performed": false,
+  "application_import_performed": false,
+  "make_target_executed": false,
+  "docker_command_executed": false,
+  "coordination_command_executed": false,
+  "blueprint_sync_executed": false,
+  "external_call_performed": false,
+  "db_access_performed": false,
+  "canonical_mutation_performed": false
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": "calculator_l0_p01_semantic_review_v0_1",
+  "generated_at": "2026-09-28T12:49:06.565953+00:00",
+  "packet_id": "P01",
+  "packet_slug": "pricing_policy_and_rule_semantics",
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "canonical_worktree_clean": true
+  },
+  "semantic_findings": {
+    "current_pricing_line": "django_backed_material_operation_route_pricing",
+    "legacy_pricing_line": "mounted_fastapi_price_quote_to_deterministic_stub",
+    "generation_split_confirmed": true,
+    "legacy_route_still_live": true,
+    "audience_segment_policy_implemented": false,
+    "pricing_tiers_implemented": false,
+    "filtered_bulk_policy_update_implemented": false,
+    "focused_tests_passed": 9
+  },
+  "ownership_boundary": {
+    "calculator_owns": [
+      "pricing and calculation semantics",
+      "calculator pricing parameters",
+      "quote calculation outputs",
+      "calculator-specific pricing policy"
+    ],
+    "calculator_does_not_own": [
+      "canonical product catalog",
+      "canonical material catalog",
+      "canonical customer identity or segment truth"
+    ]
+  },
+  "classification": [
+    {
+      "path": "apps/admin/catalog/admin/admin_pricing.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "operator_admin_surface",
+      "rationale": "Admin UI over Calculator pricing persistence; useful but not pricing authority by itself."
+    },
+    {
+      "path": "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "development_demo_seed",
+      "rationale": "Seeds demonstrational local pricing values; not production pricing truth."
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0002_materialprice_operationprice.py",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "schema_lineage",
+      "rationale": "Required migration history for current persistence, not current pricing semantics."
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_pricing.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "calculator_pricing_persistence",
+      "rationale": "Current Calculator-owned persistence for material/operation pricing parameters."
+    },
+    {
+      "path": "apps/admin/catalog/services/pricing.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "current_pricing_calculation_service",
+      "rationale": "Current route/material/operation based pricing implementation used by active flows."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/price.py",
+      "classification": "CONTRADICTS",
+      "role": "live_legacy_api_surface",
+      "rationale": "Still mounted but delegates to deterministic stub and claims audience/options behavior not implemented in current calculation."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/domain/pricing/__init__.py",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "legacy_package_scaffold",
+      "rationale": "Structural package for still-live legacy pricing route; cannot retire independently yet."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/domain/pricing/core.py",
+      "classification": "CONTRADICTS",
+      "role": "live_legacy_stub_pricing_engine",
+      "rationale": "Still invoked by mounted /price/quote route but uses fixed placeholder pricing and ignores audience modifiers."
+    },
+    {
+      "path": "docs/modules/pricing.md",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "legacy_pricing_design_document",
+      "rationale": "Documents intended tier/audience/options/VAT pipeline but also identifies deterministic MVP stub; not current implementation truth."
+    },
+    {
+      "path": "support/fixtures/calculator/price_breakdown_example.json",
+      "classification": "CURRENT_USEFUL",
+      "role": "current_pricing_breakdown_fixture",
+      "rationale": "Represents current material + waste + operations + setup/unit price breakdown semantics."
+    },
+    {
+      "path": "support/fixtures/calculator/scenario_matrix_phase_a.json",
+      "classification": "CURRENT_USEFUL",
+      "role": "current_regression_scenario_fixture",
+      "rationale": "Current scenario evidence for quantity, route, finishing and total relationships."
+    },
+    {
+      "path": "support/tests/unit/test_calculation_scenario_matrix.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "current_pricing_flow_regression_test",
+      "rationale": "Exercises configurator preview/material estimate/submit consistency using current pricing path."
+    },
+    {
+      "path": "support/tests/unit/test_price_quote.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "cross_packet_intake_quote_evidence",
+      "primary_packet": "P02",
+      "rationale": "Current test evidence, but semantically centered on intake/idempotency/context/report behavior rather than P01 pricing policy."
+    }
+  ],
+  "reuse_extend_adapt_replace_new": {
+    "REUSE": [
+      "MaterialPrice and OperationPrice persistence",
+      "build_price_quote current calculation service",
+      "current pricing fixtures and scenario regression coverage"
+    ],
+    "EXTEND": [
+      "pricing policy layer above current pricing primitives",
+      "focused regression coverage for future policy behavior"
+    ],
+    "ADAPT": [
+      "Django pricing admin surface for governed policy management",
+      "customer/segment references as external context rather than Calculator-owned truth"
+    ],
+    "REPLACE": [
+      "legacy /price/quote deterministic stub path after dependency-safe reconciliation"
+    ],
+    "NEW": [
+      "No NEW authorization during L0; September filtered_bulk_policy_update remains planned bounded gap only"
+    ]
+  },
+  "cross_packet_notes": [
+    "test_price_quote.py primary semantic ownership moves to P02 while remaining P01 evidence",
+    "scenario_matrix fixture/test intentionally cross P01 and P03",
+    "legacy /price/quote dependency must be reconciled before retirement"
+  ],
+  "legacy_reference_evidence": [
+    "apps/api/backend/calculator_engine/app/main.py:14:from calculator_engine.app.routers.price import router as price_router",
+    "apps/api/backend/calculator_engine/app/routers/price.py:25:from calculator_engine.domain.pricing.core import QuoteInput, compute_quote",
+    "apps/api/backend/calculator_engine/app/routers/price.py:80:    out = compute_quote(",
+    "apps/api/backend/calculator_engine/app/routers/price.py:81:        QuoteInput(",
+    "apps/api/backend/calculator_engine/domain/pricing/core.py:22:class QuoteInput:",
+    "apps/api/backend/calculator_engine/domain/pricing/core.py:33:class QuoteOutput:",
+    "apps/api/backend/calculator_engine/domain/pricing/core.py:43:def compute_quote(inp: QuoteInput) -> QuoteOutput:",
+    "apps/api/backend/calculator_engine/domain/pricing/core.py:57:        QuoteOutput: monetary breakdown with a placeholder lead time.",
+    "apps/api/backend/calculator_engine/domain/pricing/core.py:71:    return QuoteOutput(",
+    "docs/style/api_backend_conventions.md:28:from calculator_engine.domain.pricing.core import QuoteInput, compute_quote",
+    "docs/style/api_backend_conventions.md:33:from ...domain.pricing.core import QuoteInput, compute_quote"
+  ],
+  "current_pricing_reference_evidence": [
+    "apps/admin/catalog/admin/admin_pricing.py:3:from ..models import MaterialPrice, OperationPrice",
+    "apps/admin/catalog/admin/admin_pricing.py:6:@admin.register(MaterialPrice)",
+    "apps/admin/catalog/admin/admin_pricing.py:7:class MaterialPriceAdmin(admin.ModelAdmin):",
+    "apps/admin/catalog/admin/admin_pricing.py:15:@admin.register(OperationPrice)",
+    "apps/admin/catalog/admin/admin_pricing.py:16:class OperationPriceAdmin(admin.ModelAdmin):",
+    "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py:9:from catalog.models import Material, MaterialPrice, OperationPrice, OperationType",
+    "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py:13:class OperationPriceSeed:",
+    "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py:21:OPERATION_PRICES: tuple[OperationPriceSeed, ...] = (",
+    "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py:22:    OperationPriceSeed(\"digital_print\", Decimal(\"0.00\"), Decimal(\"1.50\"), \"item\"),",
+    "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py:23:    OperationPriceSeed(\"uv_print\", Decimal(\"80.00\"), Decimal(\"2.20\"), \"item\"),",
+    "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py:24:    OperationPriceSeed(\"eco_solvent_print\", Decimal(\"120.00\"), Decimal(\"3.00\"), \"item\"),",
+    "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py:25:    OperationPriceSeed(\"guillotine_cut\", Decimal(\"0.00\"), Decimal(\"0.20\"), \"item\"),",
+    "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py:26:    OperationPriceSeed(\"contour_cut\", Decimal(\"50.00\"), Decimal(\"0.80\"), \"item\"),",
+    "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py:27:    OperationPriceSeed(\"lamination\", Decimal(\"0.00\"), Decimal(\"0.70\"), \"item\"),",
+    "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py:28:    OperationPriceSeed(\"foil\", Decimal(\"150.00\"), Decimal(\"1.50\"), \"item\"),",
+    "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py:29:    OperationPriceSeed(\"emboss\", Decimal(\"120.00\"), Decimal(\"1.20\"), \"item\"),",
+    "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py:30:    OperationPriceSeed(\"crease\", Decimal(\"0.00\"), Decimal(\"0.15\"), \"item\"),",
+    "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py:43:            OperationPrice.objects.update_or_create(",
+    "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py:58:            MaterialPrice.objects.update_or_create(",
+    "apps/admin/catalog/migrations/0002_materialprice_operationprice.py:16:            name=\"MaterialPrice\",",
+    "apps/admin/catalog/migrations/0002_materialprice_operationprice.py:57:            name=\"OperationPrice\",",
+    "apps/admin/catalog/models_catalog/model_pricing.py:14:class MaterialPrice(models.Model):",
+    "apps/admin/catalog/models_catalog/model_pricing.py:45:class OperationPrice(models.Model):",
+    "apps/admin/catalog/services/__init__.py:2:from .pricing import PricingDataError, QuoteLine, QuoteResult, build_price_quote",
+    "apps/admin/catalog/services/__init__.py:50:    \"build_price_quote\",",
+    "apps/admin/catalog/services/calculation_processor.py:10:from catalog.services.pricing import PricingDataError, build_price_quote",
+    "apps/admin/catalog/services/calculation_processor.py:139:        quote = build_price_quote(",
+    "apps/admin/catalog/services/pricing.py:6:from catalog.models import Material, MaterialPrice, OperationPrice, ProductTemplate",
+    "apps/admin/catalog/services/pricing.py:45:def build_price_quote(",
+    "apps/admin/catalog/services/pricing.py:67:        material_price = MaterialPrice.objects.get(material=material, active=True)",
+    "apps/admin/catalog/services/pricing.py:68:    except MaterialPrice.DoesNotExist as exc:",
+    "apps/admin/catalog/services/pricing.py:101:            operation_price = OperationPrice.objects.get(",
+    "apps/admin/catalog/services/pricing.py:105:        except OperationPrice.DoesNotExist as exc:",
+    "apps/api/backend/calculator_engine/app/routers/quote_preview.py:78:    from catalog.services import PricingDataError, RouteValidationError, build_price_quote",
+    "apps/api/backend/calculator_engine/app/routers/quote_preview.py:97:        quote = build_price_quote(",
+    "apps/api/backend/calculator_engine/app/routers/quote_preview.py:161:    from catalog.services import PricingDataError, RouteValidationError, build_price_quote",
+    "apps/api/backend/calculator_engine/app/routers/quote_preview.py:180:        quote = build_price_quote(",
+    "apps/api/backend/calculator_engine/app/services/configurator_context.py:197:    from catalog.services import build_price_quote",
+    "apps/api/backend/calculator_engine/app/services/configurator_context.py:234:    quote = build_price_quote(",
+    "apps/api/backend/calculator_engine/app/services/material_consumption_projection.py:35:        build_price_quote,",
+    "apps/api/backend/calculator_engine/app/services/material_consumption_projection.py:88:    quote = build_price_quote("
+  ],
+  "policy_search_evidence": [
+    "apps/api/backend/calculator_engine/app/routers/price.py:43:    audience: str = Field(\"b2c\", description=\"Audience segment affects modifiers/output\")",
+    "apps/api/backend/calculator_engine/domain/pricing/core.py:27:    audience: str  # \"b2c\" | \"b2b\" | \"partner\"",
+    "apps/api/backend/calculator_engine/shared/constants.py:3:SUPPORTED_AUDIENCES = (\"b2c\", \"b2b\", \"partner\")"
+  ],
+  "focused_test_output": ".........                                                                [100%]\n9 passed in 2.50s",
+  "canonical_mutation_performed": false,
+  "p01_status": "SEMANTIC_REVIEW_COMPLETE",
+  "next": "P02 semantic packet build"
+}

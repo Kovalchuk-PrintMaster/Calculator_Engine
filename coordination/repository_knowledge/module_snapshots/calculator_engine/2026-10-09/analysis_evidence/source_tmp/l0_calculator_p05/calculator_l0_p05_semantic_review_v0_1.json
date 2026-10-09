@@ -1,0 +1,306 @@
+{
+  "schema_version": "calculator_l0_p05_semantic_review_v0_1",
+  "generated_at": "2026-10-08T10:29:24.269572+00:00",
+  "script_id": "forprint_calculator_l0_p05_semantic_review_closeout_v0_1",
+  "packet": {
+    "id": "P05",
+    "name": "material_consumption_imposition_and_production_projection",
+    "status": "SEMANTIC_REVIEW_COMPLETE"
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean_before": true
+  },
+  "prerequisites": {
+    "p01": "SEMANTIC_REVIEW_COMPLETE",
+    "p02": "SEMANTIC_REVIEW_COMPLETE",
+    "p03": "SEMANTIC_REVIEW_COMPLETE",
+    "p04": "SEMANTIC_REVIEW_COMPLETE",
+    "p05_packet": "PACKET_READY_FOR_SEMANTIC_REVIEW"
+  },
+  "ownership": {
+    "calculator_owns": [
+      "calculation-derived material consumption estimates",
+      "Calculator-local operation compatibility projection",
+      "Calculator-local imposition request/result abstraction",
+      "Calculator-local imposition execution/audit evidence",
+      "draft/job estimate API projections"
+    ],
+    "calculator_does_not_own": [
+      "warehouse stock truth",
+      "inventory reservation or depletion truth",
+      "physical material consumption truth",
+      "Prepress production job truth",
+      "real imposition engine authority",
+      "production completion truth",
+      "canonical Library product/material truth"
+    ],
+    "warehouse_role": "canonical stock/reservation/depletion authority outside Calculator",
+    "prepress_role": "real prepress/imposition/production execution authority outside Calculator",
+    "library_role": "canonical product/material semantics; Calculator consumes projections"
+  },
+  "semantic_conclusions": {
+    "material_consumption_meaning": "quote/report-derived material requirement estimate using pricing waste assumptions",
+    "actual_material_quantity_meaning": "estimated effective material quantity from the pricing material line; not observed physical consumption",
+    "availability_meaning": "template/material operation compatibility, not stock availability",
+    "imposition_meaning": "deterministic mock/sandbox projection persisted as Calculator-local evidence",
+    "live_imposition_provider_proven": false,
+    "warehouse_mutation_proven": false,
+    "stock_reservation_proven": false,
+    "production_execution_proven": false,
+    "pricing_waste_and_imposition_waste_reconciled": false,
+    "logical_estimate_values_deterministic": true,
+    "estimate_identity_and_timestamp_deterministic": false
+  },
+  "findings": [
+    {
+      "id": "P05-F01",
+      "severity": "architecture_boundary_confirmed",
+      "title": "Material-consumption output is an estimate, not warehouse truth",
+      "status": "CONFIRMED",
+      "detail": "No P05 primary implementation reads/writes warehouse stock, inventory, reservation, or depletion state. The focused test explicitly asserts the estimate is not a reservation."
+    },
+    {
+      "id": "P05-F02",
+      "severity": "semantic_gap",
+      "title": "actual_material_quantity is estimated/effective quantity, not observed actual usage",
+      "status": "CONFIRMED",
+      "detail": "Draft/job estimates take material-line quantity produced by pricing, where quantity is requested quantity plus MaterialPrice.waste_percent. The name can be mistaken for measured physical consumption."
+    },
+    {
+      "id": "P05-F03",
+      "severity": "semantic_gap",
+      "title": "Pricing waste and imposition waste are separate, unreconciled models",
+      "status": "CONFIRMED",
+      "detail": "Material consumption uses pricing waste assumptions; MockImpositionProvider separately emits fixed 3.0/2.5 percent waste for n_up/step_repeat. No current path feeds imposition result into material-consumption estimation."
+    },
+    {
+      "id": "P05-F04",
+      "severity": "sandbox_boundary",
+      "title": "Imposition execution is mock-only",
+      "status": "CONFIRMED",
+      "detail": "build_imposition_job instantiates MockImpositionProvider directly. No live imposition provider execution is proven by P05."
+    },
+    {
+      "id": "P05-F05",
+      "severity": "semantic_gap",
+      "title": "Mock completion can be mistaken for production/prepress completion",
+      "status": "CONFIRMED",
+      "detail": "Mock provider returns completed/manual_required and ImpositionJob persists that status. engine_code=mock identifies the simulation, but the generic completed status is not by itself sufficient evidence of a real imposed production file."
+    },
+    {
+      "id": "P05-F06",
+      "severity": "lifecycle_gap",
+      "title": "ImpositionJob model lifecycle is broader than current runtime lifecycle",
+      "status": "CONFIRMED",
+      "detail": "Model declares pending/completed/failed/manual_required, but current service creates a terminal job after synchronous mock execution. Current mock provider never returns failed, so pending/failed transitions are not demonstrated by runtime behavior."
+    },
+    {
+      "id": "P05-F07",
+      "severity": "implementation_gap",
+      "title": "ProductTemplate imposition policy fields are not enforced by the service",
+      "status": "CONFIRMED",
+      "detail": "requires_imposition and allowed_layout_modes_json exist on ProductTemplate, while build_imposition_job selects only layout_profile."
+    },
+    {
+      "id": "P05-F08",
+      "severity": "boundary_validation_gap",
+      "title": "Imposition path does not validate Material or projection usage",
+      "status": "CONFIRMED",
+      "detail": "build_imposition_job validates active ProductTemplate only; material_code is passed/stored without Material lookup or projection-boundary assertion."
+    },
+    {
+      "id": "P05-F09",
+      "severity": "naming_clarity",
+      "title": "availability.py means operation compatibility, not stock availability",
+      "status": "CONFIRMED",
+      "detail": "The service intersects ProductTemplateOperation and MaterialOperationCapability; it contains no warehouse/stock/inventory/reservation semantics."
+    },
+    {
+      "id": "P05-F10",
+      "severity": "provenance_gap",
+      "title": "Calculation-job material projection hard-codes Library source provenance",
+      "status": "CONFIRMED",
+      "detail": "Job projection calls assert_projection_usage(... source_system='library') without reading the original projection source/version from CalculationJob. Exact provenance belongs in P06."
+    },
+    {
+      "id": "P05-F11",
+      "severity": "duplication_gap",
+      "title": "Output package duplicates material-consumption construction",
+      "status": "CONFIRMED",
+      "detail": "calculation_output_package.py rebuilds a material-consumption dict instead of reusing build_material_consumption_estimate, creating contract/provenance drift risk."
+    },
+    {
+      "id": "P05-F12",
+      "severity": "determinism_note",
+      "title": "Logical estimate values are deterministic but projection identity/time are not",
+      "status": "CONFIRMED",
+      "detail": "The builder generates uuid4 estimate_id and current created_at on each projection. Repeated reads can produce different envelope identity/time for the same logical inputs."
+    },
+    {
+      "id": "P05-F13",
+      "severity": "validation_gap",
+      "title": "Low-level estimate builder accepts weakly validated semantic values",
+      "status": "CONFIRMED",
+      "detail": "context_type and confidence_level are not runtime-validated in the dataclass builder; negative/zero or actual<requested semantics are not explicitly rejected or warned there. Pydantic validates API shape later, not all low-level semantics."
+    },
+    {
+      "id": "P05-F14",
+      "severity": "test_gap",
+      "title": "Focused P05 tests are green but coverage is narrow",
+      "status": "CONFIRMED",
+      "detail": "Current focused suite covers six cases, but not manual_required, failed/pending lifecycle, invalid material, imposition policy fields, dual-waste reconciliation, source provenance, or repeated-projection identity semantics."
+    }
+  ],
+  "primary_classifications": [
+    {
+      "path": "apps/admin/catalog/migrations/0009_impositionjob_and_more.py",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "imposition_schema_lineage",
+      "rationale": "Schema lineage for ImpositionJob and ProductTemplate imposition fields; not runtime authority by itself."
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_imposition_job.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "calculator_local_imposition_execution_evidence",
+      "rationale": "Current persisted Calculator-local imposition attempt/result evidence. Canonical only for Calculator-local state, never Prepress/production truth."
+    },
+    {
+      "path": "apps/admin/catalog/services/availability.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "operation_compatibility_projection",
+      "rationale": "Current template/material operation compatibility logic. Despite the filename, it does not model warehouse stock or inventory availability."
+    },
+    {
+      "path": "apps/admin/catalog/services/imposition_contracts.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "calculator_imposition_provider_contract",
+      "rationale": "Current Calculator-side request/result/provider protocol; it is a provider abstraction, not production/prepress authority."
+    },
+    {
+      "path": "apps/admin/catalog/services/imposition_provider_mock.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "deterministic_mock_imposition_provider",
+      "rationale": "Only proven provider implementation; deterministic sandbox/mock behavior, not a real imposition engine."
+    },
+    {
+      "path": "apps/admin/catalog/services/imposition_service.py",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "mock_backed_imposition_job_orchestrator",
+      "rationale": "Live current service persists jobs but is hard-wired to the mock provider and does not reconcile requires_imposition/allowed_layout_modes/material validity."
+    },
+    {
+      "path": "apps/admin/catalog/services/material_consumption.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "calculator_material_consumption_estimate_builder",
+      "rationale": "Current Calculator estimate builder; values are derived estimates, not measured warehouse/production consumption."
+    },
+    {
+      "path": "apps/admin/catalog/services/material_consumption_contracts.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "material_consumption_estimate_contract",
+      "rationale": "Current Calculator estimate contract. Field naming requires semantic clarification because actual_material_quantity is not observed physical usage."
+    },
+    {
+      "path": "apps/admin/catalog/services/projection.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "p04_configuration_projection_cross_evidence",
+      "rationale": "Current configuration projection consumed by P05-adjacent flows; primary ownership remains P04 catalog/configuration projection semantics."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/schemas/material_consumption.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "material_consumption_api_schema",
+      "rationale": "Current API representation of Calculator material-consumption estimates."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/material_consumption_projection.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "draft_and_job_estimate_projection",
+      "rationale": "Current draft/job projection path; uses projection guards but job provenance is partly reconstructed/hard-coded and must be revisited in P06."
+    },
+    {
+      "path": "support/fixtures/calculator/material_consumption_estimate_draft_example.json",
+      "classification": "CURRENT_USEFUL",
+      "role": "draft_estimate_example",
+      "rationale": "Current example matching the estimate contract."
+    },
+    {
+      "path": "support/fixtures/calculator/material_consumption_estimate_job_example.json",
+      "classification": "CURRENT_USEFUL",
+      "role": "job_estimate_example",
+      "rationale": "Current example matching the estimate contract."
+    },
+    {
+      "path": "support/fixtures/calculator/material_consumption_estimate_standalone_example.json",
+      "classification": "CURRENT_USEFUL",
+      "role": "standalone_estimate_example",
+      "rationale": "Current example matching the estimate contract."
+    },
+    {
+      "path": "support/tests/unit/test_imposition_service.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "focused_imposition_regression",
+      "rationale": "Current but narrow coverage of mock-backed imposition service."
+    },
+    {
+      "path": "support/tests/unit/test_material_consumption.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "focused_material_consumption_regression",
+      "rationale": "Current estimate coverage including explicit proof that estimate != reservation."
+    }
+  ],
+  "reuse_extend_adapt_replace_new": {
+    "REUSE": [
+      "MaterialConsumptionEstimate contract and current estimate builder.",
+      "Draft/job material-consumption projection endpoints.",
+      "P04 projection-boundary guards for ProductTemplate/Material calculation input.",
+      "Operation compatibility logic in availability.py, with clarified meaning.",
+      "ImpositionRequest/ImpositionResult/ImpositionProvider abstraction.",
+      "ImpositionJob as Calculator-local execution/audit evidence only.",
+      "Current focused fixtures/tests as regression evidence."
+    ],
+    "EXTEND": [
+      "Focused tests for material-consumption validation and estimate semantics.",
+      "Focused tests for manual_required, failed/pending semantics and imposition policy fields.",
+      "Provenance/reference-version evidence in P06.",
+      "Explicit regression proof that imposition/mock outputs never claim Prepress/production truth.",
+      "Boundary tests for Material validation and projection usage on imposition entry."
+    ],
+    "ADAPT": [
+      "Clarify/version actual_material_quantity as estimated/effective material quantity.",
+      "Reconcile pricing-waste versus imposition-waste semantics before claiming production material use.",
+      "Make imposition provider selection explicit/injectable while preserving safe mock default.",
+      "Reconcile requires_imposition, layout_profile and allowed_layout_modes_json semantics.",
+      "Make Calculator-local/mock completion explicit enough that it cannot be read as real Prepress completion.",
+      "Carry original material/catalog provenance into calculation-job projections rather than hard-coding Library source."
+    ],
+    "REPLACE": [
+      "P06 duplicate material-consumption dict construction with the shared P05 contract/builder after P06 reconciliation.",
+      "Hard-wired MockImpositionProvider wiring only when an explicitly approved provider boundary exists; do not replace it during L0."
+    ],
+    "NEW": [
+      "None authorized during L0 P05 review.",
+      "No live prepress/imposition provider, warehouse reservation, stock mutation, or production execution is authorized here."
+    ]
+  },
+  "focused_tests": {
+    "files": [
+      "support/tests/unit/test_imposition_service.py",
+      "support/tests/unit/test_material_consumption.py"
+    ],
+    "passed": 6,
+    "output": "......                                                                   [100%]\n6 passed in 0.75s"
+  },
+  "cross_packet_reconciliation": {
+    "P01": "Material estimate currently inherits pricing material-line quantity and MaterialPrice waste semantics.",
+    "P04": "ProductTemplate/Material are non-canonical Calculator projections and must remain guarded calculation inputs.",
+    "P06": "Output package duplicates material-consumption construction and lacks exact source/reference-version provenance; carry findings forward.",
+    "P08_or_P09": "No live external imposition provider/warehouse transport is authorized by P05; any future external execution must use approved ownership/transport boundaries."
+  },
+  "canonical_mutation_performed": false,
+  "next": "P06 semantic packet build"
+}

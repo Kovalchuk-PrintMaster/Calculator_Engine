@@ -1,0 +1,711 @@
+{
+  "schema_version": "calculator_l0_p08_f_semantic_packet_manifest_v0_2",
+  "generated_at": "2026-10-08T16:00:32.675863+00:00",
+  "script_id": "forprint_calculator_l0_p08_f_semantic_packet_builder_v0_2",
+  "parent_packet": {
+    "id": "P08",
+    "name": "django_admin_persistence_and_database_substrate"
+  },
+  "packet": {
+    "id": "P08-F",
+    "name": "fastapi_persistence_adapters_and_django_bridge",
+    "status": "PACKET_READY_FOR_SEMANTIC_REVIEW",
+    "purpose": "FastAPI-side DB/cache/storage adapters, Django bootstrap bridge and DB ping tooling; identify current versus legacy/inert persistence generations."
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean": true
+  },
+  "prerequisites": {
+    "p01_to_p07": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_internal_segmentation": "INTERNAL_SEGMENTATION_COMPLETE",
+    "p08_a": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_b": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_c": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_d": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_e": "SEMANTIC_REVIEW_COMPLETE"
+  },
+  "primary_file_count": 9,
+  "supporting_file_count": 19,
+  "direct_local_dependency_count": 1,
+  "primary_files": [
+    "apps/api/backend/calculator_engine/adapters/cache/__init__.py",
+    "apps/api/backend/calculator_engine/adapters/db/__init__.py",
+    "apps/api/backend/calculator_engine/adapters/db/base.py",
+    "apps/api/backend/calculator_engine/adapters/db/engine.py",
+    "apps/api/backend/calculator_engine/adapters/db/models/material.py",
+    "apps/api/backend/calculator_engine/adapters/db/session.py",
+    "apps/api/backend/calculator_engine/adapters/django_bootstrap.py",
+    "apps/api/backend/calculator_engine/adapters/storage/__init__.py",
+    "apps/api/backend/calculator_engine/scripts/db_ping.py"
+  ],
+  "file_records": [
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/cache/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "direct_local_imports": [],
+      "signals": {},
+      "risk_tokens": {},
+      "runtime_reference_hits": []
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/db/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "direct_local_imports": [],
+      "signals": {},
+      "risk_tokens": {},
+      "runtime_reference_hits": []
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/db/base.py",
+      "sha256": "62588c626373aa62f94a62c8f42ee29038a5c99f877aa01509635ee4a4f77ec6",
+      "size_bytes": 1295,
+      "functions": [],
+      "classes": [
+        "Base",
+        "TimestampMixin"
+      ],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "datetime",
+          "name": "datetime",
+          "asname": null
+        },
+        {
+          "module": "sqlalchemy",
+          "name": "func",
+          "asname": null
+        },
+        {
+          "module": "sqlalchemy.orm",
+          "name": "DeclarativeBase",
+          "asname": null
+        },
+        {
+          "module": "sqlalchemy.orm",
+          "name": "Mapped",
+          "asname": null
+        },
+        {
+          "module": "sqlalchemy.orm",
+          "name": "mapped_column",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [],
+      "signals": {
+        "sqlalchemy_import": 2
+      },
+      "risk_tokens": {},
+      "runtime_reference_hits": [
+        {
+          "needle": "calculator_engine.adapters.db.base",
+          "hit": "apps/api/backend/calculator_engine/adapters/db/models/material.py:19:from calculator_engine.adapters.db.base import Base, TimestampMixin",
+          "match_kind": "explicit_import"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/db/engine.py",
+      "sha256": "43dae9ef5d2e94f13c8f50cd7b05bd792f762ac9e72626e73c95cda3311230c5",
+      "size_bytes": 2961,
+      "functions": [
+        "get_engine",
+        "make_engine",
+        "ping_db"
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "sqlalchemy",
+          "name": "create_engine",
+          "asname": null
+        },
+        {
+          "module": "sqlalchemy.engine",
+          "name": "Engine",
+          "asname": null
+        },
+        {
+          "module": "sqlalchemy.pool",
+          "name": "QueuePool",
+          "asname": null
+        },
+        {
+          "module": "calculator_engine.shared.config",
+          "name": "app_config",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [
+        "apps/api/backend/calculator_engine/shared/config.py"
+      ],
+      "signals": {
+        "sqlalchemy_import": 3,
+        "create_engine": 1,
+        "dsn_token": 9
+      },
+      "risk_tokens": {
+        "dsn": 12,
+        "postgres": 3
+      },
+      "runtime_reference_hits": [
+        {
+          "needle": "calculator_engine.adapters.db.engine",
+          "hit": "apps/api/backend/calculator_engine/adapters/db/session.py:19:from calculator_engine.adapters.db.engine import get_engine",
+          "match_kind": "explicit_import"
+        },
+        {
+          "needle": "calculator_engine.adapters.db.engine",
+          "hit": "apps/api/backend/calculator_engine/app/routers/materials.py:19:from calculator_engine.adapters.db.engine import get_engine",
+          "match_kind": "explicit_import"
+        },
+        {
+          "needle": "calculator_engine.adapters.db.engine",
+          "hit": "apps/api/backend/calculator_engine/scripts/db_ping.py:9:from calculator_engine.adapters.db.engine import ping_db",
+          "match_kind": "explicit_import"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/db/models/material.py",
+      "sha256": "4734c1470d98e81e95bace8104043708c540f7db7ff75e040a4a116894aea825",
+      "size_bytes": 1202,
+      "functions": [],
+      "classes": [
+        "Material"
+      ],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "decimal",
+          "name": "Decimal",
+          "asname": null
+        },
+        {
+          "module": "sqlalchemy",
+          "name": "Numeric",
+          "asname": null
+        },
+        {
+          "module": "sqlalchemy",
+          "name": "String",
+          "asname": null
+        },
+        {
+          "module": "sqlalchemy.orm",
+          "name": "Mapped",
+          "asname": null
+        },
+        {
+          "module": "sqlalchemy.orm",
+          "name": "mapped_column",
+          "asname": null
+        },
+        {
+          "module": "calculator_engine.adapters.db.base",
+          "name": "Base",
+          "asname": null
+        },
+        {
+          "module": "calculator_engine.adapters.db.base",
+          "name": "TimestampMixin",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [
+        "apps/api/backend/calculator_engine/adapters/db/base.py"
+      ],
+      "signals": {
+        "sqlalchemy_import": 2
+      },
+      "risk_tokens": {},
+      "runtime_reference_hits": []
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/db/session.py",
+      "sha256": "d98db21cd0f99754b75ecf73567de22b093d581a7316430eb4917fb984f03626",
+      "size_bytes": 1612,
+      "functions": [
+        "db_session",
+        "get_db"
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "collections.abc",
+          "name": "Generator",
+          "asname": null
+        },
+        {
+          "module": "contextlib",
+          "name": "contextmanager",
+          "asname": null
+        },
+        {
+          "module": "sqlalchemy.orm",
+          "name": "Session",
+          "asname": null
+        },
+        {
+          "module": "sqlalchemy.orm",
+          "name": "sessionmaker",
+          "asname": null
+        },
+        {
+          "module": "calculator_engine.adapters.db.engine",
+          "name": "get_engine",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [
+        "apps/api/backend/calculator_engine/adapters/db/engine.py"
+      ],
+      "signals": {
+        "sqlalchemy_import": 1,
+        "sessionmaker": 1,
+        "commit": 1,
+        "rollback": 1,
+        "close": 1
+      },
+      "risk_tokens": {},
+      "runtime_reference_hits": []
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/django_bootstrap.py",
+      "sha256": "80896a944337a4bde2106b37c561396cb0924761e3386af02f3b501353a64ce6",
+      "size_bytes": 723,
+      "functions": [
+        "setup_django"
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "os",
+          "name": null,
+          "asname": null
+        },
+        {
+          "module": "sys",
+          "name": null,
+          "asname": null
+        },
+        {
+          "module": "pathlib",
+          "name": "Path",
+          "asname": null
+        },
+        {
+          "module": "django",
+          "name": null,
+          "asname": null
+        },
+        {
+          "module": "django.apps",
+          "name": "apps",
+          "asname": "django_apps"
+        }
+      ],
+      "direct_local_imports": [],
+      "signals": {
+        "django_setup": 1,
+        "django_settings_module": 1,
+        "sys_path_mutation": 1
+      },
+      "risk_tokens": {},
+      "runtime_reference_hits": [
+        {
+          "needle": "calculator_engine.adapters.django_bootstrap",
+          "hit": "apps/api/backend/calculator_engine/app/routers/brands.py:6:from calculator_engine.adapters.django_bootstrap import setup_django",
+          "match_kind": "explicit_import"
+        },
+        {
+          "needle": "calculator_engine.adapters.django_bootstrap",
+          "hit": "apps/api/backend/calculator_engine/app/routers/catalog_sync.py:8:from calculator_engine.adapters.django_bootstrap import setup_django",
+          "match_kind": "explicit_import"
+        },
+        {
+          "needle": "calculator_engine.adapters.django_bootstrap",
+          "hit": "apps/api/backend/calculator_engine/app/routers/configuration_preview.py:7:from calculator_engine.adapters.django_bootstrap import setup_django",
+          "match_kind": "explicit_import"
+        },
+        {
+          "needle": "calculator_engine.adapters.django_bootstrap",
+          "hit": "apps/api/backend/calculator_engine/app/routers/intake.py:9:from calculator_engine.adapters.django_bootstrap import setup_django",
+          "match_kind": "explicit_import"
+        },
+        {
+          "needle": "calculator_engine.adapters.django_bootstrap",
+          "hit": "apps/api/backend/calculator_engine/app/routers/quote_preview.py:12:from calculator_engine.adapters.django_bootstrap import setup_django",
+          "match_kind": "explicit_import"
+        },
+        {
+          "needle": "calculator_engine.adapters.django_bootstrap",
+          "hit": "apps/api/backend/calculator_engine/app/routers/reports.py:11:from calculator_engine.adapters.django_bootstrap import setup_django",
+          "match_kind": "explicit_import"
+        },
+        {
+          "needle": "calculator_engine.adapters.django_bootstrap",
+          "hit": "apps/api/backend/calculator_engine/app/services/calculation_output_package.py:8:from calculator_engine.adapters.django_bootstrap import setup_django",
+          "match_kind": "explicit_import"
+        },
+        {
+          "needle": "calculator_engine.adapters.django_bootstrap",
+          "hit": "apps/api/backend/calculator_engine/app/services/configurator_context.py:7:from calculator_engine.adapters.django_bootstrap import setup_django",
+          "match_kind": "explicit_import"
+        },
+        {
+          "needle": "calculator_engine.adapters.django_bootstrap",
+          "hit": "apps/api/backend/calculator_engine/app/services/configurator_drafts.py:7:from calculator_engine.adapters.django_bootstrap import setup_django",
+          "match_kind": "explicit_import"
+        },
+        {
+          "needle": "calculator_engine.adapters.django_bootstrap",
+          "hit": "apps/api/backend/calculator_engine/app/services/configurator_submit.py:6:from calculator_engine.adapters.django_bootstrap import setup_django",
+          "match_kind": "explicit_import"
+        },
+        {
+          "needle": "calculator_engine.adapters.django_bootstrap",
+          "hit": "apps/api/backend/calculator_engine/app/services/material_consumption_projection.py:3:from calculator_engine.adapters.django_bootstrap import setup_django",
+          "match_kind": "explicit_import"
+        },
+        {
+          "needle": "calculator_engine.adapters.django_bootstrap",
+          "hit": "support/tests/unit/test_catalog_sync.py:5:from calculator_engine.adapters.django_bootstrap import setup_django",
+          "match_kind": "explicit_import"
+        },
+        {
+          "needle": "calculator_engine.adapters.django_bootstrap",
+          "hit": "support/tests/unit/test_catalog_sync_alerts.py:3:from calculator_engine.adapters.django_bootstrap import setup_django",
+          "match_kind": "explicit_import"
+        },
+        {
+          "needle": "calculator_engine.adapters.django_bootstrap",
+          "hit": "support/tests/unit/test_catalog_sync_api.py:6:from calculator_engine.adapters.django_bootstrap import setup_django",
+          "match_kind": "explicit_import"
+        },
+        {
+          "needle": "calculator_engine.adapters.django_bootstrap",
+          "hit": "support/tests/unit/test_imposition_service.py:3:from calculator_engine.adapters.django_bootstrap import setup_django",
+          "match_kind": "explicit_import"
+        },
+        {
+          "needle": "calculator_engine.adapters.django_bootstrap",
+          "hit": "support/tests/unit/test_material_consumption.py:5:from calculator_engine.adapters.django_bootstrap import setup_django",
+          "match_kind": "explicit_import"
+        },
+        {
+          "needle": "calculator_engine.adapters.django_bootstrap",
+          "hit": "support/tests/unit/test_projection_boundaries.py:3:from calculator_engine.adapters.django_bootstrap import setup_django",
+          "match_kind": "explicit_import"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/storage/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "direct_local_imports": [],
+      "signals": {},
+      "risk_tokens": {},
+      "runtime_reference_hits": []
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/scripts/db_ping.py",
+      "sha256": "f02eda7fca66b767b5db12ce6fd5c568d2c26da68ea7ae641d7d633dbd457423",
+      "size_bytes": 610,
+      "functions": [
+        "main"
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "calculator_engine.adapters.db.engine",
+          "name": "ping_db",
+          "asname": null
+        },
+        {
+          "module": "calculator_engine.shared.config",
+          "name": "app_config",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [
+        "apps/api/backend/calculator_engine/adapters/db/engine.py",
+        "apps/api/backend/calculator_engine/shared/config.py"
+      ],
+      "signals": {
+        "dsn_token": 4,
+        "main_guard": 1
+      },
+      "risk_tokens": {
+        "dsn": 5,
+        "postgres": 1
+      },
+      "runtime_reference_hits": []
+    }
+  ],
+  "supporting_files": [
+    "apps/api/backend/calculator_engine/app/routers/brands.py",
+    "apps/api/backend/calculator_engine/app/routers/catalog_sync.py",
+    "apps/api/backend/calculator_engine/app/routers/configuration_preview.py",
+    "apps/api/backend/calculator_engine/app/routers/intake.py",
+    "apps/api/backend/calculator_engine/app/routers/materials.py",
+    "apps/api/backend/calculator_engine/app/routers/quote_preview.py",
+    "apps/api/backend/calculator_engine/app/routers/reports.py",
+    "apps/api/backend/calculator_engine/app/services/calculation_output_package.py",
+    "apps/api/backend/calculator_engine/app/services/configurator_context.py",
+    "apps/api/backend/calculator_engine/app/services/configurator_drafts.py",
+    "apps/api/backend/calculator_engine/app/services/configurator_submit.py",
+    "apps/api/backend/calculator_engine/app/services/material_consumption_projection.py",
+    "apps/api/backend/calculator_engine/shared/config.py",
+    "support/tests/unit/test_catalog_sync.py",
+    "support/tests/unit/test_catalog_sync_alerts.py",
+    "support/tests/unit/test_catalog_sync_api.py",
+    "support/tests/unit/test_imposition_service.py",
+    "support/tests/unit/test_material_consumption.py",
+    "support/tests/unit/test_projection_boundaries.py"
+  ],
+  "support_records": [
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/brands.py",
+      "sha256": "d02e71ccd1bf5e6550e5a9cbae6ecbe730ba9516eecd23e1f27d69c680d4fc71",
+      "size_bytes": 3540,
+      "role": "SUPPORTING_REFERENCE_OR_IMPORT"
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/catalog_sync.py",
+      "sha256": "1b14463536af3d0edc601e7d4432954171e004a433c441ef2d1402a9b011fbdc",
+      "size_bytes": 1920,
+      "role": "SUPPORTING_REFERENCE_OR_IMPORT"
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/configuration_preview.py",
+      "sha256": "634dfb47b462692afd79edf715fdcbf4d46ed73141e3415081364a913692efbf",
+      "size_bytes": 3706,
+      "role": "SUPPORTING_REFERENCE_OR_IMPORT"
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/intake.py",
+      "sha256": "a0be3fdb60c347f6ec75219f9a3088f4abe2ffcccfb7bd6d0cc98ffb00e8f13c",
+      "size_bytes": 5996,
+      "role": "SUPPORTING_REFERENCE_OR_IMPORT"
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/materials.py",
+      "sha256": "a9bb17fa2ecbbc0074a3eab0242a2b896916af354b60ffa4d3f66d6ac94758d9",
+      "size_bytes": 2412,
+      "role": "SUPPORTING_REFERENCE_OR_IMPORT"
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/quote_preview.py",
+      "sha256": "b5822702197288082b6b89e3bc462b91b81f5c8a440e8a85e4a8cfd4d81cd3fc",
+      "size_bytes": 7292,
+      "role": "SUPPORTING_REFERENCE_OR_IMPORT"
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/reports.py",
+      "sha256": "c9f282b6aee0f64f8d49b3b7ebbf5f2489da2b15f2904f10cbd1acd7e4dd2b05",
+      "size_bytes": 6848,
+      "role": "SUPPORTING_REFERENCE_OR_IMPORT"
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/calculation_output_package.py",
+      "sha256": "94dff0d6d795e3a45bd53a4a5ee87687f42b48f01a74661ec7002399e2a2cfd1",
+      "size_bytes": 17941,
+      "role": "SUPPORTING_REFERENCE_OR_IMPORT"
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/configurator_context.py",
+      "sha256": "a523241294f81eff65be713a10a02c02a935c111945a955ea58bbd8c1a88fbd4",
+      "size_bytes": 8489,
+      "role": "SUPPORTING_REFERENCE_OR_IMPORT"
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/configurator_drafts.py",
+      "sha256": "42de2c06564296ec696010292462cc1e47b9a92aa0e9d3e87531568541a66a26",
+      "size_bytes": 7256,
+      "role": "SUPPORTING_REFERENCE_OR_IMPORT"
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/configurator_submit.py",
+      "sha256": "b8eb55e721efb8693ff4b3d0b44a33539271a4cd5468e13b894ab4b35ae356ea",
+      "size_bytes": 8171,
+      "role": "SUPPORTING_REFERENCE_OR_IMPORT"
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/material_consumption_projection.py",
+      "sha256": "cba65eb2eade3dba3b529f3b2a36a3ec86f712274b5306aac26628c95d835729",
+      "size_bytes": 5482,
+      "role": "SUPPORTING_REFERENCE_OR_IMPORT"
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/shared/config.py",
+      "sha256": "ce5e297e71832d73e45d0eba9244d435198726033c7976c6b27f6ae80a5e5514",
+      "size_bytes": 1077,
+      "role": "SUPPORTING_REFERENCE_OR_IMPORT"
+    },
+    {
+      "path": "support/tests/unit/test_catalog_sync.py",
+      "sha256": "b5d51b1e35ed36a03eef073819ea855371da0fe4081d36fdee80ef36a8ac707c",
+      "size_bytes": 2576,
+      "role": "SUPPORTING_TEST"
+    },
+    {
+      "path": "support/tests/unit/test_catalog_sync_alerts.py",
+      "sha256": "8637745ce43ece20d5fd1ae456abd77bdeb429b12c51e13c06b5f05ec694899e",
+      "size_bytes": 2523,
+      "role": "SUPPORTING_TEST"
+    },
+    {
+      "path": "support/tests/unit/test_catalog_sync_api.py",
+      "sha256": "40e1b6105e7d1ccc9540f20bfd921417757053a36e714992a92903aeedc74c72",
+      "size_bytes": 932,
+      "role": "SUPPORTING_TEST"
+    },
+    {
+      "path": "support/tests/unit/test_imposition_service.py",
+      "sha256": "12a140473bde5e8d8b6a29c5ce6d7c5cde06f2c381394396e978e55b909a45b8",
+      "size_bytes": 1022,
+      "role": "SUPPORTING_TEST"
+    },
+    {
+      "path": "support/tests/unit/test_material_consumption.py",
+      "sha256": "5047478655d2ee060611dd46c50049caac7cb62e482061d1ce7476835e680004",
+      "size_bytes": 4197,
+      "role": "SUPPORTING_TEST"
+    },
+    {
+      "path": "support/tests/unit/test_projection_boundaries.py",
+      "sha256": "605430f1aff76672a733960571835ecb70ba8437036eb93ddee4dca506be0153",
+      "size_bytes": 2299,
+      "role": "SUPPORTING_TEST"
+    }
+  ],
+  "surface_summary": {
+    "aggregate_signals": {
+      "close": 1,
+      "commit": 1,
+      "create_engine": 1,
+      "django_settings_module": 1,
+      "django_setup": 1,
+      "dsn_token": 13,
+      "main_guard": 1,
+      "rollback": 1,
+      "sessionmaker": 1,
+      "sqlalchemy_import": 8,
+      "sys_path_mutation": 1
+    },
+    "django_bridge_file_count": 1,
+    "django_bridge_files": [
+      "apps/api/backend/calculator_engine/adapters/django_bootstrap.py"
+    ],
+    "sqlalchemy_generation_file_count": 4,
+    "sqlalchemy_generation_files": [
+      "apps/api/backend/calculator_engine/adapters/db/base.py",
+      "apps/api/backend/calculator_engine/adapters/db/engine.py",
+      "apps/api/backend/calculator_engine/adapters/db/models/material.py",
+      "apps/api/backend/calculator_engine/adapters/db/session.py"
+    ],
+    "db_execution_capable_file_count": 2,
+    "db_execution_capable_files": [
+      "apps/api/backend/calculator_engine/adapters/db/engine.py",
+      "apps/api/backend/calculator_engine/adapters/db/session.py"
+    ],
+    "files_with_bounded_reference_hits_count": 3,
+    "files_with_bounded_reference_hits": [
+      "apps/api/backend/calculator_engine/adapters/db/base.py",
+      "apps/api/backend/calculator_engine/adapters/db/engine.py",
+      "apps/api/backend/calculator_engine/adapters/django_bootstrap.py"
+    ],
+    "files_without_bounded_reference_hits_count": 6,
+    "files_without_bounded_reference_hits": [
+      "apps/api/backend/calculator_engine/adapters/cache/__init__.py",
+      "apps/api/backend/calculator_engine/adapters/db/__init__.py",
+      "apps/api/backend/calculator_engine/adapters/db/models/material.py",
+      "apps/api/backend/calculator_engine/adapters/db/session.py",
+      "apps/api/backend/calculator_engine/adapters/storage/__init__.py",
+      "apps/api/backend/calculator_engine/scripts/db_ping.py"
+    ]
+  },
+  "semantic_questions": [
+    "What persistence generations are represented in P08-F: current Django bridge, SQLAlchemy/legacy DB adapter, cache/storage stubs, or diagnostics?",
+    "Which P08-F modules are imported by the current FastAPI runtime and which have no bounded live consumer?",
+    "Does the FastAPI application consistently enter Django ORM through one bootstrap boundary?",
+    "Is django.setup() centralized and idempotently guarded, or repeated across runtime modules?",
+    "Does the Django bridge modify sys.path/DJANGO_SETTINGS_MODULE globally and, if so, what assumptions does it make about repository layout?",
+    "Does any current FastAPI route/service instantiate the SQLAlchemy engine/session generation?",
+    "Does the SQLAlchemy Material model overlap semantically with the current Django Material projection model?",
+    "Do SQLAlchemy metadata/table definitions point to the same table names as Django, a separate legacy schema, or an unresolved parallel generation?",
+    "Are cache/storage adapters real implementations or only empty structural package scaffolds?",
+    "Does db_ping perform a real database reachability check and which DB stack does it use?",
+    "Can db_ping or DB helpers expose DSNs/credentials or mutate schema/data?",
+    "Are engine/session globals created at import time, lazily, or per request?",
+    "Which environment/settings source configures the legacy DB adapter versus Django settings?",
+    "Do tests exercise Django bootstrap, SQLAlchemy engine/session/model, cache/storage or db_ping paths?",
+    "Are there duplicate or competing transaction/session models between FastAPI SQLAlchemy and Django ORM?",
+    "Does P08-F establish any new canonical business authority, or only implementation/persistence substrate?",
+    "Which P08-F files are CURRENT_CANONICAL / CURRENT_USEFUL / SUPERSEDED / CANDIDATE_RETIREMENT / UNCERTAIN?",
+    "What should be REUSE / EXTEND / ADAPT / REPLACE / NEW after persistence-generation reconciliation?"
+  ],
+  "cross_packet_notes": {
+    "P04": "Current catalog projections are Django ORM state; any SQLAlchemy material generation must be reconciled rather than treated as catalog authority.",
+    "P07": "Current FastAPI runtime composition determines whether P08-F adapters are actually wired.",
+    "P08_A": "Django admin/settings establish the current Django project shell.",
+    "P08_B": "Current Django models are the accepted present persistence contracts.",
+    "P08_C": "Django migrations provide the current managed schema lineage.",
+    "P08_E": "Current service-layer mutation/read behavior is primarily Django ORM; P08-F checks whether an alternate persistence generation remains live.",
+    "P08_G": "Legacy Alembic/operator tooling is reviewed next and will reconcile any SQLAlchemy migration generation found here.",
+    "P10": "Docs/Makefile claims about DB architecture and supported operator commands are reconciled later."
+  },
+  "semantic_rule": "Presence of a DB adapter does not prove current runtime use or canonical authority. Runtime wiring, migration lineage and domain ownership are evaluated separately.",
+  "application_import_performed": false,
+  "django_setup_performed": false,
+  "db_access_performed": false,
+  "sql_execution_performed": false,
+  "external_call_performed": false,
+  "canonical_mutation_performed": false
+}

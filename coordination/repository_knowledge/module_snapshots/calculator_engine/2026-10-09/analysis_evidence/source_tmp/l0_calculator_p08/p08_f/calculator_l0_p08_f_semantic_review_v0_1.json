@@ -1,0 +1,250 @@
+{
+  "schema_version": "calculator_l0_p08_f_semantic_review_v0_1",
+  "generated_at": "2026-10-08T16:21:09.452895+00:00",
+  "script_id": "forprint_calculator_l0_p08_f_semantic_review_closeout_v0_1",
+  "parent_packet": {
+    "id": "P08",
+    "name": "django_admin_persistence_and_database_substrate"
+  },
+  "packet": {
+    "id": "P08-F",
+    "name": "fastapi_persistence_adapters_and_django_bridge",
+    "status": "SEMANTIC_REVIEW_COMPLETE"
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean_before": true
+  },
+  "prerequisites": {
+    "p01_to_p07": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_internal_segmentation": "INTERNAL_SEGMENTATION_COMPLETE",
+    "p08_a": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_b": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_c": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_d": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_e": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_f_packet_v0_2": "PACKET_READY_FOR_SEMANTIC_REVIEW"
+  },
+  "semantic_conclusions": {
+    "django_bridge_is_current_primary_persistence_bridge": true,
+    "django_bridge_application_consumer_count": 11,
+    "django_bridge_test_consumer_count": 6,
+    "django_setup_idempotently_guarded": true,
+    "django_settings_module_preexisting_value_can_win": true,
+    "sqlalchemy_engine_fully_inert": false,
+    "sqlalchemy_engine_live_via_materials_router": true,
+    "materials_router_mounted": true,
+    "materials_router_returns_real_catalog_rows": false,
+    "materials_router_uses_django_orm": false,
+    "sqlalchemy_material_has_bounded_live_consumer": false,
+    "sqlalchemy_material_and_django_material_share_table_name": true,
+    "sqlalchemy_material_schema_matches_current_django_material": false,
+    "sqlalchemy_session_has_bounded_live_consumer": false,
+    "sqlalchemy_session_import_constructs_engine_object": true,
+    "sqlalchemy_business_transaction_stack_live": false,
+    "django_and_sqlalchemy_config_paths_are_separate": true,
+    "same_database_target_proven_for_all_environments": false,
+    "db_ping_has_bounded_operator_reference": false,
+    "db_ping_mutates_database": false,
+    "db_ping_prints_full_dsn": true,
+    "cache_adapter_implemented": false,
+    "storage_adapter_implemented": false,
+    "sqlalchemy_retirement_safe_before_p08_g": false,
+    "canonical_authority_leakage_proven": false,
+    "application_import_performed": false,
+    "django_setup_performed": false,
+    "db_access_performed": false,
+    "sql_execution_performed": false,
+    "focused_tests_executed": false
+  },
+  "findings": [
+    {
+      "id": "P08F-F01",
+      "severity": "current_bridge_confirmed",
+      "title": "Django bootstrap is the dominant current FastAPI persistence bridge",
+      "detail": "The packet found 17 explicit imports of django_bootstrap: 11 application router/service consumers and 6 focused unit-test consumers. This aligns with P08-E, where current business reads/writes use Django ORM."
+    },
+    {
+      "id": "P08F-F02",
+      "severity": "bootstrap_guard_confirmed",
+      "title": "Django initialization is centralized and idempotently guarded",
+      "detail": "setup_django returns when either its local _BOOTSTRAPPED flag or django.apps.ready is true. It inserts apps/admin into sys.path once, setdefaults DJANGO_SETTINGS_MODULE=calc_admin.settings, then calls django.setup()."
+    },
+    {
+      "id": "P08F-F03",
+      "severity": "bootstrap_environment_caveat",
+      "title": "A pre-existing DJANGO_SETTINGS_MODULE wins over the bridge default",
+      "detail": "The bridge uses os.environ.setdefault rather than assigning calc_admin.settings unconditionally. This is useful for embedding/tests, but the bridge itself does not prove that a preconfigured process points at the intended Django project."
+    },
+    {
+      "id": "P08F-F04",
+      "severity": "legacy_runtime_dependency",
+      "title": "The SQLAlchemy engine generation is not fully dead",
+      "detail": "engine.py has a direct current consumer in app/routers/materials.py. The route opens the engine and executes SELECT 1 FROM materials LIMIT 1 before always returning an empty list. P04 already established that this legacy materials router remains mounted."
+    },
+    {
+      "id": "P08F-F05",
+      "severity": "parallel_persistence_contradiction",
+      "title": "The mounted /materials skeleton bypasses the current Django catalog persistence path",
+      "detail": "Unlike current catalog/quote/configurator routes that call setup_django and use catalog models/services, /materials uses the SQLAlchemy engine directly, performs only a table-existence probe, and returns no catalog rows."
+    },
+    {
+      "id": "P08F-F06",
+      "severity": "schema_overlap_contradiction",
+      "title": "SQLAlchemy Material and Django Material claim the same table with incompatible schemas",
+      "detail": "The SQLAlchemy model declares __tablename__='materials' with code/name/price_per_unit plus timestamps. Current Django Material also uses db_table='materials' but defines name_uk/i18n, category/form-factor/physical attributes, active/metadata and SyncMetadataMixin provenance. These are not two harmless models of the same current contract."
+    },
+    {
+      "id": "P08F-F07",
+      "severity": "legacy_model_unwired",
+      "title": "The SQLAlchemy Material model itself has no bounded current consumer",
+      "detail": "The current /materials route intentionally does not import or serialize the SQLAlchemy model. Its only bounded relationship in P08-F is to the SQLAlchemy Base it inherits from."
+    },
+    {
+      "id": "P08F-F08",
+      "severity": "parallel_transaction_stack_unwired",
+      "title": "SQLAlchemy session helpers define a second transaction model but are not currently wired",
+      "detail": "session.py provides SessionLocal, db_session commit/rollback/close and FastAPI get_db, but the bounded reference scan found no consumer. Current business transactions therefore remain on Django ORM despite this dormant parallel stack."
+    },
+    {
+      "id": "P08F-F09",
+      "severity": "import_side_effect",
+      "title": "Importing session.py eagerly constructs the SQLAlchemy Engine object",
+      "detail": "SessionLocal is created at module scope with bind=get_engine(). Engine creation is lazy relative to the broader application only while session.py is not imported; importing session.py creates the Engine/pool object, although it does not connect to the DB yet."
+    },
+    {
+      "id": "P08F-F10",
+      "severity": "configuration_split",
+      "title": "Django and SQLAlchemy persistence are configured through separate settings paths",
+      "detail": "SQLAlchemy reads app_config.postgres_dsn via settings.app_settings, while the Django bridge activates calc_admin.settings. P08-F does not prove these two configuration systems resolve to the same database in every environment."
+    },
+    {
+      "id": "P08F-F11",
+      "severity": "diagnostic_surface",
+      "title": "db_ping is read-only but tied to the legacy SQLAlchemy stack",
+      "detail": "db_ping calls ping_db(dsn=postgres_dsn), whose only SQL is SELECT 1. No bounded invocation reference was found, so supported operator status must be reconciled with Makefile/docs in P10."
+    },
+    {
+      "id": "P08F-F12",
+      "severity": "credential_exposure_risk",
+      "title": "db_ping prints the full configured DSN on success",
+      "detail": "The success path uses print(f'DB OK -> {dsn}'). A PostgreSQL DSN can contain username/password/host/database, so this diagnostic can expose connection credentials in terminal or captured logs."
+    },
+    {
+      "id": "P08F-F13",
+      "severity": "structural_scaffold",
+      "title": "cache and storage adapters are empty package scaffolds",
+      "detail": "Both __init__.py files are zero bytes and have no bounded reference hits. Their structural future belongs to P11; P08-F does not treat their mere existence as implemented cache/storage capability."
+    },
+    {
+      "id": "P08F-F14",
+      "severity": "migration_dependency_deferred",
+      "title": "Retirement of SQLAlchemy Base/Material/session must wait for P08-G",
+      "detail": "Runtime evidence makes them legacy or dormant candidates, but P08-G still has to reconstruct the Alembic/operator lineage and determine whether migration tooling imports or semantically depends on that SQLAlchemy generation."
+    },
+    {
+      "id": "P08F-F15",
+      "severity": "authority_boundary_confirmed",
+      "title": "No new business authority is established by either persistence generation",
+      "detail": "Django and SQLAlchemy are implementation substrates. Library catalog authority, Calculator pricing/calculation ownership, and other module authorities remain unchanged."
+    }
+  ],
+  "primary_classifications": [
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/cache/__init__.py",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "empty_cache_package_scaffold",
+      "rationale": "Empty and unreferenced in the bounded P08-F scan. Keep unresolved until P11 decides whether this structural package marker remains part of the intended runtime layout."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/db/__init__.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "db_adapter_package_marker",
+      "rationale": "Empty package marker for a DB adapter package that still contains one live engine dependency through the mounted legacy /materials skeleton."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/db/base.py",
+      "classification": "CANDIDATE_RETIREMENT",
+      "role": "sqlalchemy_declarative_base_for_unreferenced_legacy_model_generation",
+      "rationale": "Only bounded consumer is the unreferenced SQLAlchemy Material model. P08-G must confirm whether Alembic still depends on this metadata before retirement."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/db/engine.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "legacy_sqlalchemy_engine_still_live_via_materials_skeleton",
+      "rationale": "Not the main business persistence path, but still imported by the mounted /materials skeleton and by db_ping. It cannot be retired before those dependencies are reconciled."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/db/models/material.py",
+      "classification": "CANDIDATE_RETIREMENT",
+      "role": "unreferenced_sqlalchemy_material_schema_generation",
+      "rationale": "No bounded live consumer. It maps the same 'materials' table as the current Django Material while declaring an obsolete incompatible column contract."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/db/session.py",
+      "classification": "CANDIDATE_RETIREMENT",
+      "role": "unreferenced_parallel_sqlalchemy_transaction_stack",
+      "rationale": "No bounded consumer imports get_db/db_session. Importing the module would eagerly call get_engine() while creating SessionLocal, even though no connection is opened until use."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/django_bootstrap.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "current_fastapi_to_django_orm_bridge",
+      "rationale": "Widely imported by current FastAPI routers/services and focused tests; guarded against repeated Django initialization and used by the current business persistence paths."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/storage/__init__.py",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "empty_storage_package_scaffold",
+      "rationale": "Empty and unreferenced in the bounded scan. Structural intent belongs to P11 rather than P08-F deletion."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/scripts/db_ping.py",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "legacy_sqlalchemy_db_diagnostic_without_bounded_operator_reference",
+      "rationale": "Read-only connectivity diagnostic over the SQLAlchemy engine, but no bounded tracked operator reference was found and successful output prints the full configured DSN."
+    }
+  ],
+  "reuse_extend_adapt_replace_new": {
+    "REUSE": [
+      "django_bootstrap.setup_django as the current FastAPI-to-Django ORM bridge.",
+      "The bootstrap ready/_BOOTSTRAPPED guard and repository-relative admin path resolution.",
+      "SQLAlchemy engine ping mechanics only while the legacy /materials or approved DB diagnostic still depends on them."
+    ],
+    "EXTEND": [
+      "Focused regression coverage for the Django bootstrap environment/settings assumptions.",
+      "Explicit safety/redaction tests for any retained DB connectivity diagnostic.",
+      "Runtime dependency tests proving the legacy SQLAlchemy path has been removed before retiring its engine/Base/model/session files."
+    ],
+    "ADAPT": [
+      "The /materials endpoint onto the current Django Material projection/service path or retire the endpoint after dependency review.",
+      "db_ping output so credentials/DSN are never printed unredacted.",
+      "DB configuration so one intended persistence configuration contract is explicit rather than implicitly split between app_settings and calc_admin.settings.",
+      "Django bootstrap placement if later architecture chooses centralized application startup instead of repeated guarded call-sites."
+    ],
+    "REPLACE": [
+      "The obsolete SQLAlchemy Material schema contract with the current Django Material persistence contract after P08-G proves migration safety.",
+      "The dormant SQLAlchemy SessionLocal/get_db transaction stack if no P08-G/P10 supported dependency remains."
+    ],
+    "NEW": [
+      "None authorized during L0 P08-F review.",
+      "No migration, DB rewrite, router repair, settings consolidation or persistence-stack removal is implemented here."
+    ]
+  },
+  "cross_packet_reconciliation": {
+    "P04": "The mounted /materials endpoint remains a live legacy skeleton: it uses SQLAlchemy raw table probing and always returns [].",
+    "P07": "FastAPI runtime remains mixed only at this legacy materials edge; current business routers/services predominantly bridge into Django ORM.",
+    "P08_A": "calc_admin remains the Django project shell targeted by the current FastAPI bridge.",
+    "P08_B": "Current Django models remain the accepted persistence contracts; the SQLAlchemy Material is an incompatible older contract over the same table name.",
+    "P08_C": "Current managed schema lineage is Django migrations; P08-F performs no migration-state action.",
+    "P08_E": "Current service-layer business reads/writes remain Django ORM. The dormant SQLAlchemy session stack is not a second live business transaction layer.",
+    "P08_G": "Alembic/operator lineage must decide whether SQLAlchemy Base/Material/session can be retired and how the old materials schema evolved.",
+    "P10": "db_ping operator support and legacy materials/Alembic Makefile documentation require operator-surface reconciliation.",
+    "P11": "Empty cache/storage package markers and split settings/configuration substrate are finalized with runtime/build structure."
+  },
+  "canonical_mutation_performed": false,
+  "next": "P08-G semantic packet build/review"
+}

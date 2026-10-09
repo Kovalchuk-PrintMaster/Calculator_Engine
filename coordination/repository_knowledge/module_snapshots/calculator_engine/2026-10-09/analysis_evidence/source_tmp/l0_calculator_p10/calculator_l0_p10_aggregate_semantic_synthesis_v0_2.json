@@ -1,0 +1,666 @@
+{
+  "schema_version": "calculator_l0_p10_aggregate_semantic_synthesis_v0_2",
+  "generated_at": "2026-10-08T21:05:46.437458+00:00",
+  "script_id": "forprint_calculator_l0_p10_aggregate_semantic_synthesis_v0_2",
+  "packet": {
+    "id": "P10",
+    "name": "governance_coordination_and_legacy_state",
+    "status": "SEMANTIC_SYNTHESIS_COMPLETE"
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean_before": true
+  },
+  "coverage": {
+    "subpacket_count": 5,
+    "subpackets": [
+      "P10-A",
+      "P10-B",
+      "P10-C",
+      "P10-D",
+      "P10-E"
+    ],
+    "primary_file_count": 62,
+    "segmentation_primary_file_count": 62,
+    "exact_path_coverage": true,
+    "duplicate_primary_paths": 0,
+    "unclassified_primary_paths": 0
+  },
+  "classification_counts": {
+    "CURRENT_CANONICAL": 5,
+    "CURRENT_USEFUL": 12,
+    "CONTRADICTS": 15,
+    "HISTORICAL_CONTEXT": 15,
+    "SUPERSEDED": 7,
+    "UNCERTAIN_NEEDS_RECONCILIATION": 7,
+    "CANDIDATE_RETIREMENT": 1
+  },
+  "classification_counts_by_packet": {
+    "P10-A": {
+      "CURRENT_CANONICAL": 2,
+      "CURRENT_USEFUL": 1,
+      "CONTRADICTS": 3,
+      "HISTORICAL_CONTEXT": 3,
+      "SUPERSEDED": 1,
+      "UNCERTAIN_NEEDS_RECONCILIATION": 1
+    },
+    "P10-B": {
+      "HISTORICAL_CONTEXT": 4,
+      "UNCERTAIN_NEEDS_RECONCILIATION": 1,
+      "CURRENT_USEFUL": 1
+    },
+    "P10-C": {
+      "CONTRADICTS": 4,
+      "CURRENT_USEFUL": 4
+    },
+    "P10-D": {
+      "CONTRADICTS": 2,
+      "CURRENT_USEFUL": 4,
+      "CURRENT_CANONICAL": 3,
+      "HISTORICAL_CONTEXT": 1,
+      "SUPERSEDED": 1
+    },
+    "P10-E": {
+      "HISTORICAL_CONTEXT": 7,
+      "CONTRADICTS": 6,
+      "SUPERSEDED": 5,
+      "UNCERTAIN_NEEDS_RECONCILIATION": 5,
+      "CURRENT_USEFUL": 2,
+      "CANDIDATE_RETIREMENT": 1
+    }
+  },
+  "primary_classifications": [
+    {
+      "path": "coordination/README.md",
+      "classification": "CURRENT_CANONICAL",
+      "role": "coordination_surface_placement_contract",
+      "rationale": "Correctly defines coordination/ as the live project-control surface and keeps architecture docs under docs/.",
+      "packet": "P10-A"
+    },
+    {
+      "path": "coordination/blueprint_source.yaml",
+      "classification": "CURRENT_USEFUL",
+      "role": "blueprint_source_connection_config",
+      "rationale": "Current source/branch/path configuration for Blueprint pull/self-check. It is not a module-status record and does not pin an exact Blueprint commit/version.",
+      "packet": "P10-A"
+    },
+    {
+      "path": "coordination/prompts/index.yaml",
+      "classification": "CONTRADICTS",
+      "role": "stale_flat_received_only_prompt_index",
+      "rationale": "Contains all five directives only as received. The latest September directive requires received/active/archived state, exactly one active prompt, and formal synchronization of the approved prompt before implementation.",
+      "packet": "P10-A"
+    },
+    {
+      "path": "coordination/prompts/received/2026-06-02__calculator_engine__apply-module-coordination-standard.md",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "coordination_bootstrap_directive",
+      "rationale": "Historical bootstrap instruction that established the coordination directory contract.",
+      "packet": "P10-A"
+    },
+    {
+      "path": "coordination/prompts/received/2026-06-02__calculator_engine__directive__coordination-pull-and-calculator-focus-v1.md",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "blueprint_pull_self_check_bootstrap_directive",
+      "rationale": "Historical instruction that established Calculator as the first pull/self-check reference module.",
+      "packet": "P10-A"
+    },
+    {
+      "path": "coordination/prompts/received/2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "phase_a_scope_directive",
+      "rationale": "Historical Phase-A functional scope whose ownership boundaries remain useful but whose active phase has ended.",
+      "packet": "P10-A"
+    },
+    {
+      "path": "coordination/prompts/received/2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1.md",
+      "classification": "SUPERSEDED",
+      "role": "prior_full_pause_directive",
+      "rationale": "The September directive explicitly narrows and supersedes the earlier temporary pause for the approved bounded gap work. The older pause remains useful historical/default-boundary context only.",
+      "packet": "P10-A"
+    },
+    {
+      "path": "coordination/prompts/received/2026-09-23__calculator_engine__directive__historical-candidate-gap-completion-v0-1.md",
+      "classification": "CURRENT_CANONICAL",
+      "role": "latest_applicable_bounded_resume_directive",
+      "rationale": "Latest applicable module directive. It authorizes only two named runtime gaps plus seven focused test gaps, but explicitly does not substitute for formal prompt intake.",
+      "packet": "P10-A"
+    },
+    {
+      "path": "coordination/status/current_status.md",
+      "classification": "CONTRADICTS",
+      "role": "stale_human_current_status_projection",
+      "rationale": "Still describes the June full-pause checkpoint as current, omits the September bounded resume directive/gaps, and says no real integrations exist despite P09 proving current direct Telegram transport and a manual direct Library HTTP path.",
+      "packet": "P10-A"
+    },
+    {
+      "path": "coordination/status/current_status.yaml",
+      "classification": "CONTRADICTS",
+      "role": "stale_machine_current_status_projection",
+      "rationale": "Machine-readable status is dated 2026-06-03, points to the June pause as last prompt, records an obsolete commit, and does not represent the September bounded directive/formal-intake gate.",
+      "packet": "P10-A"
+    },
+    {
+      "path": "coordination/status/next_questions_for_blueprint.md",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "partially_stale_open_question_list",
+      "rationale": "The resume-condition question was answered by the September bounded directive, while Library/Gateway/output-package standardization questions remain materially unresolved.",
+      "packet": "P10-A"
+    },
+    {
+      "path": "coordination/reports/completion/2026-06-02__calculator_engine__report__blueprint-pull-self-check.md",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "blueprint_pull_self_check_point_in_time_evidence",
+      "rationale": "Valid June bootstrap evidence. Its body was not backfilled with final commit/push metadata; reports/index.yaml later records d5cfd2a and pushed=true.",
+      "packet": "P10-B"
+    },
+    {
+      "path": "coordination/reports/completion/2026-06-02__calculator_engine__report__phase-a-progress__responds-to-2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "phase_a_progress_point_in_time_evidence",
+      "rationale": "Consistent June Phase-A progress checkpoint with matching report/index commit and push metadata. Later packets supersede it as current system description.",
+      "packet": "P10-B"
+    },
+    {
+      "path": "coordination/reports/completion/2026-06-02__calculator_engine__report__sync-checkpoint-before-catalog-alignment.md",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "pre_catalog_alignment_point_in_time_evidence",
+      "rationale": "Consistent June output-package/catalog-alignment checkpoint. Its referenced source prompt is no longer represented in the tracked prompt archive/index.",
+      "packet": "P10-B"
+    },
+    {
+      "path": "coordination/reports/completion/2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap.md",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "directive_sync_bootstrap_lineage_with_missing_source_and_pending_checks",
+      "rationale": "Report/index prove the bootstrap was registered, but the report body leaves commit/push and all operational checks pending while the index marks the report completed/pushed; its source directive is absent from the tracked prompt archive/index.",
+      "packet": "P10-B"
+    },
+    {
+      "path": "coordination/reports/completion/2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause.md",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "june_pause_checkpoint_point_in_time_evidence",
+      "rationale": "Reliable evidence for the June pause state and successful 108-test/check checkpoint. Its recommended pause is no longer the sole current control instruction after the September bounded directive.",
+      "packet": "P10-B"
+    },
+    {
+      "path": "coordination/reports/index.yaml",
+      "classification": "CURRENT_USEFUL",
+      "role": "historical_completion_report_registry",
+      "rationale": "Registers all five report files and useful final commit/push/check metadata. It is not current execution truth and has lineage/finalization consistency gaps that should be reconciled.",
+      "packet": "P10-B"
+    },
+    {
+      "path": "Makefile",
+      "classification": "CONTRADICTS",
+      "role": "mixed_operator_map_with_current_commands_and_governance_transport_drift",
+      "rationale": "Many local operator targets remain useful, but the map exposes a deferred coordination-fix, hides four Blueprint control targets from make help, defines governance-check as a mutating pull/sync workflow, and exposes direct Telegram API targets despite Gateway transport ownership.",
+      "packet": "P10-C"
+    },
+    {
+      "path": "README.md",
+      "classification": "CURRENT_USEFUL",
+      "role": "local_development_and_db_operator_guide",
+      "rationale": "Still useful for local environment/admin/DB/test operation, but incomplete as the current module guide: it omits Blueprint coordination/governance and does not describe the reconciled integration/control state.",
+      "packet": "P10-C"
+    },
+    {
+      "path": "forprint_module_manifest.yaml",
+      "classification": "CONTRADICTS",
+      "role": "broken_machine_readable_module_manifest",
+      "rationale": "The tracked file contains shell heredoc wrapper lines around YAML, so yaml.safe_load fails. Its otherwise useful ownership/target content cannot serve as a valid machine-readable manifest.",
+      "packet": "P10-C"
+    },
+    {
+      "path": "scripts/check_blueprint_instructions.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "read_only_blueprint_structure_visibility_check",
+      "rationale": "Read-only and useful for required Blueprint path existence, but it does not verify branch/commit freshness, directive identity, local prompt state or formal intake completion.",
+      "packet": "P10-C"
+    },
+    {
+      "path": "scripts/sync_blueprint_directives.py",
+      "classification": "CONTRADICTS",
+      "role": "obsolete_received_only_prompt_sync_mutator",
+      "rationale": "Imports missing active Blueprint directives into received/ and prompts/index.yaml with local status=received, but does not implement active/archived state, exactly-one-active enforcement or current_status refresh required by the September workflow.",
+      "packet": "P10-C"
+    },
+    {
+      "path": "support/tests/unit/test_blueprint_coordination.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "basic_coordination_surface_regression_tests",
+      "rationale": "Useful existence/marker checks, but they do not prove freshness/currentness of status or the modern prompt-state execution gate.",
+      "packet": "P10-C"
+    },
+    {
+      "path": "support/tests/unit/test_blueprint_sync_directives.py",
+      "classification": "CONTRADICTS",
+      "role": "received_only_sync_contract_regression_test",
+      "rationale": "Correctly tests idempotent import into received/, but thereby codifies the older partial sync contract and does not test active/archived/current_status/exactly-one-active semantics.",
+      "packet": "P10-C"
+    },
+    {
+      "path": "support/tests/unit/test_boundary_docs.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "boundary_document_marker_regression_tests",
+      "rationale": "Useful marker-level boundary tests, while behavioral enforcement and document freshness remain outside these tests.",
+      "packet": "P10-C"
+    },
+    {
+      "path": "docs/architecture/03-logging.md",
+      "classification": "CONTRADICTS",
+      "role": "stale_logging_runtime_documentation",
+      "rationale": "Presents obsolete src/... paths and explicitly says setup_logging() is called at app startup, while P07 proved setup_logging is not startup-wired and request-id implementation has duplicate generations.",
+      "packet": "P10-D"
+    },
+    {
+      "path": "docs/architecture/calculation_output_package.md",
+      "classification": "CURRENT_USEFUL",
+      "role": "current_downstream_safe_output_boundary_document_with_gaps",
+      "rationale": "Correctly keeps quote/order/output artifacts Calculator-owned drafts/projections and denies downstream authority transfer. It is incomplete about regenerated IDs/timestamps, exact provenance-version gap and non-immutable package regeneration, and still frames Library canonical catalog as future.",
+      "packet": "P10-D"
+    },
+    {
+      "path": "docs/architecture/calculation_scenario_coverage.md",
+      "classification": "CURRENT_USEFUL",
+      "role": "scenario_hardening_policy",
+      "rationale": "Correctly treats local scenario inputs as non-canonical development evidence and preserves CRM/warehouse/catalog boundaries. It is a hardening policy, not a complete description of current runtime coverage.",
+      "packet": "P10-D"
+    },
+    {
+      "path": "docs/architecture/calculator_application_flow.md",
+      "classification": "CURRENT_USEFUL",
+      "role": "simplified_current_calculator_application_flow",
+      "rationale": "The configurator/preview/estimate/submit/report sequence and ownership boundary remain aligned, but the document omits the richer normalization, idempotency, CalculationJob and output-package chain proven in P02/P06.",
+      "packet": "P10-D"
+    },
+    {
+      "path": "docs/architecture/configurator_submit_consistency.md",
+      "classification": "CURRENT_CANONICAL",
+      "role": "preview_submit_report_consistency_policy",
+      "rationale": "The policy matches the current Calculator-owned preview/submit/report consistency contract and does not widen downstream authority.",
+      "packet": "P10-D"
+    },
+    {
+      "path": "docs/configurator_draft_lifecycle.md",
+      "classification": "CURRENT_USEFUL",
+      "role": "runtime_lifecycle_policy_with_optional_unimplemented_archive_state",
+      "rationale": "Accurately lists draft -> configuration_in_progress -> quote_ready -> submitted and labels archived as an optional later state. It does not capture the stale Django model choices or missing archived transition implementation found in P03.",
+      "packet": "P10-D"
+    },
+    {
+      "path": "docs/modules/pricing.md",
+      "classification": "CONTRADICTS",
+      "role": "legacy_placeholder_pricing_generation",
+      "rationale": "Describes tier selection, b2c/b2b/partner modifiers and deterministic placeholder values as current MVP behavior. P01 proved current pricing is Django MaterialPrice/OperationPrice + build_price_quote, with no implemented tiers or audience modifiers; the placeholder route survives only as a legacy mounted contradiction.",
+      "packet": "P10-D"
+    },
+    {
+      "path": "docs/project_config/Calculator_Engine_Boundaries.md",
+      "classification": "CURRENT_CANONICAL",
+      "role": "calculator_ownership_and_projection_boundary_policy",
+      "rationale": "Correctly defines Calculator-owned calculation outputs and explicitly excludes canonical catalog, CRM/order, warehouse, accounting, Prepress and Gateway authority. Its projection safeguard language is normative policy; P09 separately shows global enforcement is incomplete.",
+      "packet": "P10-D"
+    },
+    {
+      "path": "docs/project_config/Calculator_Result_Projections.md",
+      "classification": "CURRENT_CANONICAL",
+      "role": "calculator_result_projection_ownership_policy",
+      "rationale": "Correctly treats calculation result projections as Calculator-owned snapshots/views and denies order, warehouse, accounting, CRM and payment authority transfer.",
+      "packet": "P10-D"
+    },
+    {
+      "path": "docs/project_config/check_list.md",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "early_runtime_snapshot_checklist",
+      "rationale": "Captures an earlier small FastAPI/logging/package/CI snapshot. It is useful history but no longer sufficient as current runtime inventory after the 11-router application and later Django/integration/governance evolution.",
+      "packet": "P10-D"
+    },
+    {
+      "path": "docs/project_config/work_flow.md",
+      "classification": "SUPERSEDED",
+      "role": "pre_blueprint_local_catalog_admin_target_architecture",
+      "rationale": "Contains reusable declarative-engine ideas, but its target architecture puts materials, product types, compatibility, pricing and configuration truth in Calculator-local DB/admin. That ownership model is superseded by the current Library-canonical / Calculator-projection boundary.",
+      "packet": "P10-D"
+    },
+    {
+      "path": "docs/README.md",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "legacy_documentation_map",
+      "rationale": "Useful as a map of the older documentation generation, but it presents Alembic/pricing/admin documents that are no longer current architecture truth.",
+      "packet": "P10-E"
+    },
+    {
+      "path": "docs/architecture/01-HandBook.md",
+      "classification": "CONTRADICTS",
+      "role": "stale_team_handbook_presented_as_current",
+      "rationale": "Still speaks as a current handbook while prescribing src-layout, startup setup_logging(), SQLAlchemy/Alembic, old API skeleton and legacy Make/operator assumptions contradicted by later packets.",
+      "packet": "P10-E"
+    },
+    {
+      "path": "docs/architecture/02-architecture.md",
+      "classification": "SUPERSEDED",
+      "role": "draft_src_layout_fastapi_sqlalchemy_architecture",
+      "rationale": "Explicit 0.0.1 draft describing src/calculator_engine and SQLAlchemy-oriented infrastructure; later repository structure and Django persistence supersede it.",
+      "packet": "P10-E"
+    },
+    {
+      "path": "docs/architecture/04-db.md",
+      "classification": "SUPERSEDED",
+      "role": "draft_sqlalchemy_database_target_architecture",
+      "rationale": "Defines SQLAlchemy engine/session and old products/materials/pricing_rules ownership as the DB target. P08 established Django ORM/migrations as current and P10-D established Library-canonical catalog ownership.",
+      "packet": "P10-E"
+    },
+    {
+      "path": "docs/architecture/data-model.md",
+      "classification": "SUPERSEDED",
+      "role": "legacy_calculator_local_catalog_pricing_data_model",
+      "rationale": "Models products/variants/tiers/audience_pricing/policies as Calculator-local core data, superseded by current Library-canonical catalog and Django pricing/projection boundaries.",
+      "packet": "P10-E"
+    },
+    {
+      "path": "docs/architecture/decisions/ADR-0001-structure.md",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "accepted_adr_whose_src_layout_decision_no_longer_matches_repository",
+      "rationale": "The ADR is still marked accepted, but its src-layout decision and PYTHONPATH=src consequence no longer match the current repository generation. It needs an explicit superseding/reconciliation decision rather than silent reinterpretation.",
+      "packet": "P10-E"
+    },
+    {
+      "path": "docs/architecture/overview.md",
+      "classification": "SUPERSEDED",
+      "role": "legacy_full_stack_target_architecture",
+      "rationale": "Describes Redis/S3/HTMX, direct Telegram/payment/email flows, tier/options/audience pricing and order flow as target architecture; current ecosystem ownership and implementation have moved elsewhere.",
+      "packet": "P10-E"
+    },
+    {
+      "path": "docs/architecture/project_tree.md",
+      "classification": "CURRENT_USEFUL",
+      "role": "transitional_current_repository_tree",
+      "rationale": "Unlike the src-layout docs, it reflects the modern app/apps/admin+api, support, requirements and settings structure. Residual infra/alembic/source references mean it should be verified during later cleanup rather than treated as canonical.",
+      "packet": "P10-E"
+    },
+    {
+      "path": "docs/db/README.md",
+      "classification": "CONTRADICTS",
+      "role": "stale_db_entrypoint_with_alembic_plan",
+      "rationale": "Says Alembic is the planned migration mechanism and points DB guidance at that generation, while P08 proved current persistence/migration authority is Django.",
+      "packet": "P10-E"
+    },
+    {
+      "path": "docs/db/backups.md",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "unverified_scheduled_backup_policy",
+      "rationale": "States daily pg_dump-to-S3 rotation and future WAL policy, but P08 only proved bounded operator dump/restore capability. Scheduled S3 backup execution is not established by this packet.",
+      "packet": "P10-E"
+    },
+    {
+      "path": "docs/db/indexing.md",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "generic_indexing_guidance_for_legacy_jsonb_redis_model",
+      "rationale": "Contains generally sensible database advice, but its JSONB/Redis/materialized-view framing belongs to the older catalog/pricing model and is not evidence of current indexes.",
+      "packet": "P10-E"
+    },
+    {
+      "path": "docs/db/migrations.md",
+      "classification": "CONTRADICTS",
+      "role": "obsolete_alembic_migration_policy",
+      "rationale": "Explicitly defines Alembic as the migration mechanism and requires alembic.ini/alembic versions, contradicting current Django migration authority from P08.",
+      "packet": "P10-E"
+    },
+    {
+      "path": "docs/db/schema.md",
+      "classification": "SUPERSEDED",
+      "role": "legacy_calculator_local_catalog_order_schema",
+      "rationale": "Defines products/variants/tiers/audience_pricing/policies and future orders/payments inside the Calculator schema, superseded by current module ownership boundaries.",
+      "packet": "P10-E"
+    },
+    {
+      "path": "docs/db/schema/tables.md",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "early_schema_draft",
+      "rationale": "Explicitly a draft for future pricing-model implementation and lists products/orders/materials/pricing_rules before current ownership and persistence boundaries were established.",
+      "packet": "P10-E"
+    },
+    {
+      "path": "docs/modules/admin.md",
+      "classification": "CONTRADICTS",
+      "role": "obsolete_htmx_fastapi_admin_description",
+      "rationale": "Describes HTMX/Jinja2 administration of products/variants/tiers/options and policy runs; P08 established current admin/persistence generation as Django.",
+      "packet": "P10-E"
+    },
+    {
+      "path": "docs/modules/api.md",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "early_three_surface_api_snapshot",
+      "rationale": "Documents only /health, /meta and legacy /price/quote. P07 established an 11-router current FastAPI application while retaining /price/quote only as a legacy mounted path.",
+      "packet": "P10-E"
+    },
+    {
+      "path": "docs/modules/rules.md",
+      "classification": "CONTRADICTS",
+      "role": "unimplemented_bulk_pricing_policy_contract",
+      "rationale": "Presents dry-run/approve/apply/rollback mass tier mutation as a module contract, while the September reconciliation identified filtered_bulk_policy_update as a bounded implementation gap.",
+      "packet": "P10-E"
+    },
+    {
+      "path": "docs/ops/ci.md",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "ci_intent_deferred_to_p11_verification",
+      "rationale": "Lists a plausible ruff/black/mypy/pytest CI pipeline, but actual workflow/dependency/build truth belongs to P11 and is intentionally not inferred here.",
+      "packet": "P10-E"
+    },
+    {
+      "path": "docs/ops/runbooks/local-dev.md",
+      "classification": "CONTRADICTS",
+      "role": "obsolete_src_layout_local_dev_runbook",
+      "rationale": "Requires PYTHONPATH=src and launches calculator_engine.app.main:app from the old src-layout generation, inconsistent with the current apps/api/backend repository structure.",
+      "packet": "P10-E"
+    },
+    {
+      "path": "docs/project_config/project_structure.txt",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "early_architecture_brainstorm_and_target_design",
+      "rationale": "A large design exploration around Next.js, FastAPI+SQLAlchemy, Redis, HTMX, tiers, audience pricing and direct web/bot use. Valuable provenance, not current architecture truth.",
+      "packet": "P10-E"
+    },
+    {
+      "path": "docs/project_config/project_target",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "original_business_problem_statement",
+      "rationale": "Captures the original request for editable pricing, Telegram/web use, audience variants and admin bulk changes. It is intent provenance rather than a current technical contract.",
+      "packet": "P10-E"
+    },
+    {
+      "path": "docs/project_config/script_structure.txt",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "early_script_authoring_and_logging_expectations",
+      "rationale": "Preserves useful intent about documented dependencies, explicit paths, logs and doctor-like diagnostics, but hard-coded /home/printmaster paths and per-script conventions predate current repo/governance standards.",
+      "packet": "P10-E"
+    },
+    {
+      "path": "docs/reference/constants.md",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "small_runtime_reference_pending_p11_source_validation",
+      "rationale": "DEFAULT_CURRENCY and audience names may still be useful declarations, but P01 showed audience references do not imply implemented audience pricing modifiers. Exact runtime/config truth should be reconciled with P11.",
+      "packet": "P10-E"
+    },
+    {
+      "path": "docs/reference/settings.md",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "legacy_settings_reference_pending_p11",
+      "rationale": "Describes config precedence plus SQLAlchemy DSN, Redis and S3 keys. Current settings/dependency truth is explicitly deferred to P11.",
+      "packet": "P10-E"
+    },
+    {
+      "path": "docs/style/api_backend_conventions.md",
+      "classification": "CURRENT_USEFUL",
+      "role": "current_api_layering_and_import_style_with_legacy_adapter_examples",
+      "rationale": "Uses the current apps/api/backend/calculator_engine package and useful app/domain/adapters/shared boundaries, while some DB adapter examples and materials-skeleton notes still reflect residual legacy implementation.",
+      "packet": "P10-E"
+    },
+    {
+      "path": "docs/style/test.txt",
+      "classification": "CANDIDATE_RETIREMENT",
+      "role": "no_semantic_value_placeholder_file",
+      "rationale": "Contains only 'ok' and contributes no architecture, operator, style or governance contract.",
+      "packet": "P10-E"
+    }
+  ],
+  "cross_packet_fact_checks": {
+    "p10_a_formal_prompt_intake_unsatisfied": true,
+    "p10_a_impl_not_authorized": true,
+    "p10_b_reports_not_current_control_truth": true,
+    "p10_b_september_report_not_expected_now": true,
+    "p10_c_manifest_not_parseable": true,
+    "p10_c_sync_no_active_management": true,
+    "p10_c_sync_no_archived_management": true,
+    "p10_c_sync_no_current_status_update": true,
+    "p10_c_governance_check_mutating": true,
+    "p10_d_boundaries_policy_current": true,
+    "p10_d_result_projection_policy_current": true,
+    "p10_d_single_reconciled_architecture_missing": true,
+    "p10_e_django_current_migration_authority": true,
+    "p10_e_adr_requires_reconciliation": true,
+    "p10_e_ci_deferred": true,
+    "p10_e_settings_deferred": true,
+    "p10_e_constants_deferred": true
+  },
+  "cross_cutting_conclusions": [
+    {
+      "id": "P10-S01",
+      "area": "current_control_state",
+      "conclusion": "The September 2026 bounded historical-gap directive is the latest applicable control instruction, but formal approved-prompt intake is not satisfied in tracked local state. P10 does not authorize implementation start.",
+      "sources": [
+        "P10-A"
+      ]
+    },
+    {
+      "id": "P10-S02",
+      "area": "prompt_state_model",
+      "conclusion": "Tracked coordination state still reflects the older received-only model. The required received/active/archived workflow, exactly-one-active invariant and automatic current_status coherence are not implemented by the current sync path.",
+      "sources": [
+        "P10-A",
+        "P10-C"
+      ]
+    },
+    {
+      "id": "P10-S03",
+      "area": "completion_report_lineage",
+      "conclusion": "June completion reports are useful point-in-time evidence, not current control truth. Report-body/index finalization and source-lineage gaps remain, while absence of a September completion report is currently expected.",
+      "sources": [
+        "P10-B"
+      ]
+    },
+    {
+      "id": "P10-S04",
+      "area": "operator_governance_surface",
+      "conclusion": "The operator surface is mixed-generation: useful Make targets coexist with hidden Blueprint-control targets, a mutating governance-check, a deferred coordination-fix, direct Telegram operator transport and an invalid machine-readable module manifest.",
+      "sources": [
+        "P10-C"
+      ]
+    },
+    {
+      "id": "P10-S05",
+      "area": "architecture_policy",
+      "conclusion": "Calculator ownership/projection boundaries and result-projection policy are the strongest current documentation surfaces. They preserve Library/CRM/Gateway/Accounting/Warehouse/Prepress authority boundaries, although enforcement is not globally complete.",
+      "sources": [
+        "P10-D"
+      ]
+    },
+    {
+      "id": "P10-S06",
+      "area": "documentation_generations",
+      "conclusion": "Current policy, current-useful implementation notes and multiple historical architecture generations coexist without one reconciled current architecture entry point.",
+      "sources": [
+        "P10-D",
+        "P10-E"
+      ]
+    },
+    {
+      "id": "P10-S07",
+      "area": "stale_runtime_docs",
+      "conclusion": "Logging and pricing docs materially contradict current implementation; early API/admin/local-dev/DB docs mostly belong to older src-layout, SQLAlchemy/Alembic and HTMX generations.",
+      "sources": [
+        "P10-D",
+        "P10-E"
+      ]
+    },
+    {
+      "id": "P10-S08",
+      "area": "persistence_and_migrations",
+      "conclusion": "Current persistence/migration authority is Django ORM + Django migrations. Alembic/SQLAlchemy-current documentation is legacy and must not be used as current operator truth.",
+      "sources": [
+        "P10-E"
+      ]
+    },
+    {
+      "id": "P10-S09",
+      "area": "adr_governance",
+      "conclusion": "ADR-0001 remains accepted while its src-layout decision no longer matches the repository. This requires explicit successor/supersession governance rather than silent reinterpretation.",
+      "sources": [
+        "P10-E"
+      ]
+    },
+    {
+      "id": "P10-S10",
+      "area": "p11_handoff",
+      "conclusion": "CI, dependency, runtime configuration, Docker and exact constants/settings truth remain intentionally deferred to P11. P10 findings about those surfaces are constraints/questions, not final truth.",
+      "sources": [
+        "P10-E"
+      ]
+    }
+  ],
+  "p11_handoff": {
+    "must_verify": [
+      "Actual CI workflow behavior versus docs/ops/ci.md claims.",
+      "pyproject.toml and requirements/* dependency truth, including Django, SQLAlchemy/Alembic residuals, httpx/Telegram-related dependencies and test/dev tooling.",
+      "settings package and shared config truth, including DB URLs/DSNs, Redis/S3 remnants, Telegram/Library integration settings and environment precedence.",
+      "Docker/docker-compose runtime assumptions versus current Django/FastAPI structure.",
+      "Whether constants/audience declarations are runtime declarations only or imply unsupported pricing behavior.",
+      "Whether dependency/config residue keeps obsolete SQLAlchemy/Alembic paths operational or merely installed."
+    ],
+    "must_preserve": [
+      "Library owns canonical catalog semantics; Calculator uses projections/caches only.",
+      "CRM owns customer identity and approved customer/segment context.",
+      "Integration Gateway owns transport/routing/delivery/correlation/idempotency transport concerns.",
+      "Accounting/Warehouse/Prepress authority is not transferred by Calculator projections.",
+      "Django ORM + Django migrations are the current persistence generation unless P11 proves a bounded residual runtime exception.",
+      "Do not treat configuration/reference declarations as evidence that business behavior is implemented."
+    ],
+    "must_not_do": [
+      "Do not implement September bounded gaps during P11 semantic review.",
+      "Do not repair prompt intake, Makefile, manifest, docs, ADRs or transport architecture during P11 review.",
+      "Do not activate Blueprint prompts or mutate coordination state.",
+      "Do not convert deferred P11 questions into assumptions before inspecting the exact files."
+    ]
+  },
+  "semantic_conclusions": {
+    "formal_prompt_intake_satisfied": false,
+    "implementation_start_authorized_by_p10": false,
+    "june_completion_reports_are_current_control_truth": false,
+    "prompt_received_active_archived_workflow_complete": false,
+    "exactly_one_active_prompt_enforced": false,
+    "current_status_auto_coherent_with_prompt_state": false,
+    "module_manifest_machine_readable_valid": false,
+    "governance_check_non_mutating": false,
+    "direct_telegram_transport_governance_drift_present": true,
+    "calculator_boundaries_policy_current": true,
+    "result_projection_policy_current": true,
+    "single_reconciled_current_architecture_entry_point_present": false,
+    "current_persistence_migration_authority": "django",
+    "accepted_src_layout_adr_current": false,
+    "ci_settings_constants_final_truth": "DEFERRED_TO_P11",
+    "p10_ready_for_p11_handoff": true
+  },
+  "tests_executed": false,
+  "make_target_executed": false,
+  "script_executed_beyond_this_synthesis": false,
+  "coordination_command_executed": false,
+  "blueprint_sync_executed": false,
+  "external_call_performed": false,
+  "db_access_performed": false,
+  "canonical_mutation_performed": false,
+  "next": "P11 runtime configuration/build/dependency semantic packet"
+}

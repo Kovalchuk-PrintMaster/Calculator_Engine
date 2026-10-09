@@ -1,0 +1,501 @@
+{
+  "schema_version": "calculator_l0_p08_a_semantic_review_v0_1",
+  "generated_at": "2026-10-08T14:02:16.188722+00:00",
+  "script_id": "forprint_calculator_l0_p08_a_semantic_review_closeout_v0_1",
+  "parent_packet": {
+    "id": "P08",
+    "name": "django_admin_persistence_and_database_substrate"
+  },
+  "packet": {
+    "id": "P08-A",
+    "name": "django_project_shell_and_admin_operator_surface",
+    "status": "SEMANTIC_REVIEW_COMPLETE"
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean_before": true
+  },
+  "prerequisites": {
+    "p01_to_p07": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_internal_segmentation": "INTERNAL_SEGMENTATION_COMPLETE",
+    "p08_a_packet": "PACKET_READY_FOR_SEMANTIC_REVIEW"
+  },
+  "semantic_conclusions": {
+    "django_shell_role": "local operator/admin UI over Calculator persistence",
+    "public_business_api_exposed_by_django": false,
+    "implicit_startup_catalog_sync": false,
+    "implicit_startup_seed": false,
+    "implicit_startup_external_transport": false,
+    "library_origin_local_projections_editable_in_admin": true,
+    "calculation_job_audit_snapshot_fully_readonly": false,
+    "fallback_auto_registers_all_catalog_models": true,
+    "fallback_auto_admin_import_export_capable": true,
+    "settings_production_ready": false,
+    "catalog_admin_py_is_effective_import_target": false,
+    "admin_autoload_mechanisms_count": 2,
+    "direct_cross_module_authority_write_proven": false
+  },
+  "django_deploy_check": {
+    "return_code": 0,
+    "warning_codes": [
+      "W004",
+      "W008",
+      "W009",
+      "W012",
+      "W016",
+      "W018"
+    ],
+    "output": "System check identified some issues:\n\nWARNINGS:\n?: (security.W004) You have not set a value for the SECURE_HSTS_SECONDS setting. If your entire site is served only over SSL, you may want to consider setting a value and enabling HTTP Strict Transport Security. Be sure to read the documentation first; enabling HSTS carelessly can cause serious, irreversible problems.\n?: (security.W008) Your SECURE_SSL_REDIRECT setting is not set to True. Unless your site should be available over both SSL and non-SSL connections, you may want to either set this setting True or configure a load balancer or reverse-proxy server to redirect all connections to HTTPS.\n?: (security.W009) Your SECRET_KEY has less than 50 characters, less than 5 unique characters, or it's prefixed with 'django-insecure-' indicating that it was generated automatically by Django. Please generate a long and random value, otherwise many of Django's security-critical features will be vulnerable to attack.\n?: (security.W012) SESSION_COOKIE_SECURE is not set to True. Using a secure-only session cookie makes it more difficult for network traffic sniffers to hijack user sessions.\n?: (security.W016) You have 'django.middleware.csrf.CsrfViewMiddleware' in your MIDDLEWARE, but you have not set CSRF_COOKIE_SECURE to True. Using a secure-only CSRF cookie makes it more difficult for network traffic sniffers to steal the CSRF token.\n?: (security.W018) You should not have DEBUG set to True in deployment.\n\nSystem check identified 6 issues (0 silenced)."
+  },
+  "effective_admin_registry": {
+    "catalog_admin_import_file": "/srv/software_development/forprint-project/calculator_engine/app/apps/admin/catalog/admin/__init__.py",
+    "catalog_model_count": 21,
+    "auto_registered_count": 7,
+    "auto_registered_models": [
+      "CatalogSyncIssue",
+      "CatalogSyncRun",
+      "ConfiguratorDraft",
+      "FinishingKind",
+      "ImpositionJob",
+      "MaterialAlias",
+      "ProductKindName"
+    ],
+    "rows": [
+      {
+        "model": "CalculationJob",
+        "model_module": "catalog.models_catalog.model_calculation_jobs",
+        "admin_class": "CalculationJobAdmin",
+        "admin_module": "catalog.admin.admin_calculation_jobs",
+        "auto_registered": false,
+        "readonly_fields": [
+          "public_id",
+          "created_at",
+          "finished_at",
+          "request_payload_json",
+          "normalized_request_json",
+          "human_report_json",
+          "external_report_json",
+          "error_message"
+        ],
+        "import_export_capable": false
+      },
+      {
+        "model": "CatalogSyncIssue",
+        "model_module": "catalog.models_catalog.model_catalog_sync",
+        "admin_class": "CatalogSyncIssueAdmin",
+        "admin_module": "catalog.apps",
+        "auto_registered": true,
+        "readonly_fields": [],
+        "import_export_capable": true
+      },
+      {
+        "model": "CatalogSyncRun",
+        "model_module": "catalog.models_catalog.model_catalog_sync",
+        "admin_class": "CatalogSyncRunAdmin",
+        "admin_module": "catalog.apps",
+        "auto_registered": true,
+        "readonly_fields": [],
+        "import_export_capable": true
+      },
+      {
+        "model": "ConfiguratorDraft",
+        "model_module": "catalog.models_catalog.model_configurator_draft",
+        "admin_class": "ConfiguratorDraftAdmin",
+        "admin_module": "catalog.apps",
+        "auto_registered": true,
+        "readonly_fields": [],
+        "import_export_capable": true
+      },
+      {
+        "model": "FinishingKind",
+        "model_module": "catalog.models_catalog.model_finishing_kind",
+        "admin_class": "FinishingKindAdmin",
+        "admin_module": "catalog.apps",
+        "auto_registered": true,
+        "readonly_fields": [],
+        "import_export_capable": true
+      },
+      {
+        "model": "ImpositionJob",
+        "model_module": "catalog.models_catalog.model_imposition_job",
+        "admin_class": "ImpositionJobAdmin",
+        "admin_module": "catalog.apps",
+        "auto_registered": true,
+        "readonly_fields": [],
+        "import_export_capable": true
+      },
+      {
+        "model": "Material",
+        "model_module": "catalog.models_catalog.model_materials",
+        "admin_class": "MaterialAdmin",
+        "admin_module": "catalog.admin.admin_materials",
+        "auto_registered": false,
+        "readonly_fields": [],
+        "import_export_capable": false
+      },
+      {
+        "model": "MaterialAlias",
+        "model_module": "catalog.models_catalog.model_material_aliases",
+        "admin_class": "MaterialAliasAdmin",
+        "admin_module": "catalog.apps",
+        "auto_registered": true,
+        "readonly_fields": [],
+        "import_export_capable": true
+      },
+      {
+        "model": "MaterialCategory",
+        "model_module": "catalog.models_catalog.model_material_categories",
+        "admin_class": "MaterialCategoryAdmin",
+        "admin_module": "catalog.admin.admin_material_categories",
+        "auto_registered": false,
+        "readonly_fields": [],
+        "import_export_capable": false
+      },
+      {
+        "model": "MaterialOperationCapability",
+        "model_module": "catalog.models_catalog.model_material_operation_capabilities",
+        "admin_class": "MaterialOperationCapabilityAdmin",
+        "admin_module": "catalog.admin.admin_capabilities",
+        "auto_registered": false,
+        "readonly_fields": [],
+        "import_export_capable": false
+      },
+      {
+        "model": "MaterialPrice",
+        "model_module": "catalog.models_catalog.model_pricing",
+        "admin_class": "MaterialPriceAdmin",
+        "admin_module": "catalog.admin.admin_pricing",
+        "auto_registered": false,
+        "readonly_fields": [],
+        "import_export_capable": false
+      },
+      {
+        "model": "OperationPrice",
+        "model_module": "catalog.models_catalog.model_pricing",
+        "admin_class": "OperationPriceAdmin",
+        "admin_module": "catalog.admin.admin_pricing",
+        "auto_registered": false,
+        "readonly_fields": [],
+        "import_export_capable": false
+      },
+      {
+        "model": "OperationType",
+        "model_module": "catalog.models_catalog.model_operation_types",
+        "admin_class": "OperationTypeAdmin",
+        "admin_module": "catalog.admin.admin_operation_types",
+        "auto_registered": false,
+        "readonly_fields": [],
+        "import_export_capable": false
+      },
+      {
+        "model": "ProductKindName",
+        "model_module": "catalog.models_catalog.model_product_kind_name",
+        "admin_class": "ProductKindNameAdmin",
+        "admin_module": "catalog.apps",
+        "auto_registered": true,
+        "readonly_fields": [],
+        "import_export_capable": true
+      },
+      {
+        "model": "ProductTemplate",
+        "model_module": "catalog.models_catalog.model_product_templates",
+        "admin_class": "ProductTemplateAdmin",
+        "admin_module": "catalog.admin.admin_product_templates",
+        "auto_registered": false,
+        "readonly_fields": [],
+        "import_export_capable": false
+      },
+      {
+        "model": "ProductTemplateOperation",
+        "model_module": "catalog.models_catalog.model_product_template_operations",
+        "admin_class": "ProductTemplateOperationAdmin",
+        "admin_module": "catalog.admin.admin_capabilities",
+        "auto_registered": false,
+        "readonly_fields": [],
+        "import_export_capable": false
+      },
+      {
+        "model": "ProductType",
+        "model_module": "catalog.models_catalog.model_product_types",
+        "admin_class": "ProductTypeAdmin",
+        "admin_module": "catalog.admin.admin_product_types",
+        "auto_registered": false,
+        "readonly_fields": [],
+        "import_export_capable": false
+      },
+      {
+        "model": "Size",
+        "model_module": "catalog.models_catalog.model_sizes",
+        "admin_class": "SizeAdmin",
+        "admin_module": "catalog.admin.admin_sizes",
+        "auto_registered": false,
+        "readonly_fields": [],
+        "import_export_capable": true
+      },
+      {
+        "model": "UiBrand",
+        "model_module": "catalog.models_catalog.model_ui_brands",
+        "admin_class": "UiBrandAdmin",
+        "admin_module": "catalog.admin.admin_ui",
+        "auto_registered": false,
+        "readonly_fields": [],
+        "import_export_capable": false
+      },
+      {
+        "model": "UiBrandProductTemplateVisibility",
+        "model_module": "catalog.models_catalog.model_ui_brand_product_template_visibility",
+        "admin_class": "UiBrandProductTemplateVisibilityAdmin",
+        "admin_module": "catalog.admin.admin_ui",
+        "auto_registered": false,
+        "readonly_fields": [],
+        "import_export_capable": false
+      },
+      {
+        "model": "UiSkin",
+        "model_module": "catalog.models_catalog.model_ui_skins",
+        "admin_class": "UiSkinAdmin",
+        "admin_module": "catalog.admin.admin_ui",
+        "auto_registered": false,
+        "readonly_fields": [],
+        "import_export_capable": false
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "P08A-F01",
+      "severity": "architecture_boundary_confirmed",
+      "title": "Django is an operator/admin shell over Calculator-local persistence",
+      "detail": "The Django URLconf exposes only /admin/. ASGI/WSGI/manage.py select the Django settings module, and no public business API routes are defined in this shell."
+    },
+    {
+      "id": "P08A-F02",
+      "severity": "startup_boundary_confirmed",
+      "title": "Django startup does not implicitly seed or sync external data",
+      "detail": "CatalogConfig.ready imports models/admin and registers admin classes only. No seed command, Library sync, background task or external transport is invoked during startup."
+    },
+    {
+      "id": "P08A-F03",
+      "severity": "operator_authority_risk",
+      "title": "Library-origin local catalog projections are directly editable in Django admin",
+      "detail": "Material, categories, operation types, product types/templates, capabilities and UI projection models are exposed as normal editable admin models. These writes affect Calculator-local rows only, but can diverge from Library canonical semantics established in P04."
+    },
+    {
+      "id": "P08A-F04",
+      "severity": "audit_integrity_risk",
+      "title": "CalculationJob durable snapshots are only partially read-only in admin",
+      "detail": "CalculationJobAdmin protects IDs/timestamps/request/report/error JSON but leaves source/status/refs/quantity/currency/total and other persisted fields editable. P02/P06 treat CalculationJob as durable execution/result evidence, so unrestricted operator edits can weaken audit semantics."
+    },
+    {
+      "id": "P08A-F05",
+      "severity": "broad_mutation_surface",
+      "title": "CatalogConfig auto-registers every otherwise-unregistered catalog model",
+      "detail": "CatalogConfig.ready iterates all app models and registers missing models dynamically. With django-import-export available, those fallback registrations receive generated import/export resources automatically."
+    },
+    {
+      "id": "P08A-F06",
+      "severity": "broad_mutation_surface",
+      "title": "Fallback auto-admin exposes execution/sync state models without explicit per-model policy",
+      "detail": "Current effective registry includes generic auto-admin registrations such as ConfiguratorDraft, CatalogSyncRun/CatalogSyncIssue and ImpositionJob. Their edit/import policy is inherited from the fallback rather than reviewed explicitly."
+    },
+    {
+      "id": "P08A-F07",
+      "severity": "bulk_import_boundary_risk",
+      "title": "Size admin can bulk upsert local catalog data through import/export",
+      "detail": "SizeAdmin uses ImportExportModelAdmin and upserts by code. This is a valid operator tool, but it bypasses the Library sync path and therefore must remain clearly local/noncanonical."
+    },
+    {
+      "id": "P08A-F08",
+      "severity": "deployment_gap",
+      "title": "Django settings are explicitly development-oriented, not production-ready",
+      "detail": "DEBUG is hard-coded true, secure session/CSRF cookies are disabled, password validators are empty, and local HTTP origins are trusted. manage.py check --deploy reports deployment-security warnings."
+    },
+    {
+      "id": "P08A-F09",
+      "severity": "configuration_fallback_risk",
+      "title": "Missing/broken .env silently falls back to development secrets and DB credentials",
+      "detail": "dotenv loading catches every exception, SECRET_KEY has a fixed development fallback, and PostgreSQL name/user/password/host/port all have hard-coded defaults."
+    },
+    {
+      "id": "P08A-F10",
+      "severity": "configuration_drift",
+      "title": "MIGRATION_MODULES comment does not match its empty no-op value",
+      "detail": "settings.py says Django should not create migrations for mirrored tables, but MIGRATION_MODULES is an empty dict and the repository contains a normal Django migration lineage. This comment/config intent is stale or incomplete."
+    },
+    {
+      "id": "P08A-F11",
+      "severity": "duplicate_loading",
+      "title": "Admin package uses two autoload mechanisms",
+      "detail": "catalog.admin.__init__ first imports every sibling module through pkgutil, then explicitly star-imports the same admin modules. Python import caching prevents duplicate execution, but the second mechanism is redundant and maintenance-prone."
+    },
+    {
+      "id": "P08A-F12",
+      "severity": "shadowed_surface",
+      "title": "catalog/admin.py is shadowed by the catalog/admin package",
+      "detail": "Effective import resolution loads catalog/admin/__init__.py as catalog.admin. The same-named admin.py entry file is not the active normal import target and is a retirement/reconciliation candidate."
+    },
+    {
+      "id": "P08A-F13",
+      "severity": "silent_capability_drift",
+      "title": "Import/export fallback catches any exception and silently changes admin capability",
+      "detail": "CatalogConfig.ready wraps django-import-export imports in broad except Exception. An import/configuration defect can silently downgrade all fallback registrations from ImportExportModelAdmin to plain ModelAdmin."
+    },
+    {
+      "id": "P08A-F14",
+      "severity": "ownership_boundary_confirmed",
+      "title": "Admin writes do not by themselves become canonical cross-module truth",
+      "detail": "No P08-A path posts to Accounting, mutates Warehouse, creates Prepress jobs, writes CRM identity, or updates Library directly. The risk is local divergence/metadata mutation, not direct cross-module authority acquisition."
+    }
+  ],
+  "primary_classifications": [
+    {
+      "path": "apps/admin/__init__.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "package_marker"
+    },
+    {
+      "path": "apps/admin/calc_admin/__init__.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "django_project_package_marker"
+    },
+    {
+      "path": "apps/admin/calc_admin/asgi.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "standard_django_asgi_entrypoint"
+    },
+    {
+      "path": "apps/admin/calc_admin/settings.py",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "explicit_dev_only_settings"
+    },
+    {
+      "path": "apps/admin/calc_admin/urls.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "admin_only_url_surface"
+    },
+    {
+      "path": "apps/admin/calc_admin/wsgi.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "standard_django_wsgi_entrypoint"
+    },
+    {
+      "path": "apps/admin/catalog/__init__.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "catalog_package_marker"
+    },
+    {
+      "path": "apps/admin/catalog/admin.py",
+      "classification": "CANDIDATE_RETIREMENT",
+      "role": "shadowed_admin_entry_file"
+    },
+    {
+      "path": "apps/admin/catalog/admin/__init__.py",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "duplicate_admin_autoload_mechanisms"
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_calculation_jobs.py",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "editable_durable_snapshot_surface"
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_capabilities.py",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "editable_local_catalog_projection_surface"
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_material_categories.py",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "editable_local_catalog_projection_surface"
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_materials.py",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "editable_local_catalog_projection_surface"
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_operation_types.py",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "editable_local_catalog_projection_surface"
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_pricing.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "calculator_owned_pricing_operator_surface"
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_product_templates.py",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "editable_local_catalog_projection_surface"
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_product_types.py",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "editable_local_catalog_projection_surface"
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_sizes.py",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "bulk_import_local_catalog_projection_surface"
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_ui.py",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "editable_local_ui_catalog_projection_surface"
+    },
+    {
+      "path": "apps/admin/catalog/apps.py",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "broad_auto_registration_policy"
+    },
+    {
+      "path": "apps/admin/manage.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "django_operator_entrypoint"
+    }
+  ],
+  "reuse_extend_adapt_replace_new": {
+    "REUSE": [
+      "Django project shell, /admin/ URL surface, ASGI/WSGI and manage.py operator entrypoint.",
+      "Custom Calculator-owned pricing admin surfaces.",
+      "Read/search/list functionality across local persistence models.",
+      "django-import-export as an operator capability where explicitly authorized per model."
+    ],
+    "EXTEND": [
+      "Explicit admin mutability policy by model/field, especially durable execution/sync evidence.",
+      "Regression checks for effective admin registry and readonly fields on audit/result models.",
+      "Production settings profile or explicit environment gate before any non-local deployment.",
+      "Tests proving Library-origin projections cannot silently become Calculator canonical truth through admin editing/import."
+    ],
+    "ADAPT": [
+      "CalculationJob admin toward audit-safe read-only semantics for persisted execution/result evidence.",
+      "Library-origin catalog admin surfaces toward read-mostly or explicitly governed local override semantics.",
+      "CatalogConfig fallback auto-registration so mutation/import capability is explicit rather than automatic for every model.",
+      "Size import/export so its local-projection status and allowed use are explicit.",
+      "Settings/env loading so required deployment secrets/config fail closed instead of silently using development defaults.",
+      "MIGRATION_MODULES comment/configuration so it matches the actual Django migration strategy."
+    ],
+    "REPLACE": [
+      "Dual admin autoload strategy with one deterministic registration mechanism.",
+      "Shadowed catalog/admin.py entry file after dependency-safe confirmation.",
+      "Broad `except Exception` around import-export capability detection with narrow/explicit capability handling."
+    ],
+    "NEW": [
+      "None authorized during L0 P08-A review.",
+      "No new admin workflow, external sync, canonical registry, production deployment profile, or cross-module write is implemented here."
+    ]
+  },
+  "cross_packet_reconciliation": {
+    "P02_P06": "CalculationJob admin mutability conflicts with its role as durable execution/result snapshot evidence.",
+    "P04": "Library-origin catalog data remains noncanonical local projection even when Django admin permits edits/imports.",
+    "P08_B": "Exact model ownership/constraints/field persistence semantics remain primary P08-B work.",
+    "P08_D": "Explicit seed/sync management commands are not startup behavior and remain P08-D review.",
+    "P09": "No P08-A path proves direct external transport or cross-module write authority.",
+    "P11": "Production settings/build/deployment substrate will be reconciled again in P11."
+  },
+  "canonical_mutation_performed": false,
+  "next": "P08-B semantic packet build/review"
+}

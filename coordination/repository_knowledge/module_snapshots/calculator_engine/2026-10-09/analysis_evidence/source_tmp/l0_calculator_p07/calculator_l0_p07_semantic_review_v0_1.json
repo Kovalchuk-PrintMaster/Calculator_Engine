@@ -1,0 +1,342 @@
+{
+  "schema_version": "calculator_l0_p07_semantic_review_v0_1",
+  "generated_at": "2026-10-08T11:44:08.516087+00:00",
+  "script_id": "forprint_calculator_l0_p07_semantic_review_closeout_v0_1",
+  "packet": {
+    "id": "P07",
+    "name": "api_runtime_request_context_health_and_observability",
+    "status": "SEMANTIC_REVIEW_COMPLETE"
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean_before": true
+  },
+  "prerequisites": {
+    "p01": "SEMANTIC_REVIEW_COMPLETE",
+    "p02": "SEMANTIC_REVIEW_COMPLETE",
+    "p03": "SEMANTIC_REVIEW_COMPLETE",
+    "p04": "SEMANTIC_REVIEW_COMPLETE",
+    "p05": "SEMANTIC_REVIEW_COMPLETE",
+    "p06": "SEMANTIC_REVIEW_COMPLETE",
+    "p07_packet": "PACKET_READY_FOR_SEMANTIC_REVIEW"
+  },
+  "runtime_conclusions": {
+    "router_count": 11,
+    "request_id_middleware_active": true,
+    "structured_logging_setup_implemented": true,
+    "structured_logging_setup_wired_at_main_startup": false,
+    "duplicate_request_id_contextvar_exists": true,
+    "custom_error_envelope_global": false,
+    "health_is_liveness_only": true,
+    "doctor_performs_real_postgres_reachability": false,
+    "doctor_performs_real_redis_reachability": false,
+    "doctor_exposes_raw_dependency_urls": true,
+    "runtime_version_hardcoded": true,
+    "request_country_headers_are_authoritative_truth": false,
+    "legacy_price_router_still_mounted": true,
+    "legacy_materials_router_still_mounted": true,
+    "failed_pending_saved_job_projection_gate_present": false,
+    "mounted_intake_alert_boundary_evidence_present": true
+  },
+  "findings": [
+    {
+      "id": "P07-F01",
+      "severity": "runtime_composition_confirmed",
+      "title": "Current FastAPI app mounts eleven routers plus RequestIdMiddleware",
+      "status": "CONFIRMED",
+      "detail": "The live app mounts meta, doctor, price, materials, configuration-preview, quote-preview, brands, intake, reports, configurator-drafts and catalog-sync routers, then adds RequestIdMiddleware."
+    },
+    {
+      "id": "P07-F02",
+      "severity": "cross_packet_runtime_gap",
+      "title": "Previously identified legacy price/materials surfaces remain mounted",
+      "status": "CONFIRMED",
+      "detail": "P01 classified the legacy /price path as contradictory/live legacy and P04 classified the old /materials SQLAlchemy empty-list route as superseded; main.py still includes both routers."
+    },
+    {
+      "id": "P07-F03",
+      "severity": "observability_gap",
+      "title": "Structured logging setup is not wired at FastAPI startup",
+      "status": "CONFIRMED",
+      "detail": "setup_logging exists and tests call it directly, but main.py neither imports nor calls it. Therefore current focused tests do not prove production runtime logger configuration."
+    },
+    {
+      "id": "P07-F04",
+      "severity": "duplicate_runtime_primitive",
+      "title": "Two REQUEST_ID_VAR objects exist, but only the shared one is live",
+      "status": "CONFIRMED",
+      "detail": "adapters/logging/request_id.py defines its own ContextVar while middleware, api_errors and logging/setup.py use calculator_engine.shared.request_context.REQUEST_ID_VAR. The adapter copy is duplicate/stale."
+    },
+    {
+      "id": "P07-F05",
+      "severity": "correlation_contract_confirmed",
+      "title": "Request ID propagation is correctly implemented for normal FastAPI responses",
+      "status": "CONFIRMED",
+      "detail": "Middleware accepts or generates X-Request-ID, binds it to the shared ContextVar during call_next, resets it afterwards and attaches the same ID to the response header."
+    },
+    {
+      "id": "P07-F06",
+      "severity": "validation_gap",
+      "title": "Client-supplied X-Request-ID is trusted without validation",
+      "status": "CONFIRMED",
+      "detail": "Any non-empty client X-Request-ID string is propagated as correlation identity without length/format normalization."
+    },
+    {
+      "id": "P07-F07",
+      "severity": "error_contract_gap",
+      "title": "Custom ApiErrorEnvelope is not a global FastAPI error contract",
+      "status": "CONFIRMED",
+      "detail": "Business routes explicitly call build_api_error_response, but main.py registers no global validation/HTTP/unhandled exception handlers. Existing intake tests explicitly expect a native FastAPI 422 for invalid request shape."
+    },
+    {
+      "id": "P07-F08",
+      "severity": "liveness_boundary_confirmed",
+      "title": "/health and /meta/ping are liveness only",
+      "status": "CONFIRMED",
+      "detail": "/health returns a fixed ok payload and /meta/ping returns ok/pong; neither checks database, Redis, external providers or module readiness."
+    },
+    {
+      "id": "P07-F09",
+      "severity": "readiness_semantic_gap",
+      "title": "/meta/doctor does not perform real PostgreSQL/Redis reachability checks",
+      "status": "CONFIRMED",
+      "detail": "run_all_checks only verifies that settings exist and that postgres_dsn/redis_url have expected string prefixes. It is configuration diagnostics, not dependency health or readiness authority."
+    },
+    {
+      "id": "P07-F10",
+      "severity": "sensitive_diagnostic_exposure",
+      "title": "Doctor response can expose raw PostgreSQL DSN and Redis URL",
+      "status": "CONFIRMED",
+      "detail": "CheckResult.detail is populated directly with postgres_dsn and redis_url and returned by the public doctor response. If configured URLs contain credentials or sensitive topology, the endpoint exposes them."
+    },
+    {
+      "id": "P07-F11",
+      "severity": "metadata_drift",
+      "title": "Runtime version metadata is hard-coded to 0.0.1",
+      "status": "CONFIRMED",
+      "detail": "FastAPI app.version and /meta/info version are literal 0.0.1 values rather than derived from one release/version authority."
+    },
+    {
+      "id": "P07-F12",
+      "severity": "request_context_semantic_gap",
+      "title": "Country headers are hints, not trusted geo truth, but fallback provenance says geoip-default",
+      "status": "CONFIRMED",
+      "detail": "get_request_context accepts X-Country-Code, CF-IPCountry and X-Geo-Country directly. The resolver labels country-derived locale/currency as geoip-default even when the value came from a client-controlled custom header."
+    },
+    {
+      "id": "P07-F13",
+      "severity": "request_context_validation_gap",
+      "title": "Locale/currency/country context is minimally normalized, not strongly validated",
+      "status": "CONFIRMED",
+      "detail": "Locale is reduced to a primary language token, currency is only upper-cased, and unknown countries fall back to en/USD. The context should be treated as calculation/UI context rather than authoritative locale/currency/customer truth."
+    },
+    {
+      "id": "P07-F14",
+      "severity": "documentation_drift",
+      "title": "Logging architecture document no longer matches runtime paths/startup",
+      "status": "CONFIRMED",
+      "detail": "The document names old src/calculator_engine/infra logging paths and says main.py calls setup_logging, while current code uses adapters/shared paths and main.py does not initialize logging."
+    },
+    {
+      "id": "P07-F15",
+      "severity": "p06_runtime_carry_forward",
+      "title": "Failed/pending saved-job projection remains ungated at the API/application boundary",
+      "status": "CONFIRMED",
+      "detail": "P06 found that saved report/output-package reconstruction does not require completed CalculationJob status; P07 runtime review confirms no global middleware/error mechanism adds that missing semantic gate."
+    },
+    {
+      "id": "P07-F16",
+      "severity": "p09_boundary_evidence",
+      "title": "Mounted intake runtime contains alert-dispatch coupling that belongs to P09 reconciliation",
+      "status": "CONFIRMED",
+      "detail": "The mounted intake router imports/calls notify_intake_alert on error paths. The alert implementation is outside this packet, so P07 records only the live runtime coupling evidence and does not classify transport authority."
+    },
+    {
+      "id": "P07-F17",
+      "severity": "test_scope_gap",
+      "title": "Focused P07 tests are green but do not cover the key runtime gaps",
+      "status": "CONFIRMED",
+      "detail": "The focused suite covers liveness/meta/request context/request-id and explicitly initialized logging, but not startup logging activation, global error normalization, request-id validation, real dependency readiness, doctor secret redaction, legacy-router retirement, or failed/pending job gates."
+    }
+  ],
+  "primary_classifications": [
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/logging/request_id.py",
+      "classification": "CANDIDATE_RETIREMENT",
+      "role": "duplicate_request_id_contextvar",
+      "rationale": "Defines a second REQUEST_ID_VAR, while live middleware, API errors and logging setup all use shared/request_context.py as the actual runtime source."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/logging/setup.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "structured_logging_setup_not_wired_at_app_startup",
+      "rationale": "Functional logging configuration used by tests, but main.py does not call setup_logging; current tests prove explicit invocation, not production startup activation."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/api_errors.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "calculator_custom_error_envelope",
+      "rationale": "Current custom business-error envelope correctly carries request_id, but FastAPI-native validation/404/unhandled paths are not globally normalized through this contract."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/dependencies/context.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "request_locale_currency_country_context_dependency",
+      "rationale": "Current dependency resolves locale/currency/country hints; it is localization/request context, not trusted customer/location truth."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/main.py",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "fastapi_runtime_composition",
+      "rationale": "Current application composition is real and tested, but it still mounts the previously identified legacy price and materials routers and does not initialize structured logging."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/middleware.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "request_id_correlation_middleware",
+      "rationale": "Current X-Request-ID propagation/generation and ContextVar lifecycle; client-supplied IDs are accepted without format/length validation."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/doctor.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "configuration_diagnostic_endpoint",
+      "rationale": "Exposes diagnostic check aggregation under /meta/doctor; not a real dependency-readiness probe."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/meta.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "liveness_and_service_metadata",
+      "rationale": "Current ping/info surfaces; service version is hard-coded as 0.0.1 and may drift from release metadata."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/domain/doctor/checks.py",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "configuration_shape_checks_not_dependency_checks",
+      "rationale": "Checks only presence/prefix of configured DSN/URL strings. It does not connect to PostgreSQL/Redis, yet endpoint naming can be misread as readiness. It also returns raw DSN/Redis URL in details."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/shared/request_context.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "request_localization_context_and_live_request_id_contextvar",
+      "rationale": "Current runtime request-context source, including the actually used REQUEST_ID_VAR and locale/currency fallback rules."
+    },
+    {
+      "path": "docs/architecture/03-logging.md",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "logging_design_document_with_runtime_drift",
+      "rationale": "Describes intended logging architecture but references old src/infra paths and states that main.py calls setup_logging, which current main.py does not."
+    },
+    {
+      "path": "support/tests/unit/test_doctor.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "doctor_endpoint_regression",
+      "rationale": "Current shape/status regression; does not prove real PostgreSQL/Redis reachability."
+    },
+    {
+      "path": "support/tests/unit/test_health_endpoint.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "health_liveness_regression",
+      "rationale": "Current proof that /health is a fixed HTTP-200 liveness contract."
+    },
+    {
+      "path": "support/tests/unit/test_logging_basic.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "explicit_logging_setup_regression",
+      "rationale": "Proves setup_logging works when called explicitly, not that app startup invokes it."
+    },
+    {
+      "path": "support/tests/unit/test_logging_request_id.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "logging_correlation_regression",
+      "rationale": "Proves the shared REQUEST_ID_VAR is injected into LogRecord after explicit setup_logging."
+    },
+    {
+      "path": "support/tests/unit/test_meta_router.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "meta_endpoint_regression",
+      "rationale": "Current /meta/ping and /meta/info contract coverage."
+    },
+    {
+      "path": "support/tests/unit/test_request_context_api.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "request_context_resolution_regression",
+      "rationale": "Covers explicit locale, Accept-Language and country-based locale/currency fallbacks."
+    },
+    {
+      "path": "support/tests/unit/test_request_id_middleware.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "request_id_middleware_regression",
+      "rationale": "Proves request ID generation and client-value propagation."
+    },
+    {
+      "path": "support/tests/unit/test_sanity.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "runtime_import_and_path_sanity",
+      "rationale": "Minimal import/path/configuration sanity only."
+    }
+  ],
+  "reuse_extend_adapt_replace_new": {
+    "REUSE": [
+      "FastAPI application as the current runtime entrypoint.",
+      "RequestIdMiddleware and shared REQUEST_ID_VAR as the live correlation primitive.",
+      "ApiMeta/ApiErrorEnvelope for Calculator-owned business-error responses.",
+      "ResolvedRequestContext/get_request_context for non-authoritative locale/currency calculation context.",
+      "/health and /meta/ping as cheap liveness surfaces.",
+      "Logging formatters/setup implementation as a reusable observability primitive.",
+      "Current focused P07 tests as baseline regression evidence."
+    ],
+    "EXTEND": [
+      "Runtime startup tests proving structured logging is actually initialized.",
+      "Global error-envelope/correlation coverage for validation, HTTP and unhandled-error paths if one contract is desired.",
+      "Request-ID length/format normalization policy and tests.",
+      "Real readiness/dependency checks only if Blueprint/runtime policy assigns that responsibility here.",
+      "Failed/pending saved-job report/package API tests and explicit semantics.",
+      "Tests that doctor output never exposes credentials/secrets.",
+      "One-source version metadata checks."
+    ],
+    "ADAPT": [
+      "main.py startup composition to initialize the approved logging configuration exactly once.",
+      "Doctor semantics/name/output so configuration checks cannot be mistaken for live dependency readiness.",
+      "Doctor detail fields to redact DSN/URL secrets and sensitive topology.",
+      "Country-source provenance labels so client/header hints are not over-described as GeoIP truth.",
+      "Locale/currency/country validation to the intended supported-value policy.",
+      "Runtime composition after bounded retirement/replacement of legacy price/materials routes.",
+      "P06 report/output-package endpoints to explicitly represent or reject pending/failed jobs."
+    ],
+    "REPLACE": [
+      "Duplicate adapters/logging/request_id.py ContextVar with the existing shared REQUEST_ID_VAR source or retire the duplicate module.",
+      "Stale logging documentation paths/startup claims with current project-native runtime truth.",
+      "Previously classified legacy price/materials mounted routes after dependency-safe P01/P04 reconciliation."
+    ],
+    "NEW": [
+      "None authorized during L0 P07 review.",
+      "No new readiness service, logging subsystem, external-alert transport, or runtime authority is authorized here."
+    ]
+  },
+  "focused_tests": {
+    "files": [
+      "support/tests/unit/test_doctor.py",
+      "support/tests/unit/test_health_endpoint.py",
+      "support/tests/unit/test_logging_basic.py",
+      "support/tests/unit/test_logging_request_id.py",
+      "support/tests/unit/test_meta_router.py",
+      "support/tests/unit/test_request_context_api.py",
+      "support/tests/unit/test_request_id_middleware.py",
+      "support/tests/unit/test_sanity.py"
+    ],
+    "passed": 13,
+    "output": ".............                                                            [100%]\n13 passed in 1.36s"
+  },
+  "cross_packet_reconciliation": {
+    "P01": "Legacy price router remains mounted despite P01 contradictory-live-legacy classification.",
+    "P04": "Legacy materials router remains mounted despite P04 superseded classification.",
+    "P06": "Pending/failed saved-job report/output-package semantics remain ungated and require explicit API/application policy.",
+    "P09": "Mounted intake error paths call notify_intake_alert; transport implementation/ownership must be reconciled in P09.",
+    "P11": "Runtime version/config/build authority and production startup wiring should be reconciled with P11 substrate."
+  },
+  "canonical_mutation_performed": false,
+  "next": "P08 semantic packet build"
+}

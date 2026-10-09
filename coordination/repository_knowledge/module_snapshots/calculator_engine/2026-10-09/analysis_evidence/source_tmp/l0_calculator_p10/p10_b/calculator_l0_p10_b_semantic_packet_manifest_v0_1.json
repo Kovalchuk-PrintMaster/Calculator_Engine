@@ -1,0 +1,600 @@
+{
+  "schema_version": "calculator_l0_p10_b_semantic_packet_manifest_v0_1",
+  "generated_at": "2026-10-08T20:11:29.807721+00:00",
+  "script_id": "forprint_calculator_l0_p10_b_semantic_packet_builder_v0_1",
+  "parent_packet": {
+    "id": "P10",
+    "name": "governance_coordination_and_legacy_state"
+  },
+  "packet": {
+    "id": "P10-B",
+    "name": "coordination_completion_report_lineage",
+    "status": "PACKET_READY_FOR_SEMANTIC_REVIEW",
+    "purpose": "Completion-report lineage and report-index integrity. Compare historical completion evidence with current coordination/status state without promoting old reports to current truth."
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean": true
+  },
+  "primary_file_count": 6,
+  "completion_report_count": 5,
+  "primary_files": [
+    "coordination/reports/completion/2026-06-02__calculator_engine__report__blueprint-pull-self-check.md",
+    "coordination/reports/completion/2026-06-02__calculator_engine__report__phase-a-progress__responds-to-2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md",
+    "coordination/reports/completion/2026-06-02__calculator_engine__report__sync-checkpoint-before-catalog-alignment.md",
+    "coordination/reports/completion/2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap.md",
+    "coordination/reports/completion/2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause.md",
+    "coordination/reports/index.yaml"
+  ],
+  "file_records": [
+    {
+      "path": "coordination/reports/completion/2026-06-02__calculator_engine__report__blueprint-pull-self-check.md",
+      "sha256": "4f9dff019e859297e4e99235e9dcdc5e3d9e6dfccd4f0a4aabdc44056becb67c",
+      "size_bytes": 1826,
+      "line_count": 64,
+      "headings": [
+        "# Completion Report",
+        "## report_id",
+        "## responds_to_directive_id",
+        "## module_id",
+        "## completed_phase",
+        "## files_added_changed",
+        "## main_outputs",
+        "## tests_added",
+        "## check_results",
+        "## boundary_confirmation",
+        "## commit_hash",
+        "## push_status",
+        "## open_questions",
+        "## recommended_next_step"
+      ],
+      "yaml_like_top_keys": [],
+      "date_tokens": [],
+      "commit_like_tokens": [],
+      "prompt_like_tokens": [
+        "2026-06-02__calculator_engine__directive__coordination-pull-and-calculator-focus-v1",
+        "2026-06-02__calculator_engine__report__blueprint-pull-self-check",
+        "2026-06-02__calculator_engine__report__blueprint-pull-self-check.md",
+        "calculator_engine__directive__coordination-pull-and-calculator-focus-v1",
+        "calculator_engine__report__blueprint-pull-self-check",
+        "calculator_engine__report__blueprint-pull-self-check.md"
+      ],
+      "status_term_counts": {
+        "pass": 1,
+        "passed": 1,
+        "complete": 1,
+        "completed": 1,
+        "ready": 1,
+        "current": 2,
+        "next": 2
+      },
+      "control_term_counts": {
+        "prompt": 1,
+        "directive": 2,
+        "blueprint": 14,
+        "commit": 2,
+        "integration": 1,
+        "ownership": 1
+      }
+    },
+    {
+      "path": "coordination/reports/completion/2026-06-02__calculator_engine__report__phase-a-progress__responds-to-2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md",
+      "sha256": "da55945354cd3be4b935d1ccfe6de65b2199b1faf890c23c4b46fa3454ea7c4b",
+      "size_bytes": 1940,
+      "line_count": 61,
+      "headings": [
+        "# Completion Report",
+        "## report_id",
+        "## responds_to_prompt_id",
+        "## module_id",
+        "## completed_phase",
+        "## files_added_changed",
+        "## main_outputs",
+        "## tests_added",
+        "## check_results",
+        "## boundary_confirmation",
+        "## commit_hash",
+        "## push_status",
+        "## open_questions",
+        "## recommended_next_step"
+      ],
+      "yaml_like_top_keys": [],
+      "date_tokens": [],
+      "commit_like_tokens": [
+        "2bec354"
+      ],
+      "prompt_like_tokens": [
+        "2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening",
+        "2026-06-02__calculator_engine__report__phase-a-progress",
+        "calculator_engine__phase-a-calculator-ux-application-flow-hardening",
+        "calculator_engine__report__phase-a-progress"
+      ],
+      "status_term_counts": {
+        "pass": 1,
+        "passed": 1,
+        "complete": 1,
+        "completed": 1,
+        "checkpoint": 1,
+        "next": 2
+      },
+      "control_term_counts": {
+        "prompt": 1,
+        "blueprint": 1,
+        "commit": 1,
+        "gateway": 1,
+        "library": 2,
+        "authority": 1,
+        "ownership": 1
+      }
+    },
+    {
+      "path": "coordination/reports/completion/2026-06-02__calculator_engine__report__sync-checkpoint-before-catalog-alignment.md",
+      "sha256": "17577a6708f9e0c5c127b16f4bb1703930aff9797cffc083ab609fd407342075",
+      "size_bytes": 2521,
+      "line_count": 77,
+      "headings": [
+        "# Completion Report",
+        "## report_id",
+        "## responds_to_prompt_id",
+        "## module_id",
+        "## completed_phase",
+        "## files_added_changed",
+        "## main_outputs",
+        "## tests_added",
+        "## check_results",
+        "## boundary_confirmation",
+        "## commit_hash",
+        "## push_status",
+        "## open_questions",
+        "## recommended_next_step"
+      ],
+      "yaml_like_top_keys": [],
+      "date_tokens": [],
+      "commit_like_tokens": [
+        "29cf3e0"
+      ],
+      "prompt_like_tokens": [
+        "2026-06-02__calculator_engine__functional-development__calculation-output-package-foundation",
+        "2026-06-02__calculator_engine__report__sync-checkpoint-before-catalog-alignment",
+        "calculator_engine__functional-development__calculation-output-package-foundation",
+        "calculator_engine__report__sync-checkpoint-before-catalog-alignment"
+      ],
+      "status_term_counts": {
+        "pass": 1,
+        "passed": 1,
+        "complete": 1,
+        "completed": 1,
+        "checkpoint": 5,
+        "current": 2,
+        "next": 3,
+        "sync": 6
+      },
+      "control_term_counts": {
+        "prompt": 1,
+        "blueprint": 5,
+        "commit": 1,
+        "integration": 1,
+        "gateway": 1,
+        "ownership": 2
+      }
+    },
+    {
+      "path": "coordination/reports/completion/2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap.md",
+      "sha256": "1255021ecbbdca944cdeadc65eda9fa487e901db183ec734200e0afafa533e78",
+      "size_bytes": 1800,
+      "line_count": 59,
+      "headings": [
+        "# Completion Report",
+        "## report_id",
+        "## responds_to_directive_id",
+        "## module_id",
+        "## completed_phase",
+        "## files_added_changed",
+        "## main_outputs",
+        "## tests_added",
+        "## check_results",
+        "## boundary_confirmation",
+        "## commit_hash",
+        "## push_status",
+        "## open_questions",
+        "## recommended_next_step"
+      ],
+      "yaml_like_top_keys": [],
+      "date_tokens": [],
+      "commit_like_tokens": [],
+      "prompt_like_tokens": [
+        "2026-06-03__calculator_engine__directive__blueprint-active-directive-sync-import-v1",
+        "2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap",
+        "2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap.md",
+        "calculator_engine__directive__blueprint-active-directive-sync-import-v1",
+        "calculator_engine__report__blueprint-active-directive-sync-bootstrap",
+        "calculator_engine__report__blueprint-active-directive-sync-bootstrap.md"
+      ],
+      "status_term_counts": {
+        "complete": 1,
+        "completed": 1,
+        "active": 6,
+        "current": 2,
+        "next": 2,
+        "sync": 12
+      },
+      "control_term_counts": {
+        "prompt": 4,
+        "directive": 16,
+        "blueprint": 11,
+        "commit": 1,
+        "integration": 1
+      }
+    },
+    {
+      "path": "coordination/reports/completion/2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause.md",
+      "sha256": "11b31d49c8e586f34a644cbd14d5bd3067639b2bbafa4595c1f9ca6e33507693",
+      "size_bytes": 1774,
+      "line_count": 59,
+      "headings": [
+        "# Completion Report",
+        "## report_id",
+        "## responds_to_directive_id",
+        "## module_id",
+        "## completed_phase",
+        "## files_added_changed",
+        "## main_outputs",
+        "## tests_added",
+        "## check_results",
+        "## boundary_confirmation",
+        "## commit_hash",
+        "## push_status",
+        "## open_questions",
+        "## recommended_next_step"
+      ],
+      "yaml_like_top_keys": [],
+      "date_tokens": [],
+      "commit_like_tokens": [],
+      "prompt_like_tokens": [
+        "2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1",
+        "2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause",
+        "2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause.md",
+        "calculator_engine__directive__final-coordination-checkpoint-and-pause-v1",
+        "calculator_engine__report__final-coordination-checkpoint-and-pause",
+        "calculator_engine__report__final-coordination-checkpoint-and-pause.md"
+      ],
+      "status_term_counts": {
+        "pass": 1,
+        "passed": 1,
+        "complete": 1,
+        "completed": 1,
+        "checkpoint": 5,
+        "pause": 7,
+        "ready": 1,
+        "active": 2,
+        "current": 3,
+        "next": 3,
+        "sync": 3
+      },
+      "control_term_counts": {
+        "directive": 4,
+        "blueprint": 7,
+        "commit": 1,
+        "integration": 1,
+        "library": 1,
+        "ownership": 1
+      }
+    },
+    {
+      "path": "coordination/reports/index.yaml",
+      "sha256": "6ed5bb5b64983aeca0d35fc5435ec41090f4bf471b62a257ab674e01cc805853",
+      "size_bytes": 2767,
+      "line_count": 58,
+      "headings": [],
+      "yaml_like_top_keys": [
+        "reports"
+      ],
+      "date_tokens": [],
+      "commit_like_tokens": [
+        "29cf3e0",
+        "2bec354",
+        "d5cfd2a",
+        "eba5384"
+      ],
+      "prompt_like_tokens": [
+        "2026-06-02__calculator_engine__directive__coordination-pull-and-calculator-focus-v1",
+        "2026-06-02__calculator_engine__functional-development__calculation-output-package-foundation",
+        "2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening",
+        "2026-06-02__calculator_engine__report__blueprint-pull-self-check",
+        "2026-06-02__calculator_engine__report__blueprint-pull-self-check.md",
+        "2026-06-02__calculator_engine__report__phase-a-progress",
+        "2026-06-02__calculator_engine__report__phase-a-progress__responds-to-2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md",
+        "2026-06-02__calculator_engine__report__sync-checkpoint-before-catalog-alignment",
+        "2026-06-02__calculator_engine__report__sync-checkpoint-before-catalog-alignment.md",
+        "2026-06-03__calculator_engine__directive__blueprint-active-directive-sync-import-v1",
+        "2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1",
+        "2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap",
+        "2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap.md",
+        "2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause",
+        "2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause.md",
+        "calculator_engine__directive__blueprint-active-directive-sync-import-v1",
+        "calculator_engine__directive__coordination-pull-and-calculator-focus-v1",
+        "calculator_engine__directive__final-coordination-checkpoint-and-pause-v1",
+        "calculator_engine__functional-development__calculation-output-package-foundation",
+        "calculator_engine__phase-a-calculator-ux-application-flow-hardening",
+        "calculator_engine__report__blueprint-active-directive-sync-bootstrap",
+        "calculator_engine__report__blueprint-active-directive-sync-bootstrap.md",
+        "calculator_engine__report__blueprint-pull-self-check",
+        "calculator_engine__report__blueprint-pull-self-check.md",
+        "calculator_engine__report__final-coordination-checkpoint-and-pause",
+        "calculator_engine__report__final-coordination-checkpoint-and-pause.md",
+        "calculator_engine__report__phase-a-progress",
+        "calculator_engine__report__phase-a-progress__responds-to-2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md",
+        "calculator_engine__report__sync-checkpoint-before-catalog-alignment",
+        "calculator_engine__report__sync-checkpoint-before-catalog-alignment.md"
+      ],
+      "status_term_counts": {
+        "pass": 4,
+        "passed": 4,
+        "complete": 5,
+        "completed": 5,
+        "checkpoint": 5,
+        "pause": 3,
+        "active": 3,
+        "sync": 7
+      },
+      "control_term_counts": {
+        "prompt": 5,
+        "directive": 8,
+        "blueprint": 12,
+        "commit": 5
+      }
+    }
+  ],
+  "report_index_presence": {
+    "coordination/reports/completion/2026-06-02__calculator_engine__report__blueprint-pull-self-check.md": {
+      "filename_present": true,
+      "stem_present": true
+    },
+    "coordination/reports/completion/2026-06-02__calculator_engine__report__phase-a-progress__responds-to-2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md": {
+      "filename_present": true,
+      "stem_present": true
+    },
+    "coordination/reports/completion/2026-06-02__calculator_engine__report__sync-checkpoint-before-catalog-alignment.md": {
+      "filename_present": true,
+      "stem_present": true
+    },
+    "coordination/reports/completion/2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap.md": {
+      "filename_present": true,
+      "stem_present": true
+    },
+    "coordination/reports/completion/2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause.md": {
+      "filename_present": true,
+      "stem_present": true
+    }
+  },
+  "prompt_reference_map": {
+    "2026-06-02__calculator_engine__directive__coordination-pull-and-calculator-focus-v1": [
+      "coordination/prompts/index.yaml:16:- prompt_id: 2026-06-02__calculator_engine__directive__coordination-pull-and-calculator-focus-v1",
+      "coordination/prompts/index.yaml:20:  file: coordination/prompts/received/2026-06-02__calculator_engine__directive__coordination-pull-and-calculator-focus-v1.md",
+      "coordination/prompts/received/2026-06-02__calculator_engine__directive__coordination-pull-and-calculator-focus-v1.md:4:2026-06-02__calculator_engine__directive__coordination-pull-and-calculator-focus-v1",
+      "coordination/reports/completion/2026-06-02__calculator_engine__report__blueprint-pull-self-check.md:7:2026-06-02__calculator_engine__directive__coordination-pull-and-calculator-focus-v1",
+      "coordination/reports/index.yaml:13:  responds_to_prompt_id: 2026-06-02__calculator_engine__directive__coordination-pull-and-calculator-focus-v1"
+    ],
+    "2026-06-02__calculator_engine__functional-development__calculation-output-package-foundation": [
+      "coordination/reports/completion/2026-06-02__calculator_engine__report__sync-checkpoint-before-catalog-alignment.md:7:2026-06-02__calculator_engine__functional-development__calculation-output-package-foundation",
+      "coordination/reports/index.yaml:24:  responds_to_prompt_id: 2026-06-02__calculator_engine__functional-development__calculation-output-package-foundation"
+    ],
+    "2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening": [
+      "coordination/prompts/index.yaml:2:- prompt_id: 2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening",
+      "coordination/prompts/index.yaml:6:  file: coordination/prompts/received/2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md",
+      "coordination/prompts/received/2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md:4:2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening",
+      "coordination/reports/completion/2026-06-02__calculator_engine__report__phase-a-progress__responds-to-2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md:7:2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening",
+      "coordination/reports/index.yaml:3:  responds_to_prompt_id: 2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening",
+      "coordination/reports/index.yaml:5:  report_file: coordination/reports/completion/2026-06-02__calculator_engine__report__phase-a-progress__responds-to-2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md"
+    ],
+    "2026-06-02__calculator_engine__report__blueprint-pull-self-check": [
+      "coordination/prompts/index.yaml:21:  expected_report_id: 2026-06-02__calculator_engine__report__blueprint-pull-self-check",
+      "coordination/reports/completion/2026-06-02__calculator_engine__report__blueprint-pull-self-check.md:4:2026-06-02__calculator_engine__report__blueprint-pull-self-check",
+      "coordination/reports/completion/2026-06-02__calculator_engine__report__blueprint-pull-self-check.md:24:- coordination/reports/completion/2026-06-02__calculator_engine__report__blueprint-pull-self-check.md",
+      "coordination/reports/index.yaml:12:- report_id: 2026-06-02__calculator_engine__report__blueprint-pull-self-check",
+      "coordination/reports/index.yaml:15:  report_file: coordination/reports/completion/2026-06-02__calculator_engine__report__blueprint-pull-self-check.md"
+    ],
+    "2026-06-02__calculator_engine__report__blueprint-pull-self-check.md": [
+      "coordination/reports/completion/2026-06-02__calculator_engine__report__blueprint-pull-self-check.md:24:- coordination/reports/completion/2026-06-02__calculator_engine__report__blueprint-pull-self-check.md",
+      "coordination/reports/index.yaml:15:  report_file: coordination/reports/completion/2026-06-02__calculator_engine__report__blueprint-pull-self-check.md"
+    ],
+    "2026-06-02__calculator_engine__report__phase-a-progress": [
+      "coordination/prompts/index.yaml:7:  expected_report_id: 2026-06-02__calculator_engine__report__phase-a-progress",
+      "coordination/reports/completion/2026-06-02__calculator_engine__report__phase-a-progress__responds-to-2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md:4:2026-06-02__calculator_engine__report__phase-a-progress",
+      "coordination/reports/index.yaml:2:- report_id: 2026-06-02__calculator_engine__report__phase-a-progress",
+      "coordination/reports/index.yaml:5:  report_file: coordination/reports/completion/2026-06-02__calculator_engine__report__phase-a-progress__responds-to-2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md"
+    ],
+    "2026-06-02__calculator_engine__report__phase-a-progress__responds-to-2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md": [
+      "coordination/reports/index.yaml:5:  report_file: coordination/reports/completion/2026-06-02__calculator_engine__report__phase-a-progress__responds-to-2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md"
+    ],
+    "2026-06-02__calculator_engine__report__sync-checkpoint-before-catalog-alignment": [
+      "coordination/reports/completion/2026-06-02__calculator_engine__report__sync-checkpoint-before-catalog-alignment.md:4:2026-06-02__calculator_engine__report__sync-checkpoint-before-catalog-alignment",
+      "coordination/reports/index.yaml:23:- report_id: 2026-06-02__calculator_engine__report__sync-checkpoint-before-catalog-alignment",
+      "coordination/reports/index.yaml:26:  report_file: coordination/reports/completion/2026-06-02__calculator_engine__report__sync-checkpoint-before-catalog-alignment.md"
+    ],
+    "2026-06-02__calculator_engine__report__sync-checkpoint-before-catalog-alignment.md": [
+      "coordination/reports/index.yaml:26:  report_file: coordination/reports/completion/2026-06-02__calculator_engine__report__sync-checkpoint-before-catalog-alignment.md"
+    ],
+    "2026-06-03__calculator_engine__directive__blueprint-active-directive-sync-import-v1": [
+      "coordination/reports/completion/2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap.md:7:2026-06-03__calculator_engine__directive__blueprint-active-directive-sync-import-v1",
+      "coordination/reports/index.yaml:35:  responds_to_prompt_id: 2026-06-03__calculator_engine__directive__blueprint-active-directive-sync-import-v1"
+    ],
+    "2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1": [
+      "coordination/prompts/index.yaml:23:- prompt_id: 2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1",
+      "coordination/prompts/index.yaml:24:  directive_id: 2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1",
+      "coordination/prompts/index.yaml:28:  file: coordination/prompts/received/2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1.md",
+      "coordination/prompts/received/2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1.md:6:2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1",
+      "coordination/reports/completion/2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause.md:7:2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1",
+      "coordination/reports/index.yaml:47:  responds_to_prompt_id: 2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1",
+      "coordination/status/current_status.yaml:7:last_prompt_id: 2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1"
+    ],
+    "2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap": [
+      "coordination/reports/completion/2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap.md:4:2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap",
+      "coordination/reports/completion/2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap.md:22:- coordination/reports/completion/2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap.md",
+      "coordination/reports/index.yaml:34:- report_id: 2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap",
+      "coordination/reports/index.yaml:37:  report_file: coordination/reports/completion/2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap.md"
+    ],
+    "2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap.md": [
+      "coordination/reports/completion/2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap.md:22:- coordination/reports/completion/2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap.md",
+      "coordination/reports/index.yaml:37:  report_file: coordination/reports/completion/2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap.md"
+    ],
+    "2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause": [
+      "coordination/prompts/index.yaml:29:  expected_report_id: 2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause",
+      "coordination/prompts/received/2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1.md:56:2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause",
+      "coordination/reports/completion/2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause.md:4:2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause",
+      "coordination/reports/completion/2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause.md:20:- coordination/reports/completion/2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause.md",
+      "coordination/reports/index.yaml:46:- report_id: 2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause",
+      "coordination/reports/index.yaml:49:  report_file: coordination/reports/completion/2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause.md",
+      "coordination/status/current_status.yaml:8:last_report_id: 2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause"
+    ],
+    "2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause.md": [
+      "coordination/reports/completion/2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause.md:20:- coordination/reports/completion/2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause.md",
+      "coordination/reports/index.yaml:49:  report_file: coordination/reports/completion/2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause.md"
+    ],
+    "calculator_engine__directive__blueprint-active-directive-sync-import-v1": [
+      "coordination/reports/completion/2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap.md:7:2026-06-03__calculator_engine__directive__blueprint-active-directive-sync-import-v1",
+      "coordination/reports/index.yaml:35:  responds_to_prompt_id: 2026-06-03__calculator_engine__directive__blueprint-active-directive-sync-import-v1"
+    ],
+    "calculator_engine__directive__coordination-pull-and-calculator-focus-v1": [
+      "coordination/prompts/index.yaml:16:- prompt_id: 2026-06-02__calculator_engine__directive__coordination-pull-and-calculator-focus-v1",
+      "coordination/prompts/index.yaml:20:  file: coordination/prompts/received/2026-06-02__calculator_engine__directive__coordination-pull-and-calculator-focus-v1.md",
+      "coordination/prompts/received/2026-06-02__calculator_engine__directive__coordination-pull-and-calculator-focus-v1.md:4:2026-06-02__calculator_engine__directive__coordination-pull-and-calculator-focus-v1",
+      "coordination/reports/completion/2026-06-02__calculator_engine__report__blueprint-pull-self-check.md:7:2026-06-02__calculator_engine__directive__coordination-pull-and-calculator-focus-v1",
+      "coordination/reports/index.yaml:13:  responds_to_prompt_id: 2026-06-02__calculator_engine__directive__coordination-pull-and-calculator-focus-v1"
+    ],
+    "calculator_engine__directive__final-coordination-checkpoint-and-pause-v1": [
+      "coordination/prompts/index.yaml:23:- prompt_id: 2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1",
+      "coordination/prompts/index.yaml:24:  directive_id: 2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1",
+      "coordination/prompts/index.yaml:28:  file: coordination/prompts/received/2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1.md",
+      "coordination/prompts/received/2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1.md:6:2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1",
+      "coordination/reports/completion/2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause.md:7:2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1",
+      "coordination/reports/index.yaml:47:  responds_to_prompt_id: 2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1",
+      "coordination/status/current_status.yaml:7:last_prompt_id: 2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1"
+    ],
+    "calculator_engine__functional-development__calculation-output-package-foundation": [
+      "coordination/reports/completion/2026-06-02__calculator_engine__report__sync-checkpoint-before-catalog-alignment.md:7:2026-06-02__calculator_engine__functional-development__calculation-output-package-foundation",
+      "coordination/reports/index.yaml:24:  responds_to_prompt_id: 2026-06-02__calculator_engine__functional-development__calculation-output-package-foundation"
+    ],
+    "calculator_engine__phase-a-calculator-ux-application-flow-hardening": [
+      "coordination/prompts/index.yaml:2:- prompt_id: 2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening",
+      "coordination/prompts/index.yaml:6:  file: coordination/prompts/received/2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md",
+      "coordination/prompts/received/2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md:4:2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening",
+      "coordination/reports/completion/2026-06-02__calculator_engine__report__phase-a-progress__responds-to-2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md:7:2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening",
+      "coordination/reports/index.yaml:3:  responds_to_prompt_id: 2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening",
+      "coordination/reports/index.yaml:5:  report_file: coordination/reports/completion/2026-06-02__calculator_engine__report__phase-a-progress__responds-to-2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md"
+    ],
+    "calculator_engine__report__blueprint-active-directive-sync-bootstrap": [
+      "coordination/reports/completion/2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap.md:4:2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap",
+      "coordination/reports/completion/2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap.md:22:- coordination/reports/completion/2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap.md",
+      "coordination/reports/index.yaml:34:- report_id: 2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap",
+      "coordination/reports/index.yaml:37:  report_file: coordination/reports/completion/2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap.md"
+    ],
+    "calculator_engine__report__blueprint-active-directive-sync-bootstrap.md": [
+      "coordination/reports/completion/2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap.md:22:- coordination/reports/completion/2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap.md",
+      "coordination/reports/index.yaml:37:  report_file: coordination/reports/completion/2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap.md"
+    ],
+    "calculator_engine__report__blueprint-pull-self-check": [
+      "coordination/prompts/index.yaml:21:  expected_report_id: 2026-06-02__calculator_engine__report__blueprint-pull-self-check",
+      "coordination/reports/completion/2026-06-02__calculator_engine__report__blueprint-pull-self-check.md:4:2026-06-02__calculator_engine__report__blueprint-pull-self-check",
+      "coordination/reports/completion/2026-06-02__calculator_engine__report__blueprint-pull-self-check.md:24:- coordination/reports/completion/2026-06-02__calculator_engine__report__blueprint-pull-self-check.md",
+      "coordination/reports/index.yaml:12:- report_id: 2026-06-02__calculator_engine__report__blueprint-pull-self-check",
+      "coordination/reports/index.yaml:15:  report_file: coordination/reports/completion/2026-06-02__calculator_engine__report__blueprint-pull-self-check.md"
+    ],
+    "calculator_engine__report__blueprint-pull-self-check.md": [
+      "coordination/reports/completion/2026-06-02__calculator_engine__report__blueprint-pull-self-check.md:24:- coordination/reports/completion/2026-06-02__calculator_engine__report__blueprint-pull-self-check.md",
+      "coordination/reports/index.yaml:15:  report_file: coordination/reports/completion/2026-06-02__calculator_engine__report__blueprint-pull-self-check.md"
+    ],
+    "calculator_engine__report__final-coordination-checkpoint-and-pause": [
+      "coordination/prompts/index.yaml:29:  expected_report_id: 2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause",
+      "coordination/prompts/received/2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1.md:56:2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause",
+      "coordination/reports/completion/2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause.md:4:2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause",
+      "coordination/reports/completion/2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause.md:20:- coordination/reports/completion/2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause.md",
+      "coordination/reports/index.yaml:46:- report_id: 2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause",
+      "coordination/reports/index.yaml:49:  report_file: coordination/reports/completion/2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause.md",
+      "coordination/status/current_status.yaml:8:last_report_id: 2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause"
+    ],
+    "calculator_engine__report__final-coordination-checkpoint-and-pause.md": [
+      "coordination/reports/completion/2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause.md:20:- coordination/reports/completion/2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause.md",
+      "coordination/reports/index.yaml:49:  report_file: coordination/reports/completion/2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause.md"
+    ],
+    "calculator_engine__report__phase-a-progress": [
+      "coordination/prompts/index.yaml:7:  expected_report_id: 2026-06-02__calculator_engine__report__phase-a-progress",
+      "coordination/reports/completion/2026-06-02__calculator_engine__report__phase-a-progress__responds-to-2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md:4:2026-06-02__calculator_engine__report__phase-a-progress",
+      "coordination/reports/index.yaml:2:- report_id: 2026-06-02__calculator_engine__report__phase-a-progress",
+      "coordination/reports/index.yaml:5:  report_file: coordination/reports/completion/2026-06-02__calculator_engine__report__phase-a-progress__responds-to-2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md"
+    ],
+    "calculator_engine__report__phase-a-progress__responds-to-2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md": [
+      "coordination/reports/index.yaml:5:  report_file: coordination/reports/completion/2026-06-02__calculator_engine__report__phase-a-progress__responds-to-2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md"
+    ],
+    "calculator_engine__report__sync-checkpoint-before-catalog-alignment": [
+      "coordination/reports/completion/2026-06-02__calculator_engine__report__sync-checkpoint-before-catalog-alignment.md:4:2026-06-02__calculator_engine__report__sync-checkpoint-before-catalog-alignment",
+      "coordination/reports/index.yaml:23:- report_id: 2026-06-02__calculator_engine__report__sync-checkpoint-before-catalog-alignment",
+      "coordination/reports/index.yaml:26:  report_file: coordination/reports/completion/2026-06-02__calculator_engine__report__sync-checkpoint-before-catalog-alignment.md"
+    ],
+    "calculator_engine__report__sync-checkpoint-before-catalog-alignment.md": [
+      "coordination/reports/index.yaml:26:  report_file: coordination/reports/completion/2026-06-02__calculator_engine__report__sync-checkpoint-before-catalog-alignment.md"
+    ]
+  },
+  "referenced_commit_like_tokens": [
+    "29cf3e0",
+    "2bec354",
+    "d5cfd2a",
+    "eba5384"
+  ],
+  "aggregate_date_tokens": [],
+  "aggregate_status_term_counts": {
+    "pass": 8,
+    "passed": 8,
+    "complete": 10,
+    "completed": 10,
+    "ready": 2,
+    "current": 9,
+    "next": 12,
+    "checkpoint": 16,
+    "sync": 28,
+    "active": 11,
+    "pause": 10
+  },
+  "aggregate_control_term_counts": {
+    "prompt": 12,
+    "directive": 30,
+    "blueprint": 50,
+    "commit": 11,
+    "integration": 4,
+    "ownership": 5,
+    "gateway": 2,
+    "library": 3,
+    "authority": 1
+  },
+  "semantic_questions": [
+    "Are all five completion reports correctly registered in coordination/reports/index.yaml?",
+    "Does the report index carry enough state to distinguish historical completion evidence from current module control truth?",
+    "Which prompt/directive does each completion report respond to, and are those references internally consistent?",
+    "Which reports are point-in-time evidence versus durable current guidance?",
+    "Do any reports claim completion of work that later P01–P09 evidence shows was only partial, provisional or subsequently superseded?",
+    "Do the June reports explain the origin of current_status.md/yaml pause-era state found stale in P10-A?",
+    "Does the final coordination checkpoint report accurately describe the pause boundary that the September directive later narrowed?",
+    "Do completion reports contain commit identifiers, and do those identifiers represent report-era repository state rather than current HEAD?",
+    "Do reports/index.yaml and report filenames preserve a reliable chronological lineage?",
+    "Are there missing completion reports for the September bounded-resume directive, or is that absence expected because formal prompt intake was not completed?",
+    "Does any report incorrectly imply that formal prompt intake was completed for the September approved prompt?",
+    "Do any reports claim live integrations, Gateway routing, Library transport, or authority changes contradicted by P09/P10-A?",
+    "Which reports should be CURRENT_USEFUL, HISTORICAL_CONTEXT, SUPERSEDED, CONTRADICTS or UNCERTAIN_NEEDS_RECONCILIATION?",
+    "What should be REUSE / EXTEND / ADAPT / REPLACE / NEW for completion-report governance?"
+  ],
+  "cross_packet_context": {
+    "P10-A": "September directive is the latest bounded active control; June pause is no longer the sole current control truth; formal prompt intake is not satisfied; current_status.md/yaml are stale June projections.",
+    "P09": "Current direct Telegram transport and manual direct Library HTTP path exist; old 'no real integrations' claims are stale."
+  },
+  "tests_executed": false,
+  "coordination_command_executed": false,
+  "blueprint_sync_executed": false,
+  "application_import_performed": false,
+  "external_call_performed": false,
+  "db_access_performed": false,
+  "canonical_mutation_performed": false
+}

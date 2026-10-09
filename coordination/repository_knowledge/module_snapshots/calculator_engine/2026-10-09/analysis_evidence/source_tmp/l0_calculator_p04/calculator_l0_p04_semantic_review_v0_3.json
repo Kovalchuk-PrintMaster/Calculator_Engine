@@ -1,0 +1,233 @@
+{
+  "schema_version": "calculator_l0_p04_semantic_review_v0_3",
+  "generated_at": "2026-09-28T16:42:51.670562+00:00",
+  "script_id": "forprint_calculator_l0_p04_semantic_review_closeout_v0_3",
+  "packet": {
+    "id": "P04",
+    "name": "library_catalog_projection_and_sync",
+    "status": "SEMANTIC_REVIEW_COMPLETE"
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean_before": true
+  },
+  "prerequisites": {
+    "p01": "SEMANTIC_REVIEW_COMPLETE",
+    "p02": "SEMANTIC_REVIEW_COMPLETE",
+    "p03": "SEMANTIC_REVIEW_COMPLETE",
+    "p04_packet": "PACKET_READY_FOR_SEMANTIC_REVIEW"
+  },
+  "ownership": {
+    "calculator_owns": [
+      "local catalog projection/cache state used as calculation input",
+      "catalog synchronization run/issue evidence",
+      "calculation-specific pricing/route/capability overlays",
+      "brand/runtime projection used by Calculator UI and intake",
+      "configuration preview derived from local projection state"
+    ],
+    "calculator_does_not_own": [
+      "canonical Library product truth",
+      "canonical Library material truth",
+      "canonical Library product-template truth",
+      "global brand registry truth",
+      "cross-module transport authority"
+    ],
+    "library_role": "canonical catalog semantics/source of truth",
+    "integration_gateway_role": "cross-module transport/routing boundary"
+  },
+  "findings": {
+    "library_is_canonical_catalog_authority": true,
+    "calculator_catalog_rows_are_non_canonical_projections": true,
+    "projection_allowed_usages": [
+      "calculation_input",
+      "projection_cache",
+      "snapshot"
+    ],
+    "projection_forbidden_usages": [
+      "canonical_truth",
+      "global_registry",
+      "library_replacement"
+    ],
+    "catalog_sync_identity_key": "code",
+    "catalog_sync_external_id_role": "projection_metadata_not_local_identity_key",
+    "catalog_sync_double_execution_defect": true,
+    "catalog_sync_orchestrator_sync_call_occurrences": 2,
+    "catalog_sync_failed_status_declared_but_transition_unimplemented": true,
+    "catalog_sync_incremental_since_gap": {
+      "operation_types": true,
+      "product_types": true
+    },
+    "catalog_sync_global_transaction_semantics": "NOT_PROVEN",
+    "catalog_sync_deletion_or_tombstone_semantics": "NOT_IMPLEMENTED_IN_P04",
+    "library_client_port_provider_neutral": true,
+    "fake_library_client_role": "test_or_sandbox_source",
+    "library_http_adapter_implemented": true,
+    "library_http_adapter_default_available": false,
+    "library_http_runtime_wiring_role": "explicit_operator_management_command",
+    "library_http_runtime_wiring_path": "apps/admin/catalog/management/commands/sync_catalog_from_library.py",
+    "library_http_production_instantiation_count": 1,
+    "library_http_background_or_automatic_activation_proven": false,
+    "catalog_sync_production_invocation_count": 1,
+    "catalog_sync_alert_production_invocation_count": 1,
+    "catalog_sync_direct_telegram_transport": true,
+    "catalog_sync_direct_telegram_boundary": "CONTRADICTS_INTEGRATION_GATEWAY_TRANSPORT_OWNERSHIP",
+    "ui_skin_import_contract_present": false,
+    "template_visibility_import_contract_present": false,
+    "ui_brand_requires_local_ui_skin_by_code": true,
+    "brand_projection_uses_local_visibility_overlay": true,
+    "materials_router_role": "SUPERSEDED_SQLALCHEMY_EMPTY_LIST_SKELETON",
+    "materials_router_wired_in_main": true,
+    "focused_tests_passed": 22
+  },
+  "primary_classifications": [
+    {
+      "path": "apps/admin/catalog/management/commands/seed_catalog_i18n_demo.py",
+      "classification": "CURRENT_USEFUL",
+      "reason": "development/demo localization seed for Calculator-local catalog projections; not canonical Library authority"
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_catalog_sync.py",
+      "classification": "CURRENT_CANONICAL",
+      "reason": "Calculator-local synchronization audit/evidence model; does not own canonical catalog truth"
+    },
+    {
+      "path": "apps/admin/catalog/services/catalog_sync.py",
+      "classification": "CONTRADICTS",
+      "reason": "intended projection sync is current, but orchestration invokes every sync function twice, does not realize FAILED state, and inconsistently propagates since"
+    },
+    {
+      "path": "apps/admin/catalog/services/catalog_sync_alerts.py",
+      "classification": "CONTRADICTS",
+      "reason": "direct Calculator-to-Telegram transport bypasses the Integration Gateway transport boundary"
+    },
+    {
+      "path": "apps/admin/catalog/services/library_client.py",
+      "classification": "CURRENT_CANONICAL",
+      "reason": "provider-neutral Library projection DTO/port contract; canonical truth remains external to Calculator"
+    },
+    {
+      "path": "apps/admin/catalog/services/library_client_fake.py",
+      "classification": "CURRENT_USEFUL",
+      "reason": "deterministic test/sandbox Library source"
+    },
+    {
+      "path": "apps/admin/catalog/services/library_client_http.py",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "reason": "implemented direct HTTP adapter is useful evidence but transport ownership must be reconciled in P09 with Integration Gateway"
+    },
+    {
+      "path": "apps/admin/catalog/services/library_settings.py",
+      "classification": "CURRENT_USEFUL",
+      "reason": "configuration for optional Library HTTP adapter; empty base URL keeps it unavailable by default"
+    },
+    {
+      "path": "apps/admin/catalog/services/projection_boundaries.py",
+      "classification": "CURRENT_CANONICAL",
+      "reason": "explicitly encodes non-canonical projection ownership and allowed/forbidden use"
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/brands.py",
+      "classification": "CURRENT_USEFUL",
+      "reason": "read API over Calculator-local brand/catalog projection with request-context defaults"
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/catalog_sync.py",
+      "classification": "CURRENT_USEFUL",
+      "reason": "read-only diagnostic projection of latest Calculator-local sync run"
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/materials.py",
+      "classification": "SUPERSEDED",
+      "reason": "legacy SQLAlchemy table-ping skeleton always returns an empty list despite current Django Material projection model"
+    },
+    {
+      "path": "support/tests/unit/test_brand_catalog_api.py",
+      "classification": "CURRENT_USEFUL",
+      "reason": "regression evidence for brand projection and locale/currency defaults"
+    },
+    {
+      "path": "support/tests/unit/test_catalog_i18n_api.py",
+      "classification": "CURRENT_USEFUL",
+      "reason": "regression evidence for localized projection labels"
+    },
+    {
+      "path": "support/tests/unit/test_catalog_preview_api.py",
+      "classification": "CURRENT_USEFUL",
+      "reason": "cross-P01/P04 regression evidence for configuration and quote preview"
+    },
+    {
+      "path": "support/tests/unit/test_catalog_sync.py",
+      "classification": "CURRENT_USEFUL",
+      "reason": "partial-error regression evidence, but insufficient to detect current exactly-once/statistics defect"
+    },
+    {
+      "path": "support/tests/unit/test_catalog_sync_alerts.py",
+      "classification": "CURRENT_USEFUL",
+      "reason": "documents current alert behavior, including the transport-boundary contradiction"
+    },
+    {
+      "path": "support/tests/unit/test_catalog_sync_api.py",
+      "classification": "CURRENT_USEFUL",
+      "reason": "regression evidence for sync-run diagnostic API"
+    },
+    {
+      "path": "support/tests/unit/test_library_http_client.py",
+      "classification": "CURRENT_USEFUL",
+      "reason": "minimal guard evidence for HTTP adapter configuration"
+    },
+    {
+      "path": "support/tests/unit/test_library_settings.py",
+      "classification": "CURRENT_USEFUL",
+      "reason": "configuration-default regression evidence"
+    },
+    {
+      "path": "support/tests/unit/test_projection_boundaries.py",
+      "classification": "CURRENT_USEFUL",
+      "reason": "explicit regression evidence that Library/local catalog rows remain non-canonical projections"
+    }
+  ],
+  "disposition": {
+    "REUSE": [
+      "LibraryCatalogClient DTO/Protocol boundary",
+      "CatalogSyncRun/CatalogSyncIssue as Calculator-local sync evidence",
+      "projection_boundaries ownership guard",
+      "Material/ProductTemplate/UiBrand local projection models",
+      "brand_projection and brand_runtime local projection semantics",
+      "build_product_configuration_preview and current P04 regression tests"
+    ],
+    "EXTEND": [
+      "exactly-once catalog-sync regression coverage",
+      "FAILED-run transition and top-level client failure coverage",
+      "incremental since propagation coverage for every sync entity",
+      "HTTP adapter contract tests if retained after P09 reconciliation",
+      "projection-boundary assertions at additional calculation entry points where useful",
+      "explicit deletion/tombstone policy only after Library contract reconciliation"
+    ],
+    "ADAPT": [
+      "run_catalog_sync to execute each entity sync exactly once and report truthful counts",
+      "run_catalog_sync failure semantics so STARTED runs do not remain stranded on top-level failures",
+      "operation-type/product-type incremental fetch to propagate since consistently",
+      "Library HTTP transport to the approved Integration Gateway transport boundary if live integration is retained",
+      "catalog sync alert dispatch to the approved transport boundary"
+    ],
+    "REPLACE": [
+      "legacy /materials SQLAlchemy empty-list skeleton with current projection API semantics or retire the route",
+      "direct Telegram alert dispatch after P09 transport reconciliation",
+      "direct Library HTTP transport if P09 confirms Integration Gateway must own cross-module transport"
+    ],
+    "NEW": [
+      "none during L0 semantic review"
+    ]
+  },
+  "cross_packet_reconciliation": {
+    "P01": "configuration/quote preview consumes P04 projections and P01 pricing",
+    "P02": "brand runtime defaults are consumed by intake normalization/job flow",
+    "P03": "configurator draft context resolves ProductTemplate/Material/UiBrand projections",
+    "P05": "material-consumption path consumes projection-boundary guarded Material/ProductTemplate inputs",
+    "P09": "Library HTTP adapter and direct Telegram alert require transport-boundary reconciliation"
+  },
+  "canonical_mutation_performed": false
+}

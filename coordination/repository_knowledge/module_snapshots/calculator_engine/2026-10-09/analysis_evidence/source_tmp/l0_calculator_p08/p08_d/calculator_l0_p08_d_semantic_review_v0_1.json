@@ -1,0 +1,271 @@
+{
+  "schema_version": "calculator_l0_p08_d_semantic_review_v0_1",
+  "generated_at": "2026-10-08T15:33:39.865565+00:00",
+  "script_id": "forprint_calculator_l0_p08_d_semantic_review_closeout_v0_1",
+  "parent_packet": {
+    "id": "P08",
+    "name": "django_admin_persistence_and_database_substrate"
+  },
+  "packet": {
+    "id": "P08-D",
+    "name": "django_management_commands_seed_and_sync_surfaces",
+    "status": "SEMANTIC_REVIEW_COMPLETE"
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean_before": true
+  },
+  "prerequisites": {
+    "p01_to_p07": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_internal_segmentation": "INTERNAL_SEGMENTATION_COMPLETE",
+    "p08_a": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_b": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_c": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_d_packet": "PACKET_READY_FOR_SEMANTIC_REVIEW"
+  },
+  "command_roles": {
+    "diag_admin": "read_only_diagnostic",
+    "seed_catalog_foundation": "unguarded_bootstrap_seed_over_catalog_projections_and_local_overlays",
+    "seed_catalog_i18n_demo": "explicit_demo_projection_translation_overwrite",
+    "seed_catalog_pricing_demo": "explicit_demo_current_pricing_policy_overwrite",
+    "seed_ui_demo": "explicit_demo_local_ui_and_hybrid_brand_seed",
+    "sync_catalog_from_library": "explicit_manual_catalog_sync_with_fake_or_direct_http_source"
+  },
+  "semantic_conclusions": {
+    "management_commands_executed": false,
+    "canonical_db_mutation_performed": false,
+    "external_call_performed": false,
+    "bounded_external_invocation_reference_count": 0,
+    "diag_admin_persistence_mutation": false,
+    "diag_admin_import_failure_exit_guaranteed_nonzero": false,
+    "foundation_idempotent_by_code_or_pair": true,
+    "foundation_can_deactivate_unlisted_template_operations": true,
+    "foundation_provenance_safe_for_library_rows": false,
+    "foundation_has_operator_guard": false,
+    "i18n_demo_replaces_whole_i18n_payload": true,
+    "i18n_demo_provenance_safe_for_library_rows": false,
+    "pricing_demo_writes_current_policy": true,
+    "pricing_demo_has_operator_guard": false,
+    "pricing_demo_prior_policy_recoverable_from_price_history": false,
+    "ui_demo_can_overwrite_library_projected_brand": true,
+    "ui_demo_provenance_safe_for_library_brand_rows": false,
+    "sync_default_source": "fake",
+    "fake_sync_rows_marked_library_source": true,
+    "sync_command_calls_orchestrator_once": true,
+    "sync_orchestrator_executes_each_entity_twice": true,
+    "incremental_since_uniform_across_entities": false,
+    "sync_failed_state_transition_proven": false,
+    "http_source_requires_explicit_base_url": true,
+    "direct_library_http_transport_present": true,
+    "direct_telegram_alert_transport_present": true,
+    "sync_has_dry_run_or_confirmation": false,
+    "canonical_authority_widened_by_commands": false
+  },
+  "findings": [
+    {
+      "id": "P08D-F01",
+      "severity": "operator_surface_confirmed",
+      "title": "All six P08-D files are explicit Django management-command surfaces",
+      "detail": "None is startup code. P08-A already proved startup does not invoke seed/sync, and the P08-D bounded invocation scan found no tracked invocation references in Makefile/.github/scripts/support/docs/coordination/infra/apps outside the command files."
+    },
+    {
+      "id": "P08D-F02",
+      "severity": "diagnostic_surface_confirmed",
+      "title": "diag_admin is read-only with respect to persistence and external systems",
+      "detail": "It lists installed apps, calls admin autodiscovery and reports registered/admin/model import paths. No ORM create/update/delete/save or transport call is present."
+    },
+    {
+      "id": "P08D-F03",
+      "severity": "diagnostic_failure_semantics",
+      "title": "diag_admin can report an import failure without failing the command",
+      "detail": "The catalog import block catches Exception and writes to stderr without re-raising CommandError. An operator/automation can therefore receive a successful process exit despite a diagnostic import failure."
+    },
+    {
+      "id": "P08D-F04",
+      "severity": "idempotent_but_mutating_bootstrap",
+      "title": "seed_catalog_foundation is transactionally repeatable by local code identity, not non-mutating",
+      "detail": "It uses update_or_create keyed by code or template+operation and runs inside transaction.atomic. Repeated execution converges to its hard-coded state rather than creating duplicates."
+    },
+    {
+      "id": "P08D-F05",
+      "severity": "projection_provenance_contradiction",
+      "title": "seed_catalog_foundation can overwrite Library-projected fields while leaving Library provenance unchanged",
+      "detail": "MaterialCategory, OperationType, ProductType and ProductTemplate carry SyncMetadataMixin provenance. The seed updates semantic fields by code but does not update external_id/source_system/source_updated_at. If an existing row is Library-sourced, local seed content can therefore still appear Library-provenanced."
+    },
+    {
+      "id": "P08D-F06",
+      "severity": "local_overlay_reconciliation",
+      "title": "seed_catalog_foundation deactivates template-operation rows not present in its hard-coded operation list",
+      "detail": "For each seeded ProductTemplate it excludes the configured operation codes and calls update(active=False). There is no deletion, but operator-added/current local overlay rows can be disabled."
+    },
+    {
+      "id": "P08D-F07",
+      "severity": "operator_guard_gap",
+      "title": "seed_catalog_foundation is not explicitly marked demo and has no dry-run/confirmation/environment gate",
+      "detail": "Its command/help call it a base catalog foundation seed. It accepts no CLI options and can directly rewrite current local projections."
+    },
+    {
+      "id": "P08D-F08",
+      "severity": "demo_overwrite_semantics",
+      "title": "seed_catalog_i18n_demo is explicit demo but replaces whole i18n dictionaries",
+      "detail": "For each matching code it setattr()s the supplied name_i18n/description_i18n payload then save(update_fields=...). It does not merge per-locale keys, so languages not present in the hard-coded demo dictionary can be removed."
+    },
+    {
+      "id": "P08D-F09",
+      "severity": "projection_provenance_contradiction",
+      "title": "i18n demo writes can leave stale Library provenance",
+      "detail": "The demo updates Library-projection model fields without touching SyncMetadataMixin. A row can retain source_system=library/source_updated_at from an earlier sync after local demo translations replace its i18n JSON."
+    },
+    {
+      "id": "P08D-F10",
+      "severity": "pricing_policy_risk",
+      "title": "seed_catalog_pricing_demo overwrites the live current-state pricing policy generation",
+      "detail": "OperationPrice and MaterialPrice are update_or_create'd on their OneToOne subjects with hard-coded demo values. P08-B/P08-C proved there is no persisted pricing version history/effective period to recover the replaced prior state."
+    },
+    {
+      "id": "P08D-F11",
+      "severity": "operator_guard_gap",
+      "title": "The pricing demo has no environment/confirmation/dry-run gate",
+      "detail": "The name/help explicitly say demo, but the command can still mutate current pricing wherever invoked. A missing required OperationType raises inside the atomic transaction; the optional sample material is simply skipped."
+    },
+    {
+      "id": "P08D-F12",
+      "severity": "hybrid_provenance_risk",
+      "title": "seed_ui_demo can overwrite Library-projected UiBrand fields while preserving source metadata",
+      "detail": "UiSkin and visibility are Calculator-local overlays, but UiBrand is a hybrid Library projection. update_or_create(code=...) changes brand/default-skin/runtime fields and omits external_id/source_system/source_updated_at."
+    },
+    {
+      "id": "P08D-F13",
+      "severity": "sync_fake_provenance_contradiction",
+      "title": "sync_catalog_from_library defaults to fake data but persists it as Library-sourced",
+      "detail": "--source defaults to fake. FakeLibraryCatalogClient supplies synthetic DTOs, while run_catalog_sync records source_system='library' and entity sync functions set SyncSourceSystem.LIBRARY. A default manual sync can therefore create/update rows that look Library-origin."
+    },
+    {
+      "id": "P08D-F14",
+      "severity": "known_sync_defect_inherited",
+      "title": "The command calls run_catalog_sync once but inherits the P04 double-execution defect inside that orchestrator",
+      "detail": "sync_catalog_from_library invokes run_catalog_sync exactly once. Inside run_catalog_sync each entity sync function is called twice, and only the second call contributes to run counters."
+    },
+    {
+      "id": "P08D-F15",
+      "severity": "incremental_semantics_gap",
+      "title": "The command exposes incremental/since but underlying sync does not apply since uniformly",
+      "detail": "The command parses --mode and --since and forwards since. P04 established that operation-type and product-type fetches ignore since, so operator-facing incremental mode is only partially incremental."
+    },
+    {
+      "id": "P08D-F16",
+      "severity": "failure_semantics_gap",
+      "title": "The sync command inherits the CatalogSyncRun FAILED-state gap",
+      "detail": "The command provides no wrapper that converts top-level client/orchestrator failure into CatalogSyncRun.Status.FAILED. P04/P08-B established FAILED is declared but not reached by the current orchestrator."
+    },
+    {
+      "id": "P08D-F17",
+      "severity": "transport_boundary_contradiction",
+      "title": "Explicit --source http uses direct Calculator→Library HTTP transport",
+      "detail": "LibraryHttpClient is instantiated directly by the command. It requires CALC_LIBRARY_BASE_URL before access, which is a useful explicit gate, but direct cross-module HTTP transport remains a P09 contradiction against Integration Gateway ownership."
+    },
+    {
+      "id": "P08D-F18",
+      "severity": "transport_boundary_contradiction",
+      "title": "The sync command can directly send Telegram alerts",
+      "detail": "notify_catalog_sync_issues(run) imports Calculator's Telegram adapter and sends when error_count > 0. This can occur even for fake-source runs and remains a P09 transport-boundary issue."
+    },
+    {
+      "id": "P08D-F19",
+      "severity": "operator_guard_gap",
+      "title": "The sync command has no dry-run or confirmation guard",
+      "detail": "It exposes source/mode/since only. There is no --dry-run/--confirm/--yes gate before DB mutation or optional external HTTP/Telegram behavior."
+    },
+    {
+      "id": "P08D-F20",
+      "severity": "authority_boundary_confirmed",
+      "title": "Management commands do not acquire canonical business authority merely by writing rows",
+      "detail": "Seed/sync writes are Calculator-local persistence actions. Library remains canonical catalog owner; pricing is Calculator-owned; CRM, Operational Registry, Accounting, Warehouse and Prepress authority is not created by these commands."
+    }
+  ],
+  "primary_classifications": [
+    {
+      "path": "apps/admin/catalog/management/commands/diag_admin.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "read_only_admin_diagnostic_surface",
+      "rationale": "Inspects installed apps/admin registration/import paths only. It does not perform ORM mutation or external transport, though import errors are printed rather than raised."
+    },
+    {
+      "path": "apps/admin/catalog/management/commands/seed_catalog_foundation.py",
+      "classification": "CONTRADICTS",
+      "role": "unguarded_foundation_seed_over_local_library_projections",
+      "rationale": "Atomic/idempotent-by-code bootstrap logic is useful, but it directly overwrites Library-origin projection fields without updating provenance and is not named/help-marked as demo or protected by environment/confirmation/dry-run guards."
+    },
+    {
+      "path": "apps/admin/catalog/management/commands/seed_catalog_i18n_demo.py",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "explicit_demo_i18n_overwrite_surface",
+      "rationale": "Clearly marked demo, but replaces whole i18n JSON fields on matching current rows and can leave Library provenance metadata claiming Library origin for locally overwritten translations."
+    },
+    {
+      "path": "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py",
+      "classification": "CONTRADICTS",
+      "role": "unguarded_demo_over_current_pricing_policy",
+      "rationale": "Clearly marked demo but update_or_create writes directly into the current one-row pricing policy generation. There is no environment/confirmation/dry-run gate and no price history to recover the overwritten policy."
+    },
+    {
+      "path": "apps/admin/catalog/management/commands/seed_ui_demo.py",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "demo_ui_seed_with_hybrid_brand_provenance_risk",
+      "rationale": "Atomic/idempotent demo seed for local UiSkin/visibility overlays, but UiBrand update_or_create can overwrite an existing Library-projected brand while preserving its Library provenance metadata."
+    },
+    {
+      "path": "apps/admin/catalog/management/commands/sync_catalog_from_library.py",
+      "classification": "CONTRADICTS",
+      "role": "manual_sync_surface_with_fake_provenance_and_transport_boundary_gaps",
+      "rationale": "Explicit manual sync surface, but defaults to the FakeLibraryCatalogClient while run/synced rows are marked source=library, inherits P04 double-execution/failure gaps, supports direct Library HTTP, and dispatches direct Telegram alerts on issues."
+    }
+  ],
+  "reuse_extend_adapt_replace_new": {
+    "REUSE": [
+      "diag_admin as a bounded operator diagnostic surface after failure-exit semantics are clarified.",
+      "transaction.atomic and stable identity keys used by the seed commands.",
+      "update_or_create/get-by-code patterns as idempotent bootstrap mechanics in explicitly non-production/demo contexts.",
+      "sync command's explicit source/mode/since CLI shape as an operator concept.",
+      "LibraryHttpClient missing-base-url refusal as a useful explicit external-access gate."
+    ],
+    "EXTEND": [
+      "Explicit environment/safety gates and dry-run/confirmation semantics for every mutating seed/sync command retained as operator functionality.",
+      "Focused command-level tests for idempotency, provenance preservation, failure exits and guard behavior.",
+      "Clear operator documentation/Makefile classification of demo/bootstrap commands versus supported production operations.",
+      "Provenance-safe local override semantics if a seed is intentionally allowed to modify Library-derived projections."
+    ],
+    "ADAPT": [
+      "seed_catalog_foundation so it cannot silently rewrite Library-sourced projections under stale Library provenance.",
+      "seed_catalog_i18n_demo toward per-locale merge or sandbox-only execution so unrelated translations are not discarded.",
+      "seed_catalog_pricing_demo so demo values cannot overwrite production current pricing without an explicit safe context.",
+      "seed_ui_demo so existing Library-projected UiBrand rows are not locally rewritten under unchanged Library provenance.",
+      "sync_catalog_from_library default/source semantics so fake data is never represented as canonical Library-origin projection evidence.",
+      "diag_admin to return a failing exit when the diagnostic target import fails if it is used by automation.",
+      "sync failure/incremental behavior after P04 implementation authorization."
+    ],
+    "REPLACE": [
+      "Direct Calculator→Library HTTP transport with the approved Integration Gateway boundary if live cross-module sync is retained.",
+      "Direct Calculator→Telegram sync alert dispatch with the approved transport boundary.",
+      "The current P04 double-execution orchestrator behavior after its bounded repair is formally authorized."
+    ],
+    "NEW": [
+      "None authorized during L0 P08-D review.",
+      "No command execution, seed data mutation, production pricing change, sync run, transport integration or new authority surface is implemented here."
+    ]
+  },
+  "cross_packet_reconciliation": {
+    "P01": "Pricing demo mutates current Calculator-owned pricing policy and is especially risky because no version history exists.",
+    "P04": "Foundation/i18n/UI seeds can overwrite local Library projections under stale provenance; sync command inherits P04 double-execution, incremental and failure-state gaps.",
+    "P08_A": "These commands are explicit operator surfaces and are not invoked by Django startup.",
+    "P08_B": "The commands write Calculator-local persistence only; current model ownership/projection distinctions remain authoritative.",
+    "P08_C": "Seed/sync commands do not alter migration lineage; no migration was executed in this review.",
+    "P09": "Direct Library HTTP and Telegram alert transport are carried forward for integration-boundary reconciliation.",
+    "P10": "Operator discoverability, Makefile support and whether demo/bootstrap commands remain supported operator functions are finalized later."
+  },
+  "canonical_mutation_performed": false,
+  "next": "P08-E semantic packet build/review"
+}

@@ -1,0 +1,818 @@
+{
+  "schema_version": "calculator_l0_p08_g_semantic_packet_manifest_v0_2",
+  "generated_at": "2026-10-08T16:27:45.599569+00:00",
+  "script_id": "forprint_calculator_l0_p08_g_semantic_packet_builder_v0_2",
+  "parent_packet": {
+    "id": "P08",
+    "name": "django_admin_persistence_and_database_substrate"
+  },
+  "packet": {
+    "id": "P08-G",
+    "name": "legacy_alembic_db_operator_and_migration_tooling",
+    "status": "PACKET_READY_FOR_SEMANTIC_REVIEW",
+    "purpose": "Alembic/infra DB lineage, DB dump/restore tooling and non-Django migration documentation; reconcile with the current Django persistence generation."
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean": true
+  },
+  "prerequisites": {
+    "p01_to_p07": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_internal_segmentation": "INTERNAL_SEGMENTATION_COMPLETE",
+    "p08_a": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_b": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_c": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_d": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_e": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_f": "SEMANTIC_REVIEW_COMPLETE"
+  },
+  "primary_file_count": 11,
+  "supporting_file_count": 6,
+  "direct_local_dependency_count": 2,
+  "primary_files": [
+    "docs/db/migrations.md",
+    "infra/db/alembic.ini",
+    "infra/db/alembic/env.py",
+    "infra/db/alembic/versions/20251109_0001_init_materials.py",
+    "infra/db/alembic/versions/20251111_0002_print_colors.py",
+    "infra/db/alembic/versions/20251111_0003_catalog_core.py",
+    "infra/db/alembic/versions/20251111_0004_pk_fix_print_colors.py",
+    "infra/db/alembic/versions/20251111_0005_seed_basics.py",
+    "infra/db/alembic/versions/20251111_0006_merge_heads.py",
+    "support/db/db_dump_select.py",
+    "support/db/db_restore.py"
+  ],
+  "file_records": [
+    {
+      "path": "docs/db/migrations.md",
+      "sha256": "8881ca9c9d07e65abfb7b6385ff0dca1a4ab43139551cbcc792b563f50a6e2e3",
+      "size_bytes": 997,
+      "shape": "OTHER_DB_TOOLING",
+      "reference_hits": [
+        {
+          "needle": "docs/db/migrations.md",
+          "hit": "docs/db/README.md:11:- Вести версії у `db/migrations/` і документувати зміни у `docs/db/migrations.md`."
+        },
+        {
+          "needle": "migrations.md",
+          "hit": "docs/README.md:26:  - [Міграції (Alembic)](db/migrations.md)"
+        },
+        {
+          "needle": "migrations.md",
+          "hit": "docs/db/README.md:11:- Вести версії у `db/migrations/` і документувати зміни у `docs/db/migrations.md`."
+        }
+      ],
+      "imports": [],
+      "direct_local_imports": [],
+      "functions": [],
+      "classes": [],
+      "alembic": null,
+      "operator_signals": {},
+      "guard_signals": {}
+    },
+    {
+      "path": "infra/db/alembic.ini",
+      "sha256": "61d13171627a5979ef02cef997dcbfcace06daa7729cc2e82bf42aaa1d45ccf9",
+      "size_bytes": 539,
+      "shape": "ALEMBIC_CONFIG",
+      "reference_hits": [
+        {
+          "needle": "alembic.ini",
+          "hit": "docs/db/migrations.md:15:- Тримати `alembic.ini` і `alembic/` (версії) в репозиторії"
+        }
+      ],
+      "imports": [],
+      "direct_local_imports": [],
+      "functions": [],
+      "classes": [],
+      "alembic": null,
+      "operator_signals": {
+        "psycopg": 1,
+        "sqlalchemy": 3
+      },
+      "guard_signals": {}
+    },
+    {
+      "path": "infra/db/alembic/env.py",
+      "sha256": "2eb10980c48e06e58934d0f731c312a5cff989090228d5a5da4fec90748740c2",
+      "size_bytes": 1715,
+      "shape": "ALEMBIC_ENV",
+      "reference_hits": [],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "logging.config",
+          "name": "fileConfig",
+          "asname": null
+        },
+        {
+          "module": "alembic",
+          "name": "context",
+          "asname": null
+        },
+        {
+          "module": "sqlalchemy",
+          "name": "engine_from_config",
+          "asname": null
+        },
+        {
+          "module": "sqlalchemy",
+          "name": "pool",
+          "asname": null
+        },
+        {
+          "module": "calculator_engine.adapters.db.base",
+          "name": "Base",
+          "asname": null
+        },
+        {
+          "module": "settings.app_settings",
+          "name": "settings",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [
+        "apps/api/backend/calculator_engine/adapters/db/base.py",
+        "settings/app_settings.py"
+      ],
+      "functions": [
+        "run_migrations_offline",
+        "run_migrations_online"
+      ],
+      "classes": [],
+      "alembic": null,
+      "operator_signals": {
+        "sqlalchemy": 3,
+        "dsn_token": 2
+      },
+      "guard_signals": {}
+    },
+    {
+      "path": "infra/db/alembic/versions/20251109_0001_init_materials.py",
+      "sha256": "92699bc14c65a6b6a3f5f9cf1f6abc061a29b949e194ad0a7afb6a07f72f0c2f",
+      "size_bytes": 1043,
+      "shape": "ALEMBIC_REVISION",
+      "reference_hits": [],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "sqlalchemy",
+          "name": null,
+          "asname": "sa"
+        },
+        {
+          "module": "alembic",
+          "name": "op",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [],
+      "functions": [
+        "downgrade",
+        "upgrade"
+      ],
+      "classes": [],
+      "alembic": {
+        "revision": "20251109_0001",
+        "down_revision": null,
+        "branch_labels": null,
+        "depends_on": null,
+        "operation_counts": {
+          "create_table": 1,
+          "drop_table": 1,
+          "create_index": 1,
+          "drop_index": 1
+        },
+        "has_upgrade": true,
+        "has_downgrade": true
+      },
+      "operator_signals": {
+        "sqlalchemy": 1
+      },
+      "guard_signals": {}
+    },
+    {
+      "path": "infra/db/alembic/versions/20251111_0002_print_colors.py",
+      "sha256": "4a1ce078d2a5fdbcdf5799531fc68d3a1cc5329ffd7f17bbd0f54558a54e070e",
+      "size_bytes": 4669,
+      "shape": "ALEMBIC_REVISION",
+      "reference_hits": [],
+      "imports": [
+        {
+          "module": "sqlalchemy",
+          "name": null,
+          "asname": "sa"
+        },
+        {
+          "module": "alembic",
+          "name": "op",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [],
+      "functions": [
+        "downgrade",
+        "upgrade"
+      ],
+      "classes": [],
+      "alembic": {
+        "revision": "20251111_0002",
+        "down_revision": "20251111_0003",
+        "branch_labels": null,
+        "depends_on": null,
+        "operation_counts": {
+          "create_table": 2,
+          "drop_table": 2,
+          "create_index": 3,
+          "drop_index": 3,
+          "execute": 2
+        },
+        "has_upgrade": true,
+        "has_downgrade": true
+      },
+      "operator_signals": {
+        "sqlalchemy": 1,
+        "select": 8,
+        "insert": 2,
+        "execute": 2
+      },
+      "guard_signals": {}
+    },
+    {
+      "path": "infra/db/alembic/versions/20251111_0003_catalog_core.py",
+      "sha256": "0a14ed35597f720749f814e0df7314831ddad5a294595f4b9bff88fe89baa8bd",
+      "size_bytes": 6873,
+      "shape": "ALEMBIC_REVISION",
+      "reference_hits": [],
+      "imports": [
+        {
+          "module": "sqlalchemy",
+          "name": null,
+          "asname": "sa"
+        },
+        {
+          "module": "alembic",
+          "name": "op",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [],
+      "functions": [
+        "downgrade",
+        "upgrade"
+      ],
+      "classes": [],
+      "alembic": {
+        "revision": "20251111_0003",
+        "down_revision": "20251109_0001",
+        "branch_labels": null,
+        "depends_on": null,
+        "operation_counts": {
+          "create_table": 6,
+          "drop_table": 6,
+          "create_index": 4,
+          "drop_index": 4,
+          "create_unique_constraint": 2,
+          "drop_constraint": 2,
+          "execute": 4
+        },
+        "has_upgrade": true,
+        "has_downgrade": true
+      },
+      "operator_signals": {
+        "sqlalchemy": 1,
+        "insert": 1,
+        "drop": 1,
+        "create": 1,
+        "execute": 4
+      },
+      "guard_signals": {}
+    },
+    {
+      "path": "infra/db/alembic/versions/20251111_0004_pk_fix_print_colors.py",
+      "sha256": "f865382c035ac190720e27ffa90e21aa2a2b6a55707ffd8dc30e4354b598c7be",
+      "size_bytes": 1234,
+      "shape": "ALEMBIC_REVISION",
+      "reference_hits": [],
+      "imports": [
+        {
+          "module": "sqlalchemy",
+          "name": null,
+          "asname": "sa"
+        },
+        {
+          "module": "alembic",
+          "name": "op",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [],
+      "functions": [
+        "downgrade",
+        "upgrade"
+      ],
+      "classes": [],
+      "alembic": {
+        "revision": "20251111_0004",
+        "down_revision": "20251111_0002",
+        "branch_labels": null,
+        "depends_on": null,
+        "operation_counts": {
+          "add_column": 2,
+          "drop_column": 2,
+          "execute": 4
+        },
+        "has_upgrade": true,
+        "has_downgrade": true
+      },
+      "operator_signals": {
+        "sqlalchemy": 1,
+        "drop": 2,
+        "create": 1,
+        "execute": 4
+      },
+      "guard_signals": {}
+    },
+    {
+      "path": "infra/db/alembic/versions/20251111_0005_seed_basics.py",
+      "sha256": "83b95ffdeff63af32244379c7b02e1aa5ae3dcf1e8d43e5ca5ee7c302abfb936",
+      "size_bytes": 7180,
+      "shape": "ALEMBIC_REVISION",
+      "reference_hits": [],
+      "imports": [
+        {
+          "module": "alembic",
+          "name": "op",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [],
+      "functions": [
+        "downgrade",
+        "upgrade"
+      ],
+      "classes": [],
+      "alembic": {
+        "revision": "20251111_0005",
+        "down_revision": "20251111_0003",
+        "branch_labels": null,
+        "depends_on": null,
+        "operation_counts": {
+          "execute": 15
+        },
+        "has_upgrade": true,
+        "has_downgrade": true
+      },
+      "operator_signals": {
+        "select": 16,
+        "insert": 8,
+        "delete": 7,
+        "execute": 15
+      },
+      "guard_signals": {}
+    },
+    {
+      "path": "infra/db/alembic/versions/20251111_0006_merge_heads.py",
+      "sha256": "7ea34525731d34f09f982772a395371b25bb41eae48f770cb544cc9f6379d63b",
+      "size_bytes": 468,
+      "shape": "ALEMBIC_REVISION",
+      "reference_hits": [],
+      "imports": [],
+      "direct_local_imports": [],
+      "functions": [
+        "downgrade",
+        "upgrade"
+      ],
+      "classes": [],
+      "alembic": {
+        "revision": "20251111_0006",
+        "down_revision": [
+          "20251111_0004",
+          "20251111_0005"
+        ],
+        "branch_labels": null,
+        "depends_on": null,
+        "operation_counts": {},
+        "has_upgrade": true,
+        "has_downgrade": true
+      },
+      "operator_signals": {},
+      "guard_signals": {}
+    },
+    {
+      "path": "support/db/db_dump_select.py",
+      "sha256": "a416d5ebc8c883e4af9e911da26460fdec2a7358319ce8e59c8050c39f6e7fec",
+      "size_bytes": 13579,
+      "shape": "DB_OPERATOR_UTILITY",
+      "reference_hits": [
+        {
+          "needle": "db_dump_select.py",
+          "hit": "Makefile:46:DB_DUMP_SEL    := $(TOOLS_DB_DIR)/db_dump_select.py"
+        },
+        {
+          "needle": "db_dump_select.py",
+          "hit": "docs/architecture/project_tree.md:40:│   │   ├── db_dump_select.py"
+        }
+      ],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "os",
+          "name": null,
+          "asname": null
+        },
+        {
+          "module": "re",
+          "name": null,
+          "asname": null
+        },
+        {
+          "module": "shlex",
+          "name": null,
+          "asname": null
+        },
+        {
+          "module": "subprocess",
+          "name": null,
+          "asname": null
+        },
+        {
+          "module": "sys",
+          "name": null,
+          "asname": null
+        },
+        {
+          "module": "datetime",
+          "name": "datetime",
+          "asname": null
+        },
+        {
+          "module": "pathlib",
+          "name": "Path",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [],
+      "functions": [
+        "build_dc",
+        "copy_dump_to_container",
+        "count_rows",
+        "count_rows_via_toc_listfile",
+        "dc_exec_cat_from_container",
+        "dc_exec_sh",
+        "ensure_tmp_path",
+        "extract_toc_lines",
+        "list_public_tables",
+        "main",
+        "psql_at",
+        "run",
+        "table_has_data_in_dump",
+        "validate_paths"
+      ],
+      "classes": [],
+      "alembic": null,
+      "operator_signals": {
+        "subprocess": 8,
+        "pg_dump": 4,
+        "pg_restore": 5,
+        "psql": 3,
+        "select": 2,
+        "copy": 1
+      },
+      "guard_signals": {
+        "input(": 1
+      }
+    },
+    {
+      "path": "support/db/db_restore.py",
+      "sha256": "d304ef91d290cf531c79f6070d07c9f49f7e8061ff583705a3a6a96829f656f6",
+      "size_bytes": 27221,
+      "shape": "DB_OPERATOR_UTILITY",
+      "reference_hits": [
+        {
+          "needle": "db_restore.py",
+          "hit": "Makefile:47:DB_RESTORE     := $(TOOLS_DB_DIR)/db_restore.py"
+        },
+        {
+          "needle": "db_restore.py",
+          "hit": "docs/architecture/project_tree.md:41:│   │   └── db_restore.py"
+        },
+        {
+          "needle": "db_restore.py",
+          "hit": "support/db/db_dump_select.py:20:    - support/db/db_restore.py"
+        },
+        {
+          "needle": "support/db/db_restore.py",
+          "hit": "support/db/db_dump_select.py:20:    - support/db/db_restore.py"
+        }
+      ],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "glob",
+          "name": null,
+          "asname": null
+        },
+        {
+          "module": "os",
+          "name": null,
+          "asname": null
+        },
+        {
+          "module": "shlex",
+          "name": null,
+          "asname": null
+        },
+        {
+          "module": "subprocess",
+          "name": null,
+          "asname": null
+        },
+        {
+          "module": "sys",
+          "name": null,
+          "asname": null
+        },
+        {
+          "module": "datetime",
+          "name": "datetime",
+          "asname": null
+        },
+        {
+          "module": "pathlib",
+          "name": "Path",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [],
+      "functions": [
+        "ask",
+        "ask_num",
+        "ask_yes_no",
+        "build_dc",
+        "build_listfile_for_table_data",
+        "build_target_args",
+        "copy_dump_into_container",
+        "count_rows_in_db",
+        "count_rows_in_dump",
+        "dbg",
+        "dc_exec_sh",
+        "find_table_data_toc_id",
+        "human_size",
+        "list_dump_tables_print",
+        "list_dumps",
+        "main",
+        "parse_tables_and_data_flags",
+        "pick_dump_interactive",
+        "restore_data_selected",
+        "restore_full_drop_schema",
+        "restore_predata_selected",
+        "run",
+        "show_toc_first_lines",
+        "sync_sequences_for_tables",
+        "truncate_selected",
+        "validate_paths",
+        "warn_data_only_mode"
+      ],
+      "classes": [],
+      "alembic": null,
+      "operator_signals": {
+        "subprocess": 6,
+        "pg_restore": 9,
+        "psql": 7,
+        "select": 6,
+        "drop": 7,
+        "truncate": 6,
+        "create": 1,
+        "copy": 1
+      },
+      "guard_signals": {
+        "input(": 4
+      }
+    }
+  ],
+  "supporting_files": [
+    "Makefile",
+    "apps/api/backend/calculator_engine/adapters/db/base.py",
+    "docs/README.md",
+    "docs/architecture/project_tree.md",
+    "docs/db/README.md",
+    "settings/app_settings.py"
+  ],
+  "support_records": [
+    {
+      "path": "Makefile",
+      "sha256": "e9fbc04864840b34e2da31da040150cfb8785533e1dd5a2ab254c522b6c86ccc",
+      "size_bytes": 11694,
+      "role": "SUPPORTING_EXACT_REFERENCE"
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/db/base.py",
+      "sha256": "62588c626373aa62f94a62c8f42ee29038a5c99f877aa01509635ee4a4f77ec6",
+      "size_bytes": 1295,
+      "role": "SUPPORTING_DIRECT_IMPORT"
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "aad5d91abd3677042590d4c6120874fd8af701b1c1af862cbb74505738ccdd1f",
+      "size_bytes": 1987,
+      "role": "SUPPORTING_EXACT_REFERENCE"
+    },
+    {
+      "path": "docs/architecture/project_tree.md",
+      "sha256": "316bbd6ed0bdf417598c913ef481c5202a66f4b381965b15f37d1c899b09e77f",
+      "size_bytes": 2335,
+      "role": "SUPPORTING_EXACT_REFERENCE"
+    },
+    {
+      "path": "docs/db/README.md",
+      "sha256": "8a7696fde5df88f16839b62f8d6a1644df138dca9f4dd963d049771905b4db9d",
+      "size_bytes": 874,
+      "role": "SUPPORTING_EXACT_REFERENCE"
+    },
+    {
+      "path": "settings/app_settings.py",
+      "sha256": "37c8554007e78c9a4bf4f31ced42022ec033c603479c01b30ab30527ade74940",
+      "size_bytes": 3700,
+      "role": "SUPPORTING_DIRECT_IMPORT"
+    }
+  ],
+  "surface_summary": {
+    "shape_counts": {
+      "ALEMBIC_CONFIG": 1,
+      "ALEMBIC_ENV": 1,
+      "ALEMBIC_REVISION": 6,
+      "DB_OPERATOR_UTILITY": 2,
+      "OTHER_DB_TOOLING": 1
+    },
+    "alembic_graph": {
+      "revision_count": 6,
+      "revisions": [
+        "20251109_0001",
+        "20251111_0002",
+        "20251111_0003",
+        "20251111_0004",
+        "20251111_0005",
+        "20251111_0006"
+      ],
+      "edge_count": 6,
+      "edges": [
+        [
+          "20251109_0001",
+          "20251111_0003"
+        ],
+        [
+          "20251111_0002",
+          "20251111_0004"
+        ],
+        [
+          "20251111_0003",
+          "20251111_0002"
+        ],
+        [
+          "20251111_0003",
+          "20251111_0005"
+        ],
+        [
+          "20251111_0004",
+          "20251111_0006"
+        ],
+        [
+          "20251111_0005",
+          "20251111_0006"
+        ]
+      ],
+      "roots": [
+        "20251109_0001"
+      ],
+      "leaves": [
+        "20251111_0006"
+      ],
+      "branch_points": [
+        "20251111_0003"
+      ],
+      "merge_points": [
+        "20251111_0006"
+      ],
+      "dangling_dependencies": []
+    },
+    "alembic_operation_totals": {
+      "add_column": 2,
+      "create_index": 8,
+      "create_table": 9,
+      "create_unique_constraint": 2,
+      "drop_column": 2,
+      "drop_constraint": 2,
+      "drop_index": 8,
+      "drop_table": 9,
+      "execute": 25
+    },
+    "operator_signal_totals": {
+      "copy": 2,
+      "create": 3,
+      "delete": 7,
+      "drop": 10,
+      "dsn_token": 2,
+      "execute": 25,
+      "insert": 11,
+      "pg_dump": 4,
+      "pg_restore": 14,
+      "psql": 10,
+      "psycopg": 1,
+      "select": 32,
+      "sqlalchemy": 10,
+      "subprocess": 14,
+      "truncate": 6
+    },
+    "db_mutation_capable_file_count": 7,
+    "db_mutation_capable_files": [
+      "infra/db/alembic/versions/20251109_0001_init_materials.py",
+      "infra/db/alembic/versions/20251111_0002_print_colors.py",
+      "infra/db/alembic/versions/20251111_0003_catalog_core.py",
+      "infra/db/alembic/versions/20251111_0004_pk_fix_print_colors.py",
+      "infra/db/alembic/versions/20251111_0005_seed_basics.py",
+      "support/db/db_dump_select.py",
+      "support/db/db_restore.py"
+    ],
+    "destructive_or_rename_file_count": 6,
+    "destructive_or_rename_files": [
+      "infra/db/alembic/versions/20251109_0001_init_materials.py",
+      "infra/db/alembic/versions/20251111_0002_print_colors.py",
+      "infra/db/alembic/versions/20251111_0003_catalog_core.py",
+      "infra/db/alembic/versions/20251111_0004_pk_fix_print_colors.py",
+      "infra/db/alembic/versions/20251111_0005_seed_basics.py",
+      "support/db/db_restore.py"
+    ],
+    "referenced_primary_file_count": 4,
+    "referenced_primary_files": [
+      "docs/db/migrations.md",
+      "infra/db/alembic.ini",
+      "support/db/db_dump_select.py",
+      "support/db/db_restore.py"
+    ],
+    "unreferenced_primary_file_count": 7,
+    "unreferenced_primary_files": [
+      "infra/db/alembic/env.py",
+      "infra/db/alembic/versions/20251109_0001_init_materials.py",
+      "infra/db/alembic/versions/20251111_0002_print_colors.py",
+      "infra/db/alembic/versions/20251111_0003_catalog_core.py",
+      "infra/db/alembic/versions/20251111_0004_pk_fix_print_colors.py",
+      "infra/db/alembic/versions/20251111_0005_seed_basics.py",
+      "infra/db/alembic/versions/20251111_0006_merge_heads.py"
+    ]
+  },
+  "semantic_questions": [
+    "Which P08-G files form an Alembic migration lineage, which are config/env files, and which are operator DB utilities?",
+    "How many Alembic revisions exist, and is their revision graph linear, branched, merged, or incomplete?",
+    "What schema did the Alembic generation create or alter, especially the legacy materials table?",
+    "Does the Alembic env target SQLAlchemy Base.metadata from the P08-F generation?",
+    "Does Alembic import the obsolete SQLAlchemy Material model explicitly or only the shared Base metadata?",
+    "Does the Alembic materials schema match the current Django Material schema or the older SQLAlchemy Material contract?",
+    "Are any Alembic revisions still referenced by current runtime or only by migration/operator tooling?",
+    "Do support/db scripts perform read-only diagnostics, backups, restores, arbitrary SQL, destructive actions, or credential-bearing subprocess calls?",
+    "Which DB operator scripts are referenced from Makefile/docs/CI and therefore remain supported operator surfaces?",
+    "Do operator scripts default to production-like connection settings or require explicit paths/DSNs/confirmation?",
+    "Do backup/restore tools expose passwords/DSNs in process arguments, output, temp files, or logs?",
+    "Do any operator scripts mutate schema/data without an explicit confirmation/dry-run boundary?",
+    "Do docs/Makefile still describe Alembic as current migration authority after Django migrations became the managed schema lineage?",
+    "Can SQLAlchemy Base/Material/session be safely retired after reconciling Alembic/operator dependencies?",
+    "Should the live legacy /materials route keep SQLAlchemy engine.py alive after the migration generation is classified?",
+    "Does P08-G establish any business authority, or only historical schema/operator substrate?",
+    "Which files are CURRENT_USEFUL / HISTORICAL_CONTEXT / SUPERSEDED / CONTRADICTS / CANDIDATE_RETIREMENT / UNCERTAIN?",
+    "What should be REUSE / EXTEND / ADAPT / REPLACE / NEW after P08-G reconciliation?"
+  ],
+  "cross_packet_notes": {
+    "P04": "The current /materials skeleton still uses the P08-F SQLAlchemy engine but not the SQLAlchemy Material model.",
+    "P08_B": "Current accepted schema contracts are Django models, including current Material over db_table='materials'.",
+    "P08_C": "Current managed schema lineage is the 10-step Django migration chain; P08-G must not confuse Alembic history with current Django authority.",
+    "P08_F": "SQLAlchemy Base/Material/session are retirement candidates except engine.py, which remains live via /materials and db_ping.",
+    "P10": "Makefile/docs/operator claims determine whether support/db/Alembic commands remain supported functions.",
+    "P11": "Dependency/configuration manifests can explain why Alembic/SQLAlchemy packages remain installed even if runtime use is residual."
+  },
+  "semantic_rule": "Migration tooling and DB operator utilities establish implementation history/capability, not current business authority. Current runtime wiring and managed schema lineage remain separate.",
+  "alembic_execution_performed": false,
+  "db_access_performed": false,
+  "sql_execution_performed": false,
+  "operator_utility_execution_performed": false,
+  "application_import_performed": false,
+  "canonical_mutation_performed": false
+}

@@ -1,0 +1,215 @@
+{
+  "schema_version": "calculator_l0_p02_semantic_review_v0_1",
+  "generated_at": "2026-09-28T13:37:46.601419+00:00",
+  "packet_id": "P02",
+  "packet_slug": "quote_intake_normalization_and_calculation_jobs",
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "canonical_worktree_clean": true
+  },
+  "semantic_findings": {
+    "intake_flow": [
+      "request_shape_mapping",
+      "deterministic_normalization",
+      "brand_or_request_context_resolution",
+      "CalculationRequest construction",
+      "idempotency lookup_and_compare",
+      "CalculationJob creation_or_reuse",
+      "current P01 pricing invocation",
+      "P06 report projection",
+      "CalculationJob completion_or_failure",
+      "HTTP response projection"
+    ],
+    "idempotency_identity_keys": [
+      "source",
+      "brand_code",
+      "customer_ref",
+      "external_order_id",
+      "external_customer_id",
+      "idempotency_key",
+      "product_template_code",
+      "material_code",
+      "quantity",
+      "selected_operation_codes",
+      "locale",
+      "currency"
+    ],
+    "audit_payload_in_idempotency_identity": false,
+    "client_metadata_in_idempotency_identity": false,
+    "calculation_job_role": "calculator_local_execution_and_audit_snapshot",
+    "canonical_order_truth_owned_by_calculator": false,
+    "canonical_customer_truth_owned_by_calculator": false,
+    "brand_defaults_role": "local_runtime_projection_or_context_dependency",
+    "request_context_fallback": true,
+    "telegram_alert_best_effort": true,
+    "telegram_direct_channel_boundary_conflict": true,
+    "legacy_flat_intake_supported": true,
+    "versioned_v1_intake_supported": true,
+    "duplicate_test_subset_confirmed": true,
+    "duplicate_test_function_count": 7,
+    "primary_test_additional_function_count": 2,
+    "focused_tests_passed": 17
+  },
+  "classification": [
+    {
+      "path": "apps/admin/catalog/admin/admin_calculation_jobs.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "operator_execution_audit_surface",
+      "rationale": "Admin inspection surface over Calculator-local calculation jobs; not order/customer authority."
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_calculation_jobs.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "calculator_local_execution_snapshot",
+      "rationale": "Current Calculator-owned calculation execution/audit state with external references stored as snapshots."
+    },
+    {
+      "path": "apps/admin/catalog/services/calculation_processor.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "calculation_job_orchestrator",
+      "rationale": "Current job creation/idempotency/pricing/report/finalization orchestration."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/intake_normalization.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "intake_normalization_semantics",
+      "rationale": "Current deterministic normalization of quote-intake processing fields."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/intake.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "http_intake_transport_surface",
+      "rationale": "Current HTTP surface delegating to application logic and projecting errors/responses."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/schemas/intake_v1.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "versioned_external_intake_contract",
+      "rationale": "Current v1 external envelope/client/data contract accepted by the intake mapper."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/intake_alerts.py",
+      "classification": "CONTRADICTS",
+      "role": "legacy_direct_telegram_alert_side_effect",
+      "rationale": "Best-effort operational alerting is current behavior but directly couples Calculator to Telegram transport instead of the current Gateway boundary."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/intake_application.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "http_agnostic_intake_application_flow",
+      "rationale": "Current mapping -> normalization -> context resolution -> CalculationRequest -> processing flow."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/intake_request_mapper.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "request_shape_mapper",
+      "rationale": "Current compatibility mapper for legacy-flat and versioned v1 intake shapes."
+    },
+    {
+      "path": "support/fixtures/calculator/calculation_job_snapshot_example.json",
+      "classification": "CURRENT_USEFUL",
+      "role": "calculation_job_snapshot_fixture",
+      "rationale": "Current example of persisted calculation-job/result snapshot semantics."
+    },
+    {
+      "path": "support/tests/unit/test_intake_normalization.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "normalization_regression_test",
+      "rationale": "Focused current regression evidence for trimming, case normalization, quantity conversion and operation de-duplication."
+    },
+    {
+      "path": "support/tests/unit/test_intake_quote_api.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "primary_intake_api_regression_suite",
+      "rationale": "Primary current intake API regression surface including v1 envelope and unknown-version behavior."
+    },
+    {
+      "path": "support/tests/unit/test_price_quote.py",
+      "classification": "DUPLICATE",
+      "role": "superseded_duplicate_intake_regression_subset",
+      "primary_packet": "P02",
+      "rationale": "Seven test functions are an exact AST-equivalent subset of test_intake_quote_api.py; retain during L0, retirement only after bounded reconciliation."
+    }
+  ],
+  "dependency_classification": [
+    {
+      "path": "apps/admin/catalog/services/calculation_contracts.py",
+      "classification": "CURRENT_CANONICAL",
+      "primary_packet": "P02",
+      "role": "normalized_calculation_request_result_contract",
+      "rationale": "Defines the exact request/result contract and normalized idempotency-comparison payload."
+    },
+    {
+      "path": "apps/admin/catalog/services/brand_runtime.py",
+      "classification": "CURRENT_USEFUL",
+      "primary_packet": "P04",
+      "role": "local_brand_runtime_default_resolution",
+      "rationale": "Current dependency for locale/currency defaults; authority of UiBrand projection is deferred to P04."
+    },
+    {
+      "path": "apps/admin/catalog/services/brand_projection.py",
+      "classification": "CURRENT_USEFUL",
+      "primary_packet": "P04",
+      "role": "brand_catalog_projection_evidence",
+      "rationale": "Cross-packet evidence that brand defaults/templates are local projected/runtime semantics, not P02-owned identity."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/shared/request_context.py",
+      "classification": "CURRENT_USEFUL",
+      "primary_packet": "P07",
+      "role": "request_context_fallback_resolution",
+      "rationale": "Current locale/currency fallback semantics based on explicit/header/country context."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/api_errors.py",
+      "classification": "CURRENT_USEFUL",
+      "primary_packet": "P07",
+      "role": "api_error_projection",
+      "rationale": "Transport/API error envelope mapping; useful current surface, not calculation-domain truth."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/alerts/telegram.py",
+      "classification": "CONTRADICTS",
+      "primary_packet": "P09",
+      "role": "direct_external_transport_adapter",
+      "rationale": "Best-effort direct Telegram transport is a legacy external-channel coupling requiring P09 reconciliation."
+    }
+  ],
+  "reuse_extend_adapt_replace_new": {
+    "REUSE": [
+      "CalculationRequest and CalculationResult contracts",
+      "CalculationJob local execution/audit persistence",
+      "intake request mapper and deterministic normalization",
+      "process_quote_intake application flow",
+      "process_calculation_request idempotency/job orchestration",
+      "test_intake_quote_api.py as primary intake regression suite"
+    ],
+    "EXTEND": [
+      "future intake contracts only through explicit versioning",
+      "future calculation-job evidence without turning the job into canonical order/customer truth"
+    ],
+    "ADAPT": [
+      "brand/default resolution toward explicit projection/reference semantics as P04 requires",
+      "operational alert dispatch toward the current Integration Gateway transport boundary"
+    ],
+    "REPLACE": [
+      "direct Calculator-to-Telegram alert transport after P09 boundary reconciliation"
+    ],
+    "NEW": [
+      "No NEW implementation authorized during L0 P02 review"
+    ]
+  },
+  "cross_packet_notes": [
+    "brand_runtime.py and brand_projection.py defer primary authority classification to P04",
+    "request_context.py and api_errors.py defer primary runtime/transport classification to P07",
+    "Telegram adapter and intake alert direct coupling defer full reconciliation to P09",
+    "calculation_processor.py consumes P01 current pricing and P06 report projection",
+    "test_price_quote.py is duplicate coverage and may become a retirement candidate only after bounded cleanup approval"
+  ],
+  "focused_test_output": ".................                                                        [100%]\n17 passed in 2.00s",
+  "canonical_mutation_performed": false,
+  "p02_status": "SEMANTIC_REVIEW_COMPLETE",
+  "next": "P03 semantic packet build"
+}

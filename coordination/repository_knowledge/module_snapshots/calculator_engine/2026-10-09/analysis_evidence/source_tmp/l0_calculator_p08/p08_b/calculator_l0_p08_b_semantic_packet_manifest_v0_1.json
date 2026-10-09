@@ -1,0 +1,4986 @@
+{
+  "schema_version": "calculator_l0_p08_b_semantic_packet_manifest_v0_1",
+  "generated_at": "2026-10-08T14:07:19.186940+00:00",
+  "script_id": "forprint_calculator_l0_p08_b_semantic_packet_builder_v0_1",
+  "parent_packet": {
+    "id": "P08",
+    "name": "django_admin_persistence_and_database_substrate"
+  },
+  "packet": {
+    "id": "P08-B",
+    "name": "django_catalog_models_and_current_persistence_contracts",
+    "status": "PACKET_READY_FOR_SEMANTIC_REVIEW",
+    "purpose": "Current Django model definitions and local persistence contracts, separated from canonical business authority."
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean": true
+  },
+  "prerequisites": {
+    "p01_to_p07": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_internal_segmentation": "INTERNAL_SEGMENTATION_COMPLETE",
+    "p08_a": "SEMANTIC_REVIEW_COMPLETE"
+  },
+  "primary_file_count": 22,
+  "source_model_class_count": 22,
+  "effective_catalog_model_count": 21,
+  "supporting_dependency_count": 35,
+  "primary_files": [
+    "apps/admin/catalog/models.py",
+    "apps/admin/catalog/models_catalog/__init__.py",
+    "apps/admin/catalog/models_catalog/model_calculation_jobs.py",
+    "apps/admin/catalog/models_catalog/model_catalog_sync.py",
+    "apps/admin/catalog/models_catalog/model_configurator_draft.py",
+    "apps/admin/catalog/models_catalog/model_finishing_kind.py",
+    "apps/admin/catalog/models_catalog/model_imposition_job.py",
+    "apps/admin/catalog/models_catalog/model_material_aliases.py",
+    "apps/admin/catalog/models_catalog/model_material_categories.py",
+    "apps/admin/catalog/models_catalog/model_material_operation_capabilities.py",
+    "apps/admin/catalog/models_catalog/model_materials.py",
+    "apps/admin/catalog/models_catalog/model_operation_types.py",
+    "apps/admin/catalog/models_catalog/model_pricing.py",
+    "apps/admin/catalog/models_catalog/model_product_kind_name.py",
+    "apps/admin/catalog/models_catalog/model_product_template_operations.py",
+    "apps/admin/catalog/models_catalog/model_product_templates.py",
+    "apps/admin/catalog/models_catalog/model_product_types.py",
+    "apps/admin/catalog/models_catalog/model_sizes.py",
+    "apps/admin/catalog/models_catalog/model_sync_metadata.py",
+    "apps/admin/catalog/models_catalog/model_ui_brand_product_template_visibility.py",
+    "apps/admin/catalog/models_catalog/model_ui_brands.py",
+    "apps/admin/catalog/models_catalog/model_ui_skins.py"
+  ],
+  "source_model_classes": [
+    "CalculationJob",
+    "CatalogSyncIssue",
+    "CatalogSyncRun",
+    "ConfiguratorDraft",
+    "FinishingKind",
+    "ImpositionJob",
+    "Material",
+    "MaterialAlias",
+    "MaterialCategory",
+    "MaterialOperationCapability",
+    "MaterialPrice",
+    "OperationPrice",
+    "OperationType",
+    "ProductKindName",
+    "ProductTemplate",
+    "ProductTemplateOperation",
+    "ProductType",
+    "Size",
+    "SyncMetadataMixin",
+    "UiBrand",
+    "UiBrandProductTemplateVisibility",
+    "UiSkin"
+  ],
+  "unresolved_source_models": [
+    "SyncMetadataMixin"
+  ],
+  "supporting_dependencies": [
+    "apps/admin/catalog/admin/admin_calculation_jobs.py",
+    "apps/admin/catalog/admin/admin_capabilities.py",
+    "apps/admin/catalog/admin/admin_material_categories.py",
+    "apps/admin/catalog/admin/admin_materials.py",
+    "apps/admin/catalog/admin/admin_operation_types.py",
+    "apps/admin/catalog/admin/admin_pricing.py",
+    "apps/admin/catalog/admin/admin_product_templates.py",
+    "apps/admin/catalog/admin/admin_product_types.py",
+    "apps/admin/catalog/admin/admin_sizes.py",
+    "apps/admin/catalog/admin/admin_ui.py",
+    "apps/admin/catalog/services/availability.py",
+    "apps/admin/catalog/services/brand_projection.py",
+    "apps/admin/catalog/services/brand_runtime.py",
+    "apps/admin/catalog/services/calculation_processor.py",
+    "apps/admin/catalog/services/catalog_sync.py",
+    "apps/admin/catalog/services/imposition_service.py",
+    "apps/admin/catalog/services/pricing.py",
+    "apps/admin/catalog/services/projection.py",
+    "apps/admin/catalog/services/route_builder.py",
+    "apps/api/backend/calculator_engine/app/api_errors.py",
+    "apps/api/backend/calculator_engine/app/routers/brands.py",
+    "apps/api/backend/calculator_engine/app/routers/catalog_sync.py",
+    "apps/api/backend/calculator_engine/app/routers/configuration_preview.py",
+    "apps/api/backend/calculator_engine/app/routers/quote_preview.py",
+    "apps/api/backend/calculator_engine/app/routers/reports.py",
+    "apps/api/backend/calculator_engine/app/services/calculation_output_package.py",
+    "apps/api/backend/calculator_engine/app/services/configurator_context.py",
+    "apps/api/backend/calculator_engine/app/services/configurator_drafts.py",
+    "apps/api/backend/calculator_engine/app/services/configurator_submit.py",
+    "apps/api/backend/calculator_engine/app/services/material_consumption_projection.py",
+    "support/tests/unit/test_catalog_sync.py",
+    "support/tests/unit/test_catalog_sync_alerts.py",
+    "support/tests/unit/test_imposition_service.py",
+    "support/tests/unit/test_material_consumption.py",
+    "support/tests/unit/test_reports_api.py"
+  ],
+  "support_symbol_hits": {
+    "CalculationJob": [
+      "apps/admin/catalog/admin/admin_calculation_jobs.py",
+      "apps/admin/catalog/services/calculation_processor.py",
+      "apps/api/backend/calculator_engine/app/routers/reports.py",
+      "apps/api/backend/calculator_engine/app/services/calculation_output_package.py",
+      "apps/api/backend/calculator_engine/app/services/material_consumption_projection.py",
+      "support/tests/unit/test_reports_api.py"
+    ],
+    "CatalogSyncIssue": [
+      "apps/admin/catalog/services/catalog_sync.py",
+      "support/tests/unit/test_catalog_sync.py",
+      "support/tests/unit/test_catalog_sync_alerts.py"
+    ],
+    "CatalogSyncRun": [
+      "apps/admin/catalog/services/catalog_sync.py",
+      "apps/api/backend/calculator_engine/app/routers/catalog_sync.py",
+      "support/tests/unit/test_catalog_sync_alerts.py"
+    ],
+    "ConfiguratorDraft": [
+      "apps/api/backend/calculator_engine/app/services/configurator_context.py",
+      "apps/api/backend/calculator_engine/app/services/configurator_drafts.py",
+      "apps/api/backend/calculator_engine/app/services/configurator_submit.py",
+      "apps/api/backend/calculator_engine/app/services/material_consumption_projection.py"
+    ],
+    "FinishingKind": [],
+    "ImpositionJob": [
+      "apps/admin/catalog/services/imposition_service.py",
+      "support/tests/unit/test_imposition_service.py"
+    ],
+    "Material": [
+      "apps/admin/catalog/admin/admin_materials.py",
+      "apps/admin/catalog/services/availability.py",
+      "apps/admin/catalog/services/calculation_processor.py",
+      "apps/admin/catalog/services/catalog_sync.py",
+      "apps/admin/catalog/services/pricing.py",
+      "apps/admin/catalog/services/projection.py",
+      "apps/admin/catalog/services/route_builder.py",
+      "apps/api/backend/calculator_engine/app/api_errors.py",
+      "apps/api/backend/calculator_engine/app/routers/configuration_preview.py",
+      "apps/api/backend/calculator_engine/app/routers/quote_preview.py",
+      "apps/api/backend/calculator_engine/app/routers/reports.py",
+      "apps/api/backend/calculator_engine/app/services/calculation_output_package.py",
+      "apps/api/backend/calculator_engine/app/services/configurator_context.py",
+      "apps/api/backend/calculator_engine/app/services/material_consumption_projection.py",
+      "support/tests/unit/test_catalog_sync.py",
+      "support/tests/unit/test_material_consumption.py"
+    ],
+    "MaterialAlias": [],
+    "MaterialCategory": [
+      "apps/admin/catalog/admin/admin_material_categories.py",
+      "apps/admin/catalog/services/catalog_sync.py",
+      "support/tests/unit/test_catalog_sync.py"
+    ],
+    "MaterialOperationCapability": [
+      "apps/admin/catalog/admin/admin_capabilities.py",
+      "apps/admin/catalog/admin/admin_materials.py",
+      "apps/admin/catalog/services/availability.py"
+    ],
+    "MaterialPrice": [
+      "apps/admin/catalog/admin/admin_pricing.py",
+      "apps/admin/catalog/services/pricing.py"
+    ],
+    "OperationPrice": [
+      "apps/admin/catalog/admin/admin_pricing.py",
+      "apps/admin/catalog/services/pricing.py"
+    ],
+    "OperationType": [
+      "apps/admin/catalog/admin/admin_operation_types.py",
+      "apps/admin/catalog/services/availability.py",
+      "apps/admin/catalog/services/catalog_sync.py",
+      "support/tests/unit/test_catalog_sync.py"
+    ],
+    "ProductKindName": [],
+    "ProductTemplate": [
+      "apps/admin/catalog/admin/admin_product_templates.py",
+      "apps/admin/catalog/services/availability.py",
+      "apps/admin/catalog/services/calculation_processor.py",
+      "apps/admin/catalog/services/catalog_sync.py",
+      "apps/admin/catalog/services/imposition_service.py",
+      "apps/admin/catalog/services/pricing.py",
+      "apps/admin/catalog/services/projection.py",
+      "apps/admin/catalog/services/route_builder.py",
+      "apps/api/backend/calculator_engine/app/api_errors.py",
+      "apps/api/backend/calculator_engine/app/routers/configuration_preview.py",
+      "apps/api/backend/calculator_engine/app/routers/quote_preview.py",
+      "apps/api/backend/calculator_engine/app/services/configurator_context.py",
+      "apps/api/backend/calculator_engine/app/services/material_consumption_projection.py",
+      "support/tests/unit/test_catalog_sync.py",
+      "support/tests/unit/test_imposition_service.py",
+      "support/tests/unit/test_material_consumption.py"
+    ],
+    "ProductTemplateOperation": [
+      "apps/admin/catalog/admin/admin_capabilities.py",
+      "apps/admin/catalog/admin/admin_product_templates.py",
+      "apps/admin/catalog/services/availability.py"
+    ],
+    "ProductType": [
+      "apps/admin/catalog/admin/admin_product_types.py",
+      "apps/admin/catalog/services/catalog_sync.py",
+      "support/tests/unit/test_catalog_sync.py"
+    ],
+    "Size": [
+      "apps/admin/catalog/admin/admin_sizes.py"
+    ],
+    "SyncMetadataMixin": [],
+    "UiBrand": [
+      "apps/admin/catalog/admin/admin_ui.py",
+      "apps/admin/catalog/services/brand_projection.py",
+      "apps/admin/catalog/services/brand_runtime.py",
+      "apps/admin/catalog/services/catalog_sync.py",
+      "apps/api/backend/calculator_engine/app/api_errors.py",
+      "apps/api/backend/calculator_engine/app/routers/brands.py",
+      "support/tests/unit/test_catalog_sync.py"
+    ],
+    "UiBrandProductTemplateVisibility": [
+      "apps/admin/catalog/admin/admin_ui.py"
+    ],
+    "UiSkin": [
+      "apps/admin/catalog/admin/admin_ui.py",
+      "apps/admin/catalog/services/catalog_sync.py"
+    ]
+  },
+  "effective_model_metadata": [
+    {
+      "model": "CalculationJob",
+      "module": "catalog.models_catalog.model_calculation_jobs",
+      "db_table": "calculation_jobs",
+      "managed": true,
+      "proxy": false,
+      "abstract": false,
+      "unique_together": [],
+      "constraints": [],
+      "indexes": [
+        {
+          "class": "Index",
+          "name": "calculation_source_1409b8_idx",
+          "fields": [
+            "source",
+            "status",
+            "created_at"
+          ]
+        },
+        {
+          "class": "Index",
+          "name": "calculation_externa_21e649_idx",
+          "fields": [
+            "external_order_id",
+            "created_at"
+          ]
+        },
+        {
+          "class": "Index",
+          "name": "calculation_brand_c_fe5117_idx",
+          "fields": [
+            "brand_code",
+            "created_at"
+          ]
+        }
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "class": "BigAutoField",
+          "concrete": true,
+          "primary_key": true,
+          "unique": true,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "public_id",
+          "class": "UUIDField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": true,
+          "null": false,
+          "blank": false,
+          "editable": false,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "source",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "status",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "brand_code",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "customer_ref",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "external_order_id",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "external_customer_id",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "idempotency_key",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": true,
+          "null": true,
+          "blank": true,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "product_template_code",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "material_code",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "quantity",
+          "class": "PositiveIntegerField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "selected_operation_codes_json",
+          "class": "JSONField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "locale",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "currency",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "request_payload_json",
+          "class": "JSONField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "normalized_request_json",
+          "class": "JSONField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "human_report_json",
+          "class": "JSONField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "external_report_json",
+          "class": "JSONField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "subtotal",
+          "class": "DecimalField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": true,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "total",
+          "class": "DecimalField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": true,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "error_message",
+          "class": "TextField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "created_at",
+          "class": "DateTimeField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": false,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "finished_at",
+          "class": "DateTimeField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": true,
+          "blank": true,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        }
+      ]
+    },
+    {
+      "model": "CatalogSyncIssue",
+      "module": "catalog.models_catalog.model_catalog_sync",
+      "db_table": "catalog_sync_issues",
+      "managed": true,
+      "proxy": false,
+      "abstract": false,
+      "unique_together": [],
+      "constraints": [],
+      "indexes": [],
+      "fields": [
+        {
+          "name": "id",
+          "class": "BigAutoField",
+          "concrete": true,
+          "primary_key": true,
+          "unique": true,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "run",
+          "class": "ForeignKey",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": true,
+          "remote_model": "catalog.CatalogSyncRun"
+        },
+        {
+          "name": "entity_type",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "external_id",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "code",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "message",
+          "class": "TextField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "payload_json",
+          "class": "JSONField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "created_at",
+          "class": "DateTimeField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": false,
+          "db_index": false,
+          "relation": false
+        }
+      ]
+    },
+    {
+      "model": "CatalogSyncRun",
+      "module": "catalog.models_catalog.model_catalog_sync",
+      "db_table": "catalog_sync_runs",
+      "managed": true,
+      "proxy": false,
+      "abstract": false,
+      "unique_together": [],
+      "constraints": [],
+      "indexes": [],
+      "fields": [
+        {
+          "name": "issues",
+          "class": "ManyToOneRel",
+          "concrete": false,
+          "primary_key": false,
+          "unique": false,
+          "null": true,
+          "blank": null,
+          "editable": false,
+          "db_index": null,
+          "relation": true,
+          "remote_model": "catalog.CatalogSyncIssue"
+        },
+        {
+          "name": "id",
+          "class": "BigAutoField",
+          "concrete": true,
+          "primary_key": true,
+          "unique": true,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "public_id",
+          "class": "UUIDField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": true,
+          "null": false,
+          "blank": false,
+          "editable": false,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "source_system",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "sync_mode",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "status",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "created_count",
+          "class": "PositiveIntegerField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "updated_count",
+          "class": "PositiveIntegerField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "skipped_count",
+          "class": "PositiveIntegerField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "error_count",
+          "class": "PositiveIntegerField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "started_at",
+          "class": "DateTimeField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": false,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "finished_at",
+          "class": "DateTimeField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": true,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "meta_json",
+          "class": "JSONField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        }
+      ]
+    },
+    {
+      "model": "ConfiguratorDraft",
+      "module": "catalog.models_catalog.model_configurator_draft",
+      "db_table": "configurator_drafts",
+      "managed": true,
+      "proxy": false,
+      "abstract": false,
+      "unique_together": [],
+      "constraints": [],
+      "indexes": [],
+      "fields": [
+        {
+          "name": "id",
+          "class": "BigAutoField",
+          "concrete": true,
+          "primary_key": true,
+          "unique": true,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "public_id",
+          "class": "UUIDField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": true,
+          "null": false,
+          "blank": false,
+          "editable": false,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "status",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "brand_code",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "product_template_code",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "material_code",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "quantity",
+          "class": "PositiveIntegerField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": true,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "selected_operation_codes_json",
+          "class": "JSONField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "locale",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "currency",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "client_meta_json",
+          "class": "JSONField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "state_json",
+          "class": "JSONField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "created_at",
+          "class": "DateTimeField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": false,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "updated_at",
+          "class": "DateTimeField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": false,
+          "db_index": false,
+          "relation": false
+        }
+      ]
+    },
+    {
+      "model": "FinishingKind",
+      "module": "catalog.models_catalog.model_finishing_kind",
+      "db_table": "finishing_kind",
+      "managed": true,
+      "proxy": false,
+      "abstract": false,
+      "unique_together": [],
+      "constraints": [],
+      "indexes": [],
+      "fields": [
+        {
+          "name": "id",
+          "class": "BigAutoField",
+          "concrete": true,
+          "primary_key": true,
+          "unique": true,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "code",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": true,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "name_uk",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        }
+      ]
+    },
+    {
+      "model": "ImpositionJob",
+      "module": "catalog.models_catalog.model_imposition_job",
+      "db_table": "imposition_jobs",
+      "managed": true,
+      "proxy": false,
+      "abstract": false,
+      "unique_together": [],
+      "constraints": [],
+      "indexes": [],
+      "fields": [
+        {
+          "name": "id",
+          "class": "BigAutoField",
+          "concrete": true,
+          "primary_key": true,
+          "unique": true,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "public_id",
+          "class": "UUIDField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": true,
+          "null": false,
+          "blank": false,
+          "editable": false,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "status",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "engine_code",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "layout_mode",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "product_template_code",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "material_code",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "quantity",
+          "class": "PositiveIntegerField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "request_json",
+          "class": "JSONField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "result_json",
+          "class": "JSONField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "input_file_path",
+          "class": "TextField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "output_file_path",
+          "class": "TextField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "message",
+          "class": "TextField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "created_at",
+          "class": "DateTimeField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": false,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "finished_at",
+          "class": "DateTimeField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": true,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        }
+      ]
+    },
+    {
+      "model": "Material",
+      "module": "catalog.models_catalog.model_materials",
+      "db_table": "materials",
+      "managed": true,
+      "proxy": false,
+      "abstract": false,
+      "unique_together": [],
+      "constraints": [],
+      "indexes": [
+        {
+          "class": "Index",
+          "name": "materials_categor_b1430c_idx",
+          "fields": [
+            "category",
+            "active"
+          ]
+        },
+        {
+          "class": "Index",
+          "name": "materials_form_fa_5fe84b_idx",
+          "fields": [
+            "form_factor",
+            "active"
+          ]
+        }
+      ],
+      "fields": [
+        {
+          "name": "aliases",
+          "class": "ManyToOneRel",
+          "concrete": false,
+          "primary_key": false,
+          "unique": false,
+          "null": true,
+          "blank": null,
+          "editable": false,
+          "db_index": null,
+          "relation": true,
+          "remote_model": "catalog.MaterialAlias"
+        },
+        {
+          "name": "operation_capabilities",
+          "class": "ManyToOneRel",
+          "concrete": false,
+          "primary_key": false,
+          "unique": false,
+          "null": true,
+          "blank": null,
+          "editable": false,
+          "db_index": null,
+          "relation": true,
+          "remote_model": "catalog.MaterialOperationCapability"
+        },
+        {
+          "name": "price",
+          "class": "OneToOneRel",
+          "concrete": false,
+          "primary_key": false,
+          "unique": false,
+          "null": true,
+          "blank": null,
+          "editable": false,
+          "db_index": null,
+          "relation": true,
+          "remote_model": "catalog.MaterialPrice"
+        },
+        {
+          "name": "id",
+          "class": "BigAutoField",
+          "concrete": true,
+          "primary_key": true,
+          "unique": true,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "external_id",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "source_system",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "source_updated_at",
+          "class": "DateTimeField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": true,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "code",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": true,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "name_uk",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "name_i18n",
+          "class": "JSONField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "category",
+          "class": "ForeignKey",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": true,
+          "blank": true,
+          "editable": true,
+          "db_index": true,
+          "relation": true,
+          "remote_model": "catalog.MaterialCategory"
+        },
+        {
+          "name": "form_factor",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "density_gsm",
+          "class": "PositiveIntegerField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": true,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "thickness_um",
+          "class": "PositiveIntegerField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": true,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "width_mm",
+          "class": "DecimalField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": true,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "height_mm",
+          "class": "DecimalField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": true,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "vendor_name",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "is_printable",
+          "class": "BooleanField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "active",
+          "class": "BooleanField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "metadata_json",
+          "class": "JSONField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        }
+      ]
+    },
+    {
+      "model": "MaterialAlias",
+      "module": "catalog.models_catalog.model_material_aliases",
+      "db_table": "material_aliases",
+      "managed": true,
+      "proxy": false,
+      "abstract": false,
+      "unique_together": [
+        [
+          "material",
+          "alias"
+        ]
+      ],
+      "constraints": [],
+      "indexes": [],
+      "fields": [
+        {
+          "name": "id",
+          "class": "BigAutoField",
+          "concrete": true,
+          "primary_key": true,
+          "unique": true,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "material",
+          "class": "ForeignKey",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": true,
+          "remote_model": "catalog.Material"
+        },
+        {
+          "name": "alias",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        }
+      ]
+    },
+    {
+      "model": "MaterialCategory",
+      "module": "catalog.models_catalog.model_material_categories",
+      "db_table": "material_categories",
+      "managed": true,
+      "proxy": false,
+      "abstract": false,
+      "unique_together": [],
+      "constraints": [],
+      "indexes": [],
+      "fields": [
+        {
+          "name": "materials",
+          "class": "ManyToOneRel",
+          "concrete": false,
+          "primary_key": false,
+          "unique": false,
+          "null": true,
+          "blank": null,
+          "editable": false,
+          "db_index": null,
+          "relation": true,
+          "remote_model": "catalog.Material"
+        },
+        {
+          "name": "id",
+          "class": "BigAutoField",
+          "concrete": true,
+          "primary_key": true,
+          "unique": true,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "external_id",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "source_system",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "source_updated_at",
+          "class": "DateTimeField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": true,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "code",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": true,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "name_uk",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "name_i18n",
+          "class": "JSONField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "description",
+          "class": "TextField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "description_i18n",
+          "class": "JSONField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "form_factor",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "active",
+          "class": "BooleanField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "sort_order",
+          "class": "PositiveIntegerField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        }
+      ]
+    },
+    {
+      "model": "MaterialOperationCapability",
+      "module": "catalog.models_catalog.model_material_operation_capabilities",
+      "db_table": "material_operation_capabilities",
+      "managed": true,
+      "proxy": false,
+      "abstract": false,
+      "unique_together": [],
+      "constraints": [
+        {
+          "class": "UniqueConstraint",
+          "name": "uq_material_operation_capability",
+          "fields": [
+            "material",
+            "operation_type"
+          ],
+          "condition": null
+        }
+      ],
+      "indexes": [
+        {
+          "class": "Index",
+          "name": "material_op_materia_98926c_idx",
+          "fields": [
+            "material",
+            "active"
+          ]
+        },
+        {
+          "class": "Index",
+          "name": "material_op_operati_db50c0_idx",
+          "fields": [
+            "operation_type",
+            "active"
+          ]
+        }
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "class": "BigAutoField",
+          "concrete": true,
+          "primary_key": true,
+          "unique": true,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "material",
+          "class": "ForeignKey",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": true,
+          "remote_model": "catalog.Material"
+        },
+        {
+          "name": "operation_type",
+          "class": "ForeignKey",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": true,
+          "remote_model": "catalog.OperationType"
+        },
+        {
+          "name": "is_allowed",
+          "class": "BooleanField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "priority",
+          "class": "PositiveIntegerField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "constraints_json",
+          "class": "JSONField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "notes",
+          "class": "TextField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "active",
+          "class": "BooleanField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        }
+      ]
+    },
+    {
+      "model": "MaterialPrice",
+      "module": "catalog.models_catalog.model_pricing",
+      "db_table": "material_prices",
+      "managed": true,
+      "proxy": false,
+      "abstract": false,
+      "unique_together": [],
+      "constraints": [],
+      "indexes": [],
+      "fields": [
+        {
+          "name": "id",
+          "class": "BigAutoField",
+          "concrete": true,
+          "primary_key": true,
+          "unique": true,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "material",
+          "class": "OneToOneField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": true,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": true,
+          "remote_model": "catalog.Material"
+        },
+        {
+          "name": "price",
+          "class": "DecimalField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "unit",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "waste_percent",
+          "class": "DecimalField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "active",
+          "class": "BooleanField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "notes",
+          "class": "TextField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        }
+      ]
+    },
+    {
+      "model": "OperationPrice",
+      "module": "catalog.models_catalog.model_pricing",
+      "db_table": "operation_prices",
+      "managed": true,
+      "proxy": false,
+      "abstract": false,
+      "unique_together": [],
+      "constraints": [],
+      "indexes": [],
+      "fields": [
+        {
+          "name": "id",
+          "class": "BigAutoField",
+          "concrete": true,
+          "primary_key": true,
+          "unique": true,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "operation_type",
+          "class": "OneToOneField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": true,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": true,
+          "remote_model": "catalog.OperationType"
+        },
+        {
+          "name": "setup_price",
+          "class": "DecimalField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "unit_price",
+          "class": "DecimalField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "unit",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "active",
+          "class": "BooleanField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "notes",
+          "class": "TextField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        }
+      ]
+    },
+    {
+      "model": "OperationType",
+      "module": "catalog.models_catalog.model_operation_types",
+      "db_table": "operation_types",
+      "managed": true,
+      "proxy": false,
+      "abstract": false,
+      "unique_together": [],
+      "constraints": [],
+      "indexes": [],
+      "fields": [
+        {
+          "name": "material_capabilities",
+          "class": "ManyToOneRel",
+          "concrete": false,
+          "primary_key": false,
+          "unique": false,
+          "null": true,
+          "blank": null,
+          "editable": false,
+          "db_index": null,
+          "relation": true,
+          "remote_model": "catalog.MaterialOperationCapability"
+        },
+        {
+          "name": "price",
+          "class": "OneToOneRel",
+          "concrete": false,
+          "primary_key": false,
+          "unique": false,
+          "null": true,
+          "blank": null,
+          "editable": false,
+          "db_index": null,
+          "relation": true,
+          "remote_model": "catalog.OperationPrice"
+        },
+        {
+          "name": "template_operations",
+          "class": "ManyToOneRel",
+          "concrete": false,
+          "primary_key": false,
+          "unique": false,
+          "null": true,
+          "blank": null,
+          "editable": false,
+          "db_index": null,
+          "relation": true,
+          "remote_model": "catalog.ProductTemplateOperation"
+        },
+        {
+          "name": "id",
+          "class": "BigAutoField",
+          "concrete": true,
+          "primary_key": true,
+          "unique": true,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "external_id",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "source_system",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "source_updated_at",
+          "class": "DateTimeField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": true,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "code",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": true,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "name_uk",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "name_i18n",
+          "class": "JSONField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "group",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "handler_code",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": true,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "description",
+          "class": "TextField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "description_i18n",
+          "class": "JSONField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "requires_setup",
+          "class": "BooleanField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "active",
+          "class": "BooleanField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "sort_order",
+          "class": "PositiveIntegerField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        }
+      ]
+    },
+    {
+      "model": "ProductKindName",
+      "module": "catalog.models_catalog.model_product_kind_name",
+      "db_table": "product_kind_names",
+      "managed": true,
+      "proxy": false,
+      "abstract": false,
+      "unique_together": [],
+      "constraints": [],
+      "indexes": [],
+      "fields": [
+        {
+          "name": "id",
+          "class": "BigAutoField",
+          "concrete": true,
+          "primary_key": true,
+          "unique": true,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "code",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": true,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "name_uk",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        }
+      ]
+    },
+    {
+      "model": "ProductTemplate",
+      "module": "catalog.models_catalog.model_product_templates",
+      "db_table": "product_templates",
+      "managed": true,
+      "proxy": false,
+      "abstract": false,
+      "unique_together": [],
+      "constraints": [],
+      "indexes": [
+        {
+          "class": "Index",
+          "name": "product_tem_product_fe1ff5_idx",
+          "fields": [
+            "product_type",
+            "active"
+          ]
+        }
+      ],
+      "fields": [
+        {
+          "name": "template_operations",
+          "class": "ManyToOneRel",
+          "concrete": false,
+          "primary_key": false,
+          "unique": false,
+          "null": true,
+          "blank": null,
+          "editable": false,
+          "db_index": null,
+          "relation": true,
+          "remote_model": "catalog.ProductTemplateOperation"
+        },
+        {
+          "name": "brand_visibilities",
+          "class": "ManyToOneRel",
+          "concrete": false,
+          "primary_key": false,
+          "unique": false,
+          "null": true,
+          "blank": null,
+          "editable": false,
+          "db_index": null,
+          "relation": true,
+          "remote_model": "catalog.UiBrandProductTemplateVisibility"
+        },
+        {
+          "name": "id",
+          "class": "BigAutoField",
+          "concrete": true,
+          "primary_key": true,
+          "unique": true,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "external_id",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "source_system",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "source_updated_at",
+          "class": "DateTimeField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": true,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "code",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": true,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "name_uk",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "name_i18n",
+          "class": "JSONField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "product_type",
+          "class": "ForeignKey",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": true,
+          "remote_model": "catalog.ProductType"
+        },
+        {
+          "name": "description",
+          "class": "TextField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "description_i18n",
+          "class": "JSONField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "active",
+          "class": "BooleanField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "sort_order",
+          "class": "PositiveIntegerField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "allowed_material_categories_json",
+          "class": "JSONField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "parameter_schema_json",
+          "class": "JSONField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "ui_schema_json",
+          "class": "JSONField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "route_profile",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "pricing_profile",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "layout_profile",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "allowed_layout_modes_json",
+          "class": "JSONField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "requires_imposition",
+          "class": "BooleanField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        }
+      ]
+    },
+    {
+      "model": "ProductTemplateOperation",
+      "module": "catalog.models_catalog.model_product_template_operations",
+      "db_table": "product_template_operations",
+      "managed": true,
+      "proxy": false,
+      "abstract": false,
+      "unique_together": [],
+      "constraints": [
+        {
+          "class": "UniqueConstraint",
+          "name": "uq_product_template_operation",
+          "fields": [
+            "product_template",
+            "operation_type"
+          ],
+          "condition": null
+        }
+      ],
+      "indexes": [
+        {
+          "class": "Index",
+          "name": "product_tem_product_f4b456_idx",
+          "fields": [
+            "product_template",
+            "active"
+          ]
+        },
+        {
+          "class": "Index",
+          "name": "product_tem_operati_97354b_idx",
+          "fields": [
+            "operation_type",
+            "active"
+          ]
+        }
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "class": "BigAutoField",
+          "concrete": true,
+          "primary_key": true,
+          "unique": true,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "product_template",
+          "class": "ForeignKey",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": true,
+          "remote_model": "catalog.ProductTemplate"
+        },
+        {
+          "name": "operation_type",
+          "class": "ForeignKey",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": true,
+          "remote_model": "catalog.OperationType"
+        },
+        {
+          "name": "is_required",
+          "class": "BooleanField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "is_optional",
+          "class": "BooleanField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "default_enabled",
+          "class": "BooleanField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "sequence_order",
+          "class": "PositiveIntegerField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "constraints_json",
+          "class": "JSONField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "active",
+          "class": "BooleanField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        }
+      ]
+    },
+    {
+      "model": "ProductType",
+      "module": "catalog.models_catalog.model_product_types",
+      "db_table": "product_types",
+      "managed": true,
+      "proxy": false,
+      "abstract": false,
+      "unique_together": [],
+      "constraints": [],
+      "indexes": [],
+      "fields": [
+        {
+          "name": "templates",
+          "class": "ManyToOneRel",
+          "concrete": false,
+          "primary_key": false,
+          "unique": false,
+          "null": true,
+          "blank": null,
+          "editable": false,
+          "db_index": null,
+          "relation": true,
+          "remote_model": "catalog.ProductTemplate"
+        },
+        {
+          "name": "sizes",
+          "class": "ManyToOneRel",
+          "concrete": false,
+          "primary_key": false,
+          "unique": false,
+          "null": true,
+          "blank": null,
+          "editable": false,
+          "db_index": null,
+          "relation": true,
+          "remote_model": "catalog.Size"
+        },
+        {
+          "name": "id",
+          "class": "BigAutoField",
+          "concrete": true,
+          "primary_key": true,
+          "unique": true,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "external_id",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "source_system",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "source_updated_at",
+          "class": "DateTimeField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": true,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "code",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": true,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "name_uk",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "name_i18n",
+          "class": "JSONField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "description",
+          "class": "TextField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "description_i18n",
+          "class": "JSONField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "active",
+          "class": "BooleanField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "sort_order",
+          "class": "PositiveIntegerField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        }
+      ]
+    },
+    {
+      "model": "Size",
+      "module": "catalog.models_catalog.model_sizes",
+      "db_table": "sizes",
+      "managed": true,
+      "proxy": false,
+      "abstract": false,
+      "unique_together": [],
+      "constraints": [
+        {
+          "class": "UniqueConstraint",
+          "name": "uq_sizes_code",
+          "fields": [
+            "code"
+          ],
+          "condition": null
+        }
+      ],
+      "indexes": [],
+      "fields": [
+        {
+          "name": "id",
+          "class": "BigAutoField",
+          "concrete": true,
+          "primary_key": true,
+          "unique": true,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "code",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": true,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "kind",
+          "class": "ForeignKey",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": true,
+          "blank": true,
+          "editable": true,
+          "db_index": true,
+          "relation": true,
+          "remote_model": "catalog.ProductType"
+        },
+        {
+          "name": "width_mm",
+          "class": "PositiveIntegerField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "height_mm",
+          "class": "PositiveIntegerField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "label_uk",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "label_ru",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "label_en",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "name_uk",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "name_ru",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "name_en",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "is_vertical",
+          "class": "BooleanField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "created_at",
+          "class": "DateTimeField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": false,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "updated_at",
+          "class": "DateTimeField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": false,
+          "db_index": false,
+          "relation": false
+        }
+      ]
+    },
+    {
+      "model": "UiBrand",
+      "module": "catalog.models_catalog.model_ui_brands",
+      "db_table": "ui_brands",
+      "managed": true,
+      "proxy": false,
+      "abstract": false,
+      "unique_together": [],
+      "constraints": [],
+      "indexes": [],
+      "fields": [
+        {
+          "name": "template_visibilities",
+          "class": "ManyToOneRel",
+          "concrete": false,
+          "primary_key": false,
+          "unique": false,
+          "null": true,
+          "blank": null,
+          "editable": false,
+          "db_index": null,
+          "relation": true,
+          "remote_model": "catalog.UiBrandProductTemplateVisibility"
+        },
+        {
+          "name": "id",
+          "class": "BigAutoField",
+          "concrete": true,
+          "primary_key": true,
+          "unique": true,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "external_id",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "source_system",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "source_updated_at",
+          "class": "DateTimeField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": true,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "code",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": true,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "name",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "region_code",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "default_locale",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "default_currency",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "default_skin",
+          "class": "ForeignKey",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": true,
+          "blank": true,
+          "editable": true,
+          "db_index": true,
+          "relation": true,
+          "remote_model": "catalog.UiSkin"
+        },
+        {
+          "name": "settings_json",
+          "class": "JSONField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "active",
+          "class": "BooleanField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "sort_order",
+          "class": "PositiveIntegerField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        }
+      ]
+    },
+    {
+      "model": "UiBrandProductTemplateVisibility",
+      "module": "catalog.models_catalog.model_ui_brand_product_template_visibility",
+      "db_table": "ui_brand_product_template_visibilities",
+      "managed": true,
+      "proxy": false,
+      "abstract": false,
+      "unique_together": [],
+      "constraints": [
+        {
+          "class": "UniqueConstraint",
+          "name": "uq_ui_brand_product_template_visibility",
+          "fields": [
+            "brand",
+            "product_template"
+          ],
+          "condition": null
+        }
+      ],
+      "indexes": [
+        {
+          "class": "Index",
+          "name": "ui_brand_pr_brand_i_6b1cee_idx",
+          "fields": [
+            "brand",
+            "active"
+          ]
+        },
+        {
+          "class": "Index",
+          "name": "ui_brand_pr_product_5fd2fc_idx",
+          "fields": [
+            "product_template",
+            "active"
+          ]
+        }
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "class": "BigAutoField",
+          "concrete": true,
+          "primary_key": true,
+          "unique": true,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "brand",
+          "class": "ForeignKey",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": true,
+          "remote_model": "catalog.UiBrand"
+        },
+        {
+          "name": "product_template",
+          "class": "ForeignKey",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": true,
+          "remote_model": "catalog.ProductTemplate"
+        },
+        {
+          "name": "is_visible",
+          "class": "BooleanField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "default_enabled",
+          "class": "BooleanField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "active",
+          "class": "BooleanField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "sort_order",
+          "class": "PositiveIntegerField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        }
+      ]
+    },
+    {
+      "model": "UiSkin",
+      "module": "catalog.models_catalog.model_ui_skins",
+      "db_table": "ui_skins",
+      "managed": true,
+      "proxy": false,
+      "abstract": false,
+      "unique_together": [],
+      "constraints": [],
+      "indexes": [],
+      "fields": [
+        {
+          "name": "brands",
+          "class": "ManyToOneRel",
+          "concrete": false,
+          "primary_key": false,
+          "unique": false,
+          "null": true,
+          "blank": null,
+          "editable": false,
+          "db_index": null,
+          "relation": true,
+          "remote_model": "catalog.UiBrand"
+        },
+        {
+          "name": "id",
+          "class": "BigAutoField",
+          "concrete": true,
+          "primary_key": true,
+          "unique": true,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "code",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": true,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "name",
+          "class": "CharField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "theme_json",
+          "class": "JSONField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": true,
+          "editable": true,
+          "db_index": false,
+          "relation": false
+        },
+        {
+          "name": "active",
+          "class": "BooleanField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        },
+        {
+          "name": "sort_order",
+          "class": "PositiveIntegerField",
+          "concrete": true,
+          "primary_key": false,
+          "unique": false,
+          "null": false,
+          "blank": false,
+          "editable": true,
+          "db_index": true,
+          "relation": false
+        }
+      ]
+    }
+  ],
+  "semantic_questions": [
+    "Which Django models are Calculator-owned durable truth, which are local projections/cache, and which are audit/execution snapshots?",
+    "Which model fields hold external/canonical references rather than Calculator-owned identity?",
+    "Do any catalog models claim canonical Library ownership instead of local projection semantics?",
+    "Does CalculationJob persistence match the durable snapshot semantics established in P02/P06?",
+    "Does ConfiguratorDraft persistence match the lifecycle semantics established in P03?",
+    "Does ImpositionJob persistence match the Calculator-local execution-evidence semantics established in P05?",
+    "Do CatalogSyncRun/CatalogSyncIssue represent sync audit evidence rather than Library truth?",
+    "Which pricing models are Calculator-owned policy data and what uniqueness/effective-period constraints exist?",
+    "Are material/product/operation/UI projection models versioned sufficiently to reconstruct exact source provenance?",
+    "Which external refs are strings, FKs, or snapshots, and where can referential drift occur?",
+    "Are model status choices aligned with runtime transitions from earlier packets?",
+    "Are there duplicated model generations, compatibility aliases, unmanaged/mirrored tables, or legacy persistence forms?",
+    "Which constraints/indexes enforce invariants and which invariants live only in service code?",
+    "Do any models create authority leakage into CRM, Accounting, Warehouse, Prepress, Operational Registry, Integration Gateway or Library?",
+    "What should be REUSE / EXTEND / ADAPT / REPLACE / NEW after semantic reconciliation?"
+  ],
+  "cross_packet_notes": {
+    "P01": "MaterialPrice/OperationPrice are Calculator-owned pricing policy persistence; catalog semantics remain P04-bound.",
+    "P02": "CalculationJob is durable Calculator-local execution/result snapshot evidence.",
+    "P03": "ConfiguratorDraft lifecycle must be checked against P03 runtime semantics.",
+    "P04": "Library-origin catalog/material/product/brand semantics remain noncanonical local projections.",
+    "P05": "ImpositionJob is Calculator-local execution/audit evidence, not Prepress/production truth.",
+    "P06": "Exact provenance/reference versions are known missing and should be visible in current persistence shape.",
+    "P08_A": "Admin editability is established; P08-B determines what those rows semantically represent.",
+    "P09": "External integration ownership is not widened by local persistence references."
+  },
+  "segmentation_rule": "Model persistence does not imply canonical domain authority; DATA, CAPABILITY and AUTHORITY remain separate.",
+  "canonical_mutation_performed": false,
+  "files": [
+    {
+      "path": "apps/admin/catalog/models.py",
+      "role": "PRIMARY",
+      "sha256": "166e5fb1c595ea98834dc2dcbc19eadffb22aa07f31125f1e712e6280a13991a",
+      "size_bytes": 1324,
+      "python_shape": {
+        "classes": [],
+        "functions": [
+          "_is_django_model"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "django.db.models",
+          "importlib",
+          "inspect",
+          "models_catalog",
+          "pkgutil"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/__init__.py",
+      "role": "PRIMARY",
+      "sha256": "51b8d39220df40787dfb4420d1c70de9cd123605f260e6602a4c7c9406555ef1",
+      "size_bytes": 218,
+      "python_shape": {
+        "classes": [],
+        "functions": [],
+        "imports": [
+          "model_catalog_sync.CatalogSyncIssue",
+          "model_catalog_sync.CatalogSyncRun",
+          "model_configurator_draft.ConfiguratorDraft",
+          "model_imposition_job.ImpositionJob",
+          "model_sync_metadata.SyncSourceSystem"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_calculation_jobs.py",
+      "role": "PRIMARY",
+      "sha256": "92bbd56497f2ffae45152cc721595f3f657e9bbe9a6cebc02496cf5314abfac8",
+      "size_bytes": 2928,
+      "python_shape": {
+        "classes": [
+          "CalculationJob",
+          "CalculationSource",
+          "CalculationStatus",
+          "Meta"
+        ],
+        "functions": [
+          "__str__"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "django.db.models",
+          "uuid.uuid4"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_catalog_sync.py",
+      "role": "PRIMARY",
+      "sha256": "93a34825a5c2ba3a228f65ac56edf552441ba2ad07a9560cc06fccc9a5a35fc2",
+      "size_bytes": 2016,
+      "python_shape": {
+        "classes": [
+          "CatalogSyncIssue",
+          "CatalogSyncRun",
+          "Meta",
+          "Status"
+        ],
+        "functions": [
+          "__str__"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "django.db.models",
+          "uuid"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_configurator_draft.py",
+      "role": "PRIMARY",
+      "sha256": "18d56dbc3593f97a80c475ceb7c2bed7b0ae643561b0422a0a3b8b18927c11d1",
+      "size_bytes": 1490,
+      "python_shape": {
+        "classes": [
+          "ConfiguratorDraft",
+          "Meta",
+          "Status"
+        ],
+        "functions": [
+          "__str__"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "django.db.models",
+          "uuid"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_finishing_kind.py",
+      "role": "PRIMARY",
+      "sha256": "be2206f16d2ff2344cd2ceecbf355784c9fac5edca63f76a82c3667e80aea449",
+      "size_bytes": 428,
+      "python_shape": {
+        "classes": [
+          "FinishingKind",
+          "Meta"
+        ],
+        "functions": [
+          "__str__"
+        ],
+        "imports": [
+          "django.db.models"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_imposition_job.py",
+      "role": "PRIMARY",
+      "sha256": "467f4535d1245638218c65cc56436b8d0ece3ddad588cd1d2d8280a3ba3634cb",
+      "size_bytes": 1554,
+      "python_shape": {
+        "classes": [
+          "ImpositionJob",
+          "Meta",
+          "Status"
+        ],
+        "functions": [
+          "__str__"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "django.db.models",
+          "uuid"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_material_aliases.py",
+      "role": "PRIMARY",
+      "sha256": "3ee8ee8291448dbd42c4c6db01ab93f2140d8a34e1e4b782edd559cd9f927cc7",
+      "size_bytes": 566,
+      "python_shape": {
+        "classes": [
+          "MaterialAlias",
+          "Meta"
+        ],
+        "functions": [
+          "__str__"
+        ],
+        "imports": [
+          "django.db.models"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_material_categories.py",
+      "role": "PRIMARY",
+      "sha256": "64085adebc8870a1a6b103b39f46d27fdfd43df4a8bb4a9601d94aa028cfa906",
+      "size_bytes": 1426,
+      "python_shape": {
+        "classes": [
+          "FormFactor",
+          "MaterialCategory",
+          "Meta"
+        ],
+        "functions": [
+          "__str__",
+          "get_description",
+          "get_name"
+        ],
+        "imports": [
+          "catalog.utils.get_i18n_value",
+          "django.db.models",
+          "model_sync_metadata.SyncMetadataMixin"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_material_operation_capabilities.py",
+      "role": "PRIMARY",
+      "sha256": "2e0c6bd1a51a7a0d13c9a6632aab95b1fe9a5eb291bf85becb547730f7211eb4",
+      "size_bytes": 1400,
+      "python_shape": {
+        "classes": [
+          "MaterialOperationCapability",
+          "Meta"
+        ],
+        "functions": [
+          "__str__"
+        ],
+        "imports": [
+          "django.db.models"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_materials.py",
+      "role": "PRIMARY",
+      "sha256": "199fbb02603992efcd11d4259d95328c2ec1bb616ea960f19c0c158598a2875b",
+      "size_bytes": 1826,
+      "python_shape": {
+        "classes": [
+          "Material",
+          "Meta"
+        ],
+        "functions": [
+          "__str__",
+          "get_name"
+        ],
+        "imports": [
+          "catalog.utils.get_i18n_value",
+          "django.db.models",
+          "model_material_categories.FormFactor",
+          "model_sync_metadata.SyncMetadataMixin"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_operation_types.py",
+      "role": "PRIMARY",
+      "sha256": "3ebb7c0f35ed0024bdd33135c58f5e817010636c97a42719d9eeffa12f86731e",
+      "size_bytes": 1605,
+      "python_shape": {
+        "classes": [
+          "Meta",
+          "OperationGroup",
+          "OperationType"
+        ],
+        "functions": [
+          "__str__",
+          "get_description",
+          "get_name"
+        ],
+        "imports": [
+          "catalog.utils.get_i18n_value",
+          "django.db.models",
+          "model_sync_metadata.SyncMetadataMixin"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_pricing.py",
+      "role": "PRIMARY",
+      "sha256": "37551314066cacb02850d69113d6bdf479a3e02af10b4843ca11328ae9495e3f",
+      "size_bytes": 2170,
+      "python_shape": {
+        "classes": [
+          "MaterialPrice",
+          "Meta",
+          "OperationPrice",
+          "PriceUnit"
+        ],
+        "functions": [
+          "__str__"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "decimal.Decimal",
+          "django.db.models"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_product_kind_name.py",
+      "role": "PRIMARY",
+      "sha256": "5484f867aec23fa2762b437e39e5747338d275417883eeb6324862ef21d172b7",
+      "size_bytes": 389,
+      "python_shape": {
+        "classes": [
+          "Meta",
+          "ProductKindName"
+        ],
+        "functions": [
+          "__str__"
+        ],
+        "imports": [
+          "django.db.models"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_product_template_operations.py",
+      "role": "PRIMARY",
+      "sha256": "8aa4448df880084093dd8c61419b91d0876c92354ee9487196a28118369e6958",
+      "size_bytes": 1511,
+      "python_shape": {
+        "classes": [
+          "Meta",
+          "ProductTemplateOperation"
+        ],
+        "functions": [
+          "__str__"
+        ],
+        "imports": [
+          "django.db.models"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_product_templates.py",
+      "role": "PRIMARY",
+      "sha256": "58c2b00a837cf062caf75a30d692b9a0a2a3c2ed021b65f8520d88fc4693c0ff",
+      "size_bytes": 2163,
+      "python_shape": {
+        "classes": [
+          "Meta",
+          "ProductTemplate"
+        ],
+        "functions": [
+          "__str__",
+          "get_description",
+          "get_name"
+        ],
+        "imports": [
+          "catalog.utils.get_i18n_value",
+          "django.db.models",
+          "model_sync_metadata.SyncMetadataMixin"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_product_types.py",
+      "role": "PRIMARY",
+      "sha256": "ef76bf2a360a4f5ed846083b72983efca882076344b9e58287ae0d09ae242993",
+      "size_bytes": 1151,
+      "python_shape": {
+        "classes": [
+          "Meta",
+          "ProductType"
+        ],
+        "functions": [
+          "__str__",
+          "get_description",
+          "get_name"
+        ],
+        "imports": [
+          "catalog.utils.get_i18n_value",
+          "django.db.models",
+          "model_sync_metadata.SyncMetadataMixin"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_sizes.py",
+      "role": "PRIMARY",
+      "sha256": "dc0e138fb33fd605ef223da4500d4b86815e5073ffe01c943780fb3e06b3f0fe",
+      "size_bytes": 1355,
+      "python_shape": {
+        "classes": [
+          "Meta",
+          "Size"
+        ],
+        "functions": [
+          "__str__"
+        ],
+        "imports": [
+          "django.db.models"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_sync_metadata.py",
+      "role": "PRIMARY",
+      "sha256": "06a2b3f4020d3143316a1264b5fcd4da28e4228b96fd3fc165d845ca45e7a87e",
+      "size_bytes": 586,
+      "python_shape": {
+        "classes": [
+          "Meta",
+          "SyncMetadataMixin",
+          "SyncSourceSystem"
+        ],
+        "functions": [],
+        "imports": [
+          "__future__.annotations",
+          "django.db.models"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_ui_brand_product_template_visibility.py",
+      "role": "PRIMARY",
+      "sha256": "c51da35d56357666c095fa2fe75fb239799b350107bcd55393861b8411c75e8d",
+      "size_bytes": 1381,
+      "python_shape": {
+        "classes": [
+          "Meta",
+          "UiBrandProductTemplateVisibility"
+        ],
+        "functions": [
+          "__str__"
+        ],
+        "imports": [
+          "django.db.models"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_ui_brands.py",
+      "role": "PRIMARY",
+      "sha256": "a56ce8e23d35b78b0db4d66d4b2173993430fa7576b64f2670d49f0a7dcb3d59",
+      "size_bytes": 1067,
+      "python_shape": {
+        "classes": [
+          "Meta",
+          "UiBrand"
+        ],
+        "functions": [
+          "__str__"
+        ],
+        "imports": [
+          "django.db.models",
+          "model_sync_metadata.SyncMetadataMixin"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_ui_skins.py",
+      "role": "PRIMARY",
+      "sha256": "9c4cbc6dc4d30caf57381559fa907b70417950a76d7c5647c8ce74ec4e09ebb5",
+      "size_bytes": 587,
+      "python_shape": {
+        "classes": [
+          "Meta",
+          "UiSkin"
+        ],
+        "functions": [
+          "__str__"
+        ],
+        "imports": [
+          "django.db.models"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_calculation_jobs.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "b47a23a930c35a1a5944bc55cfc27844fc44c5ab645548ba43c562351d0e0c70",
+      "size_bytes": 1018,
+      "python_shape": {
+        "classes": [
+          "CalculationJobAdmin"
+        ],
+        "functions": [],
+        "imports": [
+          "django.contrib.admin",
+          "models.CalculationJob"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_capabilities.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "01cbfa6d05704cbe99bf99fe6bfa3ecb9665c679e673fb83fe950cc58a240788",
+      "size_bytes": 1339,
+      "python_shape": {
+        "classes": [
+          "MaterialOperationCapabilityAdmin",
+          "ProductTemplateOperationAdmin"
+        ],
+        "functions": [],
+        "imports": [
+          "django.contrib.admin",
+          "models.MaterialOperationCapability",
+          "models.ProductTemplateOperation"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_material_categories.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "b3583cb5be5f872fe04e2bed2c88061b1a881257f192d2846c60894fe497d95d",
+      "size_bytes": 363,
+      "python_shape": {
+        "classes": [
+          "MaterialCategoryAdmin"
+        ],
+        "functions": [],
+        "imports": [
+          "django.contrib.admin",
+          "models.MaterialCategory"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_materials.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "32e7a66dc2bc9d773f2f7aae4126fc025a91d837a24a11b339462e8938483508",
+      "size_bytes": 904,
+      "python_shape": {
+        "classes": [
+          "MaterialAdmin",
+          "MaterialOperationCapabilityInline"
+        ],
+        "functions": [],
+        "imports": [
+          "django.contrib.admin",
+          "models.Material",
+          "models.MaterialOperationCapability"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_operation_types.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "89e912dbd1230afd020097e843d84270ad4dd544cb219421e9538998c1582be0",
+      "size_bytes": 490,
+      "python_shape": {
+        "classes": [
+          "OperationTypeAdmin"
+        ],
+        "functions": [],
+        "imports": [
+          "django.contrib.admin",
+          "models.OperationType"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_pricing.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "ac07990b055bba4a607acd63977022d374a4147b88f5d6048f97772e2912f867",
+      "size_bytes": 921,
+      "python_shape": {
+        "classes": [
+          "MaterialPriceAdmin",
+          "OperationPriceAdmin"
+        ],
+        "functions": [],
+        "imports": [
+          "django.contrib.admin",
+          "models.MaterialPrice",
+          "models.OperationPrice"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_product_templates.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "b1c5440a5bdb9c8977c3f8a265aea808252e750dd5e1da602ff27f032ed12d4d",
+      "size_bytes": 936,
+      "python_shape": {
+        "classes": [
+          "ProductTemplateAdmin",
+          "ProductTemplateOperationInline"
+        ],
+        "functions": [],
+        "imports": [
+          "django.contrib.admin",
+          "models.ProductTemplate",
+          "models.ProductTemplateOperation"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_product_types.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "aab75d5367cbf22665cac93f17db9ea6ab0e122b1156d33ebef62cf2aa2f8842",
+      "size_bytes": 319,
+      "python_shape": {
+        "classes": [
+          "ProductTypeAdmin"
+        ],
+        "functions": [],
+        "imports": [
+          "django.contrib.admin",
+          "models.ProductType"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_sizes.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "9d63af4736584bbcad9ab28c9e3b39b7d3cc403ba6a6944c2e4fa56b0687d406",
+      "size_bytes": 1650,
+      "python_shape": {
+        "classes": [
+          "Meta",
+          "SizeAdmin",
+          "SizeResource"
+        ],
+        "functions": [
+          "before_import_row",
+          "dehydrate_kind_code"
+        ],
+        "imports": [
+          "django.contrib.admin",
+          "import_export.admin.ImportExportModelAdmin",
+          "import_export.fields",
+          "import_export.resources",
+          "models.ProductKind",
+          "models.Size"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_ui.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "6883995a3b92da5ff9cc691d60bbb0fb03fedebc2eeda6e095ddad55f92056cf",
+      "size_bytes": 1823,
+      "python_shape": {
+        "classes": [
+          "UiBrandAdmin",
+          "UiBrandProductTemplateVisibilityAdmin",
+          "UiBrandProductTemplateVisibilityInline",
+          "UiSkinAdmin"
+        ],
+        "functions": [],
+        "imports": [
+          "django.contrib.admin",
+          "models.UiBrand",
+          "models.UiBrandProductTemplateVisibility",
+          "models.UiSkin"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/services/availability.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "c156306fe511dacde1bfb9e9c44ea4ab062a688bc218ee1e128a4f19d5d2b1b6",
+      "size_bytes": 2918,
+      "python_shape": {
+        "classes": [
+          "AvailableOperation"
+        ],
+        "functions": [
+          "get_available_operations",
+          "is_material_allowed_for_template"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "catalog.models.Material",
+          "catalog.models.MaterialOperationCapability",
+          "catalog.models.OperationType",
+          "catalog.models.ProductTemplate",
+          "catalog.models.ProductTemplateOperation",
+          "dataclasses.dataclass"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/services/brand_projection.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "2109729abba7efbae7cf9942a13ef5e3082dfeb7ee4d225b466264923829977c",
+      "size_bytes": 2000,
+      "python_shape": {
+        "classes": [
+          "BrandCatalogProjection",
+          "BrandTemplateOption"
+        ],
+        "functions": [
+          "build_brand_catalog_projection"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "catalog.models.UiBrand",
+          "dataclasses.dataclass"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/services/brand_runtime.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "0b3581aa9171ece3fb754b7a5c78205a2caa634c2c30d1c7486ab4490bb2993e",
+      "size_bytes": 1638,
+      "python_shape": {
+        "classes": [
+          "BrandRuntimeDefaults"
+        ],
+        "functions": [
+          "resolve_brand_runtime_defaults"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "catalog.models.UiBrand",
+          "dataclasses.dataclass"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/services/calculation_processor.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "23937824dbb687db2c75db2b8eac6356eeaf7a9eb42a846b6310fb03f0cce08a",
+      "size_bytes": 7281,
+      "python_shape": {
+        "classes": [
+          "CalculationIdempotencyConflictError",
+          "CalculationProcessingError"
+        ],
+        "functions": [
+          "build_calculation_result_from_job",
+          "create_calculation_job",
+          "fail_calculation_job",
+          "finalize_calculation_job",
+          "get_reused_calculation_job",
+          "process_calculation_request",
+          "run_calculation_request"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "catalog.models.CalculationJob",
+          "catalog.models.Material",
+          "catalog.models.ProductTemplate",
+          "catalog.services.calculation_contracts.CalculationRequest",
+          "catalog.services.calculation_contracts.CalculationResult",
+          "catalog.services.pricing.PricingDataError",
+          "catalog.services.pricing.build_price_quote",
+          "catalog.services.report_projection.build_external_quote_response",
+          "catalog.services.report_projection.build_human_quote_report",
+          "catalog.services.route_builder.RouteValidationError",
+          "decimal.Decimal",
+          "django.db.transaction",
+          "django.utils.timezone"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/services/catalog_sync.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "f56d252f28ce2dea90c48289402d10500adf016e92632353e9752fd4bc3988a4",
+      "size_bytes": 13297,
+      "python_shape": {
+        "classes": [
+          "CatalogSyncStats"
+        ],
+        "functions": [
+          "_merge_name_uk",
+          "run_catalog_sync",
+          "sync_material_categories",
+          "sync_materials",
+          "sync_operation_types",
+          "sync_product_templates",
+          "sync_product_types",
+          "sync_ui_brands"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "catalog.models.CatalogSyncIssue",
+          "catalog.models.CatalogSyncRun",
+          "catalog.models.Material",
+          "catalog.models.MaterialCategory",
+          "catalog.models.OperationType",
+          "catalog.models.ProductTemplate",
+          "catalog.models.ProductType",
+          "catalog.models.UiBrand",
+          "catalog.models.UiSkin",
+          "catalog.models_catalog.model_sync_metadata.SyncSourceSystem",
+          "dataclasses.dataclass",
+          "datetime.datetime",
+          "django.utils.timezone",
+          "pdb.run"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/services/imposition_service.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "c0fd1e3ff16c1dc8ca8c37159efe927710903b1196a93c0516467b05dbca597a",
+      "size_bytes": 2042,
+      "python_shape": {
+        "classes": [
+          "ImpositionServiceError"
+        ],
+        "functions": [
+          "build_imposition_job"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "catalog.models.ImpositionJob",
+          "catalog.models.ProductTemplate",
+          "django.utils.timezone",
+          "imposition_contracts.ImpositionRequest",
+          "imposition_provider_mock.MockImpositionProvider"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/services/pricing.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "84f5845f33ebb58b1631eb423f24320d58d4eb33543e4cd76dc03c82265212f1",
+      "size_bytes": 4505,
+      "python_shape": {
+        "classes": [
+          "PricingDataError",
+          "QuoteLine",
+          "QuoteResult"
+        ],
+        "functions": [
+          "_apply_waste",
+          "_round_money",
+          "build_price_quote"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "catalog.models.Material",
+          "catalog.models.MaterialPrice",
+          "catalog.models.OperationPrice",
+          "catalog.models.ProductTemplate",
+          "dataclasses.dataclass",
+          "decimal.Decimal",
+          "decimal.ROUND_UP",
+          "route_builder.RouteStep",
+          "route_builder.build_route"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/services/projection.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "9d99f36aa3956abbec148d6a68fc4d3d1d01d974cb2f1f41602d6c681a5d270f",
+      "size_bytes": 3216,
+      "python_shape": {
+        "classes": [
+          "MaterialOption",
+          "ProductConfigurationPreview"
+        ],
+        "functions": [
+          "build_product_configuration_preview",
+          "get_material_options_for_template"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "availability.get_available_operations",
+          "catalog.models.Material",
+          "catalog.models.ProductTemplate",
+          "dataclasses.dataclass",
+          "route_builder.build_route"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/services/route_builder.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "e117075401626f8c4b68ffd98fc5c114ef25ae489a58ea4468aeafcb022eabf6",
+      "size_bytes": 2888,
+      "python_shape": {
+        "classes": [
+          "RouteStep",
+          "RouteValidationError"
+        ],
+        "functions": [
+          "build_route",
+          "validate_selected_operation_codes"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "availability.get_available_operations",
+          "catalog.models.Material",
+          "catalog.models.ProductTemplate",
+          "dataclasses.dataclass",
+          "typing.Iterable"
+        ]
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/api_errors.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "ccf96fd0a49b9d49a7fa1cf2678fc1c28687848c0e1652d2c98cb2fec7e944a6",
+      "size_bytes": 3321,
+      "python_shape": {
+        "classes": [
+          "ApiErrorBody",
+          "ApiErrorEnvelope",
+          "ApiMeta"
+        ],
+        "functions": [
+          "build_api_error_response",
+          "build_api_meta",
+          "build_intake_processing_error_response"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.shared.request_context.REQUEST_ID_VAR",
+          "fastapi.responses.JSONResponse",
+          "pydantic.BaseModel",
+          "typing.Literal"
+        ]
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/brands.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "d02e71ccd1bf5e6550e5a9cbae6ecbe730ba9516eecd23e1f27d69c680d4fc71",
+      "size_bytes": 3540,
+      "python_shape": {
+        "classes": [
+          "BrandCatalogResponse",
+          "BrandResolvedContextResponse",
+          "BrandTemplateOptionResponse"
+        ],
+        "functions": [
+          "get_brand_templates"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.adapters.django_bootstrap.setup_django",
+          "calculator_engine.app.dependencies.context.get_request_context",
+          "calculator_engine.shared.request_context.ResolvedRequestContext",
+          "catalog.models.UiBrand",
+          "catalog.services.build_brand_catalog_projection",
+          "fastapi.APIRouter",
+          "fastapi.Depends",
+          "fastapi.HTTPException",
+          "pydantic.BaseModel"
+        ]
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/catalog_sync.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "1b14463536af3d0edc601e7d4432954171e004a433c441ef2d1402a9b011fbdc",
+      "size_bytes": 1920,
+      "python_shape": {
+        "classes": [
+          "CatalogSyncRunData",
+          "CatalogSyncRunEnvelope"
+        ],
+        "functions": [
+          "get_latest_catalog_sync_run"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.adapters.django_bootstrap.setup_django",
+          "calculator_engine.app.api_errors.ApiMeta",
+          "calculator_engine.app.api_errors.build_api_error_response",
+          "calculator_engine.app.api_errors.build_api_meta",
+          "catalog.models.CatalogSyncRun",
+          "fastapi.APIRouter",
+          "pydantic.BaseModel",
+          "typing.Literal"
+        ]
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/configuration_preview.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "634dfb47b462692afd79edf715fdcbf4d46ed73141e3415081364a913692efbf",
+      "size_bytes": 3706,
+      "python_shape": {
+        "classes": [
+          "MaterialOptionResponse",
+          "ProductConfigurationPreviewResponse",
+          "ResolvedContextResponse"
+        ],
+        "functions": [
+          "get_configuration_preview"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.adapters.django_bootstrap.setup_django",
+          "calculator_engine.app.dependencies.context.get_request_context",
+          "calculator_engine.shared.request_context.ResolvedRequestContext",
+          "catalog.models.Material",
+          "catalog.models.ProductTemplate",
+          "catalog.services.build_product_configuration_preview",
+          "fastapi.APIRouter",
+          "fastapi.Depends",
+          "fastapi.HTTPException",
+          "fastapi.Query",
+          "pydantic.BaseModel"
+        ]
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/quote_preview.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "b5822702197288082b6b89e3bc462b91b81f5c8a440e8a85e4a8cfd4d81cd3fc",
+      "size_bytes": 7292,
+      "python_shape": {
+        "classes": [
+          "QuoteLineResponse",
+          "QuotePreviewResponse",
+          "QuoteRouteStepResponse",
+          "ResolvedContextResponse"
+        ],
+        "functions": [
+          "get_quote_preview"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.adapters.django_bootstrap.setup_django",
+          "calculator_engine.app.dependencies.context.get_request_context",
+          "calculator_engine.shared.request_context.ResolvedRequestContext",
+          "catalog.models.Material",
+          "catalog.models.ProductTemplate",
+          "catalog.services.PricingDataError",
+          "catalog.services.RouteValidationError",
+          "catalog.services.build_price_quote",
+          "decimal.Decimal",
+          "fastapi.APIRouter",
+          "fastapi.Depends",
+          "fastapi.HTTPException",
+          "fastapi.Query",
+          "pydantic.BaseModel"
+        ]
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/reports.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "c9f282b6aee0f64f8d49b3b7ebbf5f2489da2b15f2904f10cbd1acd7e4dd2b05",
+      "size_bytes": 6848,
+      "python_shape": {
+        "classes": [
+          "CalculationJobMetaResponse",
+          "CalculationJobReportData",
+          "CalculationJobReportEnvelope",
+          "CalculationJobReportNotFoundError",
+          "CalculationJobReportResult",
+          "CalculationOutputPackageEnvelope",
+          "MaterialConsumptionEstimateEnvelope"
+        ],
+        "functions": [
+          "_material_consumption_estimate_to_dict",
+          "get_calculation_job_report",
+          "get_job_material_consumption_estimate",
+          "get_job_output_package",
+          "get_job_report"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.adapters.django_bootstrap.setup_django",
+          "calculator_engine.app.api_errors.ApiMeta",
+          "calculator_engine.app.api_errors.build_api_error_response",
+          "calculator_engine.app.api_errors.build_api_meta",
+          "calculator_engine.app.schemas.calculation_output_package.CalculationOutputPackageSchema",
+          "calculator_engine.app.schemas.material_consumption.MaterialConsumptionEstimateSchema",
+          "calculator_engine.app.schemas.reports.ExternalQuoteReportSchema",
+          "calculator_engine.app.schemas.reports.HumanQuoteReportSchema",
+          "calculator_engine.app.services.calculation_output_package.CalculationOutputPackageNotFoundError",
+          "calculator_engine.app.services.calculation_output_package.build_calculation_output_package_for_job",
+          "calculator_engine.app.services.material_consumption_projection.MaterialConsumptionProjectionNotFoundError",
+          "calculator_engine.app.services.material_consumption_projection.MaterialConsumptionProjectionValidationError",
+          "calculator_engine.app.services.material_consumption_projection.build_calculation_job_material_consumption_estimate",
+          "catalog.models.CalculationJob",
+          "dataclasses.asdict",
+          "decimal.Decimal",
+          "fastapi.APIRouter",
+          "pydantic.BaseModel",
+          "typing.Literal",
+          "uuid.UUID"
+        ]
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/calculation_output_package.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "94dff0d6d795e3a45bd53a4a5ee87687f42b48f01a74661ec7002399e2a2cfd1",
+      "size_bytes": 17941,
+      "python_shape": {
+        "classes": [
+          "CalculationOutputPackageError",
+          "CalculationOutputPackageNotFoundError"
+        ],
+        "functions": [
+          "_as_dict",
+          "_as_list",
+          "_build_submit_payload_like_from_job",
+          "_find_material_line",
+          "_route_codes_from_human_report",
+          "_summary_lines_from_human_report",
+          "build_accounting_line_drafts_from_submit_payload",
+          "build_calculation_output_package_for_job",
+          "build_calculation_output_package_from_submit_payload",
+          "build_default_validation_warnings_from_submit_payload",
+          "build_material_consumption_estimate_from_submit_payload",
+          "build_operation_sequence_from_submit_payload",
+          "build_order_draft_from_submit_payload",
+          "build_prepress_requirement_drafts_from_submit_payload",
+          "build_price_breakdown_from_submit_payload",
+          "build_production_method_plan_from_submit_payload",
+          "build_quote_draft_from_submit_payload",
+          "build_source_context_from_submit_payload",
+          "calculation_output_package_to_dict",
+          "merge_validation_warnings",
+          "price_breakdown_to_quote_draft_dict"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.adapters.django_bootstrap.setup_django",
+          "calculator_engine.app.schemas.calculation_output_package.AccountingLineDraftSchema",
+          "calculator_engine.app.schemas.calculation_output_package.CalculationOutputPackageSchema",
+          "calculator_engine.app.schemas.calculation_output_package.ManualCustomOperationDraftSchema",
+          "calculator_engine.app.schemas.calculation_output_package.OperationSequenceSchema",
+          "calculator_engine.app.schemas.calculation_output_package.OrderDraftSchema",
+          "calculator_engine.app.schemas.calculation_output_package.PrepressRequirementDraftSchema",
+          "calculator_engine.app.schemas.calculation_output_package.PriceBreakdownSchema",
+          "calculator_engine.app.schemas.calculation_output_package.ProductionMethodPlanSchema",
+          "calculator_engine.app.schemas.calculation_output_package.QuoteDraftSchema",
+          "calculator_engine.app.schemas.calculation_output_package.SourceContextSchema",
+          "calculator_engine.app.schemas.calculation_output_package.ValidationWarningSchema",
+          "catalog.models.CalculationJob",
+          "datetime.datetime",
+          "datetime.timezone",
+          "decimal.Decimal",
+          "json",
+          "typing.Any",
+          "uuid.UUID",
+          "uuid.uuid4"
+        ]
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/configurator_context.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "a523241294f81eff65be713a10a02c02a935c111945a955ea58bbd8c1a88fbd4",
+      "size_bytes": 8489,
+      "python_shape": {
+        "classes": [
+          "ConfiguratorContextError",
+          "ConfiguratorContextNotFoundError",
+          "ConfiguratorContextValidationError",
+          "DraftContextResult",
+          "DraftMaterialOption",
+          "DraftQuoteLine",
+          "DraftQuotePreviewResult",
+          "DraftQuoteRouteStep"
+        ],
+        "functions": [
+          "_serialize_material_options",
+          "build_configurator_draft_context",
+          "build_configurator_draft_quote_preview"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.adapters.django_bootstrap.setup_django",
+          "calculator_engine.app.services.configurator_flow.resolve_configurator_draft_flow_state",
+          "catalog.models.ConfiguratorDraft",
+          "catalog.models.Material",
+          "catalog.models.ProductTemplate",
+          "catalog.services.build_price_quote",
+          "catalog.services.build_product_configuration_preview",
+          "dataclasses.dataclass",
+          "decimal.Decimal",
+          "typing.Any"
+        ]
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/configurator_drafts.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "42de2c06564296ec696010292462cc1e47b9a92aa0e9d3e87531568541a66a26",
+      "size_bytes": 7256,
+      "python_shape": {
+        "classes": [
+          "ConfiguratorDraftBrandError",
+          "ConfiguratorDraftError",
+          "ConfiguratorDraftNotFoundError",
+          "ConfiguratorDraftResult",
+          "ConfiguratorDraftValidationError"
+        ],
+        "functions": [
+          "_normalize_code",
+          "_normalize_ops",
+          "_normalize_optional_text",
+          "_to_result",
+          "create_configurator_draft",
+          "get_configurator_draft",
+          "update_configurator_draft"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.adapters.django_bootstrap.setup_django",
+          "calculator_engine.app.services.configurator_flow.resolve_configurator_draft_flow_state",
+          "catalog.models.ConfiguratorDraft",
+          "catalog.services.resolve_brand_runtime_defaults",
+          "dataclasses.dataclass",
+          "typing.Any",
+          "uuid.UUID"
+        ]
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/configurator_submit.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "b8eb55e721efb8693ff4b3d0b44a33539271a4cd5468e13b894ab4b35ae356ea",
+      "size_bytes": 8171,
+      "python_shape": {
+        "classes": [
+          "ConfiguratorDraftSubmitResult",
+          "ConfiguratorSubmitContext",
+          "ConfiguratorSubmitError",
+          "ConfiguratorSubmitNotFoundError",
+          "ConfiguratorSubmitValidationError"
+        ],
+        "functions": [
+          "_as_decimal",
+          "_external_report_route_codes",
+          "_human_report_route_codes",
+          "_preview_route_codes",
+          "_validate_submit_matches_preview",
+          "submit_configurator_draft"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.adapters.django_bootstrap.setup_django",
+          "calculator_engine.app.services.configurator_context.build_configurator_draft_quote_preview",
+          "calculator_engine.app.services.configurator_flow.resolve_configurator_draft_flow_state",
+          "calculator_engine.app.services.intake_application.IntakeApplicationBrandError",
+          "calculator_engine.app.services.intake_application.IntakeApplicationIdempotencyConflictError",
+          "calculator_engine.app.services.intake_application.IntakeApplicationNormalizationError",
+          "calculator_engine.app.services.intake_application.IntakeApplicationProcessingError",
+          "calculator_engine.app.services.intake_application.process_quote_intake",
+          "catalog.models.ConfiguratorDraft",
+          "dataclasses.dataclass",
+          "decimal.Decimal",
+          "django.utils.timezone"
+        ]
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/material_consumption_projection.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "cba65eb2eade3dba3b529f3b2a36a3ec86f712274b5306aac26628c95d835729",
+      "size_bytes": 5482,
+      "python_shape": {
+        "classes": [
+          "MaterialConsumptionProjectionError",
+          "MaterialConsumptionProjectionNotFoundError",
+          "MaterialConsumptionProjectionValidationError"
+        ],
+        "functions": [
+          "_extract_material_line",
+          "build_calculation_job_material_consumption_estimate",
+          "build_draft_material_consumption_estimate"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.adapters.django_bootstrap.setup_django",
+          "calculator_engine.app.services.configurator_flow.resolve_configurator_draft_flow_state",
+          "catalog.models.CalculationJob",
+          "catalog.models.ConfiguratorDraft",
+          "catalog.models.Material",
+          "catalog.models.ProductTemplate",
+          "catalog.services.assert_projection_usage",
+          "catalog.services.build_material_consumption_estimate",
+          "catalog.services.build_price_quote"
+        ]
+      }
+    },
+    {
+      "path": "support/tests/unit/test_catalog_sync.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "b5d51b1e35ed36a03eef073819ea855371da0fe4081d36fdee80ef36a8ac707c",
+      "size_bytes": 2576,
+      "python_shape": {
+        "classes": [
+          "BrokenLibraryCatalogClient",
+          "BrokenTemplateLibraryCatalogClient",
+          "FixedFakeLibraryCatalogClient"
+        ],
+        "functions": [
+          "_now",
+          "fetch_materials",
+          "fetch_product_templates",
+          "test_run_catalog_sync_becomes_partial_on_missing_product_type_for_template"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.adapters.django_bootstrap.setup_django",
+          "catalog.models.CatalogSyncIssue",
+          "catalog.models.Material",
+          "catalog.models.MaterialCategory",
+          "catalog.models.OperationType",
+          "catalog.models.ProductTemplate",
+          "catalog.models.ProductType",
+          "catalog.models.UiBrand",
+          "catalog.services.catalog_sync.run_catalog_sync",
+          "catalog.services.library_client.LibraryMaterialCategoryDTO",
+          "catalog.services.library_client.LibraryMaterialDTO",
+          "catalog.services.library_client.LibraryOperationTypeDTO",
+          "catalog.services.library_client.LibraryProductTemplateDTO",
+          "catalog.services.library_client_fake.FakeLibraryCatalogClient",
+          "datetime.datetime",
+          "datetime.timezone"
+        ]
+      }
+    },
+    {
+      "path": "support/tests/unit/test_catalog_sync_alerts.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "8637745ce43ece20d5fd1ae456abd77bdeb429b12c51e13c06b5f05ec694899e",
+      "size_bytes": 2523,
+      "python_shape": {
+        "classes": [],
+        "functions": [
+          "fake_send",
+          "test_build_catalog_sync_alert_message_contains_summary",
+          "test_notify_catalog_sync_issues_sends_when_errors_exist",
+          "test_notify_catalog_sync_issues_skips_when_no_errors"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.adapters.django_bootstrap.setup_django",
+          "catalog.models.CatalogSyncIssue",
+          "catalog.models.CatalogSyncRun",
+          "catalog.services.catalog_sync_alerts.build_catalog_sync_alert_message",
+          "catalog.services.catalog_sync_alerts.notify_catalog_sync_issues"
+        ]
+      }
+    },
+    {
+      "path": "support/tests/unit/test_imposition_service.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "12a140473bde5e8d8b6a29c5ce6d7c5cde06f2c381394396e978e55b909a45b8",
+      "size_bytes": 1022,
+      "python_shape": {
+        "classes": [],
+        "functions": [
+          "test_build_imposition_job_for_business_card",
+          "test_build_imposition_job_rejects_unknown_template"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.adapters.django_bootstrap.setup_django",
+          "catalog.models.ImpositionJob",
+          "catalog.services.build_imposition_job"
+        ]
+      }
+    },
+    {
+      "path": "support/tests/unit/test_material_consumption.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "5047478655d2ee060611dd46c50049caac7cb62e482061d1ce7476835e680004",
+      "size_bytes": 4197,
+      "python_shape": {
+        "classes": [],
+        "functions": [
+          "test_build_material_consumption_estimate_standalone",
+          "test_calculation_job_material_consumption_estimate",
+          "test_draft_material_consumption_estimate",
+          "test_material_consumption_estimate_is_not_reservation"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.adapters.django_bootstrap.setup_django",
+          "calculator_engine.app.services.configurator_drafts.create_configurator_draft",
+          "calculator_engine.app.services.configurator_drafts.update_configurator_draft",
+          "calculator_engine.app.services.material_consumption_projection.build_calculation_job_material_consumption_estimate",
+          "calculator_engine.app.services.material_consumption_projection.build_draft_material_consumption_estimate",
+          "catalog.models.Material",
+          "catalog.models.ProductTemplate",
+          "catalog.services.build_material_consumption_estimate",
+          "catalog.services.calculation_contracts.CalculationRequest",
+          "catalog.services.process_calculation_request",
+          "decimal.Decimal"
+        ]
+      }
+    },
+    {
+      "path": "support/tests/unit/test_reports_api.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "ca81142534b14779c8a8e8568d5a28d0a7f0e2e846e14a2e3b8dd1d4ead1d5df",
+      "size_bytes": 2293,
+      "python_shape": {
+        "classes": [],
+        "functions": [
+          "test_get_job_report_after_intake",
+          "test_get_job_report_returns_404_for_missing_job"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.app.main.app",
+          "fastapi.testclient.TestClient"
+        ]
+      }
+    }
+  ]
+}

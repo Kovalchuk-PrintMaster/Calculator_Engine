@@ -1,0 +1,242 @@
+schema_version: forprint_module_knowledge_base_v0_1
+module_id: calculator_engine
+snapshot_date: 2026-10-09
+analysis_layer: L0_baseline_reconstruction_and_knowledge_stabilization
+status: complete
+repository_head: f09a66d3dcea1d9ceb9aa572da6a789a26682116
+current_truth:
+  - id: L0-T01
+    area: pricing
+    sources:
+      - P01
+    statement: Current primary pricing is Django MaterialPrice/OperationPrice plus build_price_quote; mounted deterministic /price/quote is legacy and contradictory.
+  - id: L0-T02
+    area: quote_execution
+    sources:
+      - P02
+    statement: "Current calculation flow is normalize -> context -> request -> idempotency/CalculationJob -> pricing -> reports/output -> saved result."
+  - id: L0-T03
+    area: configurator_lifecycle
+    sources:
+      - P03
+    statement: "Runtime configurator progression is draft -> configuration_in_progress -> quote_ready -> submitted; archived is recognized but has no implemented transition."
+  - id: L0-T04
+    area: catalog_authority
+    sources:
+      - P04
+      - P10
+    statement: Library owns canonical catalog semantics; Calculator catalog rows are noncanonical projections/caches.
+  - id: L0-T05
+    area: material_and_imposition
+    sources:
+      - P05
+    statement: "Material consumption is an estimate and current imposition is mock-only; neither is Warehouse, Prepress or production truth."
+  - id: L0-T06
+    area: output_contract
+    sources:
+      - P06
+      - P10
+    statement: "Calculation output packages and downstream accounting/prepress/order structures are Calculator drafts/projections, not transferred downstream authority."
+  - id: L0-T07
+    area: runtime
+    sources:
+      - P07
+    statement: Current FastAPI is the larger multi-router generation; legacy price/material routes remain mounted and observability wiring is partial.
+  - id: L0-T08
+    area: persistence
+    sources:
+      - P08
+      - P10
+      - P11
+    statement: Django ORM plus Django migrations are the current persistence/migration generation; SQLAlchemy/Alembic are residual substrate.
+  - id: L0-T09
+    area: integration
+    sources:
+      - P09
+      - P11
+    statement: No Integration Gateway adapter is present; direct Telegram transport and explicit/manual Library HTTP transport remain.
+  - id: L0-T10
+    area: governance
+    sources:
+      - P10
+    statement: "The September bounded directive is latest applicable control, but formal local prompt intake is incomplete, so L0 does not authorize implementation."
+  - id: L0-T11
+    area: build_and_config
+    sources:
+      - P11
+    statement: Current tooling is Python 3.11 with apps/api/backend packaging and Django admin checks; config/dependency files still contain mixed-generation residue.
+preserved_boundaries:
+  - Calculator owns calculation/pricing semantics.
+  - Library owns canonical catalog semantics and labels.
+  - CRM owns customer identity and approved customer/segment context.
+  - Integration Gateway owns inter-module transport/routing/delivery/correlation/transport idempotency.
+  - "Accounting, Warehouse and Prepress retain their own canonical authority."
+  - Calculator output projections do not transfer downstream authority.
+  - Django ORM + Django migrations are the current persistence/migration generation.
+classification_summary:
+  note: "Counts are packet classification entries, not unique paths; cross-packet overlap is intentional."
+  legacy_label_normalizations:
+    - packet: P06
+      path: support/fixtures/calculator/quote_draft_example.json
+      source_classification: CROSS_PACKET_EVIDENCE
+      canonical_classification: CURRENT_USEFUL
+      role: configurator_draft_cross_packet_fixture
+  packets_with_primary_classifications: 7
+  classification_entry_count: 170
+  counts:
+    CURRENT_USEFUL: 82
+    CURRENT_CANONICAL: 26
+    CONTRADICTS: 22
+    UNCERTAIN_NEEDS_RECONCILIATION: 13
+    SUPERSEDED: 8
+    HISTORICAL_CONTEXT: 17
+    CANDIDATE_RETIREMENT: 2
+  counts_by_packet:
+    P01: null
+    P02: null
+    P03: null
+    P04:
+      CURRENT_USEFUL: 14
+      CURRENT_CANONICAL: 3
+      CONTRADICTS: 2
+      UNCERTAIN_NEEDS_RECONCILIATION: 1
+      SUPERSEDED: 1
+    P05:
+      HISTORICAL_CONTEXT: 1
+      CURRENT_CANONICAL: 7
+      CURRENT_USEFUL: 7
+      UNCERTAIN_NEEDS_RECONCILIATION: 1
+    P06:
+      CURRENT_CANONICAL: 3
+      UNCERTAIN_NEEDS_RECONCILIATION: 2
+      CURRENT_USEFUL: 17
+    P07:
+      CANDIDATE_RETIREMENT: 1
+      CURRENT_USEFUL: 12
+      CURRENT_CANONICAL: 3
+      UNCERTAIN_NEEDS_RECONCILIATION: 2
+      HISTORICAL_CONTEXT: 1
+    P08: null
+    P09:
+      CURRENT_CANONICAL: 2
+      CURRENT_USEFUL: 6
+      CONTRADICTS: 2
+    P10:
+      CURRENT_CANONICAL: 5
+      CURRENT_USEFUL: 12
+      CONTRADICTS: 15
+      HISTORICAL_CONTEXT: 15
+      SUPERSEDED: 7
+      UNCERTAIN_NEEDS_RECONCILIATION: 7
+      CANDIDATE_RETIREMENT: 1
+    P11:
+      CURRENT_CANONICAL: 3
+      CURRENT_USEFUL: 14
+      CONTRADICTS: 3
+  contradiction_entry_count: 22
+  retirement_candidate_entry_count: 2
+confirmed_workstreams:
+  - id: L0-W01
+    name: formal_prompt_intake_and_coordination_state
+    sources:
+      - P10
+    items:
+      - "Repair received -> active -> archived prompt-state handling."
+      - Enforce exactly one active prompt.
+      - Keep prompts/index.yaml and current_status coherent automatically.
+      - Do not begin implementation until approved prompt intake is formally satisfied.
+  - id: L0-W02
+    name: historical_bounded_gap_completion
+    sources:
+      - P01
+      - P06
+      - P10
+    items:
+      - filtered_bulk_policy_update
+      - provenance_reference_versions
+      - Seven already-confirmed focused test gaps from the September bounded directive.
+  - id: L0-W03
+    name: catalog_sync_and_projection_safety
+    sources:
+      - P04
+      - P05
+    items:
+      - Remove catalog-sync double invocation.
+      - Propagate since consistently for operation/product-type sync.
+      - Normalize failed/partial sync behavior.
+      - Preserve Library canonical ownership and prevent local catalog-authority widening.
+  - id: L0-W04
+    name: material_imposition_and_output_evidence
+    sources:
+      - P05
+      - P06
+    items:
+      - Reconcile pricing waste versus imposition waste semantics.
+      - Keep mock imposition distinct from live Prepress/production evidence.
+      - Clarify regenerated projection IDs/timestamps and non-immutable output reconstruction.
+  - id: L0-W05
+    name: runtime_observability_and_error_contract
+    sources:
+      - P07
+    items:
+      - Reconcile setup_logging startup wiring.
+      - Collapse duplicate request-id generations.
+      - Define global API error-envelope behavior if retained.
+      - Separate liveness from deeper readiness/doctor semantics.
+  - id: L0-W06
+    name: integration_gateway_migration
+    sources:
+      - P09
+      - P10
+      - P11
+    items:
+      - "Replace direct Calculator -> Telegram transport with Gateway-owned transport when authorized."
+      - Reconcile direct/manual Library HTTP transport with Gateway ownership.
+      - Move supported transport dependencies/configuration into a coherent runtime boundary.
+  - id: L0-W07
+    name: persistence_and_legacy_substrate_cleanup
+    sources:
+      - P08
+      - P10
+      - P11
+    items:
+      - Retire or explicitly quarantine SQLAlchemy/Alembic residual paths after proving no required current use.
+      - Reconcile legacy /materials and db_ping dependencies before retirement.
+      - Keep DB dump/restore as explicit operator capability with safety guards.
+  - id: L0-W08
+    name: governance_operator_surface
+    sources:
+      - P10
+    items:
+      - Repair invalid forprint_module_manifest.yaml.
+      - Separate mutating Blueprint pull/sync from non-mutating governance checks.
+      - Make supported Makefile governance commands visible and remove/replace placeholders.
+  - id: L0-W09
+    name: documentation_reconciliation
+    sources:
+      - P10
+    items:
+      - "Separate current policy, implementation state and historical architecture docs."
+      - Replace stale logging/pricing/Alembic/HTMX/src-layout current claims.
+      - Explicitly supersede or reconcile ADR-0001.
+  - id: L0-W10
+    name: configuration_and_dependency_reconciliation
+    sources:
+      - P11
+    items:
+      - Reconcile httpx placement for the supported Library HTTP adapter path.
+      - Separate current/optional/legacy dependencies in requirements.
+      - Repair settings.paths root/path inconsistencies and import-time filesystem mutation.
+      - Clarify Redis/S3 as provisioned/configured substrate versus proven live use.
+next_phase_gates:
+  - L0 semantic audit completion does not grant implementation authority.
+  - "Before changing Calculator behavior, formally synchronize and activate the approved Blueprint prompt through the established received/active/archived workflow."
+  - Keep the September bounded directive scope separate from broader L0-discovered cleanup unless Blueprint explicitly authorizes a new work front.
+  - "Use exact-path staging, tests/governance checks and commit/push per completed working step."
+  - "Do not widen Calculator authority into Library, CRM, Gateway, Accounting, Warehouse or Prepress ownership."
+  - "Treat broader cleanup as separately governed workstreams, not an implicit extension of the two historical implementation gaps."
+authority:
+  runtime_business_authority: false
+  implementation_authority_created: false
+  roadmap_authority_created: false
+  prompt_authority_created: false

@@ -1,0 +1,1028 @@
+{
+  "schema_version": "calculator_l0_p08_internal_segmentation_v0_1",
+  "generated_at": "2026-10-08T11:48:08.906781+00:00",
+  "script_id": "forprint_calculator_l0_p08_internal_segmentation_v0_1",
+  "parent_packet": {
+    "id": "P08",
+    "name": "django_admin_persistence_and_database_substrate",
+    "status": "INTERNAL_SEGMENTATION_COMPLETE",
+    "candidate_count": 106,
+    "candidate_test_count_from_block2": 0
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean": true
+  },
+  "prerequisites": {
+    "p01": "SEMANTIC_REVIEW_COMPLETE",
+    "p02": "SEMANTIC_REVIEW_COMPLETE",
+    "p03": "SEMANTIC_REVIEW_COMPLETE",
+    "p04": "SEMANTIC_REVIEW_COMPLETE",
+    "p05": "SEMANTIC_REVIEW_COMPLETE",
+    "p06": "SEMANTIC_REVIEW_COMPLETE",
+    "p07": "SEMANTIC_REVIEW_COMPLETE"
+  },
+  "segmentation_policy": {
+    "parent_meaning_preserved": true,
+    "exactly_one_internal_subpacket_per_candidate": true,
+    "cross_packet_membership_is_evidence_not_ownership": true,
+    "no_implementation_authorized": true
+  },
+  "subpackets": [
+    {
+      "id": "P08-A",
+      "slug": "django_project_shell_and_admin_operator_surface",
+      "purpose": "Django project bootstrap, settings/URLs/ASGI/WSGI, admin registration and operator-facing admin shell.",
+      "file_count": 21,
+      "files": [
+        "apps/admin/__init__.py",
+        "apps/admin/calc_admin/__init__.py",
+        "apps/admin/calc_admin/asgi.py",
+        "apps/admin/calc_admin/settings.py",
+        "apps/admin/calc_admin/urls.py",
+        "apps/admin/calc_admin/wsgi.py",
+        "apps/admin/catalog/__init__.py",
+        "apps/admin/catalog/admin.py",
+        "apps/admin/catalog/admin/__init__.py",
+        "apps/admin/catalog/admin/admin_calculation_jobs.py",
+        "apps/admin/catalog/admin/admin_capabilities.py",
+        "apps/admin/catalog/admin/admin_material_categories.py",
+        "apps/admin/catalog/admin/admin_materials.py",
+        "apps/admin/catalog/admin/admin_operation_types.py",
+        "apps/admin/catalog/admin/admin_pricing.py",
+        "apps/admin/catalog/admin/admin_product_templates.py",
+        "apps/admin/catalog/admin/admin_product_types.py",
+        "apps/admin/catalog/admin/admin_sizes.py",
+        "apps/admin/catalog/admin/admin_ui.py",
+        "apps/admin/catalog/apps.py",
+        "apps/admin/manage.py"
+      ]
+    },
+    {
+      "id": "P08-B",
+      "slug": "django_catalog_models_and_current_persistence_contracts",
+      "purpose": "Current Django model definitions and local persistence contracts, separated from canonical business authority.",
+      "file_count": 22,
+      "files": [
+        "apps/admin/catalog/models.py",
+        "apps/admin/catalog/models_catalog/__init__.py",
+        "apps/admin/catalog/models_catalog/model_calculation_jobs.py",
+        "apps/admin/catalog/models_catalog/model_catalog_sync.py",
+        "apps/admin/catalog/models_catalog/model_configurator_draft.py",
+        "apps/admin/catalog/models_catalog/model_finishing_kind.py",
+        "apps/admin/catalog/models_catalog/model_imposition_job.py",
+        "apps/admin/catalog/models_catalog/model_material_aliases.py",
+        "apps/admin/catalog/models_catalog/model_material_categories.py",
+        "apps/admin/catalog/models_catalog/model_material_operation_capabilities.py",
+        "apps/admin/catalog/models_catalog/model_materials.py",
+        "apps/admin/catalog/models_catalog/model_operation_types.py",
+        "apps/admin/catalog/models_catalog/model_pricing.py",
+        "apps/admin/catalog/models_catalog/model_product_kind_name.py",
+        "apps/admin/catalog/models_catalog/model_product_template_operations.py",
+        "apps/admin/catalog/models_catalog/model_product_templates.py",
+        "apps/admin/catalog/models_catalog/model_product_types.py",
+        "apps/admin/catalog/models_catalog/model_sizes.py",
+        "apps/admin/catalog/models_catalog/model_sync_metadata.py",
+        "apps/admin/catalog/models_catalog/model_ui_brand_product_template_visibility.py",
+        "apps/admin/catalog/models_catalog/model_ui_brands.py",
+        "apps/admin/catalog/models_catalog/model_ui_skins.py"
+      ]
+    },
+    {
+      "id": "P08-C",
+      "slug": "django_migration_lineage_and_schema_history",
+      "purpose": "Django migration history and schema-evolution evidence; historical lineage is not treated as current semantic authority.",
+      "file_count": 11,
+      "files": [
+        "apps/admin/catalog/migrations/0001_initial.py",
+        "apps/admin/catalog/migrations/0002_materialprice_operationprice.py",
+        "apps/admin/catalog/migrations/0003_material_name_i18n_materialcategory_description_i18n_and_more.py",
+        "apps/admin/catalog/migrations/0004_backfill_i18n_fields.py",
+        "apps/admin/catalog/migrations/0005_uiskin_uibrand_uibrandproducttemplatevisibility.py",
+        "apps/admin/catalog/migrations/0006_calculationjob.py",
+        "apps/admin/catalog/migrations/0007_configuratordraft.py",
+        "apps/admin/catalog/migrations/0008_catalogsyncrun_material_external_id_and_more.py",
+        "apps/admin/catalog/migrations/0009_impositionjob_and_more.py",
+        "apps/admin/catalog/migrations/0010_alter_configuratordraft_status.py",
+        "apps/admin/catalog/migrations/__init__.py"
+      ]
+    },
+    {
+      "id": "P08-D",
+      "slug": "django_management_commands_seed_and_sync_surfaces",
+      "purpose": "Operator commands for diagnostics, seeds and catalog synchronization; classify demo/bootstrap/operator behavior versus live authority.",
+      "file_count": 6,
+      "files": [
+        "apps/admin/catalog/management/commands/diag_admin.py",
+        "apps/admin/catalog/management/commands/seed_catalog_foundation.py",
+        "apps/admin/catalog/management/commands/seed_catalog_i18n_demo.py",
+        "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py",
+        "apps/admin/catalog/management/commands/seed_ui_demo.py",
+        "apps/admin/catalog/management/commands/sync_catalog_from_library.py"
+      ]
+    },
+    {
+      "id": "P08-E",
+      "slug": "django_service_persistence_consumers_and_local_helpers",
+      "purpose": "Django-side services/views/tests/utils that consume local persistence. Many are cross-packet business evidence and must not gain P08 ownership.",
+      "file_count": 26,
+      "files": [
+        "apps/admin/catalog/services/__init__.py",
+        "apps/admin/catalog/services/availability.py",
+        "apps/admin/catalog/services/brand_projection.py",
+        "apps/admin/catalog/services/brand_runtime.py",
+        "apps/admin/catalog/services/calculation_contracts.py",
+        "apps/admin/catalog/services/calculation_processor.py",
+        "apps/admin/catalog/services/catalog_sync.py",
+        "apps/admin/catalog/services/catalog_sync_alerts.py",
+        "apps/admin/catalog/services/imposition_contracts.py",
+        "apps/admin/catalog/services/imposition_provider_mock.py",
+        "apps/admin/catalog/services/imposition_service.py",
+        "apps/admin/catalog/services/library_client.py",
+        "apps/admin/catalog/services/library_client_fake.py",
+        "apps/admin/catalog/services/library_client_http.py",
+        "apps/admin/catalog/services/library_settings.py",
+        "apps/admin/catalog/services/material_consumption.py",
+        "apps/admin/catalog/services/material_consumption_contracts.py",
+        "apps/admin/catalog/services/pricing.py",
+        "apps/admin/catalog/services/projection.py",
+        "apps/admin/catalog/services/projection_boundaries.py",
+        "apps/admin/catalog/services/report_projection.py",
+        "apps/admin/catalog/services/route_builder.py",
+        "apps/admin/catalog/tests.py",
+        "apps/admin/catalog/utils/__init__.py",
+        "apps/admin/catalog/utils/i18n.py",
+        "apps/admin/catalog/views.py"
+      ]
+    },
+    {
+      "id": "P08-F",
+      "slug": "fastapi_persistence_adapters_and_django_bridge",
+      "purpose": "FastAPI-side DB/cache/storage adapters, Django bootstrap bridge and DB ping tooling; identify current versus legacy/inert persistence generations.",
+      "file_count": 9,
+      "files": [
+        "apps/api/backend/calculator_engine/adapters/cache/__init__.py",
+        "apps/api/backend/calculator_engine/adapters/db/__init__.py",
+        "apps/api/backend/calculator_engine/adapters/db/base.py",
+        "apps/api/backend/calculator_engine/adapters/db/engine.py",
+        "apps/api/backend/calculator_engine/adapters/db/models/material.py",
+        "apps/api/backend/calculator_engine/adapters/db/session.py",
+        "apps/api/backend/calculator_engine/adapters/django_bootstrap.py",
+        "apps/api/backend/calculator_engine/adapters/storage/__init__.py",
+        "apps/api/backend/calculator_engine/scripts/db_ping.py"
+      ]
+    },
+    {
+      "id": "P08-G",
+      "slug": "legacy_alembic_db_operator_and_migration_tooling",
+      "purpose": "Alembic/infra DB lineage, DB dump/restore tooling and non-Django migration documentation; reconcile with the current Django persistence generation.",
+      "file_count": 11,
+      "files": [
+        "docs/db/migrations.md",
+        "infra/db/alembic.ini",
+        "infra/db/alembic/env.py",
+        "infra/db/alembic/versions/20251109_0001_init_materials.py",
+        "infra/db/alembic/versions/20251111_0002_print_colors.py",
+        "infra/db/alembic/versions/20251111_0003_catalog_core.py",
+        "infra/db/alembic/versions/20251111_0004_pk_fix_print_colors.py",
+        "infra/db/alembic/versions/20251111_0005_seed_basics.py",
+        "infra/db/alembic/versions/20251111_0006_merge_heads.py",
+        "support/db/db_dump_select.py",
+        "support/db/db_restore.py"
+      ]
+    }
+  ],
+  "cross_packet_hint_counts": {
+    "P01": 5,
+    "P02": 3,
+    "P03": 3,
+    "P04": 11,
+    "P05": 11,
+    "P06": 1,
+    "P07": 1,
+    "P09": 4
+  },
+  "records": [
+    {
+      "path": "apps/admin/__init__.py",
+      "subpacket": "P08-A",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/calc_admin/__init__.py",
+      "subpacket": "P08-A",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/calc_admin/asgi.py",
+      "subpacket": "P08-A",
+      "sha256": "38f4e8ad6c9411924862d74db7e463aa3eeffd841724277a59277bcb7e694306",
+      "size_bytes": 397,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/calc_admin/settings.py",
+      "subpacket": "P08-A",
+      "sha256": "5c00cc8c3593ed9faf1031dd3477b2f7cb3defc90fd4df6c15d7251c6f971de0",
+      "size_bytes": 2858,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/calc_admin/urls.py",
+      "subpacket": "P08-A",
+      "sha256": "e4c3a1ae2debb7d9401137f54aff98c16cb0d6fb1494268387ad088660d6a48f",
+      "size_bytes": 767,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/calc_admin/wsgi.py",
+      "subpacket": "P08-A",
+      "sha256": "ee664decc42ef809c24ef02e29b85bc292bf96bac2251bf3d13c840cf814d4e3",
+      "size_bytes": 397,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/__init__.py",
+      "subpacket": "P08-A",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/admin.py",
+      "subpacket": "P08-A",
+      "sha256": "8500afe9a10a6107ceb0dd7961c75ec4157fa742853d99bbfdfa585df37fe652",
+      "size_bytes": 72,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/admin/__init__.py",
+      "subpacket": "P08-A",
+      "sha256": "3a19711c39dca7a8e03be8cf3514c9ce332e7d0589cb7ffec924b89d81ac1f9e",
+      "size_bytes": 966,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_calculation_jobs.py",
+      "subpacket": "P08-A",
+      "sha256": "b47a23a930c35a1a5944bc55cfc27844fc44c5ab645548ba43c562351d0e0c70",
+      "size_bytes": 1018,
+      "cross_packet_hints": [
+        "P02"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_capabilities.py",
+      "subpacket": "P08-A",
+      "sha256": "01cbfa6d05704cbe99bf99fe6bfa3ecb9665c679e673fb83fe950cc58a240788",
+      "size_bytes": 1339,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_material_categories.py",
+      "subpacket": "P08-A",
+      "sha256": "b3583cb5be5f872fe04e2bed2c88061b1a881257f192d2846c60894fe497d95d",
+      "size_bytes": 363,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_materials.py",
+      "subpacket": "P08-A",
+      "sha256": "32e7a66dc2bc9d773f2f7aae4126fc025a91d837a24a11b339462e8938483508",
+      "size_bytes": 904,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_operation_types.py",
+      "subpacket": "P08-A",
+      "sha256": "89e912dbd1230afd020097e843d84270ad4dd544cb219421e9538998c1582be0",
+      "size_bytes": 490,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_pricing.py",
+      "subpacket": "P08-A",
+      "sha256": "ac07990b055bba4a607acd63977022d374a4147b88f5d6048f97772e2912f867",
+      "size_bytes": 921,
+      "cross_packet_hints": [
+        "P01"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_product_templates.py",
+      "subpacket": "P08-A",
+      "sha256": "b1c5440a5bdb9c8977c3f8a265aea808252e750dd5e1da602ff27f032ed12d4d",
+      "size_bytes": 936,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_product_types.py",
+      "subpacket": "P08-A",
+      "sha256": "aab75d5367cbf22665cac93f17db9ea6ab0e122b1156d33ebef62cf2aa2f8842",
+      "size_bytes": 319,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_sizes.py",
+      "subpacket": "P08-A",
+      "sha256": "9d63af4736584bbcad9ab28c9e3b39b7d3cc403ba6a6944c2e4fa56b0687d406",
+      "size_bytes": 1650,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_ui.py",
+      "subpacket": "P08-A",
+      "sha256": "6883995a3b92da5ff9cc691d60bbb0fb03fedebc2eeda6e095ddad55f92056cf",
+      "size_bytes": 1823,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/apps.py",
+      "subpacket": "P08-A",
+      "sha256": "1303b95542213d54521b400febca08f0b0f94aaa4e6b9afcf3412b9f0db51de7",
+      "size_bytes": 2344,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/management/commands/diag_admin.py",
+      "subpacket": "P08-D",
+      "sha256": "32c45b664e4bc998e4ad73ce8db9b7758c4565abf61c74c50b0485b68832b372",
+      "size_bytes": 1205,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/management/commands/seed_catalog_foundation.py",
+      "subpacket": "P08-D",
+      "sha256": "ca9587e025657d288da589036af5ce8a3a7e1276e31c8331fbf8cba4717ae6ff",
+      "size_bytes": 15617,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/management/commands/seed_catalog_i18n_demo.py",
+      "subpacket": "P08-D",
+      "sha256": "5c9822af6a859eb1687efcacbe2ac0a90dc8d1b3f98a98fca7f97446d7c46a62",
+      "size_bytes": 12489,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py",
+      "subpacket": "P08-D",
+      "sha256": "52aeab9937d7f0483b1a6740d9121cfe5acc2a3615d74edb0601908504044901",
+      "size_bytes": 2979,
+      "cross_packet_hints": [
+        "P01"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/management/commands/seed_ui_demo.py",
+      "subpacket": "P08-D",
+      "sha256": "f07ac600b5c1326c969ea768fdceef40be12e97de75dade3e4a53d91669d6693",
+      "size_bytes": 3908,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/management/commands/sync_catalog_from_library.py",
+      "subpacket": "P08-D",
+      "sha256": "e9b2586af2ec16a9121d2b2d323eb1fd2b5078e7c99a3fb97cbb4b53a5b70598",
+      "size_bytes": 1916,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0001_initial.py",
+      "subpacket": "P08-C",
+      "sha256": "1e482ab1cd4ea8453799be7c6caca0b53c002bb7dc948767836710924be3d7d9",
+      "size_bytes": 17991,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0002_materialprice_operationprice.py",
+      "subpacket": "P08-C",
+      "sha256": "584c82987608be09b19a0e09cb294da9d93ae82e180529db28084d9eec8a4101",
+      "size_bytes": 3750,
+      "cross_packet_hints": [
+        "P01"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0003_material_name_i18n_materialcategory_description_i18n_and_more.py",
+      "subpacket": "P08-C",
+      "sha256": "8e305f36a6e4746b365ec544e169888050825b49e2da128f594b39abecd7d1b8",
+      "size_bytes": 1821,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0004_backfill_i18n_fields.py",
+      "subpacket": "P08-C",
+      "sha256": "14e666e8e07b29d77f23c56dfcf46fa6c128cb7e6af66979f732c8bfe40da500",
+      "size_bytes": 2010,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0005_uiskin_uibrand_uibrandproducttemplatevisibility.py",
+      "subpacket": "P08-C",
+      "sha256": "9a68ce9ee34b4dd23159e3f7993879306d4947989c40a12abb66f66e1a27bd31",
+      "size_bytes": 5075,
+      "cross_packet_hints": [
+        "P04"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0006_calculationjob.py",
+      "subpacket": "P08-C",
+      "sha256": "1ab3d06eaa44afa678d54746dffcb9e2c25a9a2b74fba66ac1105c73188a30ef",
+      "size_bytes": 4760,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0007_configuratordraft.py",
+      "subpacket": "P08-C",
+      "sha256": "66453bbd0c93533ec243f9a12d571ff4ad29d1aa797b04607ecf2e80ae58acde",
+      "size_bytes": 2327,
+      "cross_packet_hints": [
+        "P03"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0008_catalogsyncrun_material_external_id_and_more.py",
+      "subpacket": "P08-C",
+      "sha256": "c36b204c7bf75b7b1b63d72bf97530ec5a05b796cc5632e796bca9a80154dde2",
+      "size_bytes": 7794,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0009_impositionjob_and_more.py",
+      "subpacket": "P08-C",
+      "sha256": "a88f552c740bb7b95f3aed33e14492b6d955645f2de0d43ece4248d812cca4c9",
+      "size_bytes": 3294,
+      "cross_packet_hints": [
+        "P05"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0010_alter_configuratordraft_status.py",
+      "subpacket": "P08-C",
+      "sha256": "33509c212058b53f99fc58ae02253b80d281ddee22b346b08ec0f16e287ba777",
+      "size_bytes": 593,
+      "cross_packet_hints": [
+        "P03"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/migrations/__init__.py",
+      "subpacket": "P08-C",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/models.py",
+      "subpacket": "P08-B",
+      "sha256": "166e5fb1c595ea98834dc2dcbc19eadffb22aa07f31125f1e712e6280a13991a",
+      "size_bytes": 1324,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/__init__.py",
+      "subpacket": "P08-B",
+      "sha256": "51b8d39220df40787dfb4420d1c70de9cd123605f260e6602a4c7c9406555ef1",
+      "size_bytes": 218,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_calculation_jobs.py",
+      "subpacket": "P08-B",
+      "sha256": "92bbd56497f2ffae45152cc721595f3f657e9bbe9a6cebc02496cf5314abfac8",
+      "size_bytes": 2928,
+      "cross_packet_hints": [
+        "P02"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_catalog_sync.py",
+      "subpacket": "P08-B",
+      "sha256": "93a34825a5c2ba3a228f65ac56edf552441ba2ad07a9560cc06fccc9a5a35fc2",
+      "size_bytes": 2016,
+      "cross_packet_hints": [
+        "P04"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_configurator_draft.py",
+      "subpacket": "P08-B",
+      "sha256": "18d56dbc3593f97a80c475ceb7c2bed7b0ae643561b0422a0a3b8b18927c11d1",
+      "size_bytes": 1490,
+      "cross_packet_hints": [
+        "P03"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_finishing_kind.py",
+      "subpacket": "P08-B",
+      "sha256": "be2206f16d2ff2344cd2ceecbf355784c9fac5edca63f76a82c3667e80aea449",
+      "size_bytes": 428,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_imposition_job.py",
+      "subpacket": "P08-B",
+      "sha256": "467f4535d1245638218c65cc56436b8d0ece3ddad588cd1d2d8280a3ba3634cb",
+      "size_bytes": 1554,
+      "cross_packet_hints": [
+        "P05"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_material_aliases.py",
+      "subpacket": "P08-B",
+      "sha256": "3ee8ee8291448dbd42c4c6db01ab93f2140d8a34e1e4b782edd559cd9f927cc7",
+      "size_bytes": 566,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_material_categories.py",
+      "subpacket": "P08-B",
+      "sha256": "64085adebc8870a1a6b103b39f46d27fdfd43df4a8bb4a9601d94aa028cfa906",
+      "size_bytes": 1426,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_material_operation_capabilities.py",
+      "subpacket": "P08-B",
+      "sha256": "2e0c6bd1a51a7a0d13c9a6632aab95b1fe9a5eb291bf85becb547730f7211eb4",
+      "size_bytes": 1400,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_materials.py",
+      "subpacket": "P08-B",
+      "sha256": "199fbb02603992efcd11d4259d95328c2ec1bb616ea960f19c0c158598a2875b",
+      "size_bytes": 1826,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_operation_types.py",
+      "subpacket": "P08-B",
+      "sha256": "3ebb7c0f35ed0024bdd33135c58f5e817010636c97a42719d9eeffa12f86731e",
+      "size_bytes": 1605,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_pricing.py",
+      "subpacket": "P08-B",
+      "sha256": "37551314066cacb02850d69113d6bdf479a3e02af10b4843ca11328ae9495e3f",
+      "size_bytes": 2170,
+      "cross_packet_hints": [
+        "P01"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_product_kind_name.py",
+      "subpacket": "P08-B",
+      "sha256": "5484f867aec23fa2762b437e39e5747338d275417883eeb6324862ef21d172b7",
+      "size_bytes": 389,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_product_template_operations.py",
+      "subpacket": "P08-B",
+      "sha256": "8aa4448df880084093dd8c61419b91d0876c92354ee9487196a28118369e6958",
+      "size_bytes": 1511,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_product_templates.py",
+      "subpacket": "P08-B",
+      "sha256": "58c2b00a837cf062caf75a30d692b9a0a2a3c2ed021b65f8520d88fc4693c0ff",
+      "size_bytes": 2163,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_product_types.py",
+      "subpacket": "P08-B",
+      "sha256": "ef76bf2a360a4f5ed846083b72983efca882076344b9e58287ae0d09ae242993",
+      "size_bytes": 1151,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_sizes.py",
+      "subpacket": "P08-B",
+      "sha256": "dc0e138fb33fd605ef223da4500d4b86815e5073ffe01c943780fb3e06b3f0fe",
+      "size_bytes": 1355,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_sync_metadata.py",
+      "subpacket": "P08-B",
+      "sha256": "06a2b3f4020d3143316a1264b5fcd4da28e4228b96fd3fc165d845ca45e7a87e",
+      "size_bytes": 586,
+      "cross_packet_hints": [
+        "P07"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_ui_brand_product_template_visibility.py",
+      "subpacket": "P08-B",
+      "sha256": "c51da35d56357666c095fa2fe75fb239799b350107bcd55393861b8411c75e8d",
+      "size_bytes": 1381,
+      "cross_packet_hints": [
+        "P04"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_ui_brands.py",
+      "subpacket": "P08-B",
+      "sha256": "a56ce8e23d35b78b0db4d66d4b2173993430fa7576b64f2670d49f0a7dcb3d59",
+      "size_bytes": 1067,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_ui_skins.py",
+      "subpacket": "P08-B",
+      "sha256": "9c4cbc6dc4d30caf57381559fa907b70417950a76d7c5647c8ce74ec4e09ebb5",
+      "size_bytes": 587,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/services/__init__.py",
+      "subpacket": "P08-E",
+      "sha256": "d085b2bb16a5a8242e260b879f9b2716e55d05dbd133be287a0b02b9620920dc",
+      "size_bytes": 2297,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/services/availability.py",
+      "subpacket": "P08-E",
+      "sha256": "c156306fe511dacde1bfb9e9c44ea4ab062a688bc218ee1e128a4f19d5d2b1b6",
+      "size_bytes": 2918,
+      "cross_packet_hints": [
+        "P05"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/services/brand_projection.py",
+      "subpacket": "P08-E",
+      "sha256": "2109729abba7efbae7cf9942a13ef5e3082dfeb7ee4d225b466264923829977c",
+      "size_bytes": 2000,
+      "cross_packet_hints": [
+        "P04",
+        "P05"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/services/brand_runtime.py",
+      "subpacket": "P08-E",
+      "sha256": "0b3581aa9171ece3fb754b7a5c78205a2caa634c2c30d1c7486ab4490bb2993e",
+      "size_bytes": 1638,
+      "cross_packet_hints": [
+        "P04"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/services/calculation_contracts.py",
+      "subpacket": "P08-E",
+      "sha256": "a17ce61be77ea1e8b583b03c61095eccf81a76e3041dd7c819007e85a194d08c",
+      "size_bytes": 1673,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/services/calculation_processor.py",
+      "subpacket": "P08-E",
+      "sha256": "23937824dbb687db2c75db2b8eac6356eeaf7a9eb42a846b6310fb03f0cce08a",
+      "size_bytes": 7281,
+      "cross_packet_hints": [
+        "P02"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/services/catalog_sync.py",
+      "subpacket": "P08-E",
+      "sha256": "f56d252f28ce2dea90c48289402d10500adf016e92632353e9752fd4bc3988a4",
+      "size_bytes": 13297,
+      "cross_packet_hints": [
+        "P04"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/services/catalog_sync_alerts.py",
+      "subpacket": "P08-E",
+      "sha256": "8283e6692cd5357b8b81ee0847b1e7bbd1fd14b7ee1687e9c7072a9fd34e299a",
+      "size_bytes": 1291,
+      "cross_packet_hints": [
+        "P04",
+        "P09"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/services/imposition_contracts.py",
+      "subpacket": "P08-E",
+      "sha256": "4f9277057943c6182302801f0c950b544359467b1a34bc82d27ddb17d1ab51ab",
+      "size_bytes": 869,
+      "cross_packet_hints": [
+        "P05"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/services/imposition_provider_mock.py",
+      "subpacket": "P08-E",
+      "sha256": "b99d00f9a544add4c79cc44fbf7ca53a6eea979e0b577870ebdfb45875ca4865",
+      "size_bytes": 1927,
+      "cross_packet_hints": [
+        "P05"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/services/imposition_service.py",
+      "subpacket": "P08-E",
+      "sha256": "c0fd1e3ff16c1dc8ca8c37159efe927710903b1196a93c0516467b05dbca597a",
+      "size_bytes": 2042,
+      "cross_packet_hints": [
+        "P05"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/services/library_client.py",
+      "subpacket": "P08-E",
+      "sha256": "85b407869a6b12bb160e959e6d49a61a2f43c842de3ea4a8aae04b1ff7ab6e87",
+      "size_bytes": 2569,
+      "cross_packet_hints": [
+        "P04",
+        "P09"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/services/library_client_fake.py",
+      "subpacket": "P08-E",
+      "sha256": "41458f50359b0d23c755f2b7656738f24f93ddea2fec56e8f9214c3da9ce0443",
+      "size_bytes": 6092,
+      "cross_packet_hints": [
+        "P04",
+        "P09"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/services/library_client_http.py",
+      "subpacket": "P08-E",
+      "sha256": "7d35cde8b77654c9ec68a1f991ce312f29d007ff7171de2040741b6d38c25990",
+      "size_bytes": 6940,
+      "cross_packet_hints": [
+        "P04",
+        "P09"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/services/library_settings.py",
+      "subpacket": "P08-E",
+      "sha256": "5a4f9ebc21f5c35253f06f3404bd3b71655cc4f7c677020069a2236aab93759a",
+      "size_bytes": 805,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/services/material_consumption.py",
+      "subpacket": "P08-E",
+      "sha256": "4ecfd6daf023dc6110660f2d2746a4a72954195f78f07482eadf2296c1f25005",
+      "size_bytes": 2088,
+      "cross_packet_hints": [
+        "P05"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/services/material_consumption_contracts.py",
+      "subpacket": "P08-E",
+      "sha256": "9965177e1f7f5c051882f2f8451e05b2a2eb228aface1ac0593d0885b8f94c49",
+      "size_bytes": 842,
+      "cross_packet_hints": [
+        "P05"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/services/pricing.py",
+      "subpacket": "P08-E",
+      "sha256": "84f5845f33ebb58b1631eb423f24320d58d4eb33543e4cd76dc03c82265212f1",
+      "size_bytes": 4505,
+      "cross_packet_hints": [
+        "P01"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/services/projection.py",
+      "subpacket": "P08-E",
+      "sha256": "9d99f36aa3956abbec148d6a68fc4d3d1d01d974cb2f1f41602d6c681a5d270f",
+      "size_bytes": 3216,
+      "cross_packet_hints": [
+        "P05"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/services/projection_boundaries.py",
+      "subpacket": "P08-E",
+      "sha256": "a76915db4809510d50c27e7880e01e0914e8f575798a41466b021b051c280546",
+      "size_bytes": 3458,
+      "cross_packet_hints": [
+        "P04"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/services/report_projection.py",
+      "subpacket": "P08-E",
+      "sha256": "66e33a3e1ec5ec9af03e1d05505e93d724b533292c33044261e03300bb656f60",
+      "size_bytes": 2757,
+      "cross_packet_hints": [
+        "P05",
+        "P06"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/services/route_builder.py",
+      "subpacket": "P08-E",
+      "sha256": "e117075401626f8c4b68ffd98fc5c114ef25ae489a58ea4468aeafcb022eabf6",
+      "size_bytes": 2888,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/tests.py",
+      "subpacket": "P08-E",
+      "sha256": "a960ef03d661542435acf6e4a0589fcbba3f7c38ab5cc51d60cc45d76ab75883",
+      "size_bytes": 26,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/utils/__init__.py",
+      "subpacket": "P08-E",
+      "sha256": "ab51e1fc2d6eb688ccc53f3cf2650992d6ead8f640f5c635a69456a2822a948e",
+      "size_bytes": 98,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/utils/i18n.py",
+      "subpacket": "P08-E",
+      "sha256": "f44756ba125a3863554ebf22fae2bcf99f224e0fd7af8fa4db5da5dd52f3ff0f",
+      "size_bytes": 890,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/catalog/views.py",
+      "subpacket": "P08-E",
+      "sha256": "178d895e09ea16a2b47da8d77aeb72249c703accd1c682cc3642217dce19eca2",
+      "size_bytes": 26,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/admin/manage.py",
+      "subpacket": "P08-A",
+      "sha256": "e4cc9a46b95d79142af3f68fc6061a6ab75dc08bdc265bf99abe840c6f386d07",
+      "size_bytes": 518,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/cache/__init__.py",
+      "subpacket": "P08-F",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/db/__init__.py",
+      "subpacket": "P08-F",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/db/base.py",
+      "subpacket": "P08-F",
+      "sha256": "62588c626373aa62f94a62c8f42ee29038a5c99f877aa01509635ee4a4f77ec6",
+      "size_bytes": 1295,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/db/engine.py",
+      "subpacket": "P08-F",
+      "sha256": "43dae9ef5d2e94f13c8f50cd7b05bd792f762ac9e72626e73c95cda3311230c5",
+      "size_bytes": 2961,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/db/models/material.py",
+      "subpacket": "P08-F",
+      "sha256": "4734c1470d98e81e95bace8104043708c540f7db7ff75e040a4a116894aea825",
+      "size_bytes": 1202,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/db/session.py",
+      "subpacket": "P08-F",
+      "sha256": "d98db21cd0f99754b75ecf73567de22b093d581a7316430eb4917fb984f03626",
+      "size_bytes": 1612,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/django_bootstrap.py",
+      "subpacket": "P08-F",
+      "sha256": "80896a944337a4bde2106b37c561396cb0924761e3386af02f3b501353a64ce6",
+      "size_bytes": 723,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/storage/__init__.py",
+      "subpacket": "P08-F",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/scripts/db_ping.py",
+      "subpacket": "P08-F",
+      "sha256": "f02eda7fca66b767b5db12ce6fd5c568d2c26da68ea7ae641d7d633dbd457423",
+      "size_bytes": 610,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "docs/db/migrations.md",
+      "subpacket": "P08-G",
+      "sha256": "8881ca9c9d07e65abfb7b6385ff0dca1a4ab43139551cbcc792b563f50a6e2e3",
+      "size_bytes": 997,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "infra/db/alembic.ini",
+      "subpacket": "P08-G",
+      "sha256": "61d13171627a5979ef02cef997dcbfcace06daa7729cc2e82bf42aaa1d45ccf9",
+      "size_bytes": 539,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "infra/db/alembic/env.py",
+      "subpacket": "P08-G",
+      "sha256": "2eb10980c48e06e58934d0f731c312a5cff989090228d5a5da4fec90748740c2",
+      "size_bytes": 1715,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "infra/db/alembic/versions/20251109_0001_init_materials.py",
+      "subpacket": "P08-G",
+      "sha256": "92699bc14c65a6b6a3f5f9cf1f6abc061a29b949e194ad0a7afb6a07f72f0c2f",
+      "size_bytes": 1043,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "infra/db/alembic/versions/20251111_0002_print_colors.py",
+      "subpacket": "P08-G",
+      "sha256": "4a1ce078d2a5fdbcdf5799531fc68d3a1cc5329ffd7f17bbd0f54558a54e070e",
+      "size_bytes": 4669,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "infra/db/alembic/versions/20251111_0003_catalog_core.py",
+      "subpacket": "P08-G",
+      "sha256": "0a14ed35597f720749f814e0df7314831ddad5a294595f4b9bff88fe89baa8bd",
+      "size_bytes": 6873,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "infra/db/alembic/versions/20251111_0004_pk_fix_print_colors.py",
+      "subpacket": "P08-G",
+      "sha256": "f865382c035ac190720e27ffa90e21aa2a2b6a55707ffd8dc30e4354b598c7be",
+      "size_bytes": 1234,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "infra/db/alembic/versions/20251111_0005_seed_basics.py",
+      "subpacket": "P08-G",
+      "sha256": "83b95ffdeff63af32244379c7b02e1aa5ae3dcf1e8d43e5ca5ee7c302abfb936",
+      "size_bytes": 7180,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "infra/db/alembic/versions/20251111_0006_merge_heads.py",
+      "subpacket": "P08-G",
+      "sha256": "7ea34525731d34f09f982772a395371b25bb41eae48f770cb544cc9f6379d63b",
+      "size_bytes": 468,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "support/db/db_dump_select.py",
+      "subpacket": "P08-G",
+      "sha256": "a416d5ebc8c883e4af9e911da26460fdec2a7358319ce8e59c8050c39f6e7fec",
+      "size_bytes": 13579,
+      "cross_packet_hints": []
+    },
+    {
+      "path": "support/db/db_restore.py",
+      "subpacket": "P08-G",
+      "sha256": "d304ef91d290cf531c79f6070d07c9f49f7e8061ff583705a3a6a96829f656f6",
+      "size_bytes": 27221,
+      "cross_packet_hints": []
+    }
+  ],
+  "unassigned": [],
+  "duplicate_assignments": [],
+  "canonical_mutation_performed": false,
+  "next": "P08-A semantic packet build/review"
+}

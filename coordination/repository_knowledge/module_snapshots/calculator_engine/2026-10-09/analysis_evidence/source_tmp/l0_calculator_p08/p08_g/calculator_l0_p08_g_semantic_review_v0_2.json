@@ -1,0 +1,276 @@
+{
+  "schema_version": "calculator_l0_p08_g_semantic_review_v0_2",
+  "generated_at": "2026-10-08T16:39:56.806600+00:00",
+  "script_id": "forprint_calculator_l0_p08_g_semantic_review_closeout_v0_2",
+  "parent_packet": {
+    "id": "P08",
+    "name": "django_admin_persistence_and_database_substrate"
+  },
+  "packet": {
+    "id": "P08-G",
+    "name": "legacy_alembic_db_operator_and_migration_tooling",
+    "status": "SEMANTIC_REVIEW_COMPLETE"
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean_before": true
+  },
+  "semantic_conclusions": {
+    "alembic_revision_count": 6,
+    "alembic_graph_root": "20251109_0001",
+    "alembic_graph_leaf": "20251111_0006",
+    "alembic_branch_point": "20251111_0003",
+    "alembic_merge_point": "20251111_0006",
+    "alembic_dangling_dependencies": 0,
+    "current_make_migration_entrypoint": "django_admin_migrate",
+    "alembic_make_target_present": false,
+    "alembic_documentation_current": false,
+    "alembic_documented_idempotency_matches_revisions": false,
+    "alembic_is_current_managed_schema_authority": false,
+    "alembic_env_registers_mapped_models_for_target_metadata": false,
+    "alembic_material_schema_matches_current_django_material": false,
+    "alembic_and_django_lineages_overlap_table_names": true,
+    "live_db_migration_state_inspected": false,
+    "db_dump_mutates_database": false,
+    "db_dump_make_supported": true,
+    "db_restore_make_supported": true,
+    "db_restore_destructive_modes_present": true,
+    "db_restore_destructive_modes_default_no_confirmed": true,
+    "db_restore_schema_generation_guard_present": false,
+    "db_restore_explicit_environment_identity_guard_present": false,
+    "db_tools_embed_plaintext_password_argument": false,
+    "sqlalchemy_base_alembic_dependency_current": false,
+    "sqlalchemy_base_retirement_candidate_after_p08_g": true,
+    "sqlalchemy_material_retirement_candidate_after_p08_g": true,
+    "sqlalchemy_session_retirement_candidate_after_p08_g": true,
+    "sqlalchemy_engine_retirement_candidate_after_p08_g": false,
+    "retirement_execution_authorized": false,
+    "canonical_authority_leakage_proven": false,
+    "alembic_execution_performed": false,
+    "db_access_performed": false,
+    "sql_execution_performed": false,
+    "operator_utility_execution_performed": false,
+    "focused_tests_executed": false
+  },
+  "findings": [
+    {
+      "id": "P08G-F01",
+      "severity": "legacy_lineage_confirmed",
+      "title": "Alembic is a complete historical six-revision graph with one branch and one merge",
+      "detail": "The graph is 0001 -> 0003, then branches to 0002 -> 0004 and 0005, and rejoins at no-op merge 0006. There are no dangling revision dependencies."
+    },
+    {
+      "id": "P08G-F02",
+      "severity": "current_migration_authority_confirmed",
+      "title": "Current operator migration entrypoint is Django, not Alembic",
+      "detail": "Makefile exposes admin-migrate -> apps/admin/manage.py migrate and has no Alembic target. P08-C already established the current linear ten-step Django migration lineage."
+    },
+    {
+      "id": "P08G-F03",
+      "severity": "documentation_drift",
+      "title": "Database migration documentation still presents Alembic as current",
+      "detail": "docs/README links 'Міграції (Alembic)', docs/db/migrations.md defines Alembic policy, while docs/db/README simultaneously says Alembic is only planned. This disagrees with the current Django admin-migrate operator surface."
+    },
+    {
+      "id": "P08G-F04",
+      "severity": "documentation_contract_drift",
+      "title": "The Alembic policy's idempotency claim does not match tracked revisions",
+      "detail": "The policy says each migration should use idempotent SQL in upgrade/downgrade, but revisions use ordinary create_table/drop_table, add/drop column and constraint operations that are not generally idempotent on repeated execution."
+    },
+    {
+      "id": "P08G-F05",
+      "severity": "schema_generation_superseded",
+      "title": "Alembic 0001 is the exact old materials schema generation identified in P08-F",
+      "detail": "0001 creates materials with code, name and price_per_unit plus timestamps. Current Django Material uses the same table name with name_uk/i18n, category/form-factor/physical fields, metadata and sync provenance. No bridge migration between the two generations is present."
+    },
+    {
+      "id": "P08G-F06",
+      "severity": "dual_migration_state_risk",
+      "title": "Alembic and Django lineages are independent schema histories over overlapping table names",
+      "detail": "Alembic owns its six historical revisions while Django owns its ten current migrations. Applying both as fresh schema authorities to one empty DB would collide on overlapping tables such as materials; P08-G did not inspect any live alembic_version/django_migrations state."
+    },
+    {
+      "id": "P08G-F07",
+      "severity": "autogenerate_metadata_gap",
+      "title": "Alembic env does not register mapped model modules into Base.metadata",
+      "detail": "env.py imports Base and sets target_metadata=Base.metadata, but does not import the SQLAlchemy Material model or any mapped model module. base.py itself defines only Base/TimestampMixin, so env.py does not establish complete model metadata for reliable autogenerate."
+    },
+    {
+      "id": "P08G-F08",
+      "severity": "historical_authority_conflict",
+      "title": "The Alembic seed branch encoded an obsolete Calculator-local catalog source",
+      "detail": "0005 inserts product kinds, localized names, sizes, finishing choices, print-color mappings and materials directly. Those rows are historical evidence only; they cannot be treated as current Library canonical catalog authority."
+    },
+    {
+      "id": "P08G-F09",
+      "severity": "merge_comment_drift",
+      "title": "The merge revision comment disagrees with executable parent metadata",
+      "detail": "0006 comment says the observed heads were 0002 and 0005, while down_revision correctly merges 0004 and 0005. Executable graph is coherent; the comment is stale."
+    },
+    {
+      "id": "P08G-F10",
+      "severity": "legacy_config_residue",
+      "title": "alembic.ini contains a credential-shaped local SQLAlchemy URL that env.py overrides",
+      "detail": "The INI embeds a local PostgreSQL URL, while both online/offline env paths take settings.postgres_dsn. It is therefore stale configuration residue rather than the effective DSN source for this env implementation."
+    },
+    {
+      "id": "P08G-F11",
+      "severity": "builder_signal_correction",
+      "title": "db_dump_select was a false positive in the builder's DB-mutation count",
+      "detail": "Static lexical signals counted the dump utility among DB-mutation-capable files, but semantic review confirms it performs SELECT/count/pg_dump/pg_restore inspection only. It mutates filesystem/container dump artifacts, not database rows or schema."
+    },
+    {
+      "id": "P08G-F12",
+      "severity": "supported_operator_surface",
+      "title": "Selective dump and restore are real Makefile-supported operator functions",
+      "detail": "Makefile exposes db-dump-select, db-dump-select-debug and db-restore, so these utilities are not retirement candidates merely because Alembic is superseded."
+    },
+    {
+      "id": "P08G-F13",
+      "severity": "restore_safety_confirmed",
+      "title": "Every destructive restore mode is behind an interactive default-no confirmation",
+      "detail": "Full DROP SCHEMA, selective pre-data+TRUNCATE, schema-only and data-only paths all require explicit confirmation with default_yes=False; full restore also warns separately when current DB tables are absent from the dump."
+    },
+    {
+      "id": "P08G-F14",
+      "severity": "restore_compatibility_gap",
+      "title": "Restore tooling does not validate schema-generation compatibility",
+      "detail": "db_restore inspects TOC/table names and row counts but has no Django migration/Alembic generation marker check before destructive restore. An operator can therefore explicitly confirm restoring a structurally old dump into the current environment."
+    },
+    {
+      "id": "P08G-F15",
+      "severity": "environment_guard_gap",
+      "title": "Restore safety is interactive but not environment-identity aware",
+      "detail": "The tool uses config/.env and Docker Compose and does not require an explicit environment/database identity confirmation. A correctly configured production-like target could still be modified after the operator confirmations."
+    },
+    {
+      "id": "P08G-F16",
+      "severity": "credential_handling_confirmed",
+      "title": "Dump/restore subprocess commands reference container environment variables rather than embedding DB passwords",
+      "detail": "The utilities pass the env-file path to Docker Compose and execute psql/pg_dump/pg_restore with shell environment variables inside the container. No plaintext password argument is constructed by these Python utilities."
+    },
+    {
+      "id": "P08G-F17",
+      "severity": "retirement_dependency_resolved",
+      "title": "Alembic no longer blocks retirement candidacy of SQLAlchemy Base/Material/session",
+      "detail": "Base is used by the superseded Alembic env; SQLAlchemy Material is not imported by Alembic env and has no bounded current runtime consumer; session is also unreferenced. They remain retirement candidates, subject to P10 operator/docs reconciliation rather than immediate deletion."
+    },
+    {
+      "id": "P08G-F18",
+      "severity": "retirement_dependency_remaining",
+      "title": "SQLAlchemy engine cannot yet be retired",
+      "detail": "P08-F proved the mounted legacy /materials route still imports engine.py, and db_ping also depends on it. Those consumers must be reconciled before engine removal."
+    },
+    {
+      "id": "P08G-F19",
+      "severity": "authority_boundary_confirmed",
+      "title": "Alembic and DB operator tooling do not establish business authority",
+      "detail": "They are schema/history/backup capabilities. Current Library catalog authority and Calculator calculation/pricing ownership remain unchanged."
+    }
+  ],
+  "primary_classifications": [
+    {
+      "path": "docs/db/migrations.md",
+      "classification": "CONTRADICTS",
+      "role": "stale_alembic_migration_policy_document",
+      "rationale": "Still presents Alembic as the migration system and claims migration SQL should be idempotent, while the operator map exposes Django admin-migrate and the tracked Alembic revisions contain ordinary non-idempotent create/drop operations."
+    },
+    {
+      "path": "infra/db/alembic.ini",
+      "classification": "SUPERSEDED",
+      "role": "legacy_alembic_configuration",
+      "rationale": "Configuration for the superseded SQLAlchemy/Alembic schema generation. It is referenced by stale Alembic docs, not by the current Makefile migration entrypoint."
+    },
+    {
+      "path": "infra/db/alembic/env.py",
+      "classification": "SUPERSEDED",
+      "role": "legacy_alembic_environment_over_sqlalchemy_base",
+      "rationale": "Uses the old SQLAlchemy Base/settings path. It imports Base but no mapped model module, so env.py itself does not populate target_metadata with the legacy Material table for reliable autogenerate."
+    },
+    {
+      "path": "infra/db/alembic/versions/20251109_0001_init_materials.py",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "legacy_materials_schema_origin",
+      "rationale": "Creates the old materials(code,name,price_per_unit,...) schema that is incompatible with current Django Material."
+    },
+    {
+      "path": "infra/db/alembic/versions/20251111_0002_print_colors.py",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "legacy_print_color_schema_branch",
+      "rationale": "Historical branch adding print-color tables and seed rows."
+    },
+    {
+      "path": "infra/db/alembic/versions/20251111_0003_catalog_core.py",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "legacy_catalog_schema_expansion",
+      "rationale": "Historical SQLAlchemy-era catalog tables; not the current managed Django migration lineage."
+    },
+    {
+      "path": "infra/db/alembic/versions/20251111_0004_pk_fix_print_colors.py",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "legacy_print_color_pk_fix",
+      "rationale": "Historical branch continuation for print-color relation primary-key semantics."
+    },
+    {
+      "path": "infra/db/alembic/versions/20251111_0005_seed_basics.py",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "legacy_catalog_seed_migration",
+      "rationale": "Historical migration that inserts catalog/material seed data directly into the old schema. It is evidence of an earlier local-catalog architecture, not current Library authority."
+    },
+    {
+      "path": "infra/db/alembic/versions/20251111_0006_merge_heads.py",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "legacy_alembic_branch_merge",
+      "rationale": "No-op merge revision joining the 0004 and 0005 branch heads. A comment still mentions 0002 as a head, but executable metadata uses 0004."
+    },
+    {
+      "path": "support/db/db_dump_select.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "supported_selective_postgres_backup_operator_tool",
+      "rationale": "Current Makefile target. Reads DB state and creates/verifies selected-table dump artifacts without mutating database contents."
+    },
+    {
+      "path": "support/db/db_restore.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "supported_interactive_postgres_restore_operator_tool",
+      "rationale": "Current Makefile target. Intentionally destructive modes are interactive and default confirmations to no, but schema-generation compatibility and environment identity are not independently enforced."
+    }
+  ],
+  "reuse_extend_adapt_replace_new": {
+    "REUSE": [
+      "db_dump_select as a supported bounded backup operator tool.",
+      "db_restore as a supported interactive restore tool with its current default-no destructive confirmations.",
+      "The historical Alembic revision graph as migration-forensics evidence during cleanup/migration planning."
+    ],
+    "EXTEND": [
+      "Restore preflight with explicit environment/database identity and current schema-generation compatibility checks.",
+      "Backup/restore regression tests for destructive confirmation, table selection and schema compatibility.",
+      "Operator documentation that distinguishes current Django migrations from historical Alembic lineage."
+    ],
+    "ADAPT": [
+      "docs/db migration documentation to current Django migration authority and the real Makefile operator surface.",
+      "DB restore reporting so schema/migration identity is visible before any destructive confirmation.",
+      "Any retained legacy DB diagnostic/tooling so stale SQLAlchemy configuration cannot masquerade as current migration policy."
+    ],
+    "REPLACE": [
+      "Alembic as the documented/current migration authority with the established Django migration path.",
+      "Legacy SQLAlchemy Base/Material/session after P10 confirms no supported operator or documentation dependency requires them."
+    ],
+    "NEW": [
+      "None authorized during L0 P08-G review.",
+      "No schema conversion, migration rewrite, restore hardening, file retirement or DB action is implemented here."
+    ]
+  },
+  "cross_packet_reconciliation": {
+    "P08_B": "Current Django models remain the accepted persistence contracts. Legacy Alembic catalog tables are historical, not alternate current authority.",
+    "P08_C": "Django's ten-step linear migration lineage is the current managed schema lineage; Alembic is a separate historical six-revision branch/merge graph.",
+    "P08_F": "Alembic no longer blocks retirement candidacy of SQLAlchemy Base/Material/session. engine.py remains live via /materials and db_ping.",
+    "P10": "Final retirement and docs/Makefile cleanup still require governance/operator-surface reconciliation; no files are removed during P08-G.",
+    "P11": "Installed Alembic/SQLAlchemy dependencies and configuration residue are finalized with runtime/build dependency substrate."
+  },
+  "canonical_mutation_performed": false,
+  "next": "P08_SYNTHESIS"
+}

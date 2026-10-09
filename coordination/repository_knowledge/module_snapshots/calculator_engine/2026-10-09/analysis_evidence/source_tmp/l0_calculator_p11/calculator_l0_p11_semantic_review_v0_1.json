@@ -1,0 +1,296 @@
+{
+  "schema_version": "calculator_l0_p11_semantic_review_v0_1",
+  "generated_at": "2026-10-09T09:59:08.674261+00:00",
+  "script_id": "forprint_calculator_l0_p11_semantic_review_closeout_v0_1",
+  "packet": {
+    "id": "P11",
+    "name": "runtime_configuration_build_and_dependency_substrate",
+    "status": "SEMANTIC_REVIEW_COMPLETE"
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean_before": true
+  },
+  "semantic_conclusions": {
+    "primary_file_count": 20,
+    "classification_counts": {
+      "CURRENT_CANONICAL": 3,
+      "CURRENT_USEFUL": 14,
+      "CONTRADICTS": 3
+    },
+    "empty_package_marker_count": 6,
+    "ci_python_version": "3.11",
+    "pyproject_requires_python": ">=3.11",
+    "ci_python_tooling_alignment": true,
+    "ci_runs_ruff": true,
+    "ci_runs_black": true,
+    "ci_runs_mypy": true,
+    "ci_runs_django_check": true,
+    "ci_runs_support_pytest": true,
+    "ci_installs_app_requirements_redundantly_via_dev_include": true,
+    "django_admin_dependency_contract_current": true,
+    "app_requirements_runtime_only_claim_accurate": false,
+    "sqlalchemy_declared_as_app_runtime_dependency": true,
+    "redis_declared_as_app_runtime_dependency": true,
+    "pydantic_settings_declared_but_documented_not_required_yet": true,
+    "alembic_declared_as_dev_dependency": true,
+    "httpx_declared_in_app_requirements": false,
+    "httpx_declared_in_admin_requirements": false,
+    "httpx_declared_in_dev_requirements": true,
+    "library_http_dependency_placement_requires_reconciliation": true,
+    "central_settings_include_library_transport_config": false,
+    "central_settings_include_telegram_transport_config": false,
+    "redis_substrate_present": true,
+    "redis_live_business_usage_proven_by_p11": false,
+    "s3_configuration_present": true,
+    "s3_client_dependency_present": false,
+    "s3_live_backup_usage_proven_by_p11": false,
+    "docker_compose_contains_app_service": false,
+    "docker_compose_path_consistent_with_settings_paths": false,
+    "settings_paths_import_side_effect_free": false,
+    "settings_paths_project_root_stable": false,
+    "settings_app_loader_uses_stdlib_tomllib": true,
+    "settings_app_loader_actual_toml_directory": "settings",
+    "settings_app_loader_docstring_toml_directory": "config",
+    "audience_constants_imply_pricing_behavior": false,
+    "sqlalchemy_alembic_residue_present": true,
+    "sqlalchemy_alembic_current_migration_authority": false,
+    "current_persistence_migration_authority": "django",
+    "implementation_authorized_by_p11_review": false,
+    "p11_ready_for_l0_aggregate_synthesis": true
+  },
+  "findings": [
+    {
+      "id": "P11-F01",
+      "title": "CI and Python/tooling versions are internally aligned",
+      "detail": "CI uses Python 3.11; pyproject requires >=3.11 and configures Black/Ruff/Mypy for Python 3.11. CI runs ruff, black, mypy, Django check and support/tests pytest."
+    },
+    {
+      "id": "P11-F02",
+      "title": "CI installs legacy residue even though it is not current authority",
+      "detail": "CI installs admin.txt, app.txt and dev.txt; dev.txt itself includes app.txt. Therefore SQLAlchemy/Redis/Alembic are present in CI, but their installation does not overturn P08's Django persistence/migration authority."
+    },
+    {
+      "id": "P11-F03",
+      "title": "The app runtime dependency contract is materially stale",
+      "detail": "requirements/app.txt calls SQLAlchemy the ORM, Redis a runtime dependency for cache/later jobs and pydantic-settings planned/not yet required, despite labeling the file runtime-only."
+    },
+    {
+      "id": "P11-F04",
+      "title": "Library HTTP dependency placement is not coherent with the current boundary adapter",
+      "detail": "P09 established a current explicit/manual Library HTTP adapter path. P11 places httpx only in requirements/dev.txt, not app.txt or admin.txt, so the supported dependency boundary for that adapter requires reconciliation."
+    },
+    {
+      "id": "P11-F05",
+      "title": "Alembic remains installed/configured as residue, not migration authority",
+      "detail": "requirements/dev.txt installs Alembic and pyproject contains an Alembic lint exception. These are concrete residual dependencies/configuration, while no P11 evidence supersedes the P08/P10 conclusion that Django migrations are current."
+    },
+    {
+      "id": "P11-F06",
+      "title": "Central settings do not own current Library or Telegram transport configuration",
+      "detail": "No Library or Telegram configuration key appears in the P11 central settings/shared config surface. This matches P09's evidence that integration configuration/transport remains decentralized around direct adapters rather than a canonical Gateway path."
+    },
+    {
+      "id": "P11-F07",
+      "title": "Redis is provisioned and installed but live business use is not proven by P11",
+      "detail": "Redis appears in Docker Compose, app requirements and central settings, but P11 contains no consuming runtime code. It is therefore current substrate/configuration residue or optional infrastructure, not evidence of current pricing/runtime state."
+    },
+    {
+      "id": "P11-F08",
+      "title": "S3 backup settings are configuration placeholders, not implemented backup proof",
+      "detail": "base/dev settings expose S3 endpoint/bucket fields and dev.toml explicitly labels them placeholders. No S3 client dependency appears in the P11 requirements set, so P10-E's scheduled-S3-backup claim remains unproven."
+    },
+    {
+      "id": "P11-F09",
+      "title": "Docker Compose is dependency infrastructure, not a full application deployment",
+      "detail": "The compose file defines only PostgreSQL and Redis. It contains no Calculator API or Django application service."
+    },
+    {
+      "id": "P11-F10",
+      "title": "settings.paths is internally inconsistent and mutating on import",
+      "detail": "It creates data/log/tmp subdirectories at import time, points DOCKER_COMPOSE at a different path generation than the tracked P11 compose file, and later overwrites PROJECT_ROOT with APP_ROOT.parent after earlier constants and PATH were derived from the original repository root."
+    },
+    {
+      "id": "P11-F11",
+      "title": "The active settings loader is simpler than its legacy documentation suggests",
+      "detail": "settings.app_settings uses stdlib tomllib plus environment overrides and actually reads settings/base.toml and settings/{ENV}.toml via CONFIG_DIR. Its docstring still names config/base.toml and config/{ENV}.toml."
+    },
+    {
+      "id": "P11-F12",
+      "title": "Audience constants remain declarations only",
+      "detail": "SUPPORTED_AUDIENCES contains b2c/b2b/partner, but P01 already established no implemented audience pricing modifiers. P11 does not widen that conclusion."
+    },
+    {
+      "id": "P11-F13",
+      "title": "P11 does not weaken the Django-current persistence conclusion",
+      "detail": "P11 proves SQLAlchemy/Alembic/Redis residue is still installed or configured, but the current CI explicitly checks Django and the admin runtime requirements are Django-based. No P11 file establishes SQLAlchemy/Alembic as current canonical persistence/migration authority."
+    }
+  ],
+  "primary_classifications": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "classification": "CURRENT_CANONICAL",
+      "role": "tracked_ci_execution_contract",
+      "rationale": "The tracked workflow is the current CI contract: Python 3.11, dependency install, ruff, black, mypy, Django check and support/tests pytest. It also exposes current dependency-residue installation rather than proving that residue is architecturally authoritative."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/__init__.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "package_marker",
+      "rationale": "Empty package marker with no independent runtime/config semantics."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/__init__.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "package_marker",
+      "rationale": "Empty package marker with no independent runtime/config semantics."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/__init__.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "package_marker",
+      "rationale": "Empty package marker with no independent runtime/config semantics."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/__init__.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "package_marker",
+      "rationale": "Empty package marker with no independent runtime/config semantics."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/domain/__init__.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "package_marker",
+      "rationale": "Empty package marker with no independent runtime/config semantics."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/shared/__init__.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "package_marker",
+      "rationale": "Empty package marker with no independent runtime/config semantics."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/shared/config.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "package_facing_read_only_settings_adapter",
+      "rationale": "Provides a narrow package-facing adapter over settings.app_settings. It is structurally useful, but currently exposes legacy PostgreSQL/Redis connection fields and does not centralize Library or Telegram transport configuration."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/shared/constants.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "declarative_currency_and_audience_names",
+      "rationale": "DEFAULT_CURRENCY and SUPPORTED_AUDIENCES are declarations only. P01 already established that audience declarations do not prove implemented audience pricing modifiers."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/shared/paths.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "package_facing_logs_path_adapter",
+      "rationale": "A small adapter over settings.paths LOGS_DIR. The adapter itself is simple, but importing it inherits settings.paths import-time side effects."
+    },
+    {
+      "path": "infra/docker/docker-compose.yml",
+      "classification": "CURRENT_USEFUL",
+      "role": "local_postgres_redis_dependency_services",
+      "rationale": "Defines PostgreSQL and Redis development services but no Calculator application service. Redis provisioning does not by itself prove live business/runtime use."
+    },
+    {
+      "path": "pyproject.toml",
+      "classification": "CURRENT_CANONICAL",
+      "role": "python_packaging_and_tooling_configuration",
+      "rationale": "Matches the current apps/api/backend package layout and Python 3.11 tooling. The Alembic per-file lint exception is residual tooling evidence, not migration authority."
+    },
+    {
+      "path": "requirements/admin.txt",
+      "classification": "CURRENT_CANONICAL",
+      "role": "django_admin_runtime_dependency_contract",
+      "rationale": "Contains Django, psycopg, python-dotenv and django-import-export and aligns with the current Django admin/persistence generation."
+    },
+    {
+      "path": "requirements/app.txt",
+      "classification": "CONTRADICTS",
+      "role": "mixed_current_and_legacy_runtime_dependency_contract",
+      "rationale": "Claims to contain only backend runtime dependencies but still presents SQLAlchemy as the ORM, Redis for future caching/jobs, and pydantic-settings as planned/not required. It also excludes httpx although P09 established a current explicit/manual Library HTTP adapter path."
+    },
+    {
+      "path": "requirements/dev.txt",
+      "classification": "CONTRADICTS",
+      "role": "mostly_current_dev_tools_with_obsolete_alembic_migration_semantics",
+      "rationale": "Useful pytest/black/ruff/httpx/mypy tooling is mixed with an explicit Alembic migration dependency and comments that treat SQLAlchemy as mirrored production runtime. That conflicts with P08/P10 current Django migration authority."
+    },
+    {
+      "path": "settings/__init__.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "settings_namespace_transition_marker",
+      "rationale": "Declares settings.app_settings/settings.paths as the new namespace and documents a legacy-shim transition. The shim implementation itself is outside P11."
+    },
+    {
+      "path": "settings/app_settings.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "active_toml_and_environment_settings_loader_with_legacy_connection_fields",
+      "rationale": "Implements real defaults < base.toml < ENV.toml < environment precedence without external config libraries. Its documentation still says config/*.toml and its schema retains SQLAlchemy/Redis/S3-era connection fields."
+    },
+    {
+      "path": "settings/base.toml",
+      "classification": "CURRENT_USEFUL",
+      "role": "active_base_settings_input_with_legacy_service_fields",
+      "rationale": "Loaded directly by settings.app_settings and therefore active configuration input, while PostgreSQL/Redis/S3 fields must not be mistaken for proof of current business-runtime use."
+    },
+    {
+      "path": "settings/dev.toml",
+      "classification": "CURRENT_USEFUL",
+      "role": "active_dev_settings_input_with_local_postgres_redis_and_s3_placeholders",
+      "rationale": "Loaded by the active settings loader for ENV=dev. S3 values are explicitly placeholders; Redis/PostgreSQL values describe available local substrate, not authority."
+    },
+    {
+      "path": "settings/paths.py",
+      "classification": "CONTRADICTS",
+      "role": "mixed_generation_path_registry_with_import_side_effects_and_internal_path_drift",
+      "rationale": "Contains useful current app/admin/API paths, but imports create directories, DOCKER_COMPOSE points to docker/docker-compose.yml while P11 tracks infra/docker/docker-compose.yml, the DB-tool migration comment disagrees with its tools/db assignments, and compatibility aliases overwrite exported PROJECT_ROOT after earlier paths were derived."
+    }
+  ],
+  "reuse_extend_adapt_replace_new": {
+    "REUSE": [
+      "Python 3.11 packaging/tooling alignment in pyproject and CI.",
+      "Current CI stages: ruff, black, mypy, Django check and support/tests pytest.",
+      "Django admin dependency set.",
+      "Package-facing shared config/path adapters as narrow boundaries.",
+      "TOML + environment precedence logic in settings.app_settings.",
+      "PostgreSQL/Redis Docker services as bounded local dependency infrastructure where still needed."
+    ],
+    "EXTEND": [
+      "Dependency validation so supported runtime adapters have dependencies in the correct runtime/admin requirement set rather than only dev.",
+      "Central settings or Gateway-owned configuration contract for Library/Telegram transport instead of decentralized adapter-local configuration.",
+      "Config/path tests that assert one stable PROJECT_ROOT, exact Docker Compose location and side-effect expectations.",
+      "Dependency provenance indicating current, optional, legacy-compatible and candidate-removal packages."
+    ],
+    "ADAPT": [
+      "requirements/app.txt from old SQLAlchemy/Redis future-runtime narrative to actual current API runtime dependencies.",
+      "requirements/dev.txt so Alembic is explicitly legacy/tooling-only or removed after governed proof.",
+      "settings.app_settings documentation from config/*.toml to the actual settings/*.toml source.",
+      "Docker/Redis documentation so provisioned infrastructure is not confused with proven live application use."
+    ],
+    "REPLACE": [
+      "settings.paths mixed-generation path registry with one stable repository-root/path contract and no surprising import-time filesystem mutation.",
+      "Stale SQLAlchemy-as-current and Alembic-as-current dependency commentary with Django-current persistence/migration semantics."
+    ],
+    "NEW": [
+      "None authorized during P11 semantic review.",
+      "Do not remove dependencies, move integration settings, rewrite paths or change CI during L0 review; carry these into governed implementation/cleanup planning."
+    ]
+  },
+  "tests_executed": false,
+  "package_install_performed": false,
+  "application_import_performed": false,
+  "settings_import_performed": false,
+  "make_target_executed": false,
+  "docker_command_executed": false,
+  "coordination_command_executed": false,
+  "blueprint_sync_executed": false,
+  "external_call_performed": false,
+  "db_access_performed": false,
+  "canonical_mutation_performed": false,
+  "next": "Calculator L0 aggregate semantic synthesis"
+}

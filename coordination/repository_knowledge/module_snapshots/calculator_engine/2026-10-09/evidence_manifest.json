@@ -1,0 +1,629 @@
+{
+  "schema_version": "forprint_calculator_l0_evidence_manifest_v0_1",
+  "module_id": "calculator_engine",
+  "snapshot_date": "2026-10-09",
+  "source_repository_head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+  "copy_policy": "all_regular_files_from_selected_l0_tmp_evidence_roots",
+  "source_root_count": 13,
+  "file_count": 102,
+  "total_bytes": 4195025,
+  "files": [
+    {
+      "source_path": "tmp/l0_calculator_aggregate/calculator_l0_aggregate_semantic_synthesis_v0_3.json",
+      "size_bytes": 87150,
+      "sha256": "14e761358369e7f8f2581f35af13e55d80dfa6647da52a74589bf2054be6ed5c",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_aggregate/calculator_l0_aggregate_semantic_synthesis_v0_3.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_aggregate/calculator_l0_aggregate_semantic_synthesis_v0_3.md",
+      "size_bytes": 9452,
+      "sha256": "b3f4830c7336f0965fd691d60edfc2cd43400037c98045832315e723cad493d8",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_aggregate/calculator_l0_aggregate_semantic_synthesis_v0_3.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_aggregate/calculator_l0_blueprint_handoff_v0_2.json",
+      "size_bytes": 10179,
+      "sha256": "e70478513f141c6a6d2c74dd428206af313c44425bf247ac3d7dd714047a3c8c",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_aggregate/calculator_l0_blueprint_handoff_v0_2.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_aggregate/calculator_l0_blueprint_handoff_v0_2.md",
+      "size_bytes": 4882,
+      "sha256": "790fd6be331327cb7a6ed4bde3fee2e4cf6543f08ebf74946ae679c9d2701175",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_aggregate/calculator_l0_blueprint_handoff_v0_2.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_block2/calculator_l0_block2_packet_map_v0_2.json",
+      "size_bytes": 34088,
+      "sha256": "b0ef137f1f5af867ad61f5e0296d7ae23f985ee1ff83415669f05d81253720ec",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_block2/calculator_l0_block2_packet_map_v0_2.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_block2/calculator_l0_block2_packet_map_v0_2.md",
+      "size_bytes": 18522,
+      "sha256": "2ddf2914bddd3f64fcee8a69f5f307e384e8b565e2870d3dc89e8b6b59e72740",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_block2/calculator_l0_block2_packet_map_v0_2.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_block2/calculator_l0_block2_packet_map_v0_4.json",
+      "size_bytes": 31056,
+      "sha256": "daf13dde7006c6ec6ca3b229ab0df3a8de75d006b96ce75cb87472b7335df9f2",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_block2/calculator_l0_block2_packet_map_v0_4.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_block2/calculator_l0_block2_packet_map_v0_4.md",
+      "size_bytes": 24262,
+      "sha256": "104498cf4b83d9e1e44067b77dbaecb49eb4481b21553bceca3040c66f510f9e",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_block2/calculator_l0_block2_packet_map_v0_4.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p01/calculator_l0_p01_semantic_packet_manifest_v0_1.json",
+      "size_bytes": 12956,
+      "sha256": "5db208c6eba81bc89a03d374a240d443355451a20c1567dab2cf8c1481373bc5",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p01/calculator_l0_p01_semantic_packet_manifest_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p01/calculator_l0_p01_semantic_packet_v0_1.md",
+      "size_bytes": 45247,
+      "sha256": "1aef52ceb81da803ace83c7f5621c70039d34449febe0236fd4e4056cff43363",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p01/calculator_l0_p01_semantic_packet_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p01/calculator_l0_p01_semantic_review_v0_1.json",
+      "size_bytes": 13260,
+      "sha256": "7659fd161f1b87d35c9da2f836012e7f53fba014512529258d421487c6a9497d",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p01/calculator_l0_p01_semantic_review_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p01/calculator_l0_p01_semantic_review_v0_1.md",
+      "size_bytes": 4730,
+      "sha256": "3cab1aa8b3ea6246ffbf41d4b82057d3aa3936054418b17eb0e1055d07f3f8ca",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p01/calculator_l0_p01_semantic_review_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p02/calculator_l0_p02_dependency_supplement_manifest_v0_2.json",
+      "size_bytes": 6859,
+      "sha256": "71e0314fe9e3b01b89d1d8c3ee7aa7fa76237af2e2621621e22968073c4e6844",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p02/calculator_l0_p02_dependency_supplement_manifest_v0_2.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p02/calculator_l0_p02_dependency_supplement_v0_2.md",
+      "size_bytes": 19178,
+      "sha256": "6f949a3b70a296c4397a52d98f95c7d2216f4f31422884d283c5a1b6a4e481e1",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p02/calculator_l0_p02_dependency_supplement_v0_2.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p02/calculator_l0_p02_semantic_packet_manifest_v0_2.json",
+      "size_bytes": 14375,
+      "sha256": "ced89390f747b52d3f4548be61f5b5d7f2c47291d2bd3d29df2f59ef2b466227",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p02/calculator_l0_p02_semantic_packet_manifest_v0_2.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p02/calculator_l0_p02_semantic_packet_v0_2.md",
+      "size_bytes": 59237,
+      "sha256": "8d4714af8b0bc13ff23039552615bb4ff9dd86b5891fa2d3bd1eaff10c40aad3",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p02/calculator_l0_p02_semantic_packet_v0_2.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p02/calculator_l0_p02_semantic_review_v0_1.json",
+      "size_bytes": 9691,
+      "sha256": "7f032d0c4eb05dc68172bcfb72299f57c339cfc4eaf0505e1b4910ce2774b7a0",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p02/calculator_l0_p02_semantic_review_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p02/calculator_l0_p02_semantic_review_v0_1.md",
+      "size_bytes": 7148,
+      "sha256": "edbfaffb6b56692ec196ebc0f853cb37148e1cd2393c1f5bd34e1accb0cec30a",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p02/calculator_l0_p02_semantic_review_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p03/calculator_l0_p03_semantic_packet_manifest_v0_1.json",
+      "size_bytes": 22566,
+      "sha256": "9781aff51818721a898174de301e13a4d496327f3a17c05f166978a665fae75f",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p03/calculator_l0_p03_semantic_packet_manifest_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p03/calculator_l0_p03_semantic_packet_v0_1.md",
+      "size_bytes": 99630,
+      "sha256": "a271c82f05e383d82eef264220442e9032197938c4047ff444bc62bfcb31189f",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p03/calculator_l0_p03_semantic_packet_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p03/calculator_l0_p03_semantic_review_v0_3.json",
+      "size_bytes": 13145,
+      "sha256": "7cfee488a52b9d9dbe51a07f7e2c5963b034213cad1a403d51c0922e2a26304e",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p03/calculator_l0_p03_semantic_review_v0_3.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p03/calculator_l0_p03_semantic_review_v0_3.md",
+      "size_bytes": 7964,
+      "sha256": "1ac8c1fd22d6bb2f07f77d7b067841e82025b756272a6fa577a986523a45d20d",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p03/calculator_l0_p03_semantic_review_v0_3.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p04/calculator_l0_p04_semantic_packet_manifest_v0_1.json",
+      "size_bytes": 68615,
+      "sha256": "f826a74807aabb4a1f014257827b2319b0646462dba7f4cd5001e5009a438e88",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p04/calculator_l0_p04_semantic_packet_manifest_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p04/calculator_l0_p04_semantic_packet_v0_1.md",
+      "size_bytes": 244466,
+      "sha256": "51a0d6aa9695739977d8c472742bfa85bc069eb8d2902948e5a7c9e1e6c881b5",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p04/calculator_l0_p04_semantic_packet_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p04/calculator_l0_p04_semantic_review_v0_3.json",
+      "size_bytes": 10709,
+      "sha256": "3a4402a469ab8a7a3ef489aca5829f0e74c9fc2760f5a5d4136576857f6505c8",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p04/calculator_l0_p04_semantic_review_v0_3.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p04/calculator_l0_p04_semantic_review_v0_3.md",
+      "size_bytes": 7162,
+      "sha256": "553c722ad431b26d6c027022de4e670bcfea12e12bd2ed05361408e84d29977d",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p04/calculator_l0_p04_semantic_review_v0_3.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p05/calculator_l0_p05_semantic_packet_manifest_v0_1.json",
+      "size_bytes": 52949,
+      "sha256": "844e9fe86f6a33d77081f0f36cb5dd572600e380e838ca70b1c0c714772e11be",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p05/calculator_l0_p05_semantic_packet_manifest_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p05/calculator_l0_p05_semantic_packet_v0_1.md",
+      "size_bytes": 150943,
+      "sha256": "5603a25490062da199d1c6200e5675a13e459c1873ad9e9a2950f852bfa1196a",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p05/calculator_l0_p05_semantic_packet_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p05/calculator_l0_p05_semantic_review_v0_1.json",
+      "size_bytes": 16323,
+      "sha256": "e64f5544449eaab62224090aa0bc0fa59f34d9155b3dc777b015e6b457903b74",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p05/calculator_l0_p05_semantic_review_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p05/calculator_l0_p05_semantic_review_v0_1.md",
+      "size_bytes": 8048,
+      "sha256": "68d6362a66d4f5acd29dddcf16deb7d525ba6fcaf9b0e96bc78bdd4266b59ca5",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p05/calculator_l0_p05_semantic_review_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p06/calculator_l0_p06_semantic_packet_manifest_v0_1.json",
+      "size_bytes": 56322,
+      "sha256": "c85d49c4729697767385e974439a36161165cc3dc95b5f30ab5b36218d69adf6",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p06/calculator_l0_p06_semantic_packet_manifest_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p06/calculator_l0_p06_semantic_packet_v0_1.md",
+      "size_bytes": 215761,
+      "sha256": "930f7116451152a676e022dd27d43e3eae212995daaa61ff3232dabc986148b3",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p06/calculator_l0_p06_semantic_packet_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p06/calculator_l0_p06_semantic_review_v0_1.json",
+      "size_bytes": 20329,
+      "sha256": "add3ae0062788eb91f957ebc2b316a3e532db7fb8eac319c3bcfac1696972df5",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p06/calculator_l0_p06_semantic_review_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p06/calculator_l0_p06_semantic_review_v0_1.md",
+      "size_bytes": 9414,
+      "sha256": "200336aed2d76f3dccf65bc1af1f2a6bf3d583cd9ffd099de9b234e1177dcf32",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p06/calculator_l0_p06_semantic_review_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p07/calculator_l0_p07_semantic_packet_manifest_v0_1.json",
+      "size_bytes": 46651,
+      "sha256": "7be0ecd0e39e4fd8c8262175404cfc7a65b5b95a65fe6c9fa6a5b82d2eada625",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p07/calculator_l0_p07_semantic_packet_manifest_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p07/calculator_l0_p07_semantic_packet_v0_1.md",
+      "size_bytes": 140793,
+      "sha256": "3a5d8e3c35312563d44938e8b677a0bc03346a15a15170ede681d31cff3ad30d",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p07/calculator_l0_p07_semantic_packet_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p07/calculator_l0_p07_semantic_review_v0_1.json",
+      "size_bytes": 18422,
+      "sha256": "a7d67d34a5b0b4114d5ac11716473bf251a200db77fcd51c52e45f346f903eb4",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p07/calculator_l0_p07_semantic_review_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p07/calculator_l0_p07_semantic_review_v0_1.md",
+      "size_bytes": 8930,
+      "sha256": "ec747f931119038672e28f47269c831b05b3cecf6bd57b39b012d0ded5bbeaa5",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p07/calculator_l0_p07_semantic_review_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p08/calculator_l0_p08_internal_segmentation_v0_1.json",
+      "size_bytes": 37318,
+      "sha256": "46632f4f3557c23412c9489a5020ac68ac627f8be6ef4ee255505357b1fc698d",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p08/calculator_l0_p08_internal_segmentation_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p08/calculator_l0_p08_internal_segmentation_v0_1.md",
+      "size_bytes": 8021,
+      "sha256": "b7f4be31368b2d99e56031d3b6fecc73fbae23be348554be3287e18e4892e40b",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p08/calculator_l0_p08_internal_segmentation_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p08/calculator_l0_p08_synthesis_v0_1.json",
+      "size_bytes": 110350,
+      "sha256": "25b5d7494fd026532a71defcedaae1aa77bbc1fef65dac92637a07218fbe0fa0",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p08/calculator_l0_p08_synthesis_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p08/calculator_l0_p08_synthesis_v0_1.md",
+      "size_bytes": 10706,
+      "sha256": "5707d3aa0537fcd5184430649314ff4c0ebce3bc666dc6b7308e0e818a61ce52",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p08/calculator_l0_p08_synthesis_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p08/p08_a/calculator_l0_p08_a_semantic_packet_manifest_v0_1.json",
+      "size_bytes": 45268,
+      "sha256": "ff466b24f15779d2d556be2c70f7c0fcfa48492d18d1d8c1b83d7736da9bff22",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p08/p08_a/calculator_l0_p08_a_semantic_packet_manifest_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p08/p08_a/calculator_l0_p08_a_semantic_packet_v0_1.md",
+      "size_bytes": 152601,
+      "sha256": "07f17eab899398f9ce9810e2f3db50d0b7ca0e146bb1b83c8cb1dddcf9473163",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p08/p08_a/calculator_l0_p08_a_semantic_packet_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p08/p08_a/calculator_l0_p08_a_semantic_review_v0_1.json",
+      "size_bytes": 22908,
+      "sha256": "102c869c564f7449f364aed6913cd385b25df05bd22709b60e63db16970c9b11",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p08/p08_a/calculator_l0_p08_a_semantic_review_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p08/p08_a/calculator_l0_p08_a_semantic_review_v0_1.md",
+      "size_bytes": 7738,
+      "sha256": "d1da4fc4a8ece7c1ddb6ac11a9faef447895e9b310adc62831a7bc5813e1bcf9",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p08/p08_a/calculator_l0_p08_a_semantic_review_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p08/p08_b/calculator_l0_p08_b_semantic_packet_manifest_v0_1.json",
+      "size_bytes": 144566,
+      "sha256": "0d3512ebfa6cf174739a67b1d1579b27dcb3e3f384de952b84162307eaebf766",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p08/p08_b/calculator_l0_p08_b_semantic_packet_manifest_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p08/p08_b/calculator_l0_p08_b_semantic_packet_v0_1.md",
+      "size_bytes": 269639,
+      "sha256": "94085c6fbdf776fe34374a696cb04c21ae24881f70414bb2f88d1c135581732d",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p08/p08_b/calculator_l0_p08_b_semantic_packet_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p08/p08_b/calculator_l0_p08_b_semantic_review_v0_1.json",
+      "size_bytes": 89618,
+      "sha256": "386c878c72c05949c2a9528000d1f5acc5317770419d3a5444bd907159067edc",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p08/p08_b/calculator_l0_p08_b_semantic_review_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p08/p08_b/calculator_l0_p08_b_semantic_review_v0_1.md",
+      "size_bytes": 9851,
+      "sha256": "d6365c8a9bbbebca573ca3a225d4fc1489b03e36d361ceb00cda5820eaa61abe",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p08/p08_b/calculator_l0_p08_b_semantic_review_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p08/p08_c/calculator_l0_p08_c_semantic_packet_manifest_v0_1.json",
+      "size_bytes": 65891,
+      "sha256": "e4b3f9b1a16fccc20ffc9e2cbe869605672c08f438f844ddc734032182ca6d52",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p08/p08_c/calculator_l0_p08_c_semantic_packet_manifest_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p08/p08_c/calculator_l0_p08_c_semantic_packet_v0_1.md",
+      "size_bytes": 95613,
+      "sha256": "5c9135c0ee19865a9959a5c8d64511cae2337a85f6a0f77e02b8479574163f02",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p08/p08_c/calculator_l0_p08_c_semantic_packet_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p08/p08_c/calculator_l0_p08_c_semantic_review_v0_2.json",
+      "size_bytes": 16048,
+      "sha256": "bf606e1aaf13cdb6f9a8afbda06d1fc2ec884bc27ad26d7b5b5c54b7721d1151",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p08/p08_c/calculator_l0_p08_c_semantic_review_v0_2.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p08/p08_c/calculator_l0_p08_c_semantic_review_v0_2.md",
+      "size_bytes": 8172,
+      "sha256": "834c947a014562b0b29063b5f86661e7b15b1dc2770173726e5639521000a39b",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p08/p08_c/calculator_l0_p08_c_semantic_review_v0_2.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p08/p08_d/calculator_l0_p08_d_semantic_packet_manifest_v0_1.json",
+      "size_bytes": 14464,
+      "sha256": "4b9288e7f91c656e1b187f1ee0384bce46c50cf4eb6215dd24f7502368538184",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p08/p08_d/calculator_l0_p08_d_semantic_packet_manifest_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p08/p08_d/calculator_l0_p08_d_semantic_packet_v0_1.md",
+      "size_bytes": 76988,
+      "sha256": "7750fc85aee3048702badbfa90e25fa5aa0540f4f95a3125c3d034bb3b5f613f",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p08/p08_d/calculator_l0_p08_d_semantic_packet_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p08/p08_d/calculator_l0_p08_d_semantic_review_v0_1.json",
+      "size_bytes": 17514,
+      "sha256": "82f08d7b71a9818d0dd01fcb3c6f7886d9ee9f523a8dbb936190d562842bb0c2",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p08/p08_d/calculator_l0_p08_d_semantic_review_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p08/p08_d/calculator_l0_p08_d_semantic_review_v0_1.md",
+      "size_bytes": 10254,
+      "sha256": "c3447ce899e37c983d438b07b381270093b52e1257cff8bf61cbde2322cf6024",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p08/p08_d/calculator_l0_p08_d_semantic_review_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p08/p08_e/calculator_l0_p08_e_semantic_packet_manifest_v0_1.json",
+      "size_bytes": 58455,
+      "sha256": "53fdba241720873ab42afed31ceacd7fb7fbd0389c0ff6caddf6fd1cb2a394cf",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p08/p08_e/calculator_l0_p08_e_semantic_packet_manifest_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p08/p08_e/calculator_l0_p08_e_semantic_packet_v0_1.md",
+      "size_bytes": 126796,
+      "sha256": "3a6bb0e161fcc6061c85acb1ffdbb5d3286a7b9cf97f15d142e602070eb890cb",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p08/p08_e/calculator_l0_p08_e_semantic_packet_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p08/p08_e/calculator_l0_p08_e_semantic_review_v0_1.json",
+      "size_bytes": 24210,
+      "sha256": "cdffe170ddddba08b70699d1cd921256c0ea315faacad4dde5a4b6545d792379",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p08/p08_e/calculator_l0_p08_e_semantic_review_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p08/p08_e/calculator_l0_p08_e_semantic_review_v0_1.md",
+      "size_bytes": 11080,
+      "sha256": "3951ef71e5a5255ef52e9e161f1256288b1ce4653ca985e1aa4a069031e013b7",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p08/p08_e/calculator_l0_p08_e_semantic_review_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p08/p08_f/calculator_l0_p08_f_semantic_packet_manifest_v0_2.json",
+      "size_bytes": 27467,
+      "sha256": "675245359b5d2db3538ffaf1fa354dd36263bdb367bbe5b3edd87514e93d17a4",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p08/p08_f/calculator_l0_p08_f_semantic_packet_manifest_v0_2.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p08/p08_f/calculator_l0_p08_f_semantic_packet_v0_2.md",
+      "size_bytes": 120514,
+      "sha256": "e163c5cefa85caf139da2109188eb8000ef0ae091da82697e2f3f25564bc518a",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p08/p08_f/calculator_l0_p08_f_semantic_packet_v0_2.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p08/p08_f/calculator_l0_p08_f_semantic_review_v0_1.json",
+      "size_bytes": 15405,
+      "sha256": "c11de6cc7cf25f4b06ac1714d47d713c4ad2733e17f000a37285744da7f6617a",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p08/p08_f/calculator_l0_p08_f_semantic_review_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p08/p08_f/calculator_l0_p08_f_semantic_review_v0_1.md",
+      "size_bytes": 7816,
+      "sha256": "752278b644b29727ac3ce0135d142a501d4cd831267b4773fc31b296a767a8c0",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p08/p08_f/calculator_l0_p08_f_semantic_review_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p08/p08_g/calculator_l0_p08_g_semantic_packet_manifest_v0_2.json",
+      "size_bytes": 24640,
+      "sha256": "4b979ccd9b34cf1747485fd3f77ca3104caafce8984c4b3efff1db9b03e7b0c9",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p08/p08_g/calculator_l0_p08_g_semantic_packet_manifest_v0_2.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p08/p08_g/calculator_l0_p08_g_semantic_packet_v0_2.md",
+      "size_bytes": 103853,
+      "sha256": "ff8629d1299c7a5edf1dbde001e40702208f633d37e4199f16ec03d7da94285b",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p08/p08_g/calculator_l0_p08_g_semantic_packet_v0_2.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p08/p08_g/calculator_l0_p08_g_semantic_review_v0_2.json",
+      "size_bytes": 16455,
+      "sha256": "0eedd6416754356c45938b5c127606ba1aef87c331d1dcfe022220896421e53c",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p08/p08_g/calculator_l0_p08_g_semantic_review_v0_2.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p08/p08_g/calculator_l0_p08_g_semantic_review_v0_2.md",
+      "size_bytes": 9178,
+      "sha256": "dbd29095f942623bf4fb6996e83397d01dcb3e4d0ccae939a1606ef17809bf05",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p08/p08_g/calculator_l0_p08_g_semantic_review_v0_2.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p09/calculator_l0_p09_semantic_packet_manifest_v0_2.json",
+      "size_bytes": 35136,
+      "sha256": "f8a697e0c01c6bdee1991e8ccd2d38b80576cac34de3d820f18a0c8bad8e447c",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p09/calculator_l0_p09_semantic_packet_manifest_v0_2.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p09/calculator_l0_p09_semantic_packet_v0_2.md",
+      "size_bytes": 75642,
+      "sha256": "c2a3c1d0dee09aa321429b525df9c85533eb0f048a406c20bbb6b49f4f2f00af",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p09/calculator_l0_p09_semantic_packet_v0_2.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p09/calculator_l0_p09_semantic_review_v0_4.json",
+      "size_bytes": 15634,
+      "sha256": "5caa274ee1451f3928ec6f48c08a63f381a0d266c034603c8f7d4da33505a261",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p09/calculator_l0_p09_semantic_review_v0_4.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p09/calculator_l0_p09_semantic_review_v0_4.md",
+      "size_bytes": 8325,
+      "sha256": "f2a2e2eafcab7a50cb633afe3103fcd31168eb4c86a8fe87bc3d017f82974f6f",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p09/calculator_l0_p09_semantic_review_v0_4.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p10/calculator_l0_p10_aggregate_semantic_synthesis_v0_2.json",
+      "size_bytes": 35053,
+      "sha256": "34e087efdf7ad252a78bb50d7d1fe01087fdd73d2b4615025aabdf01aa18960b",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p10/calculator_l0_p10_aggregate_semantic_synthesis_v0_2.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p10/calculator_l0_p10_aggregate_semantic_synthesis_v0_2.md",
+      "size_bytes": 5412,
+      "sha256": "ab0f018815a257ac3f5f4eda72867aa704fc734e07fe46f335a9a52d5d2ebec2",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p10/calculator_l0_p10_aggregate_semantic_synthesis_v0_2.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p10/calculator_l0_p10_internal_segmentation_v0_1.json",
+      "size_bytes": 6651,
+      "sha256": "fc0bf8ef7582e36d7dc574eda1e1b4d758bb84aeececf0d0cc934983912d7282",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p10/calculator_l0_p10_internal_segmentation_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p10/calculator_l0_p10_internal_segmentation_v0_1.md",
+      "size_bytes": 5469,
+      "sha256": "6c016eeedd6c2c382c9e187779e651b5fb35646a903ba51024b28aa652a8598b",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p10/calculator_l0_p10_internal_segmentation_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p10/p10_a/calculator_l0_p10_a_semantic_packet_manifest_v0_1.json",
+      "size_bytes": 19300,
+      "sha256": "27a3a28a4340327f52f1ed3283613d31af29d7216cfdc578b32744d1455808f7",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p10/p10_a/calculator_l0_p10_a_semantic_packet_manifest_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p10/p10_a/calculator_l0_p10_a_semantic_packet_v0_1.md",
+      "size_bytes": 26953,
+      "sha256": "915a77e3ed48a3cc40058c8ba7f64029f27386b7c07cdc94aff3da13e9dff544",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p10/p10_a/calculator_l0_p10_a_semantic_packet_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p10/p10_a/calculator_l0_p10_a_semantic_review_v0_3.json",
+      "size_bytes": 12915,
+      "sha256": "13f496e0fde1b74baba6f56eb3ad7d47f698e18e9ff49efecd7021020bae9d25",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p10/p10_a/calculator_l0_p10_a_semantic_review_v0_3.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p10/p10_a/calculator_l0_p10_a_semantic_review_v0_3.md",
+      "size_bytes": 7416,
+      "sha256": "3bbf178ea23127d5c88b970588ce113c8af078c4abb8148ba676f5c28a81fb37",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p10/p10_a/calculator_l0_p10_a_semantic_review_v0_3.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p10/p10_b/calculator_l0_p10_b_semantic_packet_manifest_v0_1.json",
+      "size_bytes": 39666,
+      "sha256": "54b430fdf27917d224d0227cedda5218f44ddbe2ea549c1fb8b7c5cda5263218",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p10/p10_b/calculator_l0_p10_b_semantic_packet_manifest_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p10/p10_b/calculator_l0_p10_b_semantic_packet_v0_1.md",
+      "size_bytes": 39552,
+      "sha256": "c69125fbabf71b6c55ed740e99640db37971ddae61b93f2152e894018114a9f2",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p10/p10_b/calculator_l0_p10_b_semantic_packet_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p10/p10_b/calculator_l0_p10_b_semantic_review_v0_1.json",
+      "size_bytes": 11640,
+      "sha256": "5205840db38bdb28f3e879e9b2ae87e0340e0e20ebfda057caa54b2a6daf041c",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p10/p10_b/calculator_l0_p10_b_semantic_review_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p10/p10_b/calculator_l0_p10_b_semantic_review_v0_1.md",
+      "size_bytes": 7097,
+      "sha256": "550906555267a3d15a27d73dcc4f8382a56cab82eadf8135cc090e52de385ee7",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p10/p10_b/calculator_l0_p10_b_semantic_review_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p10/p10_c/calculator_l0_p10_c_semantic_packet_manifest_v0_1.json",
+      "size_bytes": 18651,
+      "sha256": "1a086025ad04f09bde0741b608da5604093fa46ea0103510792769f313a710d2",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p10/p10_c/calculator_l0_p10_c_semantic_packet_manifest_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p10/p10_c/calculator_l0_p10_c_semantic_packet_v0_1.md",
+      "size_bytes": 42251,
+      "sha256": "3449a4d18884954bcf668e651536ea7c3ea24adbe084c33c9edb10fd8bd153c7",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p10/p10_c/calculator_l0_p10_c_semantic_packet_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p10/p10_c/calculator_l0_p10_c_semantic_review_v0_1.json",
+      "size_bytes": 11766,
+      "sha256": "c512fd4ef14160e2fd767c85149257377b373c2fa12510aed7a355f588e37913",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p10/p10_c/calculator_l0_p10_c_semantic_review_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p10/p10_c/calculator_l0_p10_c_semantic_review_v0_1.md",
+      "size_bytes": 7501,
+      "sha256": "c3a2c0985dbe998d0c70734aea13cd7f8246abce5756a5df856fa9414207b802",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p10/p10_c/calculator_l0_p10_c_semantic_review_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p10/p10_d/calculator_l0_p10_d_semantic_packet_manifest_v0_1.json",
+      "size_bytes": 26162,
+      "sha256": "875105423fb803f9855a4c2a24cece18d95ee7eba08f68a0b8e250b5c0018c53",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p10/p10_d/calculator_l0_p10_d_semantic_packet_manifest_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p10/p10_d/calculator_l0_p10_d_semantic_packet_v0_1.md",
+      "size_bytes": 48694,
+      "sha256": "93dc4f02296e425131b18383584df90f8ea8aeffd9fdaf969f5f5834159a499d",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p10/p10_d/calculator_l0_p10_d_semantic_packet_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p10/p10_d/calculator_l0_p10_d_semantic_review_v0_1.json",
+      "size_bytes": 13524,
+      "sha256": "2a2cc0b52e2587fb29f670c8fc08227c091b6bd9d61fec7a033d201579f36ddf",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p10/p10_d/calculator_l0_p10_d_semantic_review_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p10/p10_d/calculator_l0_p10_d_semantic_review_v0_1.md",
+      "size_bytes": 8455,
+      "sha256": "5b965ae12dc90aab1ea0a1f2fc695f51d859bfa38587192de08b080e83f8e9a3",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p10/p10_d/calculator_l0_p10_d_semantic_review_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p10/p10_e/calculator_l0_p10_e_semantic_packet_manifest_v0_1.json",
+      "size_bytes": 52483,
+      "sha256": "3a1e6bb7e4924601cdfaacadc38f66a5bc2a364742a6c549b22f70bc9cd22b4f",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p10/p10_e/calculator_l0_p10_e_semantic_packet_manifest_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p10/p10_e/calculator_l0_p10_e_semantic_packet_v0_1.md",
+      "size_bytes": 114580,
+      "sha256": "d74649ad361a699c96f42ba8d7d09a405374e4dedf9fdcc5df5e062d3146c485",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p10/p10_e/calculator_l0_p10_e_semantic_packet_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p10/p10_e/calculator_l0_p10_e_semantic_review_v0_1.json",
+      "size_bytes": 18476,
+      "sha256": "ddb29383cdf02de44c7d07ebad773e63f90f81410831bcf5f693091e464a9036",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p10/p10_e/calculator_l0_p10_e_semantic_review_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p10/p10_e/calculator_l0_p10_e_semantic_review_v0_1.md",
+      "size_bytes": 9915,
+      "sha256": "5c093040b5958bb61856f9d10a6060ec5e5db23e846d8ea73b32e1d1dd0618f5",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p10/p10_e/calculator_l0_p10_e_semantic_review_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p11/calculator_l0_p11_semantic_packet_manifest_v0_1.json",
+      "size_bytes": 23519,
+      "sha256": "164bd5949fa29096ebb6a13aa7773e2f927b76250dd8de42a0860c5489ef154e",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p11/calculator_l0_p11_semantic_packet_manifest_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p11/calculator_l0_p11_semantic_packet_v0_1.md",
+      "size_bytes": 29795,
+      "sha256": "1af4f189a85168ab779233fbcb0e24d6e8cb0d6e2b39ee46e41df40f6a2663da",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p11/calculator_l0_p11_semantic_packet_v0_1.md"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p11/calculator_l0_p11_semantic_review_v0_1.json",
+      "size_bytes": 16896,
+      "sha256": "90ac34ba2bc8f6478c797241fa324721d0b2684ac8430a63812e3e80bb8c42d9",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p11/calculator_l0_p11_semantic_review_v0_1.json"
+    },
+    {
+      "source_path": "tmp/l0_calculator_p11/calculator_l0_p11_semantic_review_v0_1.md",
+      "size_bytes": 9685,
+      "sha256": "7f142f2ca41204eed1bfe152badcd3c4217728051504f0237da453afc6e17aec",
+      "durable_path": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/l0_calculator_p11/calculator_l0_p11_semantic_review_v0_1.md"
+    }
+  ],
+  "durable_storage_layout": {
+    "source_namespace": "tmp/...",
+    "durable_namespace": "coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence/source_tmp/...",
+    "reason": "Avoid repository tmp/ ignore rule while preserving original tmp-relative provenance."
+  }
+}

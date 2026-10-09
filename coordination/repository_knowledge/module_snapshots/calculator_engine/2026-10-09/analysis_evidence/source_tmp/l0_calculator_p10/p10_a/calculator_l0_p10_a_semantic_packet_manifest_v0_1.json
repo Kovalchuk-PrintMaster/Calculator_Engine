@@ -1,0 +1,472 @@
+{
+  "schema_version": "calculator_l0_p10_a_semantic_packet_manifest_v0_1",
+  "generated_at": "2026-10-08T19:47:12.469223+00:00",
+  "script_id": "forprint_calculator_l0_p10_a_semantic_packet_builder_v0_1",
+  "parent_packet": {
+    "id": "P10",
+    "name": "governance_coordination_and_legacy_state"
+  },
+  "packet": {
+    "id": "P10-A",
+    "name": "coordination_directives_status_and_current_control_state",
+    "status": "PACKET_READY_FOR_SEMANTIC_REVIEW",
+    "purpose": "Blueprint source, received directives/prompts, indexes, current status and next-questions state. Reconstruct what coordination state is current versus historical."
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean": true
+  },
+  "primary_file_count": 11,
+  "primary_files": [
+    "coordination/README.md",
+    "coordination/blueprint_source.yaml",
+    "coordination/prompts/index.yaml",
+    "coordination/prompts/received/2026-06-02__calculator_engine__apply-module-coordination-standard.md",
+    "coordination/prompts/received/2026-06-02__calculator_engine__directive__coordination-pull-and-calculator-focus-v1.md",
+    "coordination/prompts/received/2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md",
+    "coordination/prompts/received/2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1.md",
+    "coordination/prompts/received/2026-09-23__calculator_engine__directive__historical-candidate-gap-completion-v0-1.md",
+    "coordination/status/current_status.md",
+    "coordination/status/current_status.yaml",
+    "coordination/status/next_questions_for_blueprint.md"
+  ],
+  "file_records": [
+    {
+      "path": "coordination/README.md",
+      "sha256": "05131e35d349cffd5abde7f83f02c2909b16885d290cfb91160d35bb5c899201",
+      "size_bytes": 324,
+      "line_count": 13,
+      "headings": [
+        "# Coordination"
+      ],
+      "yaml_like_top_keys": [],
+      "date_tokens": [],
+      "status_term_counts": {
+        "current": 1
+      },
+      "boundary_term_counts": {},
+      "prompt_id": null
+    },
+    {
+      "path": "coordination/blueprint_source.yaml",
+      "sha256": "890530a5384e9fe1559c94a9343a29c4e925daf70bff7cd850193b0a189840e1",
+      "size_bytes": 524,
+      "line_count": 14,
+      "headings": [],
+      "yaml_like_top_keys": [
+        "blueprint_source"
+      ],
+      "date_tokens": [],
+      "status_term_counts": {
+        "active": 1
+      },
+      "boundary_term_counts": {},
+      "prompt_id": null
+    },
+    {
+      "path": "coordination/prompts/index.yaml",
+      "sha256": "1f45ce0a3e3f827afb8ec608d9b8ddbb01dcce355671d74886d1cc7e3159d850",
+      "size_bytes": 2373,
+      "line_count": 37,
+      "headings": [],
+      "yaml_like_top_keys": [
+        "prompts"
+      ],
+      "date_tokens": [
+        "2026-06-02",
+        "2026-06-04",
+        "2026-09-23"
+      ],
+      "status_term_counts": {
+        "pause": 4,
+        "gap": 5,
+        "historical": 5
+      },
+      "boundary_term_counts": {},
+      "prompt_id": null
+    },
+    {
+      "path": "coordination/prompts/received/2026-06-02__calculator_engine__apply-module-coordination-standard.md",
+      "sha256": "241366d2ca832af0ae2980bd8cdfa23688b5b7ba7b1ca5307f3303cbe2b61b4a",
+      "size_bytes": 537,
+      "line_count": 24,
+      "headings": [
+        "# Prompt Archive",
+        "## prompt_id",
+        "## source",
+        "## received_at",
+        "## summary"
+      ],
+      "yaml_like_top_keys": [
+        "Purpose"
+      ],
+      "date_tokens": [
+        "2026-06-02"
+      ],
+      "status_term_counts": {
+        "current": 1,
+        "next": 1
+      },
+      "boundary_term_counts": {},
+      "prompt_id": "2026-06-02__calculator_engine__apply-module-coordination-standard"
+    },
+    {
+      "path": "coordination/prompts/received/2026-06-02__calculator_engine__directive__coordination-pull-and-calculator-focus-v1.md",
+      "sha256": "5bf1dcd66fa7082a63d8e765a37eb129595fafddd5e91fb88d241f79f096d204",
+      "size_bytes": 687,
+      "line_count": 27,
+      "headings": [
+        "# Prompt Archive",
+        "## prompt_id",
+        "## source",
+        "## received_at",
+        "## summary"
+      ],
+      "yaml_like_top_keys": [
+        "Boundary"
+      ],
+      "date_tokens": [
+        "2026-06-02"
+      ],
+      "status_term_counts": {},
+      "boundary_term_counts": {},
+      "prompt_id": "2026-06-02__calculator_engine__directive__coordination-pull-and-calculator-focus-v1"
+    },
+    {
+      "path": "coordination/prompts/received/2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md",
+      "sha256": "26337e2d668e41f3e1d37250e434b9f890a1749a9349d944bea23207798fa08c",
+      "size_bytes": 761,
+      "line_count": 29,
+      "headings": [
+        "# Prompt Archive",
+        "## prompt_id",
+        "## source",
+        "## received_at",
+        "## summary"
+      ],
+      "yaml_like_top_keys": [],
+      "date_tokens": [
+        "2026-06-02"
+      ],
+      "status_term_counts": {
+        "approved": 2,
+        "next": 1,
+        "review": 1
+      },
+      "boundary_term_counts": {
+        "library": 1,
+        "gateway": 1,
+        "crm": 1,
+        "accounting": 1,
+        "warehouse": 1
+      },
+      "prompt_id": "2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening"
+    },
+    {
+      "path": "coordination/prompts/received/2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1.md",
+      "sha256": "8a00ca7c0c8b0b363d47b75fa2605e0e10da88a692a4f700f6b3d8f04a815773",
+      "size_bytes": 3476,
+      "line_count": 173,
+      "headings": [
+        "# Calculator Engine Directive: Final Coordination Checkpoint and Temporary Pause v1",
+        "## Directive ID",
+        "## Target module",
+        "## Status",
+        "## Source",
+        "## Purpose",
+        "## Required action",
+        "## Required report content",
+        "## Required metadata update",
+        "## Required validation",
+        "## Boundaries",
+        "## Expected response",
+        "## Recommended commit message"
+      ],
+      "yaml_like_top_keys": [
+        "Update",
+        "module_status",
+        "priority",
+        "current_phase",
+        "last_completed_step",
+        "Return"
+      ],
+      "date_tokens": [],
+      "status_term_counts": {
+        "active": 1,
+        "paused": 3,
+        "pause": 9,
+        "ready": 1,
+        "complete": 2,
+        "completed": 2,
+        "current": 11,
+        "next": 4
+      },
+      "boundary_term_counts": {
+        "library": 3,
+        "gateway": 1,
+        "accounting": 1,
+        "telegram": 1,
+        "pricing": 1,
+        "ownership": 1
+      },
+      "prompt_id": "2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1"
+    },
+    {
+      "path": "coordination/prompts/received/2026-09-23__calculator_engine__directive__historical-candidate-gap-completion-v0-1.md",
+      "sha256": "379eba85ff69f87c8d34ce3410877f660c6b51374b503e62f01de2c36953ab39",
+      "size_bytes": 2097,
+      "line_count": 65,
+      "headings": [
+        "# Calculator Engine Directive: Historical Candidate Gap Completion v0.1",
+        "## Status",
+        "## Purpose",
+        "## Approved prompt",
+        "## Required operator flow",
+        "## Scope guard",
+        "## Prohibited expansion",
+        "## Completion"
+      ],
+      "yaml_like_top_keys": [
+        "No"
+      ],
+      "date_tokens": [
+        "2026-09-23"
+      ],
+      "status_term_counts": {
+        "active": 3,
+        "pause": 1,
+        "ready": 1,
+        "approved": 5,
+        "current": 2,
+        "implementation": 3,
+        "review": 1,
+        "gap": 8,
+        "historical": 3
+      },
+      "boundary_term_counts": {
+        "gateway": 1,
+        "crm": 1,
+        "telegram": 1,
+        "pricing": 1,
+        "ownership": 4
+      },
+      "prompt_id": "2026-09-23__calculator_engine__directive__historical-candidate-gap-completion-v0-1"
+    },
+    {
+      "path": "coordination/status/current_status.md",
+      "sha256": "2c17aabc4129c7a9c5bb76a6fd6f528df12c6feccd925131cd0b9c5662f9c014",
+      "size_bytes": 2661,
+      "line_count": 84,
+      "headings": [
+        "# Calculator Engine Current Status",
+        "## 1. Module current status",
+        "## 2. Current phase",
+        "## 3. Last completed step",
+        "## 4. Latest checks",
+        "## 5. Current capabilities",
+        "### Blueprint coordination readiness",
+        "## 6. Current boundaries",
+        "## 7. What the module must not own",
+        "## 8. Open questions",
+        "## 9. Recommended next step",
+        "## 10. Whether the module should continue, pause, or wait"
+      ],
+      "yaml_like_top_keys": [],
+      "date_tokens": [],
+      "status_term_counts": {
+        "active": 3,
+        "paused": 1,
+        "pause": 6,
+        "ready": 1,
+        "complete": 2,
+        "completed": 2,
+        "current": 8,
+        "next": 3,
+        "review": 2
+      },
+      "boundary_term_counts": {
+        "library": 1,
+        "gateway": 1,
+        "crm": 1,
+        "accounting": 1,
+        "warehouse": 1,
+        "prepress": 1,
+        "ownership": 3
+      },
+      "prompt_id": null
+    },
+    {
+      "path": "coordination/status/current_status.yaml",
+      "sha256": "49bb8ac5b1854914d36ee468cd17850113290354aadeddc265721eee384de706",
+      "size_bytes": 3284,
+      "line_count": 89,
+      "headings": [],
+      "yaml_like_top_keys": [
+        "module_id",
+        "module_name",
+        "module_status",
+        "priority",
+        "current_phase",
+        "last_completed_step",
+        "last_prompt_id",
+        "last_report_id",
+        "last_commit",
+        "branch",
+        "checks",
+        "boundary",
+        "current_outputs",
+        "current_capabilities",
+        "active_work",
+        "paused_or_deferred",
+        "open_questions",
+        "recommended_next_step",
+        "risks",
+        "depends_on",
+        "blocks",
+        "updated_at"
+      ],
+      "date_tokens": [],
+      "status_term_counts": {
+        "active": 3,
+        "paused": 3,
+        "pause": 8,
+        "ready": 1,
+        "complete": 1,
+        "completed": 1,
+        "current": 4,
+        "next": 2,
+        "review": 4
+      },
+      "boundary_term_counts": {
+        "library": 3,
+        "gateway": 1,
+        "crm": 1,
+        "accounting": 2,
+        "warehouse": 1,
+        "prepress": 2,
+        "ownership": 1
+      },
+      "prompt_id": null
+    },
+    {
+      "path": "coordination/status/next_questions_for_blueprint.md",
+      "sha256": "1750fd5af1d8ae9ba47dab5e794ead861fbc974d12fb0d32d79093b0728bcb0b",
+      "size_bytes": 474,
+      "line_count": 9,
+      "headings": [
+        "# Next Questions for Blueprint"
+      ],
+      "yaml_like_top_keys": [],
+      "date_tokens": [],
+      "status_term_counts": {
+        "ready": 1,
+        "next": 1
+      },
+      "boundary_term_counts": {
+        "library": 1
+      },
+      "prompt_id": null
+    }
+  ],
+  "prompt_reference_map": {
+    "2026-06-02__calculator_engine__apply-module-coordination-standard": [
+      "coordination/prompts/index.yaml:9:- prompt_id: 2026-06-02__calculator_engine__apply-module-coordination-standard",
+      "coordination/prompts/index.yaml:13:  file: coordination/prompts/received/2026-06-02__calculator_engine__apply-module-coordination-standard.md",
+      "coordination/prompts/received/2026-06-02__calculator_engine__apply-module-coordination-standard.md:4:2026-06-02__calculator_engine__apply-module-coordination-standard"
+    ],
+    "2026-06-02__calculator_engine__directive__coordination-pull-and-calculator-focus-v1": [
+      "coordination/prompts/index.yaml:16:- prompt_id: 2026-06-02__calculator_engine__directive__coordination-pull-and-calculator-focus-v1",
+      "coordination/prompts/index.yaml:20:  file: coordination/prompts/received/2026-06-02__calculator_engine__directive__coordination-pull-and-calculator-focus-v1.md",
+      "coordination/prompts/received/2026-06-02__calculator_engine__directive__coordination-pull-and-calculator-focus-v1.md:4:2026-06-02__calculator_engine__directive__coordination-pull-and-calculator-focus-v1",
+      "coordination/reports/completion/2026-06-02__calculator_engine__report__blueprint-pull-self-check.md:7:2026-06-02__calculator_engine__directive__coordination-pull-and-calculator-focus-v1",
+      "coordination/reports/index.yaml:13:  responds_to_prompt_id: 2026-06-02__calculator_engine__directive__coordination-pull-and-calculator-focus-v1"
+    ],
+    "2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening": [
+      "coordination/prompts/index.yaml:2:- prompt_id: 2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening",
+      "coordination/prompts/index.yaml:6:  file: coordination/prompts/received/2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md",
+      "coordination/prompts/received/2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md:4:2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening",
+      "coordination/reports/completion/2026-06-02__calculator_engine__report__phase-a-progress__responds-to-2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md:7:2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening",
+      "coordination/reports/index.yaml:3:  responds_to_prompt_id: 2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening",
+      "coordination/reports/index.yaml:5:  report_file: coordination/reports/completion/2026-06-02__calculator_engine__report__phase-a-progress__responds-to-2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md"
+    ],
+    "2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1": [
+      "coordination/prompts/index.yaml:23:- prompt_id: 2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1",
+      "coordination/prompts/index.yaml:24:  directive_id: 2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1",
+      "coordination/prompts/index.yaml:28:  file: coordination/prompts/received/2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1.md",
+      "coordination/prompts/received/2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1.md:6:2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1",
+      "coordination/reports/completion/2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause.md:7:2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1",
+      "coordination/reports/index.yaml:47:  responds_to_prompt_id: 2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1",
+      "coordination/status/current_status.yaml:7:last_prompt_id: 2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1"
+    ],
+    "2026-09-23__calculator_engine__directive__historical-candidate-gap-completion-v0-1": [
+      "coordination/prompts/index.yaml:30:- prompt_id: 2026-09-23__calculator_engine__directive__historical-candidate-gap-completion-v0-1",
+      "coordination/prompts/index.yaml:31:  directive_id: 2026-09-23__calculator_engine__directive__historical-candidate-gap-completion-v0-1",
+      "coordination/prompts/index.yaml:35:  file: coordination/prompts/received/2026-09-23__calculator_engine__directive__historical-candidate-gap-completion-v0-1.md"
+    ]
+  },
+  "aggregate_date_tokens": [
+    "2026-06-02",
+    "2026-06-04",
+    "2026-09-23"
+  ],
+  "aggregate_status_term_counts": {
+    "current": 27,
+    "active": 11,
+    "pause": 28,
+    "gap": 13,
+    "historical": 8,
+    "next": 12,
+    "approved": 7,
+    "review": 8,
+    "paused": 7,
+    "ready": 5,
+    "complete": 5,
+    "completed": 5,
+    "implementation": 3
+  },
+  "aggregate_boundary_term_counts": {
+    "library": 9,
+    "gateway": 5,
+    "crm": 4,
+    "accounting": 5,
+    "warehouse": 3,
+    "telegram": 2,
+    "pricing": 2,
+    "ownership": 9,
+    "prepress": 3
+  },
+  "semantic_questions": [
+    "Which file is the best current machine-readable coordination truth: current_status.yaml, current_status.md, prompts/index.yaml, or blueprint_source.yaml?",
+    "Do current_status.md and current_status.yaml agree on module phase, readiness, blockers, pause/active state and next action?",
+    "Which received directive is currently active, completed, paused, superseded or historical evidence only?",
+    "Does prompts/index.yaml distinguish received/active/archived state, or is it an older flat index generation?",
+    "Does the September historical-gap directive supersede June pause/focus directives, or merely authorize a bounded follow-up while preserving prior architecture?",
+    "Does current status reflect the September reconciliation finding of exactly two bounded historical implementation gaps?",
+    "Are filtered_bulk_policy_update and provenance_reference_versions represented as bounded implementation gaps rather than already-completed capability?",
+    "Does any coordination file incorrectly claim live Integration Gateway, Library HTTP, Telegram, DB, pricing tier or other capability contradicted by P01–P09 evidence?",
+    "Does current status preserve module ownership boundaries: Calculator calculation/pricing, Library catalog, Gateway transport, CRM identity, downstream module authority?",
+    "Is module state described as active development, paused, implementation-ready, review-ready or another state, and is that consistent across files?",
+    "Are next_questions_for_blueprint items still unresolved, already answered by later directives, or historical?",
+    "Does blueprint_source.yaml identify a precise Blueprint source/version/commit, or only a synchronization convention?",
+    "Are there stale file-path, naming, phase or status conventions from the June architecture era?",
+    "Which coordination surfaces should be CURRENT_CANONICAL, CURRENT_USEFUL, HISTORICAL_CONTEXT, SUPERSEDED, CONTRADICTS or UNCERTAIN_NEEDS_RECONCILIATION?",
+    "What should be REUSE / EXTEND / ADAPT / REPLACE / NEW for current coordination state after reconciliation?"
+  ],
+  "cross_packet_context": {
+    "P01": "Pricing current implementation and bounded filtered_bulk_policy_update gap are already proven.",
+    "P04": "Library remains canonical catalog authority; Calculator catalog rows are projections.",
+    "P06": "provenance_reference_versions is a confirmed bounded historical gap, not implemented capability.",
+    "P08": "Current persistence authority is Django; old SQLAlchemy/Alembic is residual/historical.",
+    "P09": "No Integration Gateway adapter is present; direct Library HTTP and Telegram transport currently contradict Gateway ownership."
+  },
+  "tests_executed": false,
+  "coordination_command_executed": false,
+  "blueprint_sync_executed": false,
+  "application_import_performed": false,
+  "external_call_performed": false,
+  "db_access_performed": false,
+  "canonical_mutation_performed": false
+}

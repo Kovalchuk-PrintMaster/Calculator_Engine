@@ -1,0 +1,263 @@
+{
+  "schema_version": "calculator_l0_p09_semantic_review_v0_4",
+  "generated_at": "2026-10-08T19:41:09.490301+00:00",
+  "script_id": "forprint_calculator_l0_p09_semantic_review_closeout_v0_4",
+  "packet": {
+    "id": "P09",
+    "name": "external_integration_adapters_and_boundary_evidence",
+    "status": "SEMANTIC_REVIEW_COMPLETE"
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean_before": true
+  },
+  "semantic_conclusions": {
+    "library_protocol_provider_neutral": true,
+    "integration_gateway_adapter_present": false,
+    "library_http_direct_transport_present": true,
+    "library_http_automatic_api_runtime_transport": false,
+    "library_http_manual_command_transport": true,
+    "library_http_disabled_without_base_url": true,
+    "library_http_timeout_seconds_default": 10.0,
+    "library_http_tls_verify_default": true,
+    "library_http_retry_backoff_present": false,
+    "library_http_correlation_metadata_present": false,
+    "library_http_idempotency_metadata_present": false,
+    "library_http_per_item_error_normalization_complete": false,
+    "incremental_since_uniformly_propagated": false,
+    "sync_command_default_source": "fake",
+    "fake_source_replay_stable": false,
+    "fake_source_persisted_as_library_provenance": true,
+    "telegram_direct_transport_present": true,
+    "telegram_current_catalog_sync_alert_consumer": true,
+    "telegram_current_intake_alert_consumer": true,
+    "telegram_best_effort_non_gating": true,
+    "telegram_timeout_seconds": 5,
+    "telegram_retry_backoff_present": false,
+    "telegram_correlation_delivery_identity_present": false,
+    "projection_boundary_policy_current": true,
+    "projection_boundary_enforced_globally": false,
+    "projection_boundary_application_consumer_paths": [
+      "apps/api/backend/calculator_engine/app/services/material_consumption_projection.py"
+    ],
+    "direct_accounting_transport_evidenced": false,
+    "direct_warehouse_transport_evidenced": false,
+    "direct_prepress_transport_evidenced": false,
+    "direct_crm_transport_evidenced": false,
+    "accounting_prepress_output_is_draft_projection": true,
+    "canonical_authority_widened": false,
+    "focused_tests_passed": 8,
+    "focused_tests_are_primary_p09_only": true,
+    "django_setup_performed_for_tests": true,
+    "application_import_performed_for_tests": true,
+    "external_call_performed": false,
+    "db_access_performed_by_closeout": false
+  },
+  "findings": [
+    {
+      "id": "P09-F01",
+      "severity": "boundary_contract_confirmed",
+      "title": "LibraryCatalogClient is a reusable provider-neutral domain port",
+      "detail": "The protocol exposes six typed Library projection fetch families and no transport implementation. This contract can survive transport migration to Integration Gateway."
+    },
+    {
+      "id": "P09-F02",
+      "severity": "gateway_absent",
+      "title": "No Integration Gateway adapter/client is implemented in current Calculator application code",
+      "detail": "The bounded P09 application scan found zero Integration Gateway references. Current external Library and Telegram paths therefore cannot be Gateway-backed indirectly through a Calculator adapter."
+    },
+    {
+      "id": "P09-F03",
+      "severity": "direct_transport_contradiction",
+      "title": "Library HTTP is a direct Calculator-to-Library transport",
+      "detail": "LibraryHttpClient constructs httpx.Client and calls Library catalog endpoints directly. Its only bounded non-test instantiation is the Django management command with --source http, so it is explicit/manual rather than automatic API runtime transport."
+    },
+    {
+      "id": "P09-F04",
+      "severity": "safe_default",
+      "title": "Direct Library HTTP is disabled by default",
+      "detail": "LibraryHttpClient refuses construction when CALC_LIBRARY_BASE_URL is empty. Defaults are 10-second timeout, TLS verification enabled and no bearer token."
+    },
+    {
+      "id": "P09-F05",
+      "severity": "transport_reliability_gap",
+      "title": "Library HTTP has timeout/status handling but no retry/backoff or transport metadata",
+      "detail": "The adapter uses timeout, TLS verification, optional Bearer authorization and raise_for_status. There is no retry/backoff and no request/correlation/idempotency header propagation."
+    },
+    {
+      "id": "P09-F06",
+      "severity": "error_contract_gap",
+      "title": "Library HTTP error normalization stops at the raw HTTP/JSON-list boundary",
+      "detail": "_get wraps request/status/JSON failures as LibraryHttpClientError and requires the top-level payload to be a list. Per-item missing keys, type conversions and datetime parsing happen later and can escape as native KeyError/ValueError/TypeError."
+    },
+    {
+      "id": "P09-F07",
+      "severity": "incremental_transport_gap",
+      "title": "HTTP supports updated_since, but orchestration does not propagate it uniformly",
+      "detail": "Each HTTP fetch method accepts since, but current catalog sync calls operation_types and product_types without since. Incremental transport semantics are therefore incomplete even before Gateway migration."
+    },
+    {
+      "id": "P09-F08",
+      "severity": "synthetic_provenance_contradiction",
+      "title": "The default sync source is fake but persisted provenance says Library",
+      "detail": "sync_catalog_from_library defaults --source=fake. Fake DTOs carry Library-shaped external IDs and current timestamps, while run_catalog_sync hardcodes run/source rows as Library. Synthetic and actual Library provenance are therefore indistinguishable in persisted sync evidence."
+    },
+    {
+      "id": "P09-F09",
+      "severity": "fake_replay_gap",
+      "title": "Fake Library evidence is time-varying and ignores incremental since",
+      "detail": "FakeLibraryCatalogClient uses datetime.now(timezone.utc) for each fetch and does not filter by since. It is suitable as a basic sandbox source but is not replay-stable provenance evidence."
+    },
+    {
+      "id": "P09-F10",
+      "severity": "direct_transport_contradiction",
+      "title": "Telegram is a second direct external transport outside Integration Gateway",
+      "detail": "send_telegram_alert posts directly to api.telegram.org using urllib. It is used by catalog-sync alerts and by the current intake error-alert service."
+    },
+    {
+      "id": "P09-F11",
+      "severity": "best_effort_semantics_confirmed",
+      "title": "Telegram alert failures do not change calculation/intake or catalog-sync outcomes",
+      "detail": "Missing Telegram configuration returns False; transport exceptions are logged and return False. Catalog sync and intake callers ignore the send result for business outcome, so alerting is intentionally best-effort."
+    },
+    {
+      "id": "P09-F12",
+      "severity": "transport_reliability_gap",
+      "title": "Telegram direct transport has a 5-second timeout but no retry/backoff or delivery identity",
+      "detail": "The adapter performs one POST with timeout=5 and catches all exceptions. No retry/backoff, correlation ID, delivery ID or idempotency contract is represented."
+    },
+    {
+      "id": "P09-F13",
+      "severity": "external_payload_policy_gap",
+      "title": "Direct Telegram messages include operational/business identifiers without a Gateway policy layer",
+      "detail": "Intake alerts include external order/customer IDs and idempotency key; catalog alerts include sync run/issue identifiers and error messages. The packet does not prove secret leakage, but outbound-field policy is local to Calculator rather than governed at the transport boundary."
+    },
+    {
+      "id": "P09-F14",
+      "severity": "boundary_policy_confirmed",
+      "title": "Projection boundary semantics are correct and explicit",
+      "detail": "Library/local catalog entities are always described as projections, allowed for calculation input/cache/snapshot and rejected for canonical truth/global registry/Library replacement."
+    },
+    {
+      "id": "P09-F15",
+      "severity": "enforcement_gap",
+      "title": "Projection-boundary enforcement is not globally wired",
+      "detail": "The bounded call-site map shows application assertions only in material_consumption_projection. Core pricing/calculation/availability/route services do not call assert_projection_usage directly."
+    },
+    {
+      "id": "P09-F16",
+      "severity": "no_direct_business_module_transport",
+      "title": "No direct Accounting/Warehouse/Prepress/CRM transport is evidenced",
+      "detail": "The bounded application integration inventory found no such adapter/client references. Calculation output code builds Accounting and Prepress draft schemas and downstream refs only; it performs no external request."
+    },
+    {
+      "id": "P09-F17",
+      "severity": "test_coverage_gap",
+      "title": "P09 transport tests are materially thinner than the current transport behavior",
+      "detail": "Library HTTP tests only the missing-base-URL gate; Telegram primary test only covers message construction. Retry/status/auth/TLS/response-shape/item-parse/send-disabled/send-failure semantics lack focused primary regression coverage."
+    }
+  ],
+  "primary_classifications": [
+    {
+      "path": "apps/admin/catalog/services/library_client.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "provider_neutral_library_projection_port",
+      "rationale": "Defines Calculator-facing Library projection DTOs and a provider-neutral fetch protocol. It does not itself perform transport or claim Library authority."
+    },
+    {
+      "path": "apps/admin/catalog/services/library_client_fake.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "synthetic_library_provider_for_test_or_sandbox",
+      "rationale": "Useful fake provider, but its synthetic identity is not carried in DTO provenance and it ignores incremental since. The provenance contradiction occurs when the sync command/orchestrator stores its rows as Library-sourced."
+    },
+    {
+      "path": "apps/admin/catalog/services/library_client_http.py",
+      "classification": "CONTRADICTS",
+      "role": "direct_calculator_to_library_http_transport",
+      "rationale": "Explicit manual Library transport is implemented directly with httpx from Calculator, bypassing Integration Gateway transport ownership."
+    },
+    {
+      "path": "apps/admin/catalog/services/library_settings.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "optional_direct_library_adapter_configuration",
+      "rationale": "Keeps the direct adapter disabled without a base URL and supplies timeout/TLS/token settings. It is useful configuration evidence even though the direct transport should be replaced."
+    },
+    {
+      "path": "apps/admin/catalog/services/projection_boundaries.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "noncanonical_projection_usage_policy",
+      "rationale": "Correctly encodes Library/local catalog rows as noncanonical projections and forbids canonical/global-registry/replacement use. P09 confirms enforcement is only partially wired."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/alerts/telegram.py",
+      "classification": "CONTRADICTS",
+      "role": "direct_calculator_to_telegram_transport",
+      "rationale": "Current best-effort operational transport posts directly to Telegram instead of using the Integration Gateway."
+    },
+    {
+      "path": "support/tests/unit/test_library_http_client.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "library_http_configuration_gate_regression",
+      "rationale": "Proves the direct HTTP client refuses construction when base URL is absent; coverage is otherwise minimal."
+    },
+    {
+      "path": "support/tests/unit/test_library_settings.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "library_adapter_default_settings_regression",
+      "rationale": "Proves empty URL/token, 10-second timeout and TLS verification enabled by default."
+    },
+    {
+      "path": "support/tests/unit/test_projection_boundaries.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "projection_authority_boundary_regression",
+      "rationale": "Proves allowed calculation-input use and rejection of canonical/global-registry use."
+    },
+    {
+      "path": "support/tests/unit/test_telegram_alerts.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "telegram_message_builder_regression",
+      "rationale": "Covers alert message content but not direct-send failure/status/retry/configuration semantics."
+    }
+  ],
+  "reuse_extend_adapt_replace_new": {
+    "REUSE": [
+      "LibraryCatalogClient DTO/protocol contract as Calculator's provider-neutral Library projection port.",
+      "Projection-boundary policy and its allowed/forbidden usage vocabulary.",
+      "Best-effort operational-alert semantics as behavior, but not the direct Telegram transport implementation.",
+      "Library adapter safe defaults: disabled without endpoint, bounded timeout and TLS verification on."
+    ],
+    "EXTEND": [
+      "Projection-boundary enforcement into approved core calculation/catalog consumers.",
+      "Focused adapter tests for HTTP status/shape/item parsing, TLS/auth settings and Telegram disabled/failure behavior.",
+      "Correlation/request/idempotency and delivery evidence at the Integration Gateway boundary.",
+      "Explicit synthetic-source provenance for fake/sandbox catalog inputs."
+    ],
+    "ADAPT": [
+      "Catalog sync provider selection so fake/test sources cannot persist as real Library provenance.",
+      "Incremental sync propagation so since reaches every supported entity fetch.",
+      "Outbound alert payload policy so operational identifiers are governed centrally."
+    ],
+    "REPLACE": [
+      "Direct LibraryHttpClient transport with an approved Integration Gateway-mediated Library transport path.",
+      "Direct Telegram urllib transport with Integration Gateway alert/delivery routing."
+    ],
+    "NEW": [
+      "None authorized during L0 P09 review.",
+      "No Gateway adapter, transport migration, retry layer or provenance repair is implemented by this closeout."
+    ]
+  },
+  "cross_packet_reconciliation": {
+    "P02": "P02's direct Telegram intake-alert classification is confirmed: the mounted intake route calls notify_intake_alert on five error branches, and alert delivery does not gate the HTTP business response.",
+    "P04": "P04's deferred uncertainty is resolved: provider-neutral Library contract remains reusable, while the direct HTTP adapter is CONTRADICTS under Gateway transport ownership. Fake-source provenance mislabeling and non-uniform incremental since are confirmed.",
+    "P06": "Accounting/Prepress artifacts remain downstream draft/projection contracts with unresolved refs; no direct transport is present.",
+    "P08": "P08's handoff is confirmed: direct Library HTTP and Telegram transport exist, fake provenance is ambiguous, and no persistence behavior widens external authority.",
+    "P10": "Operator/governance review should decide the supported status of direct sync command and document migration from direct adapters to Gateway.",
+    "P11": "Runtime configuration/dependency review should reconcile httpx/Telegram configuration and dependencies after transport ownership is migrated."
+  },
+  "implementation_authorized": false,
+  "canonical_mutation_performed": false,
+  "next": "P10 semantic packet build/review"
+}

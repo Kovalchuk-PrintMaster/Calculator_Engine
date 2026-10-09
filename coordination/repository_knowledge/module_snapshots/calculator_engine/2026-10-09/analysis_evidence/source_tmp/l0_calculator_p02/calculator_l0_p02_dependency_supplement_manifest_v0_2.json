@@ -1,0 +1,217 @@
+{
+  "schema_version": "calculator_l0_p02_dependency_supplement_v0_2",
+  "generated_at": "2026-09-28T13:31:08.321525+00:00",
+  "packet_id": "P02",
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "canonical_worktree_clean": true
+  },
+  "base_packet": "tmp/l0_calculator_p02/calculator_l0_p02_semantic_packet_manifest_v0_2.json",
+  "dependency_count": 6,
+  "dependencies": [
+    {
+      "path": "apps/admin/catalog/services/calculation_contracts.py",
+      "sha256": "a17ce61be77ea1e8b583b03c61095eccf81a76e3041dd7c819007e85a194d08c",
+      "size_bytes": 1673,
+      "line_count": 62,
+      "python_symbols": {
+        "classes": [
+          "CalculationRequest",
+          "CalculationResult"
+        ],
+        "functions": [
+          "to_normalized_payload"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "dataclasses",
+          "decimal"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "361e4659f552b724f227ab5d6e2558fd4e5aa44c",
+          "date": "2026-05-20T16:23:42+03:00",
+          "subject": "feat: add configurator draft context and submit flow"
+        }
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/services/brand_runtime.py",
+      "sha256": "0b3581aa9171ece3fb754b7a5c78205a2caa634c2c30d1c7486ab4490bb2993e",
+      "size_bytes": 1638,
+      "line_count": 61,
+      "python_symbols": {
+        "classes": [
+          "BrandRuntimeDefaults"
+        ],
+        "functions": [
+          "resolve_brand_runtime_defaults"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "catalog.models",
+          "dataclasses"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "361e4659f552b724f227ab5d6e2558fd4e5aa44c",
+          "date": "2026-05-20T16:23:42+03:00",
+          "subject": "feat: add configurator draft context and submit flow"
+        }
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/services/brand_projection.py",
+      "sha256": "2109729abba7efbae7cf9942a13ef5e3082dfeb7ee4d225b466264923829977c",
+      "size_bytes": 2000,
+      "line_count": 72,
+      "python_symbols": {
+        "classes": [
+          "BrandCatalogProjection",
+          "BrandTemplateOption"
+        ],
+        "functions": [
+          "build_brand_catalog_projection"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "catalog.models",
+          "dataclasses"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "361e4659f552b724f227ab5d6e2558fd4e5aa44c",
+          "date": "2026-05-20T16:23:42+03:00",
+          "subject": "feat: add configurator draft context and submit flow"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/shared/request_context.py",
+      "sha256": "b7c0fcd8397566d9b42b2915329b2086e6b7b8b6c0aca272b637908478f4d915",
+      "size_bytes": 2764,
+      "line_count": 105,
+      "python_symbols": {
+        "classes": [
+          "ResolvedRequestContext"
+        ],
+        "functions": [
+          "normalize_locale",
+          "resolve_currency_by_country",
+          "resolve_locale_by_country",
+          "resolve_request_context"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "contextvars",
+          "dataclasses"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "cbddf17a2cbc0582737d17d28ad8de0b9e6321ed",
+          "date": "2026-05-14T16:35:35+03:00",
+          "subject": "feat: add multilingual catalog preview and quote api foundation"
+        },
+        {
+          "commit": "dacb91be1d13170f10ea9b1479fa4752b0bbd9a2",
+          "date": "2026-05-09T13:39:44+03:00",
+          "subject": "ci: align workflow with current project structure"
+        },
+        {
+          "commit": "840534ba1c95ba1b07f91b2649ba10b37bcfc3f3",
+          "date": "2025-12-01T09:57:46+00:00",
+          "subject": "Rename app-level infra -> django_infra; keep root infra for ops"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/api_errors.py",
+      "sha256": "ccf96fd0a49b9d49a7fa1cf2678fc1c28687848c0e1652d2c98cb2fec7e944a6",
+      "size_bytes": 3321,
+      "line_count": 125,
+      "python_symbols": {
+        "classes": [
+          "ApiErrorBody",
+          "ApiErrorEnvelope",
+          "ApiMeta"
+        ],
+        "functions": [
+          "build_api_error_response",
+          "build_api_meta",
+          "build_intake_processing_error_response"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "calculator_engine.shared.request_context",
+          "fastapi.responses",
+          "pydantic",
+          "typing"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "361e4659f552b724f227ab5d6e2558fd4e5aa44c",
+          "date": "2026-05-20T16:23:42+03:00",
+          "subject": "feat: add configurator draft context and submit flow"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/alerts/telegram.py",
+      "sha256": "a5d13dd4ce9b76f39f0fbc4b5f4ca87917eaa233d9da50db1e5dadda3124ce05",
+      "size_bytes": 2455,
+      "line_count": 74,
+      "python_symbols": {
+        "classes": [],
+        "functions": [
+          "_truncate",
+          "build_intake_alert_message",
+          "send_telegram_alert"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "html",
+          "logging",
+          "os",
+          "typing",
+          "urllib"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "361e4659f552b724f227ab5d6e2558fd4e5aa44c",
+          "date": "2026-05-20T16:23:42+03:00",
+          "subject": "feat: add configurator draft context and submit flow"
+        }
+      ]
+    }
+  ],
+  "semantic_questions": [
+    "What exact fields does CalculationRequest.to_normalized_payload include for idempotency comparison?",
+    "Are raw/audit/client metadata part of idempotency identity or only audit evidence?",
+    "Where do brand locale/currency defaults come from and are they projection/config semantics rather than Calculator-owned brand truth?",
+    "What request-context fallbacks are applied when explicit/brand values are absent?",
+    "Are intake API errors transport adapters only or domain semantics?",
+    "Is Telegram intake alerting best-effort operational notification and does it create a direct-channel boundary concern for P09?"
+  ],
+  "canonical_mutation_performed": false,
+  "next": "P02 semantic review closeout"
+}

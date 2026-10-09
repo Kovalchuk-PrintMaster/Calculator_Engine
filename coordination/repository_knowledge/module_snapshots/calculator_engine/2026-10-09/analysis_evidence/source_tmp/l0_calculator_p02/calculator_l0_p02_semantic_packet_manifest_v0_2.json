@@ -1,0 +1,451 @@
+{
+  "schema_version": "calculator_l0_p02_semantic_packet_v0_2",
+  "generated_at": "2026-09-28T13:03:05.662456+00:00",
+  "packet_id": "P02",
+  "packet_slug": "quote_intake_normalization_and_calculation_jobs",
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "canonical_worktree_clean": true
+  },
+  "prior_packet": {
+    "p01_closeout_found": true,
+    "p01_status": "SEMANTIC_REVIEW_COMPLETE"
+  },
+  "classification_vocabulary": [
+    "CURRENT_CANONICAL",
+    "CURRENT_USEFUL",
+    "HISTORICAL_CONTEXT",
+    "SUPERSEDED",
+    "CONTRADICTS",
+    "DUPLICATE",
+    "UNCERTAIN_NEEDS_RECONCILIATION",
+    "CANDIDATE_RETIREMENT"
+  ],
+  "source_count": 12,
+  "cross_evidence_count": 1,
+  "files": [
+    {
+      "path": "apps/admin/catalog/admin/admin_calculation_jobs.py",
+      "sha256": "b47a23a930c35a1a5944bc55cfc27844fc44c5ab645548ba43c562351d0e0c70",
+      "size_bytes": 1018,
+      "line_count": 42,
+      "python_symbols": {
+        "classes": [
+          "CalculationJobAdmin"
+        ],
+        "functions": [],
+        "async_functions": [],
+        "imports": [
+          "django.contrib",
+          "models"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "361e4659f552b724f227ab5d6e2558fd4e5aa44c",
+          "date": "2026-05-20T16:23:42+03:00",
+          "subject": "feat: add configurator draft context and submit flow"
+        }
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_calculation_jobs.py",
+      "sha256": "92bbd56497f2ffae45152cc721595f3f657e9bbe9a6cebc02496cf5314abfac8",
+      "size_bytes": 2928,
+      "line_count": 83,
+      "python_symbols": {
+        "classes": [
+          "CalculationJob",
+          "CalculationSource",
+          "CalculationStatus",
+          "Meta"
+        ],
+        "functions": [
+          "__str__"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "django.db",
+          "uuid"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "361e4659f552b724f227ab5d6e2558fd4e5aa44c",
+          "date": "2026-05-20T16:23:42+03:00",
+          "subject": "feat: add configurator draft context and submit flow"
+        }
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/services/calculation_processor.py",
+      "sha256": "23937824dbb687db2c75db2b8eac6356eeaf7a9eb42a846b6310fb03f0cce08a",
+      "size_bytes": 7281,
+      "line_count": 234,
+      "python_symbols": {
+        "classes": [
+          "CalculationIdempotencyConflictError",
+          "CalculationProcessingError"
+        ],
+        "functions": [
+          "build_calculation_result_from_job",
+          "create_calculation_job",
+          "fail_calculation_job",
+          "finalize_calculation_job",
+          "get_reused_calculation_job",
+          "process_calculation_request",
+          "run_calculation_request"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "catalog.models",
+          "catalog.services.calculation_contracts",
+          "catalog.services.pricing",
+          "catalog.services.report_projection",
+          "catalog.services.route_builder",
+          "decimal",
+          "django.db",
+          "django.utils"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "361e4659f552b724f227ab5d6e2558fd4e5aa44c",
+          "date": "2026-05-20T16:23:42+03:00",
+          "subject": "feat: add configurator draft context and submit flow"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/intake_normalization.py",
+      "sha256": "70f84d429c256ba750423743ff229069a5b5113b9aa7371903e9bf2093e6927e",
+      "size_bytes": 2867,
+      "line_count": 79,
+      "python_symbols": {
+        "classes": [
+          "IntakeNormalizationError"
+        ],
+        "functions": [
+          "_clean_nullable_text",
+          "_clean_operation_code",
+          "_clean_text",
+          "normalize_quote_intake_payload"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "calculator_engine.shared.request_context",
+          "typing"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "361e4659f552b724f227ab5d6e2558fd4e5aa44c",
+          "date": "2026-05-20T16:23:42+03:00",
+          "subject": "feat: add configurator draft context and submit flow"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/intake.py",
+      "sha256": "a0be3fdb60c347f6ec75219f9a3088f4abe2ffcccfb7bd6d0cc98ffb00e8f13c",
+      "size_bytes": 5996,
+      "line_count": 192,
+      "python_symbols": {
+        "classes": [
+          "CalculationQuoteIntakeData",
+          "CalculationQuoteIntakeEnvelope",
+          "CalculationQuoteIntakeRequest",
+          "IntakeResolvedContextResponse"
+        ],
+        "functions": [
+          "intake_quote"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "calculator_engine.adapters.django_bootstrap",
+          "calculator_engine.app.api_errors",
+          "calculator_engine.app.dependencies.context",
+          "calculator_engine.app.schemas.intake_v1",
+          "calculator_engine.app.schemas.reports",
+          "calculator_engine.app.services.intake_alerts",
+          "calculator_engine.app.services.intake_application",
+          "calculator_engine.shared.request_context",
+          "decimal",
+          "fastapi",
+          "pydantic",
+          "typing"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "361e4659f552b724f227ab5d6e2558fd4e5aa44c",
+          "date": "2026-05-20T16:23:42+03:00",
+          "subject": "feat: add configurator draft context and submit flow"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/schemas/intake_v1.py",
+      "sha256": "a73cf9730e06b9e33e873758ddcbfd8b37930851406aff9c22e911d2f2d8a60f",
+      "size_bytes": 1241,
+      "line_count": 44,
+      "python_symbols": {
+        "classes": [
+          "ExternalClientMetaSchema",
+          "ExternalQuoteIntakeDataV1",
+          "ExternalQuoteIntakeRequestV1"
+        ],
+        "functions": [],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "pydantic",
+          "typing"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "361e4659f552b724f227ab5d6e2558fd4e5aa44c",
+          "date": "2026-05-20T16:23:42+03:00",
+          "subject": "feat: add configurator draft context and submit flow"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/intake_alerts.py",
+      "sha256": "c2520f3b58c903a9e733caded00655ddd89197de232ae7bedaa30541458b4c36",
+      "size_bytes": 661,
+      "line_count": 27,
+      "python_symbols": {
+        "classes": [],
+        "functions": [
+          "notify_intake_alert"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "calculator_engine.adapters.alerts.telegram",
+          "collections.abc",
+          "typing"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "361e4659f552b724f227ab5d6e2558fd4e5aa44c",
+          "date": "2026-05-20T16:23:42+03:00",
+          "subject": "feat: add configurator draft context and submit flow"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/intake_application.py",
+      "sha256": "2fa98208e31105e8b3deb8bcd948a906ac04063c1914a18addc814832f609a18",
+      "size_bytes": 5940,
+      "line_count": 174,
+      "python_symbols": {
+        "classes": [
+          "IntakeApplicationBrandError",
+          "IntakeApplicationError",
+          "IntakeApplicationIdempotencyConflictError",
+          "IntakeApplicationNormalizationError",
+          "IntakeApplicationProcessingError",
+          "IntakeQuoteSuccess",
+          "IntakeResolvedContext"
+        ],
+        "functions": [
+          "process_quote_intake"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "calculator_engine.app.intake_normalization",
+          "calculator_engine.app.services.intake_request_mapper",
+          "catalog.services",
+          "dataclasses",
+          "decimal",
+          "typing"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "361e4659f552b724f227ab5d6e2558fd4e5aa44c",
+          "date": "2026-05-20T16:23:42+03:00",
+          "subject": "feat: add configurator draft context and submit flow"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/intake_request_mapper.py",
+      "sha256": "d55b4d5e98544ff20d63a10d50b542ab4af24307faa6904bff6d68077e9df51a",
+      "size_bytes": 2581,
+      "line_count": 81,
+      "python_symbols": {
+        "classes": [
+          "IntakeRequestMappingError",
+          "IntakeRequestMappingResult"
+        ],
+        "functions": [
+          "_extract_validation_message",
+          "map_external_quote_intake_request"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "calculator_engine.app.schemas.intake_v1",
+          "dataclasses",
+          "pydantic",
+          "typing"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "361e4659f552b724f227ab5d6e2558fd4e5aa44c",
+          "date": "2026-05-20T16:23:42+03:00",
+          "subject": "feat: add configurator draft context and submit flow"
+        }
+      ]
+    },
+    {
+      "path": "support/fixtures/calculator/calculation_job_snapshot_example.json",
+      "sha256": "90c89154bbab1afeedb66d56e0c384304a7d96b1484c71285d8b39c93cee95e4",
+      "size_bytes": 570,
+      "line_count": 19,
+      "python_symbols": {
+        "classes": [],
+        "functions": [],
+        "async_functions": [],
+        "imports": [],
+        "parse_status": "NOT_PYTHON"
+      },
+      "history": [
+        {
+          "commit": "3f76efc6b4852843611dc2633e5ebcf96e5042ce",
+          "date": "2026-05-29T18:20:15+03:00",
+          "subject": "Harden Calculator result projection snapshots"
+        }
+      ]
+    },
+    {
+      "path": "support/tests/unit/test_intake_normalization.py",
+      "sha256": "50302df75c5241f17989f06aaf42b6fa0698d8a36915e884e9a642c3d0681b26",
+      "size_bytes": 1289,
+      "line_count": 31,
+      "python_symbols": {
+        "classes": [],
+        "functions": [
+          "test_normalize_quote_intake_payload_trims_and_deduplicates"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "calculator_engine.app.intake_normalization"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "361e4659f552b724f227ab5d6e2558fd4e5aa44c",
+          "date": "2026-05-20T16:23:42+03:00",
+          "subject": "feat: add configurator draft context and submit flow"
+        }
+      ]
+    },
+    {
+      "path": "support/tests/unit/test_intake_quote_api.py",
+      "sha256": "748e08add516aacec55d3ad1ca7d67e20d3341fc0bcf7e2d1c05d3fa1793fdda",
+      "size_bytes": 8827,
+      "line_count": 259,
+      "python_symbols": {
+        "classes": [],
+        "functions": [
+          "test_external_intake_quote_accepts_schema_v1_mobile_envelope",
+          "test_external_intake_quote_explicit_values_override_brand_defaults",
+          "test_external_intake_quote_rejects_bad_material",
+          "test_external_intake_quote_rejects_idempotency_conflict",
+          "test_external_intake_quote_rejects_invalid_quantity_format",
+          "test_external_intake_quote_rejects_unknown_brand",
+          "test_external_intake_quote_rejects_unknown_schema_version",
+          "test_external_intake_quote_reuses_existing_job_by_idempotency_key",
+          "test_external_intake_quote_uses_brand_defaults"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "calculator_engine.app.main",
+          "fastapi.testclient",
+          "uuid"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "361e4659f552b724f227ab5d6e2558fd4e5aa44c",
+          "date": "2026-05-20T16:23:42+03:00",
+          "subject": "feat: add configurator draft context and submit flow"
+        }
+      ]
+    }
+  ],
+  "cross_evidence_files": [
+    {
+      "path": "support/tests/unit/test_price_quote.py",
+      "sha256": "7dc30c5e79057632996a052a5d58cc118d1e656ca6f2d8c7aeec796e4248f9ce",
+      "size_bytes": 6707,
+      "line_count": 196,
+      "python_symbols": {
+        "classes": [],
+        "functions": [
+          "test_external_intake_quote_explicit_values_override_brand_defaults",
+          "test_external_intake_quote_rejects_bad_material",
+          "test_external_intake_quote_rejects_idempotency_conflict",
+          "test_external_intake_quote_rejects_invalid_quantity_format",
+          "test_external_intake_quote_rejects_unknown_brand",
+          "test_external_intake_quote_reuses_existing_job_by_idempotency_key",
+          "test_external_intake_quote_uses_brand_defaults"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "calculator_engine.app.main",
+          "fastapi.testclient",
+          "uuid"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "361e4659f552b724f227ab5d6e2558fd4e5aa44c",
+          "date": "2026-05-20T16:23:42+03:00",
+          "subject": "feat: add configurator draft context and submit flow"
+        },
+        {
+          "commit": "39be349d390fdb850bd7c18bf1de869491fe96bb",
+          "date": "2026-05-09T12:47:11+03:00",
+          "subject": "chore: stabilize project structure and api backend layout"
+        },
+        {
+          "commit": "b753fddfafc8a75e57d55429fa5bf81449b6da32",
+          "date": "2025-10-10T16:32:52+00:00",
+          "subject": "chore: bootstrap project (src-layout, configs, tests, CI)"
+        }
+      ]
+    }
+  ],
+  "canonical_mutation_performed": false,
+  "next": "manual_semantic_classification"
+}

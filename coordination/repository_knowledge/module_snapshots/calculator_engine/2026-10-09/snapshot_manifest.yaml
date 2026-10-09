@@ -1,0 +1,53 @@
+schema_version: forprint_module_knowledge_snapshot_manifest_v0_1
+module_id: calculator_engine
+snapshot_date: 2026-10-09
+status: complete
+generated_at_utc: "2026-10-09T14:48:55.361505+00:00"
+classification:
+  analysis_layer: L0_baseline_reconstruction_and_knowledge_stabilization
+  historical_analysis_ready: true
+  action_now: blueprint_review_and_formal_prompt_intake
+  implementation_authority_created: false
+  roadmap_mutation_authority_created: false
+  prompt_authority_created: false
+  execution_authority_created: false
+repository_snapshot:
+  repository_name: calculator_engine
+  branch: main
+  head: f09a66d3dcea1d9ceb9aa572da6a789a26682116
+  upstream_head: f09a66d3dcea1d9ceb9aa572da6a789a26682116
+  remote_synced_before_materialization: true
+analysis_stages:
+  L0_preflight_inventory_segmentation: closed
+  P01_to_P11_semantic_review: closed
+  aggregate_semantic_synthesis: closed
+  blueprint_handoff_preparation: closed
+  durable_materialization: closed
+durable_surfaces:
+  readme: coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/README.md
+  module_knowledge_index: coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/module_knowledge_index.yaml
+  module_knowledge_base: coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/module_knowledge_base.yaml
+  artifact_classification_registry: coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/artifact_classification_registry.yaml
+  unresolved_decisions: coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/unresolved_decisions.yaml
+  cleanup_work_package: coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/cleanup_work_package.yaml
+  evidence_manifest: coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/evidence_manifest.json
+  related_module_snapshots: coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/related_module_snapshots.yaml
+  human_snapshot: coordination/reports/analysis/2026-10-09__calculator_engine__module_snapshot_v0_1.md
+  roadmap_rebuild_input: coordination/reports/analysis/2026-10-09__calculator_engine__roadmap_rebuild_input_v0_1.yaml
+  analysis_index: coordination/reports/analysis/index.yaml
+  module_snapshot_index: coordination/repository_knowledge/module_snapshots/calculator_engine/index.yaml
+  durable_evidence_root: coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence
+source_final_artifacts:
+  aggregate_synthesis: tmp/l0_calculator_aggregate/calculator_l0_aggregate_semantic_synthesis_v0_3.json
+  aggregate_synthesis_sha256: 14e761358369e7f8f2581f35af13e55d80dfa6647da52a74589bf2054be6ed5c
+  blueprint_handoff: tmp/l0_calculator_aggregate/calculator_l0_blueprint_handoff_v0_2.json
+  blueprint_handoff_sha256: e70478513f141c6a6d2c74dd428206af313c44425bf247ac3d7dd714047a3c8c
+evidence:
+  source_root_count: 13
+  durable_file_count: 102
+  durable_total_bytes: 4195025
+  all_copied_hashes_verified: true
+publication_policy:
+  module_repository_commit_and_push_required: true
+  blueprint_registration_after_module_publication: true
+  tmp_is_authority: false

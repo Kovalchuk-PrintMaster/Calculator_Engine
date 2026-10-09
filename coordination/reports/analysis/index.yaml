@@ -1,0 +1,12 @@
+schema_version: forprint_module_analysis_report_index_v0_1
+module_id: calculator_engine
+latest_snapshot_date: 2026-10-09
+reports:
+  - report_type: module_snapshot
+    snapshot_date: 2026-10-09
+    status: complete
+    path: coordination/reports/analysis/2026-10-09__calculator_engine__module_snapshot_v0_1.md
+  - report_type: roadmap_rebuild_input
+    snapshot_date: 2026-10-09
+    status: complete
+    path: coordination/reports/analysis/2026-10-09__calculator_engine__roadmap_rebuild_input_v0_1.yaml

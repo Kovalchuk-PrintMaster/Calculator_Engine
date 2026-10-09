@@ -1,0 +1,1368 @@
+{
+  "schema_version": "calculator_l0_p05_semantic_packet_manifest_v0_1",
+  "generated_at": "2026-10-08T10:10:05.531051+00:00",
+  "script_id": "forprint_calculator_l0_p05_semantic_packet_builder_v0_1",
+  "packet": {
+    "id": "P05",
+    "name": "material_consumption_imposition_and_production_projection",
+    "status": "PACKET_READY_FOR_SEMANTIC_REVIEW",
+    "block2_definition": "Trace material-consumption estimation, imposition and production projection semantics without assigning warehouse/prepress truth to Calculator."
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean": true
+  },
+  "prerequisites": {
+    "p01": "SEMANTIC_REVIEW_COMPLETE",
+    "p02": "SEMANTIC_REVIEW_COMPLETE",
+    "p03": "SEMANTIC_REVIEW_COMPLETE",
+    "p04": "SEMANTIC_REVIEW_COMPLETE",
+    "p04_closeout": "tmp/l0_calculator_p04/calculator_l0_p04_semantic_review_v0_3.json"
+  },
+  "primary_file_count": 16,
+  "supporting_dependency_count": 25,
+  "focused_test_file_count": 2,
+  "primary_files": [
+    "apps/admin/catalog/migrations/0009_impositionjob_and_more.py",
+    "apps/admin/catalog/models_catalog/model_imposition_job.py",
+    "apps/admin/catalog/services/availability.py",
+    "apps/admin/catalog/services/imposition_contracts.py",
+    "apps/admin/catalog/services/imposition_provider_mock.py",
+    "apps/admin/catalog/services/imposition_service.py",
+    "apps/admin/catalog/services/material_consumption.py",
+    "apps/admin/catalog/services/material_consumption_contracts.py",
+    "apps/admin/catalog/services/projection.py",
+    "apps/api/backend/calculator_engine/app/schemas/material_consumption.py",
+    "apps/api/backend/calculator_engine/app/services/material_consumption_projection.py",
+    "support/fixtures/calculator/material_consumption_estimate_draft_example.json",
+    "support/fixtures/calculator/material_consumption_estimate_job_example.json",
+    "support/fixtures/calculator/material_consumption_estimate_standalone_example.json",
+    "support/tests/unit/test_imposition_service.py",
+    "support/tests/unit/test_material_consumption.py"
+  ],
+  "supporting_dependencies": [
+    "apps/admin/catalog/admin/admin_material_categories.py",
+    "apps/admin/catalog/admin/admin_materials.py",
+    "apps/admin/catalog/admin/admin_pricing.py",
+    "apps/admin/catalog/admin/admin_product_templates.py",
+    "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py",
+    "apps/admin/catalog/migrations/0002_materialprice_operationprice.py",
+    "apps/admin/catalog/models_catalog/model_material_aliases.py",
+    "apps/admin/catalog/models_catalog/model_material_categories.py",
+    "apps/admin/catalog/models_catalog/model_material_operation_capabilities.py",
+    "apps/admin/catalog/models_catalog/model_materials.py",
+    "apps/admin/catalog/models_catalog/model_pricing.py",
+    "apps/admin/catalog/models_catalog/model_product_template_operations.py",
+    "apps/admin/catalog/models_catalog/model_product_templates.py",
+    "apps/admin/catalog/models_catalog/model_ui_brand_product_template_visibility.py",
+    "apps/admin/catalog/services/pricing.py",
+    "apps/admin/catalog/services/projection_boundaries.py",
+    "apps/admin/catalog/services/route_builder.py",
+    "apps/api/backend/calculator_engine/app/routers/configuration_preview.py",
+    "apps/api/backend/calculator_engine/app/routers/configurator_drafts.py",
+    "apps/api/backend/calculator_engine/app/routers/quote_preview.py",
+    "apps/api/backend/calculator_engine/app/routers/reports.py",
+    "apps/api/backend/calculator_engine/app/schemas/calculation_output_package.py",
+    "apps/api/backend/calculator_engine/app/services/calculation_output_package.py",
+    "apps/api/backend/calculator_engine/app/services/configurator_context.py",
+    "support/tests/unit/test_projection_boundaries.py"
+  ],
+  "support_symbol_hits": {
+    "ImpositionJob": [
+      "apps/admin/catalog/migrations/0009_impositionjob_and_more.py",
+      "apps/admin/catalog/models_catalog/__init__.py",
+      "apps/admin/catalog/models_catalog/model_imposition_job.py",
+      "apps/admin/catalog/services/imposition_service.py",
+      "support/tests/unit/test_imposition_service.py"
+    ],
+    "ImpositionRequest": [
+      "apps/admin/catalog/services/imposition_contracts.py",
+      "apps/admin/catalog/services/imposition_provider_mock.py",
+      "apps/admin/catalog/services/imposition_service.py"
+    ],
+    "ImpositionResult": [
+      "apps/admin/catalog/services/imposition_contracts.py",
+      "apps/admin/catalog/services/imposition_provider_mock.py"
+    ],
+    "MaterialConsumption": [
+      "apps/admin/catalog/services/material_consumption.py",
+      "apps/admin/catalog/services/material_consumption_contracts.py",
+      "apps/api/backend/calculator_engine/app/routers/configurator_drafts.py",
+      "apps/api/backend/calculator_engine/app/routers/reports.py",
+      "apps/api/backend/calculator_engine/app/schemas/calculation_output_package.py",
+      "apps/api/backend/calculator_engine/app/schemas/material_consumption.py",
+      "apps/api/backend/calculator_engine/app/services/material_consumption_projection.py"
+    ],
+    "MaterialConsumptionEstimate": [
+      "apps/admin/catalog/services/material_consumption.py",
+      "apps/admin/catalog/services/material_consumption_contracts.py",
+      "apps/api/backend/calculator_engine/app/routers/configurator_drafts.py",
+      "apps/api/backend/calculator_engine/app/routers/reports.py",
+      "apps/api/backend/calculator_engine/app/schemas/calculation_output_package.py",
+      "apps/api/backend/calculator_engine/app/schemas/material_consumption.py"
+    ],
+    "build_material_consumption": [
+      "apps/admin/catalog/services/__init__.py",
+      "apps/admin/catalog/services/material_consumption.py",
+      "apps/api/backend/calculator_engine/app/services/calculation_output_package.py",
+      "apps/api/backend/calculator_engine/app/services/material_consumption_projection.py",
+      "support/tests/unit/test_material_consumption.py"
+    ],
+    "build_material_consumption_projection": [],
+    "build_product_configuration_preview": [
+      "apps/admin/catalog/services/__init__.py",
+      "apps/admin/catalog/services/projection.py",
+      "apps/api/backend/calculator_engine/app/routers/configuration_preview.py",
+      "apps/api/backend/calculator_engine/app/services/configurator_context.py"
+    ],
+    "assert_projection_usage": [
+      "apps/admin/catalog/services/__init__.py",
+      "apps/admin/catalog/services/projection_boundaries.py",
+      "apps/api/backend/calculator_engine/app/services/material_consumption_projection.py",
+      "support/tests/unit/test_projection_boundaries.py"
+    ],
+    "ProductTemplate": [
+      "apps/admin/catalog/admin/admin_capabilities.py",
+      "apps/admin/catalog/admin/admin_product_templates.py",
+      "apps/admin/catalog/admin/admin_ui.py",
+      "apps/admin/catalog/management/commands/seed_catalog_foundation.py",
+      "apps/admin/catalog/management/commands/seed_catalog_i18n_demo.py",
+      "apps/admin/catalog/management/commands/seed_ui_demo.py",
+      "apps/admin/catalog/migrations/0001_initial.py",
+      "apps/admin/catalog/migrations/0004_backfill_i18n_fields.py",
+      "apps/admin/catalog/migrations/0005_uiskin_uibrand_uibrandproducttemplatevisibility.py",
+      "apps/admin/catalog/models_catalog/model_product_template_operations.py",
+      "apps/admin/catalog/models_catalog/model_product_templates.py",
+      "apps/admin/catalog/models_catalog/model_ui_brand_product_template_visibility.py",
+      "apps/admin/catalog/services/availability.py",
+      "apps/admin/catalog/services/calculation_processor.py",
+      "apps/admin/catalog/services/catalog_sync.py",
+      "apps/admin/catalog/services/imposition_service.py",
+      "apps/admin/catalog/services/library_client.py",
+      "apps/admin/catalog/services/library_client_fake.py",
+      "apps/admin/catalog/services/library_client_http.py",
+      "apps/admin/catalog/services/pricing.py",
+      "apps/admin/catalog/services/projection.py",
+      "apps/admin/catalog/services/route_builder.py",
+      "apps/api/backend/calculator_engine/app/api_errors.py",
+      "apps/api/backend/calculator_engine/app/routers/configuration_preview.py",
+      "apps/api/backend/calculator_engine/app/routers/quote_preview.py",
+      "apps/api/backend/calculator_engine/app/services/configurator_context.py",
+      "apps/api/backend/calculator_engine/app/services/material_consumption_projection.py",
+      "support/tests/unit/test_catalog_sync.py",
+      "support/tests/unit/test_imposition_service.py",
+      "support/tests/unit/test_material_consumption.py"
+    ],
+    "Material": [
+      "apps/admin/catalog/admin/admin_capabilities.py",
+      "apps/admin/catalog/admin/admin_material_categories.py",
+      "apps/admin/catalog/admin/admin_materials.py",
+      "apps/admin/catalog/admin/admin_pricing.py",
+      "apps/admin/catalog/management/commands/seed_catalog_foundation.py",
+      "apps/admin/catalog/management/commands/seed_catalog_i18n_demo.py",
+      "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py",
+      "apps/admin/catalog/migrations/0001_initial.py",
+      "apps/admin/catalog/migrations/0002_materialprice_operationprice.py",
+      "apps/admin/catalog/migrations/0004_backfill_i18n_fields.py",
+      "apps/admin/catalog/models_catalog/model_material_aliases.py",
+      "apps/admin/catalog/models_catalog/model_material_categories.py",
+      "apps/admin/catalog/models_catalog/model_material_operation_capabilities.py",
+      "apps/admin/catalog/models_catalog/model_materials.py",
+      "apps/admin/catalog/models_catalog/model_pricing.py",
+      "apps/admin/catalog/services/__init__.py",
+      "apps/admin/catalog/services/availability.py",
+      "apps/admin/catalog/services/calculation_processor.py",
+      "apps/admin/catalog/services/catalog_sync.py",
+      "apps/admin/catalog/services/library_client.py",
+      "apps/admin/catalog/services/library_client_fake.py",
+      "apps/admin/catalog/services/library_client_http.py",
+      "apps/admin/catalog/services/material_consumption.py",
+      "apps/admin/catalog/services/material_consumption_contracts.py",
+      "apps/admin/catalog/services/pricing.py",
+      "apps/admin/catalog/services/projection.py",
+      "apps/admin/catalog/services/route_builder.py",
+      "apps/api/backend/calculator_engine/app/api_errors.py",
+      "apps/api/backend/calculator_engine/app/routers/configuration_preview.py",
+      "apps/api/backend/calculator_engine/app/routers/configurator_drafts.py",
+      "apps/api/backend/calculator_engine/app/routers/quote_preview.py",
+      "apps/api/backend/calculator_engine/app/routers/reports.py",
+      "apps/api/backend/calculator_engine/app/schemas/calculation_output_package.py",
+      "apps/api/backend/calculator_engine/app/schemas/material_consumption.py",
+      "apps/api/backend/calculator_engine/app/services/calculation_output_package.py",
+      "apps/api/backend/calculator_engine/app/services/configurator_context.py",
+      "apps/api/backend/calculator_engine/app/services/material_consumption_projection.py",
+      "support/tests/unit/test_catalog_sync.py",
+      "support/tests/unit/test_material_consumption.py"
+    ]
+  },
+  "focused_test_collection": "support/tests/unit/test_imposition_service.py::test_build_imposition_job_for_business_card\nsupport/tests/unit/test_imposition_service.py::test_build_imposition_job_rejects_unknown_template\nsupport/tests/unit/test_material_consumption.py::test_build_material_consumption_estimate_standalone\nsupport/tests/unit/test_material_consumption.py::test_draft_material_consumption_estimate\nsupport/tests/unit/test_material_consumption.py::test_calculation_job_material_consumption_estimate\nsupport/tests/unit/test_material_consumption.py::test_material_consumption_estimate_is_not_reservation\n\n6 tests collected in 0.71s",
+  "semantic_questions": [
+    "What is the exact Calculator-owned meaning of material-consumption estimate versus warehouse stock truth?",
+    "What is the exact Calculator-owned meaning of imposition result versus prepress production truth?",
+    "Which inputs are projections/snapshots and which outputs are calculation-derived estimates?",
+    "Does any P05 path claim canonical warehouse, production, prepress, or inventory authority?",
+    "How does availability.py relate to material availability semantics, and is it authoritative or advisory?",
+    "What lifecycle/status semantics exist for ImpositionJob and are model/runtime states aligned?",
+    "What does the imposition provider mock prove, and is any live provider execution present?",
+    "How are ProductTemplate and Material projection boundaries enforced before material-consumption calculation?",
+    "How does P05 consume P04 catalog projections without becoming canonical catalog owner?",
+    "How does P05 hand evidence toward P06 output/report packaging?",
+    "Do fixture shapes match current schemas/services or preserve stale generations?",
+    "Are there duplicate/shadowed functions, stale imports, placeholder production semantics, or unreachable branches?",
+    "What error/failure/partial semantics are proven for imposition and consumption calculation?",
+    "What exactly is deterministic versus mock/demo/sandbox behavior?",
+    "What should be REUSE / EXTEND / ADAPT / REPLACE / NEW after semantic reconciliation?"
+  ],
+  "cross_packet_notes": {
+    "P04": [
+      "P05 consumes non-canonical Material/ProductTemplate catalog projections.",
+      "P04 projection-boundary semantics must remain authoritative for catalog ownership."
+    ],
+    "P06": [
+      "P05 estimates/projections may feed calculation output package/report evidence."
+    ],
+    "P08_or_P09": [
+      "Any real provider/runtime or external transport discovered here is evidence for later boundary reconciliation, not permission to activate it."
+    ]
+  },
+  "segmentation_rule": "Multi-packet membership is intentional coupling evidence; packet membership is not final semantic classification.",
+  "canonical_mutation_performed": false,
+  "files": [
+    {
+      "path": "apps/admin/catalog/migrations/0009_impositionjob_and_more.py",
+      "role": "PRIMARY",
+      "tracked": true,
+      "sha256": "a88f552c740bb7b95f3aed33e14492b6d955645f2de0d43ece4248d812cca4c9",
+      "size_bytes": 3294,
+      "line_count": 85,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "Migration"
+        ],
+        "functions": [],
+        "imports": [
+          "django.db:migrations,models",
+          "uuid"
+        ],
+        "routes": []
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_imposition_job.py",
+      "role": "PRIMARY",
+      "tracked": true,
+      "sha256": "467f4535d1245638218c65cc56436b8d0ece3ddad588cd1d2d8280a3ba3634cb",
+      "size_bytes": 1554,
+      "line_count": 46,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "ImpositionJob",
+          "Meta",
+          "Status"
+        ],
+        "functions": [
+          "__str__"
+        ],
+        "imports": [
+          "__future__:annotations",
+          "django.db:models",
+          "uuid"
+        ],
+        "routes": []
+      }
+    },
+    {
+      "path": "apps/admin/catalog/services/availability.py",
+      "role": "PRIMARY",
+      "tracked": true,
+      "sha256": "c156306fe511dacde1bfb9e9c44ea4ab062a688bc218ee1e128a4f19d5d2b1b6",
+      "size_bytes": 2918,
+      "line_count": 99,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "AvailableOperation"
+        ],
+        "functions": [
+          "get_available_operations",
+          "is_material_allowed_for_template"
+        ],
+        "imports": [
+          "__future__:annotations",
+          "catalog.models:Material,MaterialOperationCapability,OperationType,ProductTemplate,ProductTemplateOperation",
+          "dataclasses:dataclass"
+        ],
+        "routes": []
+      }
+    },
+    {
+      "path": "apps/admin/catalog/services/imposition_contracts.py",
+      "role": "PRIMARY",
+      "tracked": true,
+      "sha256": "4f9277057943c6182302801f0c950b544359467b1a34bc82d27ddb17d1ab51ab",
+      "size_bytes": 869,
+      "line_count": 33,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "ImpositionProvider",
+          "ImpositionRequest",
+          "ImpositionResult"
+        ],
+        "functions": [
+          "build_layout"
+        ],
+        "imports": [
+          "__future__:annotations",
+          "dataclasses:dataclass",
+          "typing:Literal,Protocol"
+        ],
+        "routes": []
+      }
+    },
+    {
+      "path": "apps/admin/catalog/services/imposition_provider_mock.py",
+      "role": "PRIMARY",
+      "tracked": true,
+      "sha256": "b99d00f9a544add4c79cc44fbf7ca53a6eea979e0b577870ebdfb45875ca4865",
+      "size_bytes": 1927,
+      "line_count": 53,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "MockImpositionProvider"
+        ],
+        "functions": [
+          "build_layout"
+        ],
+        "imports": [
+          "__future__:annotations",
+          "imposition_contracts:ImpositionRequest,ImpositionResult"
+        ],
+        "routes": []
+      }
+    },
+    {
+      "path": "apps/admin/catalog/services/imposition_service.py",
+      "role": "PRIMARY",
+      "tracked": true,
+      "sha256": "c0fd1e3ff16c1dc8ca8c37159efe927710903b1196a93c0516467b05dbca597a",
+      "size_bytes": 2042,
+      "line_count": 61,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "ImpositionServiceError"
+        ],
+        "functions": [
+          "build_imposition_job"
+        ],
+        "imports": [
+          "__future__:annotations",
+          "catalog.models:ImpositionJob,ProductTemplate",
+          "django.utils:timezone",
+          "imposition_contracts:ImpositionRequest",
+          "imposition_provider_mock:MockImpositionProvider"
+        ],
+        "routes": []
+      }
+    },
+    {
+      "path": "apps/admin/catalog/services/material_consumption.py",
+      "role": "PRIMARY",
+      "tracked": true,
+      "sha256": "4ecfd6daf023dc6110660f2d2746a4a72954195f78f07482eadf2296c1f25005",
+      "size_bytes": 2088,
+      "line_count": 69,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [],
+        "functions": [
+          "_utc_now_iso",
+          "build_material_consumption_estimate",
+          "material_consumption_estimate_to_dict"
+        ],
+        "imports": [
+          "__future__:annotations",
+          "dataclasses:asdict",
+          "datetime:datetime,timezone",
+          "decimal:Decimal",
+          "material_consumption_contracts:MaterialConsumptionEstimate",
+          "uuid:uuid4"
+        ],
+        "routes": []
+      }
+    },
+    {
+      "path": "apps/admin/catalog/services/material_consumption_contracts.py",
+      "role": "PRIMARY",
+      "tracked": true,
+      "sha256": "9965177e1f7f5c051882f2f8451e05b2a2eb228aface1ac0593d0885b8f94c49",
+      "size_bytes": 842,
+      "line_count": 34,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "MaterialConsumptionEstimate"
+        ],
+        "functions": [],
+        "imports": [
+          "__future__:annotations",
+          "dataclasses:dataclass,field",
+          "decimal:Decimal",
+          "typing:Literal"
+        ],
+        "routes": []
+      }
+    },
+    {
+      "path": "apps/admin/catalog/services/projection.py",
+      "role": "PRIMARY",
+      "tracked": true,
+      "sha256": "9d99f36aa3956abbec148d6a68fc4d3d1d01d974cb2f1f41602d6c681a5d270f",
+      "size_bytes": 3216,
+      "line_count": 107,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "MaterialOption",
+          "ProductConfigurationPreview"
+        ],
+        "functions": [
+          "build_product_configuration_preview",
+          "get_material_options_for_template"
+        ],
+        "imports": [
+          "__future__:annotations",
+          "availability:get_available_operations",
+          "catalog.models:Material,ProductTemplate",
+          "dataclasses:dataclass",
+          "route_builder:build_route"
+        ],
+        "routes": []
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/schemas/material_consumption.py",
+      "role": "PRIMARY",
+      "tracked": true,
+      "sha256": "b6deef1e235b697ea30516157a9746affb9430a8bc0ea287d4010119e15e3827",
+      "size_bytes": 679,
+      "line_count": 27,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "MaterialConsumptionEstimateSchema"
+        ],
+        "functions": [],
+        "imports": [
+          "__future__:annotations",
+          "decimal:Decimal",
+          "pydantic:BaseModel",
+          "typing:Literal"
+        ],
+        "routes": []
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/material_consumption_projection.py",
+      "role": "PRIMARY",
+      "tracked": true,
+      "sha256": "cba65eb2eade3dba3b529f3b2a36a3ec86f712274b5306aac26628c95d835729",
+      "size_bytes": 5482,
+      "line_count": 170,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "MaterialConsumptionProjectionError",
+          "MaterialConsumptionProjectionNotFoundError",
+          "MaterialConsumptionProjectionValidationError"
+        ],
+        "functions": [
+          "_extract_material_line",
+          "build_calculation_job_material_consumption_estimate",
+          "build_draft_material_consumption_estimate"
+        ],
+        "imports": [
+          "__future__:annotations",
+          "calculator_engine.adapters.django_bootstrap:setup_django",
+          "calculator_engine.app.services.configurator_flow:resolve_configurator_draft_flow_state",
+          "catalog.models:CalculationJob",
+          "catalog.models:ConfiguratorDraft,Material,ProductTemplate",
+          "catalog.services:assert_projection_usage,build_material_consumption_estimate",
+          "catalog.services:assert_projection_usage,build_material_consumption_estimate,build_price_quote"
+        ],
+        "routes": []
+      }
+    },
+    {
+      "path": "support/fixtures/calculator/material_consumption_estimate_draft_example.json",
+      "role": "PRIMARY",
+      "tracked": true,
+      "sha256": "59205dd10c5f9193b0283ae5dbcfb1bf1252621cd5ec985ec633009d0a49fe86",
+      "size_bytes": 645,
+      "line_count": 23,
+      "python_shape": {}
+    },
+    {
+      "path": "support/fixtures/calculator/material_consumption_estimate_job_example.json",
+      "role": "PRIMARY",
+      "tracked": true,
+      "sha256": "2ce2ad7959b1187acb93afe4f4f883bbe2760fe4e9b6f2d1ae5ebdd5eb0768c8",
+      "size_bytes": 674,
+      "line_count": 23,
+      "python_shape": {}
+    },
+    {
+      "path": "support/fixtures/calculator/material_consumption_estimate_standalone_example.json",
+      "role": "PRIMARY",
+      "tracked": true,
+      "sha256": "03730ad9426414a198ed8336bfaafdccb35fd0926fb99cb9e8db033b26b7b7ab",
+      "size_bytes": 638,
+      "line_count": 22,
+      "python_shape": {}
+    },
+    {
+      "path": "support/tests/unit/test_imposition_service.py",
+      "role": "PRIMARY",
+      "tracked": true,
+      "sha256": "12a140473bde5e8d8b6a29c5ce6d7c5cde06f2c381394396e978e55b909a45b8",
+      "size_bytes": 1022,
+      "line_count": 33,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [],
+        "functions": [
+          "test_build_imposition_job_for_business_card",
+          "test_build_imposition_job_rejects_unknown_template"
+        ],
+        "imports": [
+          "__future__:annotations",
+          "calculator_engine.adapters.django_bootstrap:setup_django",
+          "catalog.models:ImpositionJob",
+          "catalog.services:build_imposition_job"
+        ],
+        "routes": []
+      }
+    },
+    {
+      "path": "support/tests/unit/test_material_consumption.py",
+      "role": "PRIMARY",
+      "tracked": true,
+      "sha256": "5047478655d2ee060611dd46c50049caac7cb62e482061d1ce7476835e680004",
+      "size_bytes": 4197,
+      "line_count": 124,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [],
+        "functions": [
+          "test_build_material_consumption_estimate_standalone",
+          "test_calculation_job_material_consumption_estimate",
+          "test_draft_material_consumption_estimate",
+          "test_material_consumption_estimate_is_not_reservation"
+        ],
+        "imports": [
+          "__future__:annotations",
+          "calculator_engine.adapters.django_bootstrap:setup_django",
+          "calculator_engine.app.services.configurator_drafts:create_configurator_draft,update_configurator_draft",
+          "calculator_engine.app.services.material_consumption_projection:build_calculation_job_material_consumption_estimate,build_draft_material_consumption_estimate",
+          "catalog.models:Material,ProductTemplate",
+          "catalog.services.calculation_contracts:CalculationRequest",
+          "catalog.services:build_material_consumption_estimate",
+          "catalog.services:process_calculation_request",
+          "decimal:Decimal"
+        ],
+        "routes": []
+      }
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_material_categories.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "tracked": true,
+      "sha256": "b3583cb5be5f872fe04e2bed2c88061b1a881257f192d2846c60894fe497d95d",
+      "size_bytes": 363,
+      "line_count": 11,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "MaterialCategoryAdmin"
+        ],
+        "functions": [],
+        "imports": [
+          "django.contrib:admin",
+          "models:MaterialCategory"
+        ],
+        "routes": []
+      }
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_materials.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "tracked": true,
+      "sha256": "32e7a66dc2bc9d773f2f7aae4126fc025a91d837a24a11b339462e8938483508",
+      "size_bytes": 904,
+      "line_count": 36,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "MaterialAdmin",
+          "MaterialOperationCapabilityInline"
+        ],
+        "functions": [],
+        "imports": [
+          "django.contrib:admin",
+          "models:Material,MaterialOperationCapability"
+        ],
+        "routes": []
+      }
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_pricing.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "tracked": true,
+      "sha256": "ac07990b055bba4a607acd63977022d374a4147b88f5d6048f97772e2912f867",
+      "size_bytes": 921,
+      "line_count": 28,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "MaterialPriceAdmin",
+          "OperationPriceAdmin"
+        ],
+        "functions": [],
+        "imports": [
+          "django.contrib:admin",
+          "models:MaterialPrice,OperationPrice"
+        ],
+        "routes": []
+      }
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_product_templates.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "tracked": true,
+      "sha256": "b1c5440a5bdb9c8977c3f8a265aea808252e750dd5e1da602ff27f032ed12d4d",
+      "size_bytes": 936,
+      "line_count": 37,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "ProductTemplateAdmin",
+          "ProductTemplateOperationInline"
+        ],
+        "functions": [],
+        "imports": [
+          "django.contrib:admin",
+          "models:ProductTemplate,ProductTemplateOperation"
+        ],
+        "routes": []
+      }
+    },
+    {
+      "path": "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "tracked": true,
+      "sha256": "52aeab9937d7f0483b1a6740d9121cfe5acc2a3615d74edb0601908504044901",
+      "size_bytes": 2979,
+      "line_count": 81,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "Command",
+          "OperationPriceSeed"
+        ],
+        "functions": [
+          "handle"
+        ],
+        "imports": [
+          "__future__:annotations",
+          "catalog.models:Material,MaterialPrice,OperationPrice,OperationType",
+          "dataclasses:dataclass",
+          "decimal:Decimal",
+          "django.core.management.base:BaseCommand",
+          "django.db:transaction"
+        ],
+        "routes": []
+      }
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0002_materialprice_operationprice.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "tracked": true,
+      "sha256": "584c82987608be09b19a0e09cb294da9d93ae82e180529db28084d9eec8a4101",
+      "size_bytes": 3750,
+      "line_count": 104,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "Migration"
+        ],
+        "functions": [],
+        "imports": [
+          "decimal:Decimal",
+          "django.db.models.deletion",
+          "django.db:migrations,models"
+        ],
+        "routes": []
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_material_aliases.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "tracked": true,
+      "sha256": "3ee8ee8291448dbd42c4c6db01ab93f2140d8a34e1e4b782edd559cd9f927cc7",
+      "size_bytes": 566,
+      "line_count": 18,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "MaterialAlias",
+          "Meta"
+        ],
+        "functions": [
+          "__str__"
+        ],
+        "imports": [
+          "django.db:models"
+        ],
+        "routes": []
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_material_categories.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "tracked": true,
+      "sha256": "64085adebc8870a1a6b103b39f46d27fdfd43df4a8bb4a9601d94aa028cfa906",
+      "size_bytes": 1426,
+      "line_count": 42,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "FormFactor",
+          "MaterialCategory",
+          "Meta"
+        ],
+        "functions": [
+          "__str__",
+          "get_description",
+          "get_name"
+        ],
+        "imports": [
+          "catalog.utils:get_i18n_value",
+          "django.db:models",
+          "model_sync_metadata:SyncMetadataMixin"
+        ],
+        "routes": []
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_material_operation_capabilities.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "tracked": true,
+      "sha256": "2e0c6bd1a51a7a0d13c9a6632aab95b1fe9a5eb291bf85becb547730f7211eb4",
+      "size_bytes": 1400,
+      "line_count": 39,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "MaterialOperationCapability",
+          "Meta"
+        ],
+        "functions": [
+          "__str__"
+        ],
+        "imports": [
+          "django.db:models"
+        ],
+        "routes": []
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_materials.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "tracked": true,
+      "sha256": "199fbb02603992efcd11d4259d95328c2ec1bb616ea960f19c0c158598a2875b",
+      "size_bytes": 1826,
+      "line_count": 54,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "Material",
+          "Meta"
+        ],
+        "functions": [
+          "__str__",
+          "get_name"
+        ],
+        "imports": [
+          "catalog.utils:get_i18n_value",
+          "django.db:models",
+          "model_material_categories:FormFactor",
+          "model_sync_metadata:SyncMetadataMixin"
+        ],
+        "routes": []
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_pricing.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "tracked": true,
+      "sha256": "37551314066cacb02850d69113d6bdf479a3e02af10b4843ca11328ae9495e3f",
+      "size_bytes": 2170,
+      "line_count": 77,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "MaterialPrice",
+          "Meta",
+          "OperationPrice",
+          "PriceUnit"
+        ],
+        "functions": [
+          "__str__"
+        ],
+        "imports": [
+          "__future__:annotations",
+          "decimal:Decimal",
+          "django.db:models"
+        ],
+        "routes": []
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_product_template_operations.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "tracked": true,
+      "sha256": "8aa4448df880084093dd8c61419b91d0876c92354ee9487196a28118369e6958",
+      "size_bytes": 1511,
+      "line_count": 41,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "Meta",
+          "ProductTemplateOperation"
+        ],
+        "functions": [
+          "__str__"
+        ],
+        "imports": [
+          "django.db:models"
+        ],
+        "routes": []
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_product_templates.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "tracked": true,
+      "sha256": "58c2b00a837cf062caf75a30d692b9a0a2a3c2ed021b65f8520d88fc4693c0ff",
+      "size_bytes": 2163,
+      "line_count": 63,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "Meta",
+          "ProductTemplate"
+        ],
+        "functions": [
+          "__str__",
+          "get_description",
+          "get_name"
+        ],
+        "imports": [
+          "catalog.utils:get_i18n_value",
+          "django.db:models",
+          "model_sync_metadata:SyncMetadataMixin"
+        ],
+        "routes": []
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_ui_brand_product_template_visibility.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "tracked": true,
+      "sha256": "c51da35d56357666c095fa2fe75fb239799b350107bcd55393861b8411c75e8d",
+      "size_bytes": 1381,
+      "line_count": 38,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "Meta",
+          "UiBrandProductTemplateVisibility"
+        ],
+        "functions": [
+          "__str__"
+        ],
+        "imports": [
+          "django.db:models"
+        ],
+        "routes": []
+      }
+    },
+    {
+      "path": "apps/admin/catalog/services/pricing.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "tracked": true,
+      "sha256": "84f5845f33ebb58b1631eb423f24320d58d4eb33543e4cd76dc03c82265212f1",
+      "size_bytes": 4505,
+      "line_count": 151,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "PricingDataError",
+          "QuoteLine",
+          "QuoteResult"
+        ],
+        "functions": [
+          "_apply_waste",
+          "_round_money",
+          "build_price_quote"
+        ],
+        "imports": [
+          "__future__:annotations",
+          "catalog.models:Material,MaterialPrice,OperationPrice,ProductTemplate",
+          "dataclasses:dataclass",
+          "decimal:Decimal,ROUND_UP",
+          "route_builder:RouteStep,build_route"
+        ],
+        "routes": []
+      }
+    },
+    {
+      "path": "apps/admin/catalog/services/projection_boundaries.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "tracked": true,
+      "sha256": "a76915db4809510d50c27e7880e01e0914e8f575798a41466b021b051c280546",
+      "size_bytes": 3458,
+      "line_count": 133,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "ProjectionBoundaryDescriptor",
+          "ProjectionBoundaryError"
+        ],
+        "functions": [
+          "_normalize",
+          "assert_projection_usage",
+          "build_projection_boundary_descriptor"
+        ],
+        "imports": [
+          "__future__:annotations",
+          "dataclasses:dataclass",
+          "typing:Literal"
+        ],
+        "routes": []
+      }
+    },
+    {
+      "path": "apps/admin/catalog/services/route_builder.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "tracked": true,
+      "sha256": "e117075401626f8c4b68ffd98fc5c114ef25ae489a58ea4468aeafcb022eabf6",
+      "size_bytes": 2888,
+      "line_count": 96,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "RouteStep",
+          "RouteValidationError"
+        ],
+        "functions": [
+          "build_route",
+          "validate_selected_operation_codes"
+        ],
+        "imports": [
+          "__future__:annotations",
+          "availability:get_available_operations",
+          "catalog.models:Material,ProductTemplate",
+          "dataclasses:dataclass",
+          "typing:Iterable"
+        ],
+        "routes": []
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/configuration_preview.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "tracked": true,
+      "sha256": "634dfb47b462692afd79edf715fdcbf4d46ed73141e3415081364a913692efbf",
+      "size_bytes": 3706,
+      "line_count": 114,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "MaterialOptionResponse",
+          "ProductConfigurationPreviewResponse",
+          "ResolvedContextResponse"
+        ],
+        "functions": [
+          "get_configuration_preview"
+        ],
+        "imports": [
+          "__future__:annotations",
+          "calculator_engine.adapters.django_bootstrap:setup_django",
+          "calculator_engine.app.dependencies.context:get_request_context",
+          "calculator_engine.shared.request_context:ResolvedRequestContext",
+          "catalog.models:Material,ProductTemplate",
+          "catalog.services:build_product_configuration_preview",
+          "fastapi:APIRouter,Depends,HTTPException,Query",
+          "pydantic:BaseModel"
+        ],
+        "routes": [
+          {
+            "function": "get_configuration_preview",
+            "method": "GET",
+            "decorator": "router.get('/{template_code}/preview', summary='Get product configuration preview', response_model=ProductConfigurationPreviewResponse)"
+          }
+        ]
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/configurator_drafts.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "tracked": true,
+      "sha256": "7645b628de876b9b6966c46be632c47d124ad1febfcd04b22376d90ae1345c1e",
+      "size_bytes": 18167,
+      "line_count": 591,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "ConfiguratorClientSchema",
+          "ConfiguratorDraftContextData",
+          "ConfiguratorDraftContextEnvelope",
+          "ConfiguratorDraftCreateRequest",
+          "ConfiguratorDraftData",
+          "ConfiguratorDraftEnvelope",
+          "ConfiguratorDraftPatchRequest",
+          "ConfiguratorDraftQuoteLineSchema",
+          "ConfiguratorDraftQuotePreviewData",
+          "ConfiguratorDraftQuotePreviewEnvelope",
+          "ConfiguratorDraftQuoteRouteStepSchema",
+          "ConfiguratorDraftSubmitContextSchema",
+          "ConfiguratorDraftSubmitData",
+          "ConfiguratorDraftSubmitEnvelope",
+          "ConfiguratorDraftSubmitRequest",
+          "ConfiguratorMaterialOptionSchema",
+          "MaterialConsumptionEstimateEnvelope"
+        ],
+        "functions": [
+          "_material_consumption_estimate_to_dict",
+          "_to_envelope",
+          "create_draft",
+          "get_draft",
+          "get_draft_context",
+          "get_draft_material_consumption_estimate",
+          "get_draft_quote_preview",
+          "patch_draft",
+          "submit_draft"
+        ],
+        "imports": [
+          "__future__:annotations",
+          "calculator_engine.app.api_errors:ApiMeta,build_api_error_response,build_api_meta",
+          "calculator_engine.app.dependencies.context:get_request_context",
+          "calculator_engine.app.schemas.material_consumption:MaterialConsumptionEstimateSchema",
+          "calculator_engine.app.schemas.reports:ExternalQuoteReportSchema,HumanQuoteReportSchema",
+          "calculator_engine.app.services.configurator_context:ConfiguratorContextNotFoundError,ConfiguratorContextValidationError,build_configurator_draft_context,build_configurator_draft_quote_preview",
+          "calculator_engine.app.services.configurator_drafts:ConfiguratorDraftBrandError,ConfiguratorDraftNotFoundError,ConfiguratorDraftValidationError,create_configurator_draft,get_configurator_draft,update_configurator_draft",
+          "calculator_engine.app.services.configurator_submit:ConfiguratorSubmitNotFoundError,ConfiguratorSubmitValidationError,submit_configurator_draft",
+          "calculator_engine.app.services.material_consumption_projection:MaterialConsumptionProjectionNotFoundError,MaterialConsumptionProjectionValidationError,build_draft_material_consumption_estimate",
+          "calculator_engine.shared.request_context:ResolvedRequestContext",
+          "dataclasses:asdict",
+          "decimal:Decimal",
+          "fastapi:APIRouter,Body,Depends",
+          "pydantic:BaseModel,Field",
+          "typing:Any,Literal"
+        ],
+        "routes": [
+          {
+            "function": "create_draft",
+            "method": "POST",
+            "decorator": "router.post('', response_model=ConfiguratorDraftEnvelope, summary='Create configurator draft')"
+          },
+          {
+            "function": "get_draft",
+            "method": "GET",
+            "decorator": "router.get('/{draft_id}', response_model=ConfiguratorDraftEnvelope, summary='Get configurator draft')"
+          },
+          {
+            "function": "get_draft_context",
+            "method": "GET",
+            "decorator": "router.get('/{draft_id}/context', response_model=ConfiguratorDraftContextEnvelope, summary='Get configurator draft context')"
+          },
+          {
+            "function": "get_draft_quote_preview",
+            "method": "GET",
+            "decorator": "router.get('/{draft_id}/quote-preview', response_model=ConfiguratorDraftQuotePreviewEnvelope, summary='Get configurator draft quote preview')"
+          },
+          {
+            "function": "get_draft_material_consumption_estimate",
+            "method": "GET",
+            "decorator": "router.get('/{draft_id}/material-consumption-estimate', response_model=MaterialConsumptionEstimateEnvelope, summary='Get configurator draft material consumption estimate')"
+          },
+          {
+            "function": "submit_draft",
+            "method": "POST",
+            "decorator": "router.post('/{draft_id}/submit', response_model=ConfiguratorDraftSubmitEnvelope, summary='Submit configurator draft')"
+          },
+          {
+            "function": "patch_draft",
+            "method": "PATCH",
+            "decorator": "router.patch('/{draft_id}', response_model=ConfiguratorDraftEnvelope, summary='Update configurator draft')"
+          }
+        ]
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/quote_preview.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "tracked": true,
+      "sha256": "b5822702197288082b6b89e3bc462b91b81f5c8a440e8a85e4a8cfd4d81cd3fc",
+      "size_bytes": 7292,
+      "line_count": 231,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "QuoteLineResponse",
+          "QuotePreviewResponse",
+          "QuoteRouteStepResponse",
+          "ResolvedContextResponse"
+        ],
+        "functions": [
+          "get_quote_preview"
+        ],
+        "imports": [
+          "__future__:annotations",
+          "calculator_engine.adapters.django_bootstrap:setup_django",
+          "calculator_engine.app.dependencies.context:get_request_context",
+          "calculator_engine.shared.request_context:ResolvedRequestContext",
+          "catalog.models:Material,ProductTemplate",
+          "catalog.services:PricingDataError,RouteValidationError,build_price_quote",
+          "decimal:Decimal",
+          "fastapi:APIRouter,Depends,HTTPException,Query",
+          "pydantic:BaseModel"
+        ],
+        "routes": [
+          {
+            "function": "get_quote_preview",
+            "method": "GET",
+            "decorator": "router.get('/{template_code}/quote-preview', summary='Get quote preview for selected configuration', response_model=QuotePreviewResponse)"
+          }
+        ]
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/reports.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "tracked": true,
+      "sha256": "c9f282b6aee0f64f8d49b3b7ebbf5f2489da2b15f2904f10cbd1acd7e4dd2b05",
+      "size_bytes": 6848,
+      "line_count": 224,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "CalculationJobMetaResponse",
+          "CalculationJobReportData",
+          "CalculationJobReportEnvelope",
+          "CalculationJobReportNotFoundError",
+          "CalculationJobReportResult",
+          "CalculationOutputPackageEnvelope",
+          "MaterialConsumptionEstimateEnvelope"
+        ],
+        "functions": [
+          "_material_consumption_estimate_to_dict",
+          "get_calculation_job_report",
+          "get_job_material_consumption_estimate",
+          "get_job_output_package",
+          "get_job_report"
+        ],
+        "imports": [
+          "__future__:annotations",
+          "calculator_engine.adapters.django_bootstrap:setup_django",
+          "calculator_engine.app.api_errors:ApiMeta,build_api_error_response,build_api_meta",
+          "calculator_engine.app.schemas.calculation_output_package:CalculationOutputPackageSchema",
+          "calculator_engine.app.schemas.material_consumption:MaterialConsumptionEstimateSchema",
+          "calculator_engine.app.schemas.reports:ExternalQuoteReportSchema,HumanQuoteReportSchema",
+          "calculator_engine.app.services.calculation_output_package:CalculationOutputPackageNotFoundError,build_calculation_output_package_for_job",
+          "calculator_engine.app.services.material_consumption_projection:MaterialConsumptionProjectionNotFoundError,MaterialConsumptionProjectionValidationError,build_calculation_job_material_consumption_estimate",
+          "catalog.models:CalculationJob",
+          "dataclasses:asdict",
+          "decimal:Decimal",
+          "fastapi:APIRouter",
+          "pydantic:BaseModel",
+          "typing:Literal",
+          "uuid:UUID"
+        ],
+        "routes": [
+          {
+            "function": "get_job_report",
+            "method": "GET",
+            "decorator": "router.get('/{job_public_id}', summary='Get saved calculation job report', response_model=CalculationJobReportEnvelope)"
+          },
+          {
+            "function": "get_job_material_consumption_estimate",
+            "method": "GET",
+            "decorator": "router.get('/{job_public_id}/material-consumption-estimate', response_model=MaterialConsumptionEstimateEnvelope, summary='Get calculation job material consumption estimate')"
+          },
+          {
+            "function": "get_job_output_package",
+            "method": "GET",
+            "decorator": "router.get('/{job_public_id}/output-package', response_model=CalculationOutputPackageEnvelope, summary='Get calculation output package for saved calculation job')"
+          }
+        ]
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/schemas/calculation_output_package.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "tracked": true,
+      "sha256": "ff7d299a648c6e058307e74832fe3149e2348c9c354ddc0e39822289005a18ad",
+      "size_bytes": 3338,
+      "line_count": 130,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "AccountingLineDraftSchema",
+          "CalculationOutputPackageSchema",
+          "ManualCustomOperationDraftSchema",
+          "OperationSequenceSchema",
+          "OrderDraftSchema",
+          "PrepressRequirementDraftSchema",
+          "PriceBreakdownSchema",
+          "ProductionMethodPlanSchema",
+          "QuoteDraftSchema",
+          "SourceContextSchema",
+          "ValidationWarningSchema"
+        ],
+        "functions": [],
+        "imports": [
+          "__future__:annotations",
+          "calculator_engine.app.schemas.material_consumption:MaterialConsumptionEstimateSchema",
+          "calculator_engine.app.schemas.reports:QuoteLineSchema,QuoteRouteStepSchema",
+          "decimal:Decimal",
+          "pydantic:BaseModel,Field",
+          "typing:Literal"
+        ],
+        "routes": []
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/calculation_output_package.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "tracked": true,
+      "sha256": "94dff0d6d795e3a45bd53a4a5ee87687f42b48f01a74661ec7002399e2a2cfd1",
+      "size_bytes": 17941,
+      "line_count": 515,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "CalculationOutputPackageError",
+          "CalculationOutputPackageNotFoundError"
+        ],
+        "functions": [
+          "_as_dict",
+          "_as_list",
+          "_build_submit_payload_like_from_job",
+          "_find_material_line",
+          "_route_codes_from_human_report",
+          "_summary_lines_from_human_report",
+          "build_accounting_line_drafts_from_submit_payload",
+          "build_calculation_output_package_for_job",
+          "build_calculation_output_package_from_submit_payload",
+          "build_default_validation_warnings_from_submit_payload",
+          "build_material_consumption_estimate_from_submit_payload",
+          "build_operation_sequence_from_submit_payload",
+          "build_order_draft_from_submit_payload",
+          "build_prepress_requirement_drafts_from_submit_payload",
+          "build_price_breakdown_from_submit_payload",
+          "build_production_method_plan_from_submit_payload",
+          "build_quote_draft_from_submit_payload",
+          "build_source_context_from_submit_payload",
+          "calculation_output_package_to_dict",
+          "merge_validation_warnings",
+          "price_breakdown_to_quote_draft_dict"
+        ],
+        "imports": [
+          "__future__:annotations",
+          "calculator_engine.adapters.django_bootstrap:setup_django",
+          "calculator_engine.app.schemas.calculation_output_package:AccountingLineDraftSchema,CalculationOutputPackageSchema,ManualCustomOperationDraftSchema,OperationSequenceSchema,OrderDraftSchema,PrepressRequirementDraftSchema,PriceBreakdownSchema,ProductionMethodPlanSchema,QuoteDraftSchema,SourceContextSchema,ValidationWarningSchema",
+          "catalog.models:CalculationJob",
+          "datetime:datetime,timezone",
+          "decimal:Decimal",
+          "json",
+          "typing:Any",
+          "uuid:UUID",
+          "uuid:uuid4"
+        ],
+        "routes": []
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/configurator_context.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "tracked": true,
+      "sha256": "a523241294f81eff65be713a10a02c02a935c111945a955ea58bbd8c1a88fbd4",
+      "size_bytes": 8489,
+      "line_count": 277,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [
+          "ConfiguratorContextError",
+          "ConfiguratorContextNotFoundError",
+          "ConfiguratorContextValidationError",
+          "DraftContextResult",
+          "DraftMaterialOption",
+          "DraftQuoteLine",
+          "DraftQuotePreviewResult",
+          "DraftQuoteRouteStep"
+        ],
+        "functions": [
+          "_serialize_material_options",
+          "build_configurator_draft_context",
+          "build_configurator_draft_quote_preview"
+        ],
+        "imports": [
+          "__future__:annotations",
+          "calculator_engine.adapters.django_bootstrap:setup_django",
+          "calculator_engine.app.services.configurator_flow:resolve_configurator_draft_flow_state",
+          "catalog.models:ConfiguratorDraft,Material,ProductTemplate",
+          "catalog.services:build_price_quote",
+          "catalog.services:build_product_configuration_preview",
+          "dataclasses:dataclass",
+          "decimal:Decimal",
+          "typing:Any"
+        ],
+        "routes": []
+      }
+    },
+    {
+      "path": "support/tests/unit/test_projection_boundaries.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "tracked": true,
+      "sha256": "605430f1aff76672a733960571835ecb70ba8437036eb93ddee4dca506be0153",
+      "size_bytes": 2299,
+      "line_count": 76,
+      "python_shape": {
+        "ast_parse": "PASS",
+        "classes": [],
+        "functions": [
+          "test_library_material_allows_calculation_input_usage",
+          "test_library_material_is_projection_only",
+          "test_library_material_rejects_canonical_truth_usage",
+          "test_local_product_template_is_still_non_canonical_projection",
+          "test_ui_brand_rejects_global_registry_usage"
+        ],
+        "imports": [
+          "__future__:annotations",
+          "calculator_engine.adapters.django_bootstrap:setup_django",
+          "catalog.services:ProjectionBoundaryError,assert_projection_usage,build_projection_boundary_descriptor"
+        ],
+        "routes": []
+      }
+    }
+  ]
+}

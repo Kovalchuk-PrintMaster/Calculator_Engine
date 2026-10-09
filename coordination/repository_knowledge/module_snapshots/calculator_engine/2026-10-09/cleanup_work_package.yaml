@@ -1,0 +1,97 @@
+schema_version: forprint_module_cleanup_work_package_v0_1
+module_id: calculator_engine
+snapshot_date: 2026-10-09
+status: planning_input_not_execution_authority
+already_approved_bounded_scope:
+  source_workstream_id: L0-W02
+  name: historical_bounded_gap_completion
+  items:
+    - filtered_bulk_policy_update
+    - provenance_reference_versions
+    - Seven already-confirmed focused test gaps from the September bounded directive.
+  instruction: Treat this as the previously approved September bounded gap scope only. Do not silently widen it with L0-discovered cleanup.
+broader_l0_discovered_workstreams:
+  - id: L0-W01
+    name: formal_prompt_intake_and_coordination_state
+    sources:
+      - P10
+    items:
+      - "Repair received -> active -> archived prompt-state handling."
+      - Enforce exactly one active prompt.
+      - Keep prompts/index.yaml and current_status coherent automatically.
+      - Do not begin implementation until approved prompt intake is formally satisfied.
+  - id: L0-W03
+    name: catalog_sync_and_projection_safety
+    sources:
+      - P04
+      - P05
+    items:
+      - Remove catalog-sync double invocation.
+      - Propagate since consistently for operation/product-type sync.
+      - Normalize failed/partial sync behavior.
+      - Preserve Library canonical ownership and prevent local catalog-authority widening.
+  - id: L0-W04
+    name: material_imposition_and_output_evidence
+    sources:
+      - P05
+      - P06
+    items:
+      - Reconcile pricing waste versus imposition waste semantics.
+      - Keep mock imposition distinct from live Prepress/production evidence.
+      - Clarify regenerated projection IDs/timestamps and non-immutable output reconstruction.
+  - id: L0-W05
+    name: runtime_observability_and_error_contract
+    sources:
+      - P07
+    items:
+      - Reconcile setup_logging startup wiring.
+      - Collapse duplicate request-id generations.
+      - Define global API error-envelope behavior if retained.
+      - Separate liveness from deeper readiness/doctor semantics.
+  - id: L0-W06
+    name: integration_gateway_migration
+    sources:
+      - P09
+      - P10
+      - P11
+    items:
+      - "Replace direct Calculator -> Telegram transport with Gateway-owned transport when authorized."
+      - Reconcile direct/manual Library HTTP transport with Gateway ownership.
+      - Move supported transport dependencies/configuration into a coherent runtime boundary.
+  - id: L0-W07
+    name: persistence_and_legacy_substrate_cleanup
+    sources:
+      - P08
+      - P10
+      - P11
+    items:
+      - Retire or explicitly quarantine SQLAlchemy/Alembic residual paths after proving no required current use.
+      - Reconcile legacy /materials and db_ping dependencies before retirement.
+      - Keep DB dump/restore as explicit operator capability with safety guards.
+  - id: L0-W08
+    name: governance_operator_surface
+    sources:
+      - P10
+    items:
+      - Repair invalid forprint_module_manifest.yaml.
+      - Separate mutating Blueprint pull/sync from non-mutating governance checks.
+      - Make supported Makefile governance commands visible and remove/replace placeholders.
+  - id: L0-W09
+    name: documentation_reconciliation
+    sources:
+      - P10
+    items:
+      - "Separate current policy, implementation state and historical architecture docs."
+      - Replace stale logging/pricing/Alembic/HTMX/src-layout current claims.
+      - Explicitly supersede or reconcile ADR-0001.
+  - id: L0-W10
+    name: configuration_and_dependency_reconciliation
+    sources:
+      - P11
+    items:
+      - Reconcile httpx placement for the supported Library HTTP adapter path.
+      - Separate current/optional/legacy dependencies in requirements.
+      - Repair settings.paths root/path inconsistencies and import-time filesystem mutation.
+      - Clarify Redis/S3 as provisioned/configured substrate versus proven live use.
+rule: Do not widen the approved September bounded scope with broader L0 cleanup unless Blueprint separately authorizes it.
+implementation_authority_created: false

@@ -1,0 +1,13 @@
+schema_version: forprint_module_snapshot_index_v0_1
+module_id: calculator_engine
+latest:
+  snapshot_date: 2026-10-09
+  status: complete
+  manifest: coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/snapshot_manifest.yaml
+  human_snapshot: coordination/reports/analysis/2026-10-09__calculator_engine__module_snapshot_v0_1.md
+  roadmap_rebuild_input: coordination/reports/analysis/2026-10-09__calculator_engine__roadmap_rebuild_input_v0_1.yaml
+  durable_evidence_root: coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/analysis_evidence
+history:
+  - snapshot_date: 2026-10-09
+    status: complete
+    manifest: coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/snapshot_manifest.yaml

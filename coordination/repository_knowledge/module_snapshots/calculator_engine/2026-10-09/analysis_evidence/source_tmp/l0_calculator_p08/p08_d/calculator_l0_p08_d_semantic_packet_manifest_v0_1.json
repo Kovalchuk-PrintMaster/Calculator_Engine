@@ -1,0 +1,388 @@
+{
+  "schema_version": "calculator_l0_p08_d_semantic_packet_manifest_v0_1",
+  "generated_at": "2026-10-08T15:22:35.613320+00:00",
+  "script_id": "forprint_calculator_l0_p08_d_semantic_packet_builder_v0_1",
+  "parent_packet": {
+    "id": "P08",
+    "name": "django_admin_persistence_and_database_substrate"
+  },
+  "packet": {
+    "id": "P08-D",
+    "name": "django_management_commands_seed_and_sync_surfaces",
+    "status": "PACKET_READY_FOR_SEMANTIC_REVIEW",
+    "purpose": "Operator commands for diagnostics, seeds and catalog synchronization; classify demo/bootstrap/operator behavior versus live authority."
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean": true
+  },
+  "prerequisites": {
+    "p01_to_p07": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_internal_segmentation": "INTERNAL_SEGMENTATION_COMPLETE",
+    "p08_a": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_b": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_c": "SEMANTIC_REVIEW_COMPLETE"
+  },
+  "primary_file_count": 6,
+  "supporting_dependency_count": 8,
+  "primary_files": [
+    "apps/admin/catalog/management/commands/diag_admin.py",
+    "apps/admin/catalog/management/commands/seed_catalog_foundation.py",
+    "apps/admin/catalog/management/commands/seed_catalog_i18n_demo.py",
+    "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py",
+    "apps/admin/catalog/management/commands/seed_ui_demo.py",
+    "apps/admin/catalog/management/commands/sync_catalog_from_library.py"
+  ],
+  "command_records": [
+    {
+      "path": "apps/admin/catalog/management/commands/diag_admin.py",
+      "command_name": "diag_admin",
+      "sha256": "32c45b664e4bc998e4ad73ce8db9b7758c4565abf61c74c50b0485b68832b372",
+      "size_bytes": 1205,
+      "has_command_class": true,
+      "command_methods": [
+        "handle"
+      ],
+      "help": "Діагностика адмінки: які додатки/моделі підхоплені",
+      "parser_arguments": [],
+      "imports": [
+        "catalog",
+        "catalog.admin",
+        "catalog.models",
+        "django.apps",
+        "django.contrib",
+        "django.core.management.base"
+      ],
+      "direct_local_dependencies": [
+        "apps/admin/catalog/__init__.py",
+        "apps/admin/catalog/admin.py",
+        "apps/admin/catalog/models.py"
+      ],
+      "mutation_signal_count": 0,
+      "mutation_signals": {},
+      "transport_signal_count": 0,
+      "transport_signals": {},
+      "safety_signal_count": 0,
+      "safety_signals": {},
+      "contains_demo_marker": false,
+      "contains_seed_marker": false,
+      "contains_sync_marker": false
+    },
+    {
+      "path": "apps/admin/catalog/management/commands/seed_catalog_foundation.py",
+      "command_name": "seed_catalog_foundation",
+      "sha256": "ca9587e025657d288da589036af5ce8a3a7e1276e31c8331fbf8cba4717ae6ff",
+      "size_bytes": 15617,
+      "has_command_class": true,
+      "command_methods": [
+        "_seed_categories",
+        "_seed_operations",
+        "_seed_product_templates",
+        "_seed_product_types",
+        "handle"
+      ],
+      "help": "Seed base catalog foundation: categories, operation types, product types, templates.",
+      "parser_arguments": [],
+      "imports": [
+        "__future__",
+        "catalog.models",
+        "catalog.utils",
+        "dataclasses",
+        "django.core.management.base",
+        "django.db"
+      ],
+      "direct_local_dependencies": [
+        "apps/admin/catalog/models.py",
+        "apps/admin/catalog/utils/__init__.py"
+      ],
+      "mutation_signal_count": 7,
+      "mutation_signals": {
+        "\\.objects\\.update_or_create\\s*\\(": 5,
+        "\\.update\\s*\\(": 1,
+        "\\btransaction\\.atomic\\b": 1
+      },
+      "transport_signal_count": 0,
+      "transport_signals": {},
+      "safety_signal_count": 0,
+      "safety_signals": {},
+      "contains_demo_marker": false,
+      "contains_seed_marker": true,
+      "contains_sync_marker": false
+    },
+    {
+      "path": "apps/admin/catalog/management/commands/seed_catalog_i18n_demo.py",
+      "command_name": "seed_catalog_i18n_demo",
+      "sha256": "5c9822af6a859eb1687efcacbe2ac0a90dc8d1b3f98a98fca7f97446d7c46a62",
+      "size_bytes": 12489,
+      "has_command_class": true,
+      "command_methods": [
+        "_apply",
+        "handle"
+      ],
+      "help": "Seed demo i18n translations for catalog foundation entities.",
+      "parser_arguments": [],
+      "imports": [
+        "__future__",
+        "catalog.models",
+        "django.core.management.base",
+        "django.db"
+      ],
+      "direct_local_dependencies": [
+        "apps/admin/catalog/models.py"
+      ],
+      "mutation_signal_count": 2,
+      "mutation_signals": {
+        "\\.save\\s*\\(": 1,
+        "\\btransaction\\.atomic\\b": 1
+      },
+      "transport_signal_count": 0,
+      "transport_signals": {},
+      "safety_signal_count": 0,
+      "safety_signals": {},
+      "contains_demo_marker": true,
+      "contains_seed_marker": true,
+      "contains_sync_marker": false
+    },
+    {
+      "path": "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py",
+      "command_name": "seed_catalog_pricing_demo",
+      "sha256": "52aeab9937d7f0483b1a6740d9121cfe5acc2a3615d74edb0601908504044901",
+      "size_bytes": 2979,
+      "has_command_class": true,
+      "command_methods": [
+        "handle"
+      ],
+      "help": "Seed demo pricing for operations and sample material.",
+      "parser_arguments": [],
+      "imports": [
+        "__future__",
+        "catalog.models",
+        "dataclasses",
+        "decimal",
+        "django.core.management.base",
+        "django.db"
+      ],
+      "direct_local_dependencies": [
+        "apps/admin/catalog/models.py"
+      ],
+      "mutation_signal_count": 3,
+      "mutation_signals": {
+        "\\.objects\\.update_or_create\\s*\\(": 2,
+        "\\btransaction\\.atomic\\b": 1
+      },
+      "transport_signal_count": 0,
+      "transport_signals": {},
+      "safety_signal_count": 0,
+      "safety_signals": {},
+      "contains_demo_marker": true,
+      "contains_seed_marker": true,
+      "contains_sync_marker": false
+    },
+    {
+      "path": "apps/admin/catalog/management/commands/seed_ui_demo.py",
+      "command_name": "seed_ui_demo",
+      "sha256": "f07ac600b5c1326c969ea768fdceef40be12e97de75dade3e4a53d91669d6693",
+      "size_bytes": 3908,
+      "has_command_class": true,
+      "command_methods": [
+        "_seed_brands",
+        "_seed_skins",
+        "_seed_visibilities",
+        "handle"
+      ],
+      "help": "Seed demo UI skins, brands, and brand template visibility.",
+      "parser_arguments": [],
+      "imports": [
+        "__future__",
+        "catalog.models",
+        "django.core.management.base",
+        "django.db"
+      ],
+      "direct_local_dependencies": [
+        "apps/admin/catalog/models.py"
+      ],
+      "mutation_signal_count": 4,
+      "mutation_signals": {
+        "\\.objects\\.update_or_create\\s*\\(": 3,
+        "\\btransaction\\.atomic\\b": 1
+      },
+      "transport_signal_count": 0,
+      "transport_signals": {},
+      "safety_signal_count": 0,
+      "safety_signals": {},
+      "contains_demo_marker": true,
+      "contains_seed_marker": true,
+      "contains_sync_marker": false
+    },
+    {
+      "path": "apps/admin/catalog/management/commands/sync_catalog_from_library.py",
+      "command_name": "sync_catalog_from_library",
+      "sha256": "e9b2586af2ec16a9121d2b2d323eb1fd2b5078e7c99a3fb97cbb4b53a5b70598",
+      "size_bytes": 1916,
+      "has_command_class": true,
+      "command_methods": [
+        "add_arguments",
+        "handle"
+      ],
+      "help": "Sync catalog reference data from Library service",
+      "parser_arguments": [
+        {
+          "args": [
+            "--source"
+          ],
+          "kwargs": {
+            "default": "fake",
+            "choices": [
+              "fake",
+              "http"
+            ],
+            "help": "Library source adapter"
+          }
+        },
+        {
+          "args": [
+            "--mode"
+          ],
+          "kwargs": {
+            "default": "full",
+            "choices": [
+              "full",
+              "incremental"
+            ],
+            "help": "Sync mode"
+          }
+        },
+        {
+          "args": [
+            "--since"
+          ],
+          "kwargs": {
+            "default": "",
+            "help": "ISO datetime for incremental sync, e.g. 2026-05-19T10:00:00+00:00"
+          }
+        }
+      ],
+      "imports": [
+        "__future__",
+        "catalog.services.catalog_sync",
+        "catalog.services.catalog_sync_alerts",
+        "catalog.services.library_client_fake",
+        "catalog.services.library_client_http",
+        "datetime",
+        "django.core.management.base"
+      ],
+      "direct_local_dependencies": [
+        "apps/admin/catalog/services/catalog_sync.py",
+        "apps/admin/catalog/services/catalog_sync_alerts.py",
+        "apps/admin/catalog/services/library_client_fake.py",
+        "apps/admin/catalog/services/library_client_http.py"
+      ],
+      "mutation_signal_count": 1,
+      "mutation_signals": {
+        "\\brun_catalog_sync\\s*\\(": 1
+      },
+      "transport_signal_count": 2,
+      "transport_signals": {
+        "notify_": 2
+      },
+      "safety_signal_count": 1,
+      "safety_signals": {
+        "--since": 1
+      },
+      "contains_demo_marker": false,
+      "contains_seed_marker": false,
+      "contains_sync_marker": true
+    }
+  ],
+  "supporting_dependencies": [
+    "apps/admin/catalog/__init__.py",
+    "apps/admin/catalog/admin.py",
+    "apps/admin/catalog/models.py",
+    "apps/admin/catalog/services/catalog_sync.py",
+    "apps/admin/catalog/services/catalog_sync_alerts.py",
+    "apps/admin/catalog/services/library_client_fake.py",
+    "apps/admin/catalog/services/library_client_http.py",
+    "apps/admin/catalog/utils/__init__.py"
+  ],
+  "support_records": [
+    {
+      "path": "apps/admin/catalog/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "apps/admin/catalog/admin.py",
+      "sha256": "8500afe9a10a6107ceb0dd7961c75ec4157fa742853d99bbfdfa585df37fe652",
+      "size_bytes": 72
+    },
+    {
+      "path": "apps/admin/catalog/models.py",
+      "sha256": "166e5fb1c595ea98834dc2dcbc19eadffb22aa07f31125f1e712e6280a13991a",
+      "size_bytes": 1324
+    },
+    {
+      "path": "apps/admin/catalog/services/catalog_sync.py",
+      "sha256": "f56d252f28ce2dea90c48289402d10500adf016e92632353e9752fd4bc3988a4",
+      "size_bytes": 13297
+    },
+    {
+      "path": "apps/admin/catalog/services/catalog_sync_alerts.py",
+      "sha256": "8283e6692cd5357b8b81ee0847b1e7bbd1fd14b7ee1687e9c7072a9fd34e299a",
+      "size_bytes": 1291
+    },
+    {
+      "path": "apps/admin/catalog/services/library_client_fake.py",
+      "sha256": "41458f50359b0d23c755f2b7656738f24f93ddea2fec56e8f9214c3da9ce0443",
+      "size_bytes": 6092
+    },
+    {
+      "path": "apps/admin/catalog/services/library_client_http.py",
+      "sha256": "7d35cde8b77654c9ec68a1f991ce312f29d007ff7171de2040741b6d38c25990",
+      "size_bytes": 6940
+    },
+    {
+      "path": "apps/admin/catalog/utils/__init__.py",
+      "sha256": "ab51e1fc2d6eb688ccc53f3cf2650992d6ead8f640f5c635a69456a2822a948e",
+      "size_bytes": 98
+    }
+  ],
+  "external_invocation_hits": {
+    "diag_admin": [],
+    "seed_catalog_foundation": [],
+    "seed_catalog_i18n_demo": [],
+    "seed_catalog_pricing_demo": [],
+    "seed_ui_demo": [],
+    "sync_catalog_from_library": []
+  },
+  "semantic_questions": [
+    "Which commands are diagnostics, demo/bootstrap seeders, and live-sync/operator surfaces?",
+    "Which commands mutate Calculator-local persistence and which are read-only?",
+    "Are seed commands clearly demo/bootstrap-only, or could an operator reasonably mistake them for production-authoritative data loading?",
+    "Do seed commands use create/get_or_create/update_or_create, destructive replacement, delete, or broad update semantics?",
+    "Are seed commands idempotent under repeated invocation, and if so by which identity key?",
+    "Do seed commands create Library-origin-looking rows without Library provenance, thereby risking local/canonical ambiguity?",
+    "Does any seed command create Calculator-owned pricing policy that could be mistaken for current production pricing?",
+    "Does sync_catalog_from_library instantiate a direct Library HTTP client or other transport path that belongs to P09 reconciliation?",
+    "Does the sync command require explicit environment/configuration before external access?",
+    "Does the sync command expose dry-run, confirmation, since/incremental, or failure-reporting controls?",
+    "Does the sync command call the P04 run_catalog_sync orchestrator once, and therefore inherit its known double-execution/failure-state gaps?",
+    "Does diag_admin inspect state only, or can it mutate/create/delete anything?",
+    "Are any commands invoked automatically from startup, migrations, tests, Makefile, cron/systemd, CI, or other runtime surfaces?",
+    "Do command names/help text make their operator intent and safety boundary clear?",
+    "What should be REUSE / EXTEND / ADAPT / REPLACE / NEW after semantic reconciliation?"
+  ],
+  "cross_packet_notes": {
+    "P01": "seed_catalog_pricing_demo can create current Calculator pricing rows; pricing semantics/authority remain P01.",
+    "P04": "sync_catalog_from_library and catalog demo seeds touch Library projection semantics and inherit known P04 sync gaps.",
+    "P08_A": "Management commands are explicit operator surfaces; startup does not invoke them automatically.",
+    "P08_B": "Writes performed by commands affect Calculator-local persistence only; row persistence does not widen domain authority.",
+    "P08_C": "Seed/sync commands are forward operator behavior, not migration lineage.",
+    "P09": "Direct Library HTTP or alert transport evidence is recorded here but transport ownership is reconciled in P09.",
+    "P10": "Makefile/docs/operator discoverability and whether demo commands remain supported operator functions are finalized in P10."
+  },
+  "semantic_rule": "Explicit operator execution does not make demo/bootstrap data canonical truth. DATA, CAPABILITY and AUTHORITY remain separate.",
+  "canonical_mutation_performed": false
+}

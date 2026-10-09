@@ -1,0 +1,693 @@
+{
+  "schema_version": "calculator_l0_p03_semantic_packet_v0_1",
+  "generated_at": "2026-09-28T13:46:09.326394+00:00",
+  "packet_id": "P03",
+  "packet_slug": "configurator_draft_context_preview_submit_lifecycle",
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "canonical_worktree_clean": true
+  },
+  "prior_packets": {
+    "p01_status": "SEMANTIC_REVIEW_COMPLETE",
+    "p02_status": "SEMANTIC_REVIEW_COMPLETE"
+  },
+  "classification_vocabulary": [
+    "CURRENT_CANONICAL",
+    "CURRENT_USEFUL",
+    "HISTORICAL_CONTEXT",
+    "SUPERSEDED",
+    "CONTRADICTS",
+    "DUPLICATE",
+    "UNCERTAIN_NEEDS_RECONCILIATION",
+    "CANDIDATE_RETIREMENT"
+  ],
+  "source_count": 19,
+  "files": [
+    {
+      "path": "apps/admin/catalog/migrations/0007_configuratordraft.py",
+      "sha256": "66453bbd0c93533ec243f9a12d571ff4ad29d1aa797b04607ecf2e80ae58acde",
+      "size_bytes": 2327,
+      "line_count": 59,
+      "python_symbols": {
+        "classes": [
+          "Migration"
+        ],
+        "functions": [],
+        "async_functions": [],
+        "imports": [
+          "django.db",
+          "uuid"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "361e4659f552b724f227ab5d6e2558fd4e5aa44c",
+          "date": "2026-05-20T16:23:42+03:00",
+          "subject": "feat: add configurator draft context and submit flow"
+        }
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0010_alter_configuratordraft_status.py",
+      "sha256": "33509c212058b53f99fc58ae02253b80d281ddee22b346b08ec0f16e287ba777",
+      "size_bytes": 593,
+      "line_count": 23,
+      "python_symbols": {
+        "classes": [
+          "Migration"
+        ],
+        "functions": [],
+        "async_functions": [],
+        "imports": [
+          "django.db"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "2d73d100af8f4b3e627c8a0034e721cf2b976239",
+          "date": "2026-06-02T12:14:42+03:00",
+          "subject": "Harden configurator draft flow lifecycle"
+        }
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_configurator_draft.py",
+      "sha256": "18d56dbc3593f97a80c475ceb7c2bed7b0ae643561b0422a0a3b8b18927c11d1",
+      "size_bytes": 1490,
+      "line_count": 50,
+      "python_symbols": {
+        "classes": [
+          "ConfiguratorDraft",
+          "Meta",
+          "Status"
+        ],
+        "functions": [
+          "__str__"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "django.db",
+          "uuid"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "2d73d100af8f4b3e627c8a0034e721cf2b976239",
+          "date": "2026-06-02T12:14:42+03:00",
+          "subject": "Harden configurator draft flow lifecycle"
+        },
+        {
+          "commit": "361e4659f552b724f227ab5d6e2558fd4e5aa44c",
+          "date": "2026-05-20T16:23:42+03:00",
+          "subject": "feat: add configurator draft context and submit flow"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/configuration_preview.py",
+      "sha256": "634dfb47b462692afd79edf715fdcbf4d46ed73141e3415081364a913692efbf",
+      "size_bytes": 3706,
+      "line_count": 114,
+      "python_symbols": {
+        "classes": [
+          "MaterialOptionResponse",
+          "ProductConfigurationPreviewResponse",
+          "ResolvedContextResponse"
+        ],
+        "functions": [
+          "get_configuration_preview"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "calculator_engine.adapters.django_bootstrap",
+          "calculator_engine.app.dependencies.context",
+          "calculator_engine.shared.request_context",
+          "catalog.models",
+          "catalog.services",
+          "fastapi",
+          "pydantic"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "cbddf17a2cbc0582737d17d28ad8de0b9e6321ed",
+          "date": "2026-05-14T16:35:35+03:00",
+          "subject": "feat: add multilingual catalog preview and quote api foundation"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/configurator_drafts.py",
+      "sha256": "7645b628de876b9b6966c46be632c47d124ad1febfcd04b22376d90ae1345c1e",
+      "size_bytes": 18167,
+      "line_count": 591,
+      "python_symbols": {
+        "classes": [
+          "ConfiguratorClientSchema",
+          "ConfiguratorDraftContextData",
+          "ConfiguratorDraftContextEnvelope",
+          "ConfiguratorDraftCreateRequest",
+          "ConfiguratorDraftData",
+          "ConfiguratorDraftEnvelope",
+          "ConfiguratorDraftPatchRequest",
+          "ConfiguratorDraftQuoteLineSchema",
+          "ConfiguratorDraftQuotePreviewData",
+          "ConfiguratorDraftQuotePreviewEnvelope",
+          "ConfiguratorDraftQuoteRouteStepSchema",
+          "ConfiguratorDraftSubmitContextSchema",
+          "ConfiguratorDraftSubmitData",
+          "ConfiguratorDraftSubmitEnvelope",
+          "ConfiguratorDraftSubmitRequest",
+          "ConfiguratorMaterialOptionSchema",
+          "MaterialConsumptionEstimateEnvelope"
+        ],
+        "functions": [
+          "_material_consumption_estimate_to_dict",
+          "_to_envelope",
+          "create_draft",
+          "get_draft",
+          "get_draft_context",
+          "get_draft_material_consumption_estimate",
+          "get_draft_quote_preview",
+          "patch_draft",
+          "submit_draft"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "calculator_engine.app.api_errors",
+          "calculator_engine.app.dependencies.context",
+          "calculator_engine.app.schemas.material_consumption",
+          "calculator_engine.app.schemas.reports",
+          "calculator_engine.app.services.configurator_context",
+          "calculator_engine.app.services.configurator_drafts",
+          "calculator_engine.app.services.configurator_submit",
+          "calculator_engine.app.services.material_consumption_projection",
+          "calculator_engine.shared.request_context",
+          "dataclasses",
+          "decimal",
+          "fastapi",
+          "pydantic",
+          "typing"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "58e5100eae597dc53550ef04a7cb69f352fa969f",
+          "date": "2026-06-02T15:37:38+03:00",
+          "subject": "Harden configurator submit preview and report consistency"
+        },
+        {
+          "commit": "2d73d100af8f4b3e627c8a0034e721cf2b976239",
+          "date": "2026-06-02T12:14:42+03:00",
+          "subject": "Harden configurator draft flow lifecycle"
+        },
+        {
+          "commit": "a6c97df410d298e309ba8e6239e821838185e76e",
+          "date": "2026-05-29T17:36:30+03:00",
+          "subject": "Harden Calculator material consumption and projection boundaries"
+        },
+        {
+          "commit": "361e4659f552b724f227ab5d6e2558fd4e5aa44c",
+          "date": "2026-05-20T16:23:42+03:00",
+          "subject": "feat: add configurator draft context and submit flow"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/quote_preview.py",
+      "sha256": "b5822702197288082b6b89e3bc462b91b81f5c8a440e8a85e4a8cfd4d81cd3fc",
+      "size_bytes": 7292,
+      "line_count": 231,
+      "python_symbols": {
+        "classes": [
+          "QuoteLineResponse",
+          "QuotePreviewResponse",
+          "QuoteRouteStepResponse",
+          "ResolvedContextResponse"
+        ],
+        "functions": [
+          "get_quote_preview"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "calculator_engine.adapters.django_bootstrap",
+          "calculator_engine.app.dependencies.context",
+          "calculator_engine.shared.request_context",
+          "catalog.models",
+          "catalog.services",
+          "decimal",
+          "fastapi",
+          "pydantic"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "cbddf17a2cbc0582737d17d28ad8de0b9e6321ed",
+          "date": "2026-05-14T16:35:35+03:00",
+          "subject": "feat: add multilingual catalog preview and quote api foundation"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/configurator_context.py",
+      "sha256": "a523241294f81eff65be713a10a02c02a935c111945a955ea58bbd8c1a88fbd4",
+      "size_bytes": 8489,
+      "line_count": 277,
+      "python_symbols": {
+        "classes": [
+          "ConfiguratorContextError",
+          "ConfiguratorContextNotFoundError",
+          "ConfiguratorContextValidationError",
+          "DraftContextResult",
+          "DraftMaterialOption",
+          "DraftQuoteLine",
+          "DraftQuotePreviewResult",
+          "DraftQuoteRouteStep"
+        ],
+        "functions": [
+          "_serialize_material_options",
+          "build_configurator_draft_context",
+          "build_configurator_draft_quote_preview"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "calculator_engine.adapters.django_bootstrap",
+          "calculator_engine.app.services.configurator_flow",
+          "catalog.models",
+          "catalog.services",
+          "dataclasses",
+          "decimal",
+          "typing"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "2d73d100af8f4b3e627c8a0034e721cf2b976239",
+          "date": "2026-06-02T12:14:42+03:00",
+          "subject": "Harden configurator draft flow lifecycle"
+        },
+        {
+          "commit": "361e4659f552b724f227ab5d6e2558fd4e5aa44c",
+          "date": "2026-05-20T16:23:42+03:00",
+          "subject": "feat: add configurator draft context and submit flow"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/configurator_drafts.py",
+      "sha256": "42de2c06564296ec696010292462cc1e47b9a92aa0e9d3e87531568541a66a26",
+      "size_bytes": 7256,
+      "line_count": 246,
+      "python_symbols": {
+        "classes": [
+          "ConfiguratorDraftBrandError",
+          "ConfiguratorDraftError",
+          "ConfiguratorDraftNotFoundError",
+          "ConfiguratorDraftResult",
+          "ConfiguratorDraftValidationError"
+        ],
+        "functions": [
+          "_normalize_code",
+          "_normalize_ops",
+          "_normalize_optional_text",
+          "_to_result",
+          "create_configurator_draft",
+          "get_configurator_draft",
+          "update_configurator_draft"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "calculator_engine.adapters.django_bootstrap",
+          "calculator_engine.app.services.configurator_flow",
+          "catalog.models",
+          "catalog.services",
+          "dataclasses",
+          "typing",
+          "uuid"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "2d73d100af8f4b3e627c8a0034e721cf2b976239",
+          "date": "2026-06-02T12:14:42+03:00",
+          "subject": "Harden configurator draft flow lifecycle"
+        },
+        {
+          "commit": "361e4659f552b724f227ab5d6e2558fd4e5aa44c",
+          "date": "2026-05-20T16:23:42+03:00",
+          "subject": "feat: add configurator draft context and submit flow"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/configurator_flow.py",
+      "sha256": "6572947893fec649cad90d4ba184994657ba656e4e0a73164c172568f642114e",
+      "size_bytes": 3415,
+      "line_count": 117,
+      "python_symbols": {
+        "classes": [
+          "ConfiguratorDraftFlowState"
+        ],
+        "functions": [
+          "_missing_fields",
+          "_normalize_text",
+          "resolve_configurator_draft_flow_state"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "dataclasses"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "2d73d100af8f4b3e627c8a0034e721cf2b976239",
+          "date": "2026-06-02T12:14:42+03:00",
+          "subject": "Harden configurator draft flow lifecycle"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/configurator_submit.py",
+      "sha256": "b8eb55e721efb8693ff4b3d0b44a33539271a4cd5468e13b894ab4b35ae356ea",
+      "size_bytes": 8171,
+      "line_count": 243,
+      "python_symbols": {
+        "classes": [
+          "ConfiguratorDraftSubmitResult",
+          "ConfiguratorSubmitContext",
+          "ConfiguratorSubmitError",
+          "ConfiguratorSubmitNotFoundError",
+          "ConfiguratorSubmitValidationError"
+        ],
+        "functions": [
+          "_as_decimal",
+          "_external_report_route_codes",
+          "_human_report_route_codes",
+          "_preview_route_codes",
+          "_validate_submit_matches_preview",
+          "submit_configurator_draft"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "calculator_engine.adapters.django_bootstrap",
+          "calculator_engine.app.services.configurator_context",
+          "calculator_engine.app.services.configurator_flow",
+          "calculator_engine.app.services.intake_application",
+          "catalog.models",
+          "dataclasses",
+          "decimal",
+          "django.utils"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "58e5100eae597dc53550ef04a7cb69f352fa969f",
+          "date": "2026-06-02T15:37:38+03:00",
+          "subject": "Harden configurator submit preview and report consistency"
+        },
+        {
+          "commit": "2d73d100af8f4b3e627c8a0034e721cf2b976239",
+          "date": "2026-06-02T12:14:42+03:00",
+          "subject": "Harden configurator draft flow lifecycle"
+        },
+        {
+          "commit": "361e4659f552b724f227ab5d6e2558fd4e5aa44c",
+          "date": "2026-05-20T16:23:42+03:00",
+          "subject": "feat: add configurator draft context and submit flow"
+        }
+      ]
+    },
+    {
+      "path": "docs/architecture/configurator_submit_consistency.md",
+      "sha256": "50481c310b5c1fccc865451be8b0cd350cbe5b5d9eecdf1dea737664d293cd63",
+      "size_bytes": 766,
+      "line_count": 37,
+      "python_symbols": {
+        "classes": [],
+        "functions": [],
+        "async_functions": [],
+        "imports": [],
+        "parse_status": "NOT_PYTHON"
+      },
+      "history": [
+        {
+          "commit": "58e5100eae597dc53550ef04a7cb69f352fa969f",
+          "date": "2026-06-02T15:37:38+03:00",
+          "subject": "Harden configurator submit preview and report consistency"
+        }
+      ]
+    },
+    {
+      "path": "docs/configurator_draft_lifecycle.md",
+      "sha256": "de7fbe28123153dc8a95172813984415e807cec25a60636b3eb57e9866497aa6",
+      "size_bytes": 815,
+      "line_count": 37,
+      "python_symbols": {
+        "classes": [],
+        "functions": [],
+        "async_functions": [],
+        "imports": [],
+        "parse_status": "NOT_PYTHON"
+      },
+      "history": [
+        {
+          "commit": "2d73d100af8f4b3e627c8a0034e721cf2b976239",
+          "date": "2026-06-02T12:14:42+03:00",
+          "subject": "Harden configurator draft flow lifecycle"
+        }
+      ]
+    },
+    {
+      "path": "support/fixtures/calculator/scenario_matrix_phase_a.json",
+      "sha256": "27db6a344cc9808e53901f9174d30bd84106385000f179f06445d6fa8329d287",
+      "size_bytes": 1927,
+      "line_count": 56,
+      "python_symbols": {
+        "classes": [],
+        "functions": [],
+        "async_functions": [],
+        "imports": [],
+        "parse_status": "NOT_PYTHON"
+      },
+      "history": [
+        {
+          "commit": "2bec354ea00a3d3fb651506e94fae8e06b348619",
+          "date": "2026-06-02T15:52:03+03:00",
+          "subject": "Expand local catalog calculation scenario coverage"
+        }
+      ]
+    },
+    {
+      "path": "support/tests/unit/test_calculation_scenario_matrix.py",
+      "sha256": "e365a6840c91c4ba6e85cf5521093f5006ef0396877f262afe80dd0b6eacf671",
+      "size_bytes": 4066,
+      "line_count": 121,
+      "python_symbols": {
+        "classes": [],
+        "functions": [
+          "_create_ready_draft",
+          "_load_scenarios",
+          "test_calculation_scenario_matrix_phase_a",
+          "test_scenario_matrix_fixture_is_valid_json"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "calculator_engine.app.main",
+          "decimal",
+          "fastapi.testclient",
+          "json",
+          "pathlib"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "2bec354ea00a3d3fb651506e94fae8e06b348619",
+          "date": "2026-06-02T15:52:03+03:00",
+          "subject": "Expand local catalog calculation scenario coverage"
+        }
+      ]
+    },
+    {
+      "path": "support/tests/unit/test_configurator_drafts_api.py",
+      "sha256": "54dd79dde3150544c3f5dfdeae8be4979c6a6f418d8ae84a76d074529ca9f2df",
+      "size_bytes": 3157,
+      "line_count": 110,
+      "python_symbols": {
+        "classes": [],
+        "functions": [
+          "test_create_configurator_draft_rejects_unknown_brand",
+          "test_create_configurator_draft_uses_brand_defaults",
+          "test_get_configurator_draft",
+          "test_patch_configurator_draft_rejects_invalid_quantity",
+          "test_patch_configurator_draft_updates_fields"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "calculator_engine.app.main",
+          "fastapi.testclient"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "2d73d100af8f4b3e627c8a0034e721cf2b976239",
+          "date": "2026-06-02T12:14:42+03:00",
+          "subject": "Harden configurator draft flow lifecycle"
+        },
+        {
+          "commit": "361e4659f552b724f227ab5d6e2558fd4e5aa44c",
+          "date": "2026-05-20T16:23:42+03:00",
+          "subject": "feat: add configurator draft context and submit flow"
+        }
+      ]
+    },
+    {
+      "path": "support/tests/unit/test_configurator_drafts_context_api.py",
+      "sha256": "a6c0edb802b080fc74f7cd2e77c4ac86df2e360ba3fa660f01998533d058ea7d",
+      "size_bytes": 3214,
+      "line_count": 97,
+      "python_symbols": {
+        "classes": [],
+        "functions": [
+          "test_get_configurator_draft_context_for_material_step",
+          "test_get_configurator_draft_context_for_template_step",
+          "test_get_configurator_draft_quote_preview",
+          "test_get_configurator_draft_quote_preview_rejects_incomplete_draft"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "calculator_engine.app.main",
+          "fastapi.testclient"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "361e4659f552b724f227ab5d6e2558fd4e5aa44c",
+          "date": "2026-05-20T16:23:42+03:00",
+          "subject": "feat: add configurator draft context and submit flow"
+        }
+      ]
+    },
+    {
+      "path": "support/tests/unit/test_configurator_flow_consistency.py",
+      "sha256": "66371e602d5d8d6b57ab058e34c6e936ae3426bd067f55a6b200e3d01eeca7bb",
+      "size_bytes": 1700,
+      "line_count": 50,
+      "python_symbols": {
+        "classes": [],
+        "functions": [
+          "test_preview_material_estimate_and_submit_are_consistent"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "calculator_engine.app.main",
+          "fastapi.testclient"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "2d73d100af8f4b3e627c8a0034e721cf2b976239",
+          "date": "2026-06-02T12:14:42+03:00",
+          "subject": "Harden configurator draft flow lifecycle"
+        }
+      ]
+    },
+    {
+      "path": "support/tests/unit/test_configurator_flow_lifecycle.py",
+      "sha256": "8d79b695e74c659e3c4ca474c9bbb54348855fad9030f24cd6e094049b5d9144",
+      "size_bytes": 2698,
+      "line_count": 91,
+      "python_symbols": {
+        "classes": [],
+        "functions": [
+          "test_draft_moves_to_configuration_in_progress_after_template_selection",
+          "test_draft_moves_to_quote_ready_when_template_material_quantity_are_present",
+          "test_new_draft_starts_in_draft_template_step",
+          "test_submitted_draft_has_submitted_status"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "calculator_engine.app.main",
+          "fastapi.testclient"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "2d73d100af8f4b3e627c8a0034e721cf2b976239",
+          "date": "2026-06-02T12:14:42+03:00",
+          "subject": "Harden configurator draft flow lifecycle"
+        }
+      ]
+    },
+    {
+      "path": "support/tests/unit/test_configurator_submit_consistency.py",
+      "sha256": "5f79600fc2a39e2cb315864ad9c768436280c853cc02c84a65ab84e5fccdc6e2",
+      "size_bytes": 3759,
+      "line_count": 109,
+      "python_symbols": {
+        "classes": [],
+        "functions": [
+          "test_submit_matches_preview_and_saved_report",
+          "test_submitted_draft_stores_preview_snapshot_state"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "calculator_engine.app.main",
+          "fastapi.testclient"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "58e5100eae597dc53550ef04a7cb69f352fa969f",
+          "date": "2026-06-02T15:37:38+03:00",
+          "subject": "Harden configurator submit preview and report consistency"
+        }
+      ]
+    }
+  ],
+  "known_cross_packet_evidence": {
+    "P01": [
+      "support/fixtures/calculator/scenario_matrix_phase_a.json",
+      "support/tests/unit/test_calculation_scenario_matrix.py"
+    ],
+    "P02": [
+      "CalculationJob / intake flow may be invoked by submit or downstream handoff paths"
+    ],
+    "P06": [
+      "submit/output package/report projection dependencies must be classified separately from configurator lifecycle ownership"
+    ]
+  },
+  "canonical_mutation_performed": false,
+  "next": "manual_semantic_classification"
+}

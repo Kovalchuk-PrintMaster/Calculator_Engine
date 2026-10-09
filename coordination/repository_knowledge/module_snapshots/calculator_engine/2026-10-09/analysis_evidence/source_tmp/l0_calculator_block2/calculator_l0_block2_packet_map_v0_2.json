@@ -1,0 +1,765 @@
+{
+  "schema_version": "calculator_l0_block2_thematic_segmentation_v0_2",
+  "generated_at": "2026-09-28T12:08:45.987483+00:00",
+  "repository": {
+    "branch": "main",
+    "current_head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream_head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "functional_baseline_head": "cef99d0297996f5947b3aeb509412b1b7c0ff7c0",
+    "post_baseline_change_paths": [
+      ".gitignore"
+    ],
+    "canonical_worktree_clean": true
+  },
+  "method": {
+    "classification": "bounded_path_pattern_segmentation_for_semantic_review",
+    "multi_packet_membership_allowed": true,
+    "path_membership_is_not_final_semantic_classification": true,
+    "manual_semantic_review_required": true,
+    "canonical_mutation_performed": false
+  },
+  "packets": [
+    {
+      "id": "P01",
+      "slug": "pricing_policy_and_rule_semantics",
+      "purpose": "Reconstruct Calculator-owned pricing/rule semantics, pricing administration, tiers/options/modifiers and segment-reference behavior.",
+      "bounded_gap": "filtered_bulk_policy_update",
+      "patterns": [
+        "*pricing*",
+        "*price*",
+        "apps/api/backend/calculator_engine/domain/pricing/**",
+        "apps/admin/catalog/admin/admin_pricing.py",
+        "apps/admin/catalog/models_catalog/model_pricing.py",
+        "apps/admin/catalog/services/pricing.py",
+        "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py",
+        "support/tests/unit/test_price_quote.py",
+        "support/tests/unit/test_calculation_scenario_matrix.py"
+      ],
+      "candidate_file_count": 12,
+      "candidate_test_count": 2,
+      "candidate_files": [
+        "apps/admin/catalog/admin/admin_pricing.py",
+        "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py",
+        "apps/admin/catalog/migrations/0002_materialprice_operationprice.py",
+        "apps/admin/catalog/models_catalog/model_pricing.py",
+        "apps/admin/catalog/services/pricing.py",
+        "apps/api/backend/calculator_engine/app/routers/price.py",
+        "apps/api/backend/calculator_engine/domain/pricing/__init__.py",
+        "apps/api/backend/calculator_engine/domain/pricing/core.py",
+        "docs/modules/pricing.md",
+        "support/fixtures/calculator/price_breakdown_example.json",
+        "support/tests/unit/test_calculation_scenario_matrix.py",
+        "support/tests/unit/test_price_quote.py"
+      ],
+      "candidate_tests": [
+        "support/tests/unit/test_calculation_scenario_matrix.py",
+        "support/tests/unit/test_price_quote.py"
+      ]
+    },
+    {
+      "id": "P02",
+      "slug": "quote_intake_normalization_and_calculation_jobs",
+      "purpose": "Trace quote intake, normalization, calculation processing, job identity/state and persisted calculation-job semantics.",
+      "bounded_gap": null,
+      "patterns": [
+        "*intake*",
+        "*calculation_processor*",
+        "*calculation_job*",
+        "*calculation_jobs*",
+        "support/tests/unit/test_intake_normalization.py",
+        "support/tests/unit/test_intake_quote_api.py"
+      ],
+      "candidate_file_count": 12,
+      "candidate_test_count": 2,
+      "candidate_files": [
+        "apps/admin/catalog/admin/admin_calculation_jobs.py",
+        "apps/admin/catalog/models_catalog/model_calculation_jobs.py",
+        "apps/admin/catalog/services/calculation_processor.py",
+        "apps/api/backend/calculator_engine/app/intake_normalization.py",
+        "apps/api/backend/calculator_engine/app/routers/intake.py",
+        "apps/api/backend/calculator_engine/app/schemas/intake_v1.py",
+        "apps/api/backend/calculator_engine/app/services/intake_alerts.py",
+        "apps/api/backend/calculator_engine/app/services/intake_application.py",
+        "apps/api/backend/calculator_engine/app/services/intake_request_mapper.py",
+        "support/fixtures/calculator/calculation_job_snapshot_example.json",
+        "support/tests/unit/test_intake_normalization.py",
+        "support/tests/unit/test_intake_quote_api.py"
+      ],
+      "candidate_tests": [
+        "support/tests/unit/test_intake_normalization.py",
+        "support/tests/unit/test_intake_quote_api.py"
+      ]
+    },
+    {
+      "id": "P03",
+      "slug": "configurator_draft_context_preview_submit_lifecycle",
+      "purpose": "Reconstruct configurator draft creation/update, context assembly, preview, submit and lifecycle consistency semantics.",
+      "bounded_gap": null,
+      "patterns": [
+        "*configurator*",
+        "*quote_preview*",
+        "*configuration_preview*",
+        "support/tests/unit/test_configurator_*"
+      ],
+      "candidate_file_count": 17,
+      "candidate_test_count": 5,
+      "candidate_files": [
+        "apps/admin/catalog/migrations/0007_configuratordraft.py",
+        "apps/admin/catalog/migrations/0010_alter_configuratordraft_status.py",
+        "apps/admin/catalog/models_catalog/model_configurator_draft.py",
+        "apps/api/backend/calculator_engine/app/routers/configuration_preview.py",
+        "apps/api/backend/calculator_engine/app/routers/configurator_drafts.py",
+        "apps/api/backend/calculator_engine/app/routers/quote_preview.py",
+        "apps/api/backend/calculator_engine/app/services/configurator_context.py",
+        "apps/api/backend/calculator_engine/app/services/configurator_drafts.py",
+        "apps/api/backend/calculator_engine/app/services/configurator_flow.py",
+        "apps/api/backend/calculator_engine/app/services/configurator_submit.py",
+        "docs/architecture/configurator_submit_consistency.md",
+        "docs/configurator_draft_lifecycle.md",
+        "support/tests/unit/test_configurator_drafts_api.py",
+        "support/tests/unit/test_configurator_drafts_context_api.py",
+        "support/tests/unit/test_configurator_flow_consistency.py",
+        "support/tests/unit/test_configurator_flow_lifecycle.py",
+        "support/tests/unit/test_configurator_submit_consistency.py"
+      ],
+      "candidate_tests": [
+        "support/tests/unit/test_configurator_drafts_api.py",
+        "support/tests/unit/test_configurator_drafts_context_api.py",
+        "support/tests/unit/test_configurator_flow_consistency.py",
+        "support/tests/unit/test_configurator_flow_lifecycle.py",
+        "support/tests/unit/test_configurator_submit_consistency.py"
+      ]
+    },
+    {
+      "id": "P04",
+      "slug": "library_catalog_projection_and_sync",
+      "purpose": "Classify Library-facing catalog projection/cache/sync behavior and prove where local catalog data is non-canonical.",
+      "bounded_gap": null,
+      "patterns": [
+        "*catalog_sync*",
+        "*library_client*",
+        "*library_settings*",
+        "*projection_boundaries*",
+        "*brand_catalog*",
+        "*catalog_preview*",
+        "*catalog_i18n*",
+        "apps/api/backend/calculator_engine/app/routers/brands.py",
+        "apps/api/backend/calculator_engine/app/routers/materials.py",
+        "apps/admin/catalog/management/commands/sync_catalog_from_library.py"
+      ],
+      "candidate_file_count": 21,
+      "candidate_test_count": 8,
+      "candidate_files": [
+        "apps/admin/catalog/management/commands/seed_catalog_i18n_demo.py",
+        "apps/admin/catalog/management/commands/sync_catalog_from_library.py",
+        "apps/admin/catalog/models_catalog/model_catalog_sync.py",
+        "apps/admin/catalog/services/catalog_sync.py",
+        "apps/admin/catalog/services/catalog_sync_alerts.py",
+        "apps/admin/catalog/services/library_client.py",
+        "apps/admin/catalog/services/library_client_fake.py",
+        "apps/admin/catalog/services/library_client_http.py",
+        "apps/admin/catalog/services/library_settings.py",
+        "apps/admin/catalog/services/projection_boundaries.py",
+        "apps/api/backend/calculator_engine/app/routers/brands.py",
+        "apps/api/backend/calculator_engine/app/routers/catalog_sync.py",
+        "apps/api/backend/calculator_engine/app/routers/materials.py",
+        "support/tests/unit/test_brand_catalog_api.py",
+        "support/tests/unit/test_catalog_i18n_api.py",
+        "support/tests/unit/test_catalog_preview_api.py",
+        "support/tests/unit/test_catalog_sync.py",
+        "support/tests/unit/test_catalog_sync_alerts.py",
+        "support/tests/unit/test_catalog_sync_api.py",
+        "support/tests/unit/test_library_settings.py",
+        "support/tests/unit/test_projection_boundaries.py"
+      ],
+      "candidate_tests": [
+        "support/tests/unit/test_brand_catalog_api.py",
+        "support/tests/unit/test_catalog_i18n_api.py",
+        "support/tests/unit/test_catalog_preview_api.py",
+        "support/tests/unit/test_catalog_sync.py",
+        "support/tests/unit/test_catalog_sync_alerts.py",
+        "support/tests/unit/test_catalog_sync_api.py",
+        "support/tests/unit/test_library_settings.py",
+        "support/tests/unit/test_projection_boundaries.py"
+      ]
+    },
+    {
+      "id": "P05",
+      "slug": "material_consumption_imposition_and_production_projection",
+      "purpose": "Trace material-consumption estimation, imposition and production projection semantics without assigning warehouse/prepress truth to Calculator.",
+      "bounded_gap": null,
+      "patterns": [
+        "*material_consumption*",
+        "*imposition*",
+        "*production_method*",
+        "apps/admin/catalog/services/availability.py",
+        "apps/admin/catalog/services/projection.py"
+      ],
+      "candidate_file_count": 16,
+      "candidate_test_count": 2,
+      "candidate_files": [
+        "apps/admin/catalog/migrations/0009_impositionjob_and_more.py",
+        "apps/admin/catalog/models_catalog/model_imposition_job.py",
+        "apps/admin/catalog/services/availability.py",
+        "apps/admin/catalog/services/imposition_contracts.py",
+        "apps/admin/catalog/services/imposition_provider_mock.py",
+        "apps/admin/catalog/services/imposition_service.py",
+        "apps/admin/catalog/services/material_consumption.py",
+        "apps/admin/catalog/services/material_consumption_contracts.py",
+        "apps/admin/catalog/services/projection.py",
+        "apps/api/backend/calculator_engine/app/schemas/material_consumption.py",
+        "apps/api/backend/calculator_engine/app/services/material_consumption_projection.py",
+        "support/fixtures/calculator/material_consumption_estimate_draft_example.json",
+        "support/fixtures/calculator/material_consumption_estimate_job_example.json",
+        "support/fixtures/calculator/material_consumption_estimate_standalone_example.json",
+        "support/tests/unit/test_imposition_service.py",
+        "support/tests/unit/test_material_consumption.py"
+      ],
+      "candidate_tests": [
+        "support/tests/unit/test_imposition_service.py",
+        "support/tests/unit/test_material_consumption.py"
+      ]
+    },
+    {
+      "id": "P06",
+      "slug": "calculation_output_package_reporting_and_provenance",
+      "purpose": "Reconstruct result/output-package contracts, reports, warnings, result projections and provenance/reference-version semantics.",
+      "bounded_gap": "provenance_reference_versions",
+      "patterns": [
+        "*calculation_output_package*",
+        "*report_projection*",
+        "apps/api/backend/calculator_engine/app/routers/reports.py",
+        "*calculation_result_projections*",
+        "*reports_api*"
+      ],
+      "candidate_file_count": 13,
+      "candidate_test_count": 6,
+      "candidate_files": [
+        "apps/admin/catalog/services/report_projection.py",
+        "apps/api/backend/calculator_engine/app/routers/reports.py",
+        "apps/api/backend/calculator_engine/app/schemas/calculation_output_package.py",
+        "apps/api/backend/calculator_engine/app/services/calculation_output_package.py",
+        "docs/architecture/calculation_output_package.md",
+        "support/fixtures/calculator/calculation_output_package_response_example.json",
+        "support/fixtures/calculator/calculation_output_package_with_warning_response_example.json",
+        "support/tests/unit/test_calculation_output_package.py",
+        "support/tests/unit/test_calculation_output_package_api.py",
+        "support/tests/unit/test_calculation_output_package_contracts.py",
+        "support/tests/unit/test_calculation_output_package_warnings.py",
+        "support/tests/unit/test_calculation_result_projections.py",
+        "support/tests/unit/test_reports_api.py"
+      ],
+      "candidate_tests": [
+        "support/tests/unit/test_calculation_output_package.py",
+        "support/tests/unit/test_calculation_output_package_api.py",
+        "support/tests/unit/test_calculation_output_package_contracts.py",
+        "support/tests/unit/test_calculation_output_package_warnings.py",
+        "support/tests/unit/test_calculation_result_projections.py",
+        "support/tests/unit/test_reports_api.py"
+      ]
+    },
+    {
+      "id": "P07",
+      "slug": "api_runtime_request_context_health_and_observability",
+      "purpose": "Map FastAPI runtime composition, request context, middleware/errors, health/doctor/meta surfaces and logging/observability.",
+      "bounded_gap": null,
+      "patterns": [
+        "apps/api/backend/calculator_engine/app/main.py",
+        "apps/api/backend/calculator_engine/app/middleware.py",
+        "apps/api/backend/calculator_engine/app/api_errors.py",
+        "apps/api/backend/calculator_engine/app/routers/doctor.py",
+        "apps/api/backend/calculator_engine/app/routers/meta.py",
+        "*request_context*",
+        "*request_id*",
+        "*health_endpoint*",
+        "*logging*",
+        "*doctor*",
+        "*meta_router*"
+      ],
+      "candidate_file_count": 17,
+      "candidate_test_count": 7,
+      "candidate_files": [
+        "apps/api/backend/calculator_engine/adapters/logging/request_id.py",
+        "apps/api/backend/calculator_engine/adapters/logging/setup.py",
+        "apps/api/backend/calculator_engine/app/api_errors.py",
+        "apps/api/backend/calculator_engine/app/main.py",
+        "apps/api/backend/calculator_engine/app/middleware.py",
+        "apps/api/backend/calculator_engine/app/routers/doctor.py",
+        "apps/api/backend/calculator_engine/app/routers/meta.py",
+        "apps/api/backend/calculator_engine/domain/doctor/checks.py",
+        "apps/api/backend/calculator_engine/shared/request_context.py",
+        "docs/architecture/03-logging.md",
+        "support/tests/unit/test_doctor.py",
+        "support/tests/unit/test_health_endpoint.py",
+        "support/tests/unit/test_logging_basic.py",
+        "support/tests/unit/test_logging_request_id.py",
+        "support/tests/unit/test_meta_router.py",
+        "support/tests/unit/test_request_context_api.py",
+        "support/tests/unit/test_request_id_middleware.py"
+      ],
+      "candidate_tests": [
+        "support/tests/unit/test_doctor.py",
+        "support/tests/unit/test_health_endpoint.py",
+        "support/tests/unit/test_logging_basic.py",
+        "support/tests/unit/test_logging_request_id.py",
+        "support/tests/unit/test_meta_router.py",
+        "support/tests/unit/test_request_context_api.py",
+        "support/tests/unit/test_request_id_middleware.py"
+      ]
+    },
+    {
+      "id": "P08",
+      "slug": "django_admin_persistence_and_database_substrate",
+      "purpose": "Separate Django admin/local persistence and migration substrate from business authority; identify legacy/reuse/migration candidates.",
+      "bounded_gap": null,
+      "patterns": [
+        "apps/admin/**",
+        "infra/db/**",
+        "support/db/**",
+        "*migrations*",
+        "*django_bootstrap*"
+      ],
+      "candidate_file_count": 98,
+      "candidate_test_count": 0,
+      "candidate_files": [
+        "apps/admin/__init__.py",
+        "apps/admin/calc_admin/__init__.py",
+        "apps/admin/calc_admin/asgi.py",
+        "apps/admin/calc_admin/settings.py",
+        "apps/admin/calc_admin/urls.py",
+        "apps/admin/calc_admin/wsgi.py",
+        "apps/admin/catalog/__init__.py",
+        "apps/admin/catalog/admin.py",
+        "apps/admin/catalog/admin/__init__.py",
+        "apps/admin/catalog/admin/admin_calculation_jobs.py",
+        "apps/admin/catalog/admin/admin_capabilities.py",
+        "apps/admin/catalog/admin/admin_material_categories.py",
+        "apps/admin/catalog/admin/admin_materials.py",
+        "apps/admin/catalog/admin/admin_operation_types.py",
+        "apps/admin/catalog/admin/admin_pricing.py",
+        "apps/admin/catalog/admin/admin_product_templates.py",
+        "apps/admin/catalog/admin/admin_product_types.py",
+        "apps/admin/catalog/admin/admin_sizes.py",
+        "apps/admin/catalog/admin/admin_ui.py",
+        "apps/admin/catalog/apps.py",
+        "apps/admin/catalog/management/commands/diag_admin.py",
+        "apps/admin/catalog/management/commands/seed_catalog_foundation.py",
+        "apps/admin/catalog/management/commands/seed_catalog_i18n_demo.py",
+        "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py",
+        "apps/admin/catalog/management/commands/seed_ui_demo.py",
+        "apps/admin/catalog/management/commands/sync_catalog_from_library.py",
+        "apps/admin/catalog/migrations/0001_initial.py",
+        "apps/admin/catalog/migrations/0002_materialprice_operationprice.py",
+        "apps/admin/catalog/migrations/0003_material_name_i18n_materialcategory_description_i18n_and_more.py",
+        "apps/admin/catalog/migrations/0004_backfill_i18n_fields.py",
+        "apps/admin/catalog/migrations/0005_uiskin_uibrand_uibrandproducttemplatevisibility.py",
+        "apps/admin/catalog/migrations/0006_calculationjob.py",
+        "apps/admin/catalog/migrations/0007_configuratordraft.py",
+        "apps/admin/catalog/migrations/0008_catalogsyncrun_material_external_id_and_more.py",
+        "apps/admin/catalog/migrations/0009_impositionjob_and_more.py",
+        "apps/admin/catalog/migrations/0010_alter_configuratordraft_status.py",
+        "apps/admin/catalog/migrations/__init__.py",
+        "apps/admin/catalog/models.py",
+        "apps/admin/catalog/models_catalog/__init__.py",
+        "apps/admin/catalog/models_catalog/model_calculation_jobs.py",
+        "apps/admin/catalog/models_catalog/model_catalog_sync.py",
+        "apps/admin/catalog/models_catalog/model_configurator_draft.py",
+        "apps/admin/catalog/models_catalog/model_finishing_kind.py",
+        "apps/admin/catalog/models_catalog/model_imposition_job.py",
+        "apps/admin/catalog/models_catalog/model_material_aliases.py",
+        "apps/admin/catalog/models_catalog/model_material_categories.py",
+        "apps/admin/catalog/models_catalog/model_material_operation_capabilities.py",
+        "apps/admin/catalog/models_catalog/model_materials.py",
+        "apps/admin/catalog/models_catalog/model_operation_types.py",
+        "apps/admin/catalog/models_catalog/model_pricing.py",
+        "apps/admin/catalog/models_catalog/model_product_kind_name.py",
+        "apps/admin/catalog/models_catalog/model_product_template_operations.py",
+        "apps/admin/catalog/models_catalog/model_product_templates.py",
+        "apps/admin/catalog/models_catalog/model_product_types.py",
+        "apps/admin/catalog/models_catalog/model_sizes.py",
+        "apps/admin/catalog/models_catalog/model_sync_metadata.py",
+        "apps/admin/catalog/models_catalog/model_ui_brand_product_template_visibility.py",
+        "apps/admin/catalog/models_catalog/model_ui_brands.py",
+        "apps/admin/catalog/models_catalog/model_ui_skins.py",
+        "apps/admin/catalog/services/__init__.py",
+        "apps/admin/catalog/services/availability.py",
+        "apps/admin/catalog/services/brand_projection.py",
+        "apps/admin/catalog/services/brand_runtime.py",
+        "apps/admin/catalog/services/calculation_contracts.py",
+        "apps/admin/catalog/services/calculation_processor.py",
+        "apps/admin/catalog/services/catalog_sync.py",
+        "apps/admin/catalog/services/catalog_sync_alerts.py",
+        "apps/admin/catalog/services/imposition_contracts.py",
+        "apps/admin/catalog/services/imposition_provider_mock.py",
+        "apps/admin/catalog/services/imposition_service.py",
+        "apps/admin/catalog/services/library_client.py",
+        "apps/admin/catalog/services/library_client_fake.py",
+        "apps/admin/catalog/services/library_client_http.py",
+        "apps/admin/catalog/services/library_settings.py",
+        "apps/admin/catalog/services/material_consumption.py",
+        "apps/admin/catalog/services/material_consumption_contracts.py",
+        "apps/admin/catalog/services/pricing.py",
+        "apps/admin/catalog/services/projection.py",
+        "apps/admin/catalog/services/projection_boundaries.py",
+        "apps/admin/catalog/services/report_projection.py",
+        "apps/admin/catalog/services/route_builder.py",
+        "apps/admin/catalog/tests.py",
+        "apps/admin/catalog/utils/__init__.py",
+        "apps/admin/catalog/utils/i18n.py",
+        "apps/admin/catalog/views.py",
+        "apps/admin/manage.py",
+        "apps/api/backend/calculator_engine/adapters/django_bootstrap.py",
+        "docs/db/migrations.md",
+        "infra/db/alembic.ini",
+        "infra/db/alembic/env.py",
+        "infra/db/alembic/versions/20251109_0001_init_materials.py",
+        "infra/db/alembic/versions/20251111_0002_print_colors.py",
+        "infra/db/alembic/versions/20251111_0003_catalog_core.py",
+        "infra/db/alembic/versions/20251111_0004_pk_fix_print_colors.py",
+        "infra/db/alembic/versions/20251111_0005_seed_basics.py",
+        "infra/db/alembic/versions/20251111_0006_merge_heads.py",
+        "support/db/db_dump_select.py",
+        "support/db/db_restore.py"
+      ],
+      "candidate_tests": []
+    },
+    {
+      "id": "P09",
+      "slug": "external_integration_adapters_and_boundary_evidence",
+      "purpose": "Review external adapters/alerts and direct-coupling evidence, especially Library and Telegram-facing code, against current ownership boundaries.",
+      "bounded_gap": null,
+      "patterns": [
+        "*library_client*",
+        "*library_settings*",
+        "*telegram*",
+        "*gateway*",
+        "*accounting*",
+        "*warehouse*",
+        "*prepress*",
+        "*crm*",
+        "support/tests/unit/test_projection_boundaries.py"
+      ],
+      "candidate_file_count": 8,
+      "candidate_test_count": 3,
+      "candidate_files": [
+        "apps/admin/catalog/services/library_client.py",
+        "apps/admin/catalog/services/library_client_fake.py",
+        "apps/admin/catalog/services/library_client_http.py",
+        "apps/admin/catalog/services/library_settings.py",
+        "apps/api/backend/calculator_engine/adapters/alerts/telegram.py",
+        "support/tests/unit/test_library_settings.py",
+        "support/tests/unit/test_projection_boundaries.py",
+        "support/tests/unit/test_telegram_alerts.py"
+      ],
+      "candidate_tests": [
+        "support/tests/unit/test_library_settings.py",
+        "support/tests/unit/test_projection_boundaries.py",
+        "support/tests/unit/test_telegram_alerts.py"
+      ]
+    },
+    {
+      "id": "P10",
+      "slug": "governance_coordination_and_legacy_state",
+      "purpose": "Classify coordination/governance surfaces, status drift, invalid manifest, Makefile/operator coverage and historical architecture eras.",
+      "bounded_gap": null,
+      "patterns": [
+        "coordination/**",
+        "scripts/check_blueprint_instructions.py",
+        "scripts/sync_blueprint_directives.py",
+        "support/tests/unit/test_blueprint_*",
+        "support/tests/unit/test_boundary_docs.py",
+        "Makefile",
+        "forprint_module_manifest.yaml",
+        "README.md",
+        "docs/**"
+      ],
+      "candidate_file_count": 62,
+      "candidate_test_count": 3,
+      "candidate_files": [
+        "Makefile",
+        "README.md",
+        "coordination/README.md",
+        "coordination/blueprint_source.yaml",
+        "coordination/prompts/index.yaml",
+        "coordination/prompts/received/2026-06-02__calculator_engine__apply-module-coordination-standard.md",
+        "coordination/prompts/received/2026-06-02__calculator_engine__directive__coordination-pull-and-calculator-focus-v1.md",
+        "coordination/prompts/received/2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md",
+        "coordination/prompts/received/2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1.md",
+        "coordination/prompts/received/2026-09-23__calculator_engine__directive__historical-candidate-gap-completion-v0-1.md",
+        "coordination/reports/completion/2026-06-02__calculator_engine__report__blueprint-pull-self-check.md",
+        "coordination/reports/completion/2026-06-02__calculator_engine__report__phase-a-progress__responds-to-2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md",
+        "coordination/reports/completion/2026-06-02__calculator_engine__report__sync-checkpoint-before-catalog-alignment.md",
+        "coordination/reports/completion/2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap.md",
+        "coordination/reports/completion/2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause.md",
+        "coordination/reports/index.yaml",
+        "coordination/status/current_status.md",
+        "coordination/status/current_status.yaml",
+        "coordination/status/next_questions_for_blueprint.md",
+        "docs/README.md",
+        "docs/architecture/01-HandBook.md",
+        "docs/architecture/02-architecture.md",
+        "docs/architecture/03-logging.md",
+        "docs/architecture/04-db.md",
+        "docs/architecture/calculation_output_package.md",
+        "docs/architecture/calculation_scenario_coverage.md",
+        "docs/architecture/calculator_application_flow.md",
+        "docs/architecture/configurator_submit_consistency.md",
+        "docs/architecture/data-model.md",
+        "docs/architecture/decisions/ADR-0001-structure.md",
+        "docs/architecture/overview.md",
+        "docs/architecture/project_tree.md",
+        "docs/configurator_draft_lifecycle.md",
+        "docs/db/README.md",
+        "docs/db/backups.md",
+        "docs/db/indexing.md",
+        "docs/db/migrations.md",
+        "docs/db/schema.md",
+        "docs/db/schema/tables.md",
+        "docs/modules/admin.md",
+        "docs/modules/api.md",
+        "docs/modules/pricing.md",
+        "docs/modules/rules.md",
+        "docs/ops/ci.md",
+        "docs/ops/runbooks/local-dev.md",
+        "docs/project_config/Calculator_Engine_Boundaries.md",
+        "docs/project_config/Calculator_Result_Projections.md",
+        "docs/project_config/check_list.md",
+        "docs/project_config/project_structure.txt",
+        "docs/project_config/project_target",
+        "docs/project_config/script_structure.txt",
+        "docs/project_config/work_flow.md",
+        "docs/reference/constants.md",
+        "docs/reference/settings.md",
+        "docs/style/api_backend_conventions.md",
+        "docs/style/test.txt",
+        "forprint_module_manifest.yaml",
+        "scripts/check_blueprint_instructions.py",
+        "scripts/sync_blueprint_directives.py",
+        "support/tests/unit/test_blueprint_coordination.py",
+        "support/tests/unit/test_blueprint_sync_directives.py",
+        "support/tests/unit/test_boundary_docs.py"
+      ],
+      "candidate_tests": [
+        "support/tests/unit/test_blueprint_coordination.py",
+        "support/tests/unit/test_blueprint_sync_directives.py",
+        "support/tests/unit/test_boundary_docs.py"
+      ]
+    }
+  ],
+  "cross_packet_membership": {
+    "apps/admin/catalog/admin/admin_calculation_jobs.py": [
+      "P02",
+      "P08"
+    ],
+    "apps/admin/catalog/admin/admin_pricing.py": [
+      "P01",
+      "P08"
+    ],
+    "apps/admin/catalog/management/commands/seed_catalog_i18n_demo.py": [
+      "P04",
+      "P08"
+    ],
+    "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py": [
+      "P01",
+      "P08"
+    ],
+    "apps/admin/catalog/management/commands/sync_catalog_from_library.py": [
+      "P04",
+      "P08"
+    ],
+    "apps/admin/catalog/migrations/0002_materialprice_operationprice.py": [
+      "P01",
+      "P08"
+    ],
+    "apps/admin/catalog/migrations/0007_configuratordraft.py": [
+      "P03",
+      "P08"
+    ],
+    "apps/admin/catalog/migrations/0009_impositionjob_and_more.py": [
+      "P05",
+      "P08"
+    ],
+    "apps/admin/catalog/migrations/0010_alter_configuratordraft_status.py": [
+      "P03",
+      "P08"
+    ],
+    "apps/admin/catalog/models_catalog/model_calculation_jobs.py": [
+      "P02",
+      "P08"
+    ],
+    "apps/admin/catalog/models_catalog/model_catalog_sync.py": [
+      "P04",
+      "P08"
+    ],
+    "apps/admin/catalog/models_catalog/model_configurator_draft.py": [
+      "P03",
+      "P08"
+    ],
+    "apps/admin/catalog/models_catalog/model_imposition_job.py": [
+      "P05",
+      "P08"
+    ],
+    "apps/admin/catalog/models_catalog/model_pricing.py": [
+      "P01",
+      "P08"
+    ],
+    "apps/admin/catalog/services/availability.py": [
+      "P05",
+      "P08"
+    ],
+    "apps/admin/catalog/services/calculation_processor.py": [
+      "P02",
+      "P08"
+    ],
+    "apps/admin/catalog/services/catalog_sync.py": [
+      "P04",
+      "P08"
+    ],
+    "apps/admin/catalog/services/catalog_sync_alerts.py": [
+      "P04",
+      "P08"
+    ],
+    "apps/admin/catalog/services/imposition_contracts.py": [
+      "P05",
+      "P08"
+    ],
+    "apps/admin/catalog/services/imposition_provider_mock.py": [
+      "P05",
+      "P08"
+    ],
+    "apps/admin/catalog/services/imposition_service.py": [
+      "P05",
+      "P08"
+    ],
+    "apps/admin/catalog/services/library_client.py": [
+      "P04",
+      "P08",
+      "P09"
+    ],
+    "apps/admin/catalog/services/library_client_fake.py": [
+      "P04",
+      "P08",
+      "P09"
+    ],
+    "apps/admin/catalog/services/library_client_http.py": [
+      "P04",
+      "P08",
+      "P09"
+    ],
+    "apps/admin/catalog/services/library_settings.py": [
+      "P04",
+      "P08",
+      "P09"
+    ],
+    "apps/admin/catalog/services/material_consumption.py": [
+      "P05",
+      "P08"
+    ],
+    "apps/admin/catalog/services/material_consumption_contracts.py": [
+      "P05",
+      "P08"
+    ],
+    "apps/admin/catalog/services/pricing.py": [
+      "P01",
+      "P08"
+    ],
+    "apps/admin/catalog/services/projection.py": [
+      "P05",
+      "P08"
+    ],
+    "apps/admin/catalog/services/projection_boundaries.py": [
+      "P04",
+      "P08"
+    ],
+    "apps/admin/catalog/services/report_projection.py": [
+      "P06",
+      "P08"
+    ],
+    "docs/architecture/03-logging.md": [
+      "P07",
+      "P10"
+    ],
+    "docs/architecture/calculation_output_package.md": [
+      "P06",
+      "P10"
+    ],
+    "docs/architecture/configurator_submit_consistency.md": [
+      "P03",
+      "P10"
+    ],
+    "docs/configurator_draft_lifecycle.md": [
+      "P03",
+      "P10"
+    ],
+    "docs/db/migrations.md": [
+      "P08",
+      "P10"
+    ],
+    "docs/modules/pricing.md": [
+      "P01",
+      "P10"
+    ],
+    "support/tests/unit/test_library_settings.py": [
+      "P04",
+      "P09"
+    ],
+    "support/tests/unit/test_projection_boundaries.py": [
+      "P04",
+      "P09"
+    ]
+  },
+  "unassigned_review_relevant_paths": [
+    ".github/workflows/ci.yml",
+    "apps/api/backend/calculator_engine/__init__.py",
+    "apps/api/backend/calculator_engine/adapters/__init__.py",
+    "apps/api/backend/calculator_engine/adapters/cache/__init__.py",
+    "apps/api/backend/calculator_engine/adapters/db/__init__.py",
+    "apps/api/backend/calculator_engine/adapters/db/base.py",
+    "apps/api/backend/calculator_engine/adapters/db/engine.py",
+    "apps/api/backend/calculator_engine/adapters/db/models/material.py",
+    "apps/api/backend/calculator_engine/adapters/db/session.py",
+    "apps/api/backend/calculator_engine/adapters/storage/__init__.py",
+    "apps/api/backend/calculator_engine/app/__init__.py",
+    "apps/api/backend/calculator_engine/app/dependencies/context.py",
+    "apps/api/backend/calculator_engine/app/routers/__init__.py",
+    "apps/api/backend/calculator_engine/app/schemas/reports.py",
+    "apps/api/backend/calculator_engine/domain/__init__.py",
+    "apps/api/backend/calculator_engine/scripts/db_ping.py",
+    "apps/api/backend/calculator_engine/shared/__init__.py",
+    "apps/api/backend/calculator_engine/shared/config.py",
+    "apps/api/backend/calculator_engine/shared/constants.py",
+    "apps/api/backend/calculator_engine/shared/paths.py",
+    "infra/docker/docker-compose.yml",
+    "pyproject.toml",
+    "requirements/admin.txt",
+    "requirements/app.txt",
+    "requirements/dev.txt",
+    "settings/__init__.py",
+    "settings/app_settings.py",
+    "settings/base.toml",
+    "settings/dev.toml",
+    "settings/paths.py",
+    "support/fixtures/calculator/business_card_quote_package_example.json",
+    "support/fixtures/calculator/calculation_with_warning_example.json",
+    "support/fixtures/calculator/external_report_example.json",
+    "support/fixtures/calculator/flyer_quote_package_example.json",
+    "support/fixtures/calculator/human_report_example.json",
+    "support/fixtures/calculator/manual_custom_operation_example.json",
+    "support/fixtures/calculator/order_draft_package_example.json",
+    "support/fixtures/calculator/quote_draft_example.json",
+    "support/fixtures/calculator/scenario_matrix_phase_a.json",
+    "support/tests/unit/test_library_http_client.py",
+    "support/tests/unit/test_sanity.py"
+  ],
+  "known_block0_findings": [
+    "current_status.yaml is stale relative to live Git history",
+    "forprint_module_manifest.yaml is invalid YAML because shell-heredoc wrapper was committed",
+    "September bounded historical-gap implementation is not proven",
+    "fresh-context bootstrap surfaces are incomplete relative to current Blueprint conventions"
+  ],
+  "bounded_gap_locations": {
+    "filtered_bulk_policy_update": "P01",
+    "provenance_reference_versions": "P06"
+  },
+  "next_step": "Review packets sequentially with source/test/provenance evidence, starting with P01."
+}

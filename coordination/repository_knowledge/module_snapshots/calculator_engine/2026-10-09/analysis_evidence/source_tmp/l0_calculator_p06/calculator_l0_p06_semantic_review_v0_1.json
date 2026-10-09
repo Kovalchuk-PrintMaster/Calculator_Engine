@@ -1,0 +1,377 @@
+{
+  "schema_version": "calculator_l0_p06_semantic_review_v0_1",
+  "generated_at": "2026-10-08T10:49:09.406435+00:00",
+  "script_id": "forprint_calculator_l0_p06_semantic_review_closeout_v0_1",
+  "packet": {
+    "id": "P06",
+    "name": "calculation_output_package_reporting_and_provenance",
+    "status": "SEMANTIC_REVIEW_COMPLETE"
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean_before": true
+  },
+  "prerequisites": {
+    "p01": "SEMANTIC_REVIEW_COMPLETE",
+    "p02": "SEMANTIC_REVIEW_COMPLETE",
+    "p03": "SEMANTIC_REVIEW_COMPLETE",
+    "p04": "SEMANTIC_REVIEW_COMPLETE",
+    "p05": "SEMANTIC_REVIEW_COMPLETE",
+    "p06_packet": "PACKET_READY_FOR_SEMANTIC_REVIEW"
+  },
+  "known_bounded_gap": {
+    "id": "provenance_reference_versions",
+    "status": "CONFIRMED_UNIMPLEMENTED",
+    "treatment": "EVIDENCE_ONLY_DO_NOT_IMPLEMENT_DURING_L0"
+  },
+  "ownership": {
+    "calculator_owns": [
+      "CalculationJob calculation/result snapshot",
+      "human_quote and external_quote report projections",
+      "calculation output package projection contract",
+      "quote/order/accounting/prepress draft structures",
+      "calculator validation warning metadata",
+      "route-derived production-method planning projection"
+    ],
+    "calculator_does_not_own": [
+      "canonical order registry",
+      "accounting truth or posting",
+      "warehouse truth",
+      "canonical customer registry",
+      "Prepress lifecycle/job truth",
+      "production execution/completion truth",
+      "Gateway runtime routing",
+      "canonical Library product/material truth"
+    ]
+  },
+  "semantic_conclusions": {
+    "human_report": "Calculator-owned human-facing quote projection",
+    "external_report": "Calculator-owned external/machine-facing quote projection",
+    "normative_downstream_report_proven": false,
+    "output_package": "regenerated downstream-safe draft/projection bundle",
+    "output_package_persisted_as_immutable_artifact": false,
+    "output_package_identity_stable_across_reads": false,
+    "calculation_job_is_durable_snapshot": true,
+    "downstream_refs_attached": false,
+    "accounting_posting_performed": false,
+    "prepress_job_created": false,
+    "canonical_order_created": false,
+    "provenance_reference_versions_implemented": false,
+    "package_body_schema_version_embedded": false,
+    "source_context_exact_provenance_preserved": false,
+    "p05_material_consumption_builder_reused": false,
+    "warning_error_severity_is_execution_gate": false,
+    "manual_custom_operation_drafts_persisted": false,
+    "explicit_validation_warnings_persisted": false,
+    "failed_pending_job_projection_semantics_explicitly_gated": false
+  },
+  "findings": [
+    {
+      "id": "P06-F01",
+      "severity": "architecture_boundary_confirmed",
+      "title": "CalculationOutputPackage is a Calculator-owned draft/projection bundle",
+      "status": "CONFIRMED",
+      "detail": "Architecture docs explicitly deny canonical order/accounting/warehouse/prepress ownership. Order, accounting and prepress surfaces are named and shaped as drafts; downstream refs default to null."
+    },
+    {
+      "id": "P06-F02",
+      "severity": "projection_semantics",
+      "title": "human_report and external_report are sibling Calculator projections",
+      "status": "CONFIRMED",
+      "detail": "Both are built from the same CalculationRequest + QuoteResult and persisted on CalculationJob. human_quote carries locale/customer/full route detail; external_quote carries external IDs/status/route codes. No source proves that either report is canonical downstream truth."
+    },
+    {
+      "id": "P06-F03",
+      "severity": "bounded_gap_confirmed",
+      "title": "provenance_reference_versions is still unimplemented",
+      "status": "CONFIRMED",
+      "detail": "Current package/report contracts carry no provenance/reference-version structure for pricing, catalog, route/rule/configuration versions, source hashes, or source snapshot versions."
+    },
+    {
+      "id": "P06-F04",
+      "severity": "provenance_gap",
+      "title": "SourceContext is coarse and partly hard-coded",
+      "status": "CONFIRMED",
+      "detail": "origin is hard-coded to configurator_submit, used_catalog_source to local_projection, and calculation_mode to sandbox regardless of the persisted job's actual intake path or exact source versions."
+    },
+    {
+      "id": "P06-F05",
+      "severity": "provenance_corruption_risk",
+      "title": "Saved-job reconstruction loses source_locale/source_currency provenance semantics",
+      "status": "CONFIRMED",
+      "detail": "Intake context uses provenance labels such as brand-default/explicit/request-context, while _build_submit_payload_like_from_job rewrites source_locale/source_currency as the resolved locale/currency values."
+    },
+    {
+      "id": "P06-F06",
+      "severity": "reproducibility_gap",
+      "title": "Output package identity is regenerated on every projection",
+      "status": "CONFIRMED",
+      "detail": "package_id, quote_id, order_draft_id, material estimate_id and created_at are generated at read/build time. Repeated output-package reads for the same CalculationJob are therefore not byte/logically envelope-stable."
+    },
+    {
+      "id": "P06-F07",
+      "severity": "contract_version_gap",
+      "title": "Package body has no embedded schema version",
+      "status": "CONFIRMED",
+      "detail": "Human/external reports carry schema_version=v1 and the API envelope exposes meta.schema_version, but CalculationOutputPackageSchema itself has no schema_version/reference-version field."
+    },
+    {
+      "id": "P06-F08",
+      "severity": "cross_packet_duplication",
+      "title": "P06 duplicates P05 material-consumption construction",
+      "status": "CONFIRMED",
+      "detail": "calculation_output_package.py defines build_material_consumption_estimate_from_submit_payload instead of reusing the canonical P05 material-consumption builder/contract path, creating drift risk."
+    },
+    {
+      "id": "P06-F09",
+      "severity": "downstream_boundary_confirmed",
+      "title": "Accounting and Prepress values are draft suggestions, not downstream truth",
+      "status": "CONFIRMED",
+      "detail": "Accounting lines are derived from Calculator report lines; prepress requirements are Calculator defaults/selected-operation hints. No posting, registry mutation, Prepress job creation, or downstream reference attachment occurs."
+    },
+    {
+      "id": "P06-F10",
+      "severity": "semantic_clarity_gap",
+      "title": "ProductionMethodPlan is route-derived planning evidence, not production execution truth",
+      "status": "CONFIRMED",
+      "detail": "The plan is generated from Calculator route codes and assumptions only; no provider/execution/production result is consulted."
+    },
+    {
+      "id": "P06-F11",
+      "severity": "warning_semantics_gap",
+      "title": "warning severity='error' does not define package failure",
+      "status": "CONFIRMED",
+      "detail": "ValidationWarningSchema permits info/warning/error, but package construction does not branch on severity and the API envelope remains status=ok. Severity is currently descriptive metadata, not an execution gate."
+    },
+    {
+      "id": "P06-F12",
+      "severity": "warning_merge_gap",
+      "title": "Generated warnings win over explicit warnings for duplicate code+field",
+      "status": "CONFIRMED",
+      "detail": "merge_validation_warnings deduplicates by (code, field) in generated-then-explicit order, so an explicit warning cannot override message/severity of an already generated warning with the same key."
+    },
+    {
+      "id": "P06-F13",
+      "severity": "persistence_gap",
+      "title": "Explicit warnings and manual custom operation drafts are not persisted on CalculationJob",
+      "status": "CONFIRMED",
+      "detail": "CalculationJob persists request/result reports but has no fields for P06 explicit warnings/manual custom operation drafts. The saved-job HTTP endpoint calls the builder without those optional arguments, so custom additions are not recoverable from job state."
+    },
+    {
+      "id": "P06-F14",
+      "severity": "failure_semantics_gap",
+      "title": "Saved report/package endpoints do not explicitly gate failed or pending jobs",
+      "status": "CONFIRMED",
+      "detail": "The report endpoint validates persisted report JSON without checking completed status, and output-package reconstruction does not reject non-completed jobs before consuming report content. Existing focused tests cover happy path and missing jobs, not failed/pending jobs."
+    },
+    {
+      "id": "P06-F15",
+      "severity": "stable_snapshot_note",
+      "title": "CalculationJob is the durable snapshot; regenerated P06 package is a projection",
+      "status": "CONFIRMED",
+      "detail": "CalculationJob persists normalized request, human/external reports, totals and timestamps. The output package is reconstructed from that snapshot and should not currently be interpreted as a separately persisted immutable artifact."
+    },
+    {
+      "id": "P06-F16",
+      "severity": "test_gap",
+      "title": "Focused P06 suite is green but does not cover provenance/replay/failure gaps",
+      "status": "CONFIRMED",
+      "detail": "Current focused tests cover package creation/contracts/warnings/reports but not repeat-read identity, exact provenance/reference versions, failed/pending saved jobs, custom-warning persistence, manual-operation persistence, or warning severity gating."
+    }
+  ],
+  "primary_classifications": [
+    {
+      "path": "apps/admin/catalog/services/report_projection.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "calculator_report_projection_builder",
+      "rationale": "Builds Calculator-owned human/external report projections from one CalculationRequest and QuoteResult; neither projection is downstream canonical truth."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/reports.py",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "saved_job_report_and_output_package_api",
+      "rationale": "Current API is useful and tested, but failed/pending job semantics are not explicitly gated before report/package reconstruction."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/schemas/calculation_output_package.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "calculator_output_package_contract",
+      "rationale": "Current Calculator contract for draft/projection outputs; package body has no embedded schema/provenance/reference-version contract."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/schemas/reports.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "human_and_external_report_contracts",
+      "rationale": "Current v1 report shapes. Human/external reports are sibling Calculator projections, not canonical external/order/accounting records."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/calculation_output_package.py",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "output_package_projection_builder",
+      "rationale": "Current central builder is functional, but package/draft IDs and timestamps are regenerated, provenance fields are hard-coded/coarse, P05 material-consumption logic is duplicated, and persisted-job reconstruction loses source-context provenance."
+    },
+    {
+      "path": "docs/architecture/calculation_output_package.md",
+      "classification": "CURRENT_USEFUL",
+      "role": "architecture_intent",
+      "rationale": "Correctly states downstream ownership boundaries and draft semantics, but its stable report-facing output intent is stronger than current regenerated package identity."
+    },
+    {
+      "path": "support/fixtures/calculator/business_card_quote_package_example.json",
+      "classification": "CURRENT_USEFUL",
+      "role": "output_package_fixture",
+      "rationale": "Current schema-valid package example; not evidence of live downstream integration."
+    },
+    {
+      "path": "support/fixtures/calculator/calculation_output_package_response_example.json",
+      "classification": "CURRENT_USEFUL",
+      "role": "api_output_package_fixture",
+      "rationale": "Current API envelope/package example."
+    },
+    {
+      "path": "support/fixtures/calculator/calculation_output_package_with_warning_response_example.json",
+      "classification": "CURRENT_USEFUL",
+      "role": "api_warning_package_fixture",
+      "rationale": "Current warning-bearing API package example."
+    },
+    {
+      "path": "support/fixtures/calculator/calculation_with_warning_example.json",
+      "classification": "CURRENT_USEFUL",
+      "role": "warning_package_fixture",
+      "rationale": "Current schema-valid warning example."
+    },
+    {
+      "path": "support/fixtures/calculator/external_report_example.json",
+      "classification": "CURRENT_USEFUL",
+      "role": "external_report_projection_fixture",
+      "rationale": "Current v1 external_quote projection example."
+    },
+    {
+      "path": "support/fixtures/calculator/flyer_quote_package_example.json",
+      "classification": "CURRENT_USEFUL",
+      "role": "output_package_fixture",
+      "rationale": "Current schema-valid package example."
+    },
+    {
+      "path": "support/fixtures/calculator/human_report_example.json",
+      "classification": "CURRENT_USEFUL",
+      "role": "human_report_projection_fixture",
+      "rationale": "Current v1 human_quote projection example."
+    },
+    {
+      "path": "support/fixtures/calculator/manual_custom_operation_example.json",
+      "classification": "CURRENT_USEFUL",
+      "role": "manual_custom_operation_draft_fixture",
+      "rationale": "Valid draft-only fixture, but manual custom operation drafts are not persisted/recovered from CalculationJob by the current saved-job endpoint."
+    },
+    {
+      "path": "support/fixtures/calculator/order_draft_package_example.json",
+      "classification": "CURRENT_USEFUL",
+      "role": "order_draft_package_fixture",
+      "rationale": "Current draft package example with null downstream authority refs."
+    },
+    {
+      "path": "support/fixtures/calculator/quote_draft_example.json",
+      "classification": "CROSS_PACKET_EVIDENCE",
+      "role": "configurator_draft_fixture_not_output_quote_draft",
+      "rationale": "Despite its filename, this is a ConfiguratorDraft lifecycle fixture, not the P06 QuoteDraftSchema."
+    },
+    {
+      "path": "support/tests/unit/test_calculation_output_package.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "output_package_regression",
+      "rationale": "Current package construction/serialization/fixture regression coverage."
+    },
+    {
+      "path": "support/tests/unit/test_calculation_output_package_api.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "output_package_api_regression",
+      "rationale": "Current saved-job package endpoint coverage."
+    },
+    {
+      "path": "support/tests/unit/test_calculation_output_package_contracts.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "output_package_contract_regression",
+      "rationale": "Current envelope/schema/warning contract coverage."
+    },
+    {
+      "path": "support/tests/unit/test_calculation_output_package_warnings.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "warning_regression",
+      "rationale": "Current generated/explicit warning merge coverage."
+    },
+    {
+      "path": "support/tests/unit/test_calculation_result_projections.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "saved_result_projection_regression",
+      "rationale": "Current proof that human/external reports are Calculator projection shapes."
+    },
+    {
+      "path": "support/tests/unit/test_reports_api.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "saved_report_api_regression",
+      "rationale": "Current happy-path/missing-job report API coverage."
+    }
+  ],
+  "reuse_extend_adapt_replace_new": {
+    "REUSE": [
+      "CalculationJob as Calculator-local durable calculation/result snapshot.",
+      "HumanQuoteReportSchema and ExternalQuoteReportSchema as sibling Calculator projection contracts.",
+      "CalculationOutputPackageSchema as the current explicit downstream-safe draft bundle shape.",
+      "OrderDraft, AccountingLineDraft and PrepressRequirementDraft ownership boundaries.",
+      "Saved report/output-package read endpoints.",
+      "Current warning and manual-custom-operation draft schemas.",
+      "Current focused P06 fixtures/tests as regression evidence."
+    ],
+    "EXTEND": [
+      "Explicit provenance/reference-version structure for pricing/catalog/route/rule/configuration sources.",
+      "Regression tests for repeated projection/replay semantics and stable-vs-ephemeral identifiers.",
+      "Failed/pending CalculationJob report/package behavior.",
+      "Persistence/reconstruction semantics for explicit warnings and manual custom operation drafts if those are intended to survive saved-job reads.",
+      "Package contract versioning independent of only API envelope meta.",
+      "Cross-packet tests proving P05 material-consumption contract reuse."
+    ],
+    "ADAPT": [
+      "SourceContext so origin/calculation_mode/catalog source are derived from persisted evidence rather than hard-coded.",
+      "Persist or reconstruct source_locale/source_currency provenance labels without replacing them with resolved locale/currency values.",
+      "Clarify package_id/quote_id/order_draft_id/estimate_id semantics as ephemeral projection IDs or make them stable if the package is intended as an immutable artifact.",
+      "ProductionMethodPlan wording/metadata so route-derived planning cannot be mistaken for production execution truth.",
+      "Warning semantics so severity='error' has an explicit meaning and override/merge behavior is deterministic and intentional.",
+      "Saved-job report/package access to reject or explicitly represent failed/pending jobs."
+    ],
+    "REPLACE": [
+      "Duplicate P06 material-consumption construction with reuse of the reconciled P05 builder/contract after bounded cross-packet implementation approval.",
+      "Hard-coded provenance placeholders with persisted/versioned source evidence after the `provenance_reference_versions` gap is formally authorized."
+    ],
+    "NEW": [
+      "No NEW implementation authorized during L0 P06 review.",
+      "No canonical order creation, accounting posting, warehouse mutation, Prepress job creation, or external transport is authorized here."
+    ]
+  },
+  "focused_tests": {
+    "files": [
+      "support/tests/unit/test_calculation_output_package.py",
+      "support/tests/unit/test_calculation_output_package_api.py",
+      "support/tests/unit/test_calculation_output_package_contracts.py",
+      "support/tests/unit/test_calculation_output_package_warnings.py",
+      "support/tests/unit/test_calculation_result_projections.py",
+      "support/tests/unit/test_reports_api.py"
+    ],
+    "passed": 21,
+    "output": ".....................                                                    [100%]\n21 passed in 2.66s"
+  },
+  "cross_packet_reconciliation": {
+    "P01": "P06 price/report/output structures project results produced from current P01 pricing semantics.",
+    "P02": "CalculationJob is the persisted Calculator-local execution/result snapshot from which reports/packages are reconstructed.",
+    "P03": "Configurator submit can produce the same CalculationJob/result substrate, but saved-job package reconstruction does not preserve exact origin provenance.",
+    "P04": "Catalog/product/material/brand values remain Calculator-local/import projections, not canonical Library truth.",
+    "P05": "P06 duplicates P05 material-consumption construction and carries forward P05 naming/provenance concerns.",
+    "P07": "HTTP envelope/runtime/error behavior should be revisited for failed/pending report/package access.",
+    "P09": "No external transport/downstream write is authorized or proven by P06."
+  },
+  "canonical_mutation_performed": false,
+  "next": "P07 semantic packet build"
+}

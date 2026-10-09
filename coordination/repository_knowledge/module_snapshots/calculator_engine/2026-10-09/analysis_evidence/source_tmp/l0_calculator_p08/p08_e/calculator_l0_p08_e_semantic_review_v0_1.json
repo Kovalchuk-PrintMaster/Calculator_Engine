@@ -1,0 +1,397 @@
+{
+  "schema_version": "calculator_l0_p08_e_semantic_review_v0_1",
+  "generated_at": "2026-10-08T15:50:13.456706+00:00",
+  "script_id": "forprint_calculator_l0_p08_e_semantic_review_closeout_v0_1",
+  "parent_packet": {
+    "id": "P08",
+    "name": "django_admin_persistence_and_database_substrate"
+  },
+  "packet": {
+    "id": "P08-E",
+    "name": "django_service_persistence_consumers_and_local_helpers",
+    "status": "SEMANTIC_REVIEW_COMPLETE"
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean_before": true
+  },
+  "prerequisites": {
+    "p01_to_p07": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_internal_segmentation": "INTERNAL_SEGMENTATION_COMPLETE",
+    "p08_a": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_b": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_c": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_d": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_e_packet": "PACKET_READY_FOR_SEMANTIC_REVIEW"
+  },
+  "semantic_conclusions": {
+    "direct_mutating_service_file_count": 3,
+    "direct_mutating_service_files": [
+      "apps/admin/catalog/services/calculation_processor.py",
+      "apps/admin/catalog/services/catalog_sync.py",
+      "apps/admin/catalog/services/imposition_service.py"
+    ],
+    "packet_read_only_orm_count_is_lower_bound": true,
+    "semantic_read_only_orm_service_file_count": 6,
+    "calculation_completed_state_durable_on_success": true,
+    "calculation_failed_state_durable_on_normal_exception_path": false,
+    "calculation_idempotency_row_lock_present": false,
+    "low_level_job_mutators_exported_by_service_facade": true,
+    "catalog_sync_entity_execution_count_per_function": 2,
+    "catalog_sync_first_pass_mutations_included_in_run_counters": false,
+    "catalog_sync_issue_duplication_possible": true,
+    "catalog_sync_global_transaction_present": false,
+    "catalog_sync_top_level_failed_transition_present": false,
+    "operation_constraint_json_enforced_by_route": false,
+    "is_optional_enforced_by_route_selection": false,
+    "projection_guard_wired_into_core_calculation_chain": false,
+    "pricing_service_is_current_live_path": true,
+    "pricing_demo_docstring_is_stale": true,
+    "imposition_provider_hardwired_mock": true,
+    "imposition_material_validation_present": false,
+    "imposition_template_layout_policy_enforced": false,
+    "material_estimate_identity_stable_across_rebuilds": false,
+    "direct_library_http_transport_present": true,
+    "direct_telegram_transport_present": true,
+    "canonical_authority_leakage_proven": false,
+    "service_execution_performed": false,
+    "db_access_performed": false,
+    "focused_tests_executed": false
+  },
+  "findings": [
+    {
+      "id": "P08E-F01",
+      "severity": "packet_signal_limit",
+      "title": "The packet's read-only ORM count is a syntactic lower bound, not the semantic consumer count",
+      "detail": "The packet reports two read-only ORM files because its regex only catches simple .objects.filter/get shapes. availability.py and projection.py query through .objects.select_related(...).filter, brand_projection.py queries a reverse manager, and catalog_sync_alerts.py queries run.issues. Together with brand_runtime.py and pricing.py, six read-only service files directly trigger ORM reads."
+    },
+    {
+      "id": "P08E-F02",
+      "severity": "failure_durability_contradiction",
+      "title": "The normal CalculationJob failure path does not durably persist its failed row",
+      "detail": "process_calculation_request is wrapped in transaction.atomic. On calculation exception it calls fail_calculation_job(job, exc), which saves status='failed', and then immediately re-raises. Leaving the atomic block with that exception rolls back the new job and failed-status save."
+    },
+    {
+      "id": "P08E-F03",
+      "severity": "idempotency_concurrency_gap",
+      "title": "Calculation idempotency remains sequentially correct but concurrency-safe replay is not proven",
+      "detail": "The processor checks idempotency_key with filter().first() before creating a new job, but no select_for_update/row lock is present. The model's unique key protects duplication at DB level, but concurrent same-key requests can still race into creation rather than deterministic replay."
+    },
+    {
+      "id": "P08E-F04",
+      "severity": "service_facade_gap",
+      "title": "Low-level CalculationJob mutation helpers are exported by the service facade",
+      "detail": "catalog.services exports create_calculation_job and finalize_calculation_job in addition to process_calculation_request. The preferred atomic/idempotency orchestration is therefore not the only public service-level mutation surface."
+    },
+    {
+      "id": "P08E-F05",
+      "severity": "sync_counter_contradiction",
+      "title": "Catalog sync first-pass mutations are omitted from run counters",
+      "detail": "run_catalog_sync calls every entity sync function twice and assigns stats twice. Only the second stats object is accumulated. Rows created/updated during pass one usually become skipped in pass two, so CatalogSyncRun counters do not describe the actual mutations performed."
+    },
+    {
+      "id": "P08E-F06",
+      "severity": "sync_issue_duplication_risk",
+      "title": "The double sync pass can duplicate CatalogSyncIssue evidence",
+      "detail": "Each entity sync catches per-item exceptions and creates CatalogSyncIssue. A deterministic bad item is processed twice, so two issue rows can be created while run.error_count only accumulates the second pass."
+    },
+    {
+      "id": "P08E-F07",
+      "severity": "sync_failure_durability_gap",
+      "title": "Top-level catalog client/orchestrator failure can leave a STARTED run with already committed partial projection writes",
+      "detail": "Catalog sync has no transaction.atomic and no outer try/finally/FAILED transition. Fetch-level exceptions occur outside the per-item try block; earlier autocommitted entity writes remain while the run can remain STARTED."
+    },
+    {
+      "id": "P08E-F08",
+      "severity": "constraint_semantics_gap",
+      "title": "Material/template operation constraint JSON is carried through but not enforced",
+      "detail": "availability.py exposes material_constraints and template_constraints from constraints_json, but neither availability nor route_builder interprets those dictionaries when deciding whether an operation is usable."
+    },
+    {
+      "id": "P08E-F09",
+      "severity": "route_semantics_gap",
+      "title": "is_optional is not a route-selection guard",
+      "detail": "AvailableOperation includes is_optional, but route_builder selects operations based on required, default_enabled or explicit selected code. A template operation can therefore be explicitly selected without route_builder checking is_optional."
+    },
+    {
+      "id": "P08E-F10",
+      "severity": "boundary_enforcement_gap",
+      "title": "Projection-boundary policy exists but is not enforced inside the core calculation service chain",
+      "detail": "assert_projection_usage/build_projection_boundary_descriptor are defined/exported, but calculation_processor, pricing, availability, route_builder and projection do not call them. Enforcement therefore depends on upstream callers/other paths rather than being a service invariant."
+    },
+    {
+      "id": "P08E-F11",
+      "severity": "pricing_semantics_confirmed",
+      "title": "pricing.py is the current read-only pricing implementation despite a stale demo docstring",
+      "detail": "It reads MaterialPrice/OperationPrice and builds the quote consumed by CalculationJob processing. The phrase 'simple demo price quote' is stale wording and should not be interpreted as a separate inactive generation."
+    },
+    {
+      "id": "P08E-F12",
+      "severity": "imposition_boundary_contradiction",
+      "title": "The current imposition writer persists terminal mock evidence without validating all declared template/material semantics",
+      "detail": "build_imposition_job validates an active ProductTemplate but does not load/validate Material, does not enforce requires_imposition or allowed_layout_modes_json, hard-wires MockImpositionProvider, and immediately creates a terminal ImpositionJob with finished_at."
+    },
+    {
+      "id": "P08E-F13",
+      "severity": "projection_stability_gap",
+      "title": "Material-consumption estimates are regenerated artifacts, not stable persisted evidence",
+      "detail": "build_material_consumption_estimate creates a new UUID and current timestamp on every call. Re-reading the same logical calculation therefore produces a different estimate identity even when the numerical estimate is unchanged."
+    },
+    {
+      "id": "P08E-F14",
+      "severity": "naming_semantics_gap",
+      "title": "actual_material_quantity remains estimated effective quantity, not observed physical consumption",
+      "detail": "The builder derives waste from requested_quantity versus the supplied actual_material_quantity, while P05 callers populate that value from pricing/imposition estimates. Nothing in this service observes Warehouse or production consumption."
+    },
+    {
+      "id": "P08E-F15",
+      "severity": "report_boundary_confirmed",
+      "title": "Human/external reports are pure Calculator projections and are persisted only through CalculationJob",
+      "detail": "report_projection contains no ORM or transport. calculation_processor builds both projections and stores them in the local job snapshot; neither becomes Accounting/Order/Prepress/Warehouse truth."
+    },
+    {
+      "id": "P08E-F16",
+      "severity": "transport_boundary_contradiction",
+      "title": "Direct Library HTTP and Telegram coupling remain service-layer boundary violations for P09",
+      "detail": "library_client_http uses httpx directly and catalog_sync_alerts imports the Telegram adapter. These are transport concerns, not persistence ownership, and remain deferred to P09."
+    },
+    {
+      "id": "P08E-F17",
+      "severity": "fake_source_semantics",
+      "title": "The fake Library client is synthetic and time-varying, not replay-stable source evidence",
+      "detail": "FakeLibraryCatalogClient assigns datetime.now(timezone.utc) to returned DTOs on every fetch and ignores since. Combined with the P08-D default fake sync behavior, it must remain sandbox/test evidence rather than canonical Library provenance."
+    },
+    {
+      "id": "P08E-F18",
+      "severity": "scaffold_residue",
+      "title": "catalog/tests.py and catalog/views.py are empty Django scaffolds",
+      "detail": "Both contain only the default generated comment and have no current functional behavior."
+    },
+    {
+      "id": "P08E-F19",
+      "severity": "authority_boundary_confirmed",
+      "title": "Service-layer persistence does not prove cross-module authority leakage",
+      "detail": "The three mutating services write Calculator-local job/sync/imposition evidence or local Library projections. No service in P08-E establishes CRM, Operational Registry, Accounting, Warehouse or Prepress canonical ownership."
+    },
+    {
+      "id": "P08E-F20",
+      "severity": "bounded_mutation_surface",
+      "title": "Direct ORM mutation is concentrated in three service files",
+      "detail": "calculation_processor.py, catalog_sync.py and imposition_service.py are the only P08-E files with direct ORM mutation signals. Other business services are read/projection/contract/config/transport helpers or scaffolding."
+    }
+  ],
+  "primary_classifications": [
+    {
+      "path": "apps/admin/catalog/services/__init__.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "service_facade_exports",
+      "rationale": "Current package facade for calculation/catalog helpers. It also exports low-level CalculationJob create/finalize helpers, so callers can bypass the preferred process_calculation_request orchestration."
+    },
+    {
+      "path": "apps/admin/catalog/services/availability.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "current_template_material_operation_compatibility",
+      "rationale": "Current local compatibility resolver over Calculator projections/overlays. JSON constraint payloads are surfaced but not enforced."
+    },
+    {
+      "path": "apps/admin/catalog/services/brand_projection.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "current_local_brand_catalog_projection",
+      "rationale": "Current read projection over UiBrand/template visibility; it remains noncanonical global brand truth."
+    },
+    {
+      "path": "apps/admin/catalog/services/brand_runtime.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "current_brand_locale_currency_defaults",
+      "rationale": "Current read path for brand-local runtime defaults consumed by intake normalization."
+    },
+    {
+      "path": "apps/admin/catalog/services/calculation_contracts.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "current_calculation_request_result_contracts",
+      "rationale": "Current Calculator-local normalized request/result service contracts."
+    },
+    {
+      "path": "apps/admin/catalog/services/calculation_processor.py",
+      "classification": "CONTRADICTS",
+      "role": "current_job_orchestrator_with_failed_state_durability_and_concurrency_gaps",
+      "rationale": "Current calculation path is live, but its atomic wrapper saves failed status then re-raises, causing the normal failure transaction to roll back; no select_for_update protects concurrent idempotent creation."
+    },
+    {
+      "path": "apps/admin/catalog/services/catalog_sync.py",
+      "classification": "CONTRADICTS",
+      "role": "current_catalog_sync_orchestrator_with_double_execution_and_failure_gaps",
+      "rationale": "Current Library projection writer executes every entity sync twice, records only second-pass counters, lacks an outer failure transition and has no global transaction boundary."
+    },
+    {
+      "path": "apps/admin/catalog/services/catalog_sync_alerts.py",
+      "classification": "CONTRADICTS",
+      "role": "current_sync_issue_projection_with_direct_telegram_transport",
+      "rationale": "Useful alert projection logic is coupled directly to Telegram transport, deferred to P09 reconciliation."
+    },
+    {
+      "path": "apps/admin/catalog/services/imposition_contracts.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "current_imposition_provider_contract",
+      "rationale": "Current Calculator-local provider-neutral request/result contract."
+    },
+    {
+      "path": "apps/admin/catalog/services/imposition_provider_mock.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "mock_imposition_provider",
+      "rationale": "Useful deterministic mock/sandbox provider; not production Prepress execution truth."
+    },
+    {
+      "path": "apps/admin/catalog/services/imposition_service.py",
+      "classification": "CONTRADICTS",
+      "role": "current_imposition_job_writer_hardwired_to_mock",
+      "rationale": "Current writer is hardwired to MockImpositionProvider, does not validate Material, requires_imposition or allowed layout modes, and persists a terminal local job immediately."
+    },
+    {
+      "path": "apps/admin/catalog/services/library_client.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "provider_neutral_library_projection_port",
+      "rationale": "Current DTO/Protocol boundary for catalog projection inputs; transport ownership remains outside this contract."
+    },
+    {
+      "path": "apps/admin/catalog/services/library_client_fake.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "synthetic_library_client_for_test_or_sandbox",
+      "rationale": "Useful deterministic-ish synthetic source, but must not be represented as canonical Library provenance."
+    },
+    {
+      "path": "apps/admin/catalog/services/library_client_http.py",
+      "classification": "CONTRADICTS",
+      "role": "direct_calculator_to_library_http_adapter",
+      "rationale": "Implemented and config-gated, but direct cross-module HTTP transport conflicts with Integration Gateway ownership pending P09."
+    },
+    {
+      "path": "apps/admin/catalog/services/library_settings.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "library_http_adapter_configuration",
+      "rationale": "Current configuration helper for the direct HTTP adapter; retained as P09 transport evidence."
+    },
+    {
+      "path": "apps/admin/catalog/services/material_consumption.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "current_calculation_derived_material_estimate_builder",
+      "rationale": "Current Calculator estimate builder; generated estimate_id/created_at make repeated projections non-stable and actual_material_quantity is an estimated effective quantity, not observed warehouse usage."
+    },
+    {
+      "path": "apps/admin/catalog/services/material_consumption_contracts.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "current_material_estimate_contract",
+      "rationale": "Current Calculator-local estimate contract, explicitly not stock/reservation truth."
+    },
+    {
+      "path": "apps/admin/catalog/services/pricing.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "current_pricing_read_and_quote_service",
+      "rationale": "Current P01 pricing implementation over MaterialPrice/OperationPrice; the 'demo price quote' docstring is stale wording, not a separate demo path."
+    },
+    {
+      "path": "apps/admin/catalog/services/projection.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "current_configuration_preview_projection",
+      "rationale": "Current read projection over local catalog state for UI/configuration."
+    },
+    {
+      "path": "apps/admin/catalog/services/projection_boundaries.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "noncanonical_projection_usage_guard",
+      "rationale": "Current explicit ownership guard, but it is not invoked inside the core calculation/pricing/availability/projection services in this packet."
+    },
+    {
+      "path": "apps/admin/catalog/services/report_projection.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "current_human_and_external_quote_projection",
+      "rationale": "Current pure report projection consumed by CalculationJob processing; not downstream canonical truth."
+    },
+    {
+      "path": "apps/admin/catalog/services/route_builder.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "current_local_route_projection",
+      "rationale": "Current route builder over compatibility overlays. It does not interpret is_optional or constraint JSON as route-selection guards."
+    },
+    {
+      "path": "apps/admin/catalog/tests.py",
+      "classification": "CANDIDATE_RETIREMENT",
+      "role": "empty_django_test_scaffold",
+      "rationale": "Default empty Django scaffold; real regression tests live under support/tests/unit."
+    },
+    {
+      "path": "apps/admin/catalog/utils/__init__.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "i18n_utility_exports",
+      "rationale": "Small package facade for current i18n helpers."
+    },
+    {
+      "path": "apps/admin/catalog/utils/i18n.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "local_i18n_fallback_helpers",
+      "rationale": "Simple normalization/fallback helper with no persistence or authority behavior."
+    },
+    {
+      "path": "apps/admin/catalog/views.py",
+      "classification": "CANDIDATE_RETIREMENT",
+      "role": "empty_django_view_scaffold",
+      "rationale": "Default empty Django scaffold; no current view behavior exists here."
+    }
+  ],
+  "reuse_extend_adapt_replace_new": {
+    "REUSE": [
+      "CalculationRequest/CalculationResult contracts and normalized payload identity semantics.",
+      "Current MaterialPrice/OperationPrice read path and quote projection.",
+      "Availability/route/projection services as Calculator-local calculation/configuration semantics.",
+      "ProjectionBoundaryDescriptor policy vocabulary and noncanonical ownership assertions.",
+      "Provider-neutral LibraryCatalogClient and ImpositionProvider contracts.",
+      "Pure report projections and material-consumption contracts.",
+      "CalculationJob completed-state snapshot persistence."
+    ],
+    "EXTEND": [
+      "Failure-path persistence tests proving whether failed CalculationJobs should survive processing exceptions.",
+      "Concurrent idempotency regression coverage and explicit retry/replay semantics.",
+      "Catalog-sync truthful counter/issue/failure-state tests.",
+      "Service-level projection-boundary enforcement at authoritative calculation entry points if that policy is intended to be mandatory.",
+      "Constraint-JSON and optional-operation semantics after their intended rule model is explicitly approved.",
+      "Stable material-estimate identity/provenance tests if estimates are intended to be durable artifacts."
+    ],
+    "ADAPT": [
+      "CalculationJob transaction boundaries so desired failed-state evidence is durably preserved without weakening successful atomicity.",
+      "The service facade so low-level job mutation helpers cannot accidentally bypass lifecycle/idempotency invariants.",
+      "Catalog sync to one execution per entity, truthful counters, explicit top-level FAILED handling and deliberate partial-write transaction policy.",
+      "Route/availability behavior to the approved meaning of is_optional and constraint payloads.",
+      "Imposition service to enforce approved template/material/layout semantics and provider selection.",
+      "pricing.py documentation so the live current implementation is not labeled as merely demo.",
+      "Material-consumption naming/identity to distinguish estimated effective quantity from observed production usage."
+    ],
+    "REPLACE": [
+      "Direct Library HTTP transport with the approved Integration Gateway boundary if live cross-module sync remains required.",
+      "Direct Telegram alert transport with the approved transport boundary.",
+      "Hard-wired MockImpositionProvider with an approved provider selection/integration path before treating imposition results as live execution evidence.",
+      "Empty catalog/tests.py and catalog/views.py scaffolds only after P10 confirms they are not required by repository conventions."
+    ],
+    "NEW": [
+      "None authorized during L0 P08-E review.",
+      "No persistence repair, new authority registry, new transport, new provider or new workflow is implemented here."
+    ]
+  },
+  "cross_packet_reconciliation": {
+    "P01": "pricing.py is the live current Calculator pricing path; storage remains current-state-only and the demo wording is stale.",
+    "P02": "The sequential idempotency semantics remain, but P08-E exposes a stronger persistence issue: failed status is rolled back by the atomic re-raise path.",
+    "P03": "ConfiguratorDraft services are outside the exact P08-E primary set; their lifecycle findings remain owned by P03/P08-B.",
+    "P04": "Catalog sync double execution, partial incremental behavior and FAILED-state gap remain; P08-E adds the resulting counter/issue durability implications.",
+    "P05": "Availability constraints are not enforced, imposition is still mock-hardwired, and material consumption remains estimate rather than warehouse truth.",
+    "P06": "Report projections remain pure local outputs; material estimate identity is regenerated rather than a stable persisted artifact.",
+    "P08_A": "Admin mutability and service mutability are separate surfaces.",
+    "P08_B": "The three mutating services write only current Calculator-owned snapshots/evidence or local Library projections.",
+    "P08_C": "No schema/migration action is performed; current service issues are not repaired here.",
+    "P08_D": "Management-command mutation risks remain separate explicit operator paths.",
+    "P09": "Direct Library HTTP and Telegram transport remain deferred for boundary reconciliation."
+  },
+  "canonical_mutation_performed": false,
+  "next": "P08-F semantic packet build/review"
+}

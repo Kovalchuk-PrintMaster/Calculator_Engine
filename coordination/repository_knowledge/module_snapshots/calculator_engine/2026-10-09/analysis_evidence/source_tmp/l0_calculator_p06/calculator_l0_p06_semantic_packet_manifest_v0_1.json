@@ -1,0 +1,1279 @@
+{
+  "schema_version": "calculator_l0_p06_semantic_packet_manifest_v0_1",
+  "generated_at": "2026-10-08T10:37:48.851253+00:00",
+  "script_id": "forprint_calculator_l0_p06_semantic_packet_builder_v0_1",
+  "packet": {
+    "id": "P06",
+    "name": "calculation_output_package_reporting_and_provenance",
+    "status": "PACKET_READY_FOR_SEMANTIC_REVIEW",
+    "block2_definition": "Reconstruct result/output-package contracts, reports, warnings, result projections and provenance/reference-version semantics."
+  },
+  "known_bounded_gap": {
+    "id": "provenance_reference_versions",
+    "treatment": "EVIDENCE_ONLY_DO_NOT_IMPLEMENT_DURING_L0"
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean": true
+  },
+  "prerequisites": {
+    "p01": "SEMANTIC_REVIEW_COMPLETE",
+    "p02": "SEMANTIC_REVIEW_COMPLETE",
+    "p03": "SEMANTIC_REVIEW_COMPLETE",
+    "p04": "SEMANTIC_REVIEW_COMPLETE",
+    "p05": "SEMANTIC_REVIEW_COMPLETE",
+    "p05_closeout": "tmp/l0_calculator_p05/calculator_l0_p05_semantic_review_v0_1.json"
+  },
+  "primary_file_count": 22,
+  "supporting_dependency_count": 23,
+  "focused_test_file_count": 6,
+  "primary_files": [
+    "apps/admin/catalog/services/report_projection.py",
+    "apps/api/backend/calculator_engine/app/routers/reports.py",
+    "apps/api/backend/calculator_engine/app/schemas/calculation_output_package.py",
+    "apps/api/backend/calculator_engine/app/schemas/reports.py",
+    "apps/api/backend/calculator_engine/app/services/calculation_output_package.py",
+    "docs/architecture/calculation_output_package.md",
+    "support/fixtures/calculator/business_card_quote_package_example.json",
+    "support/fixtures/calculator/calculation_output_package_response_example.json",
+    "support/fixtures/calculator/calculation_output_package_with_warning_response_example.json",
+    "support/fixtures/calculator/calculation_with_warning_example.json",
+    "support/fixtures/calculator/external_report_example.json",
+    "support/fixtures/calculator/flyer_quote_package_example.json",
+    "support/fixtures/calculator/human_report_example.json",
+    "support/fixtures/calculator/manual_custom_operation_example.json",
+    "support/fixtures/calculator/order_draft_package_example.json",
+    "support/fixtures/calculator/quote_draft_example.json",
+    "support/tests/unit/test_calculation_output_package.py",
+    "support/tests/unit/test_calculation_output_package_api.py",
+    "support/tests/unit/test_calculation_output_package_contracts.py",
+    "support/tests/unit/test_calculation_output_package_warnings.py",
+    "support/tests/unit/test_calculation_result_projections.py",
+    "support/tests/unit/test_reports_api.py"
+  ],
+  "supporting_dependencies": [
+    "apps/admin/catalog/admin/admin_calculation_jobs.py",
+    "apps/admin/catalog/migrations/0006_calculationjob.py",
+    "apps/admin/catalog/migrations/0008_catalogsyncrun_material_external_id_and_more.py",
+    "apps/admin/catalog/models_catalog/model_calculation_jobs.py",
+    "apps/admin/catalog/services/calculation_contracts.py",
+    "apps/admin/catalog/services/calculation_processor.py",
+    "apps/admin/catalog/services/material_consumption.py",
+    "apps/admin/catalog/services/material_consumption_contracts.py",
+    "apps/admin/catalog/services/projection_boundaries.py",
+    "apps/api/backend/calculator_engine/app/routers/catalog_sync.py",
+    "apps/api/backend/calculator_engine/app/routers/configurator_drafts.py",
+    "apps/api/backend/calculator_engine/app/routers/intake.py",
+    "apps/api/backend/calculator_engine/app/schemas/material_consumption.py",
+    "apps/api/backend/calculator_engine/app/services/configurator_submit.py",
+    "apps/api/backend/calculator_engine/app/services/intake_application.py",
+    "apps/api/backend/calculator_engine/app/services/material_consumption_projection.py",
+    "docs/architecture/configurator_submit_consistency.md",
+    "support/tests/unit/test_calculation_scenario_matrix.py",
+    "support/tests/unit/test_configurator_flow_consistency.py",
+    "support/tests/unit/test_configurator_submit_consistency.py",
+    "support/tests/unit/test_intake_quote_api.py",
+    "support/tests/unit/test_material_consumption.py",
+    "support/tests/unit/test_projection_boundaries.py"
+  ],
+  "support_symbol_hits": {
+    "CalculationJob": [
+      "apps/admin/catalog/admin/admin_calculation_jobs.py",
+      "apps/admin/catalog/migrations/0006_calculationjob.py",
+      "apps/admin/catalog/models_catalog/model_calculation_jobs.py",
+      "apps/admin/catalog/services/calculation_processor.py",
+      "apps/api/backend/calculator_engine/app/routers/reports.py",
+      "apps/api/backend/calculator_engine/app/services/calculation_output_package.py",
+      "apps/api/backend/calculator_engine/app/services/material_consumption_projection.py",
+      "support/tests/unit/test_reports_api.py"
+    ],
+    "CalculationRequest": [
+      "apps/admin/catalog/services/__init__.py",
+      "apps/admin/catalog/services/calculation_contracts.py",
+      "apps/admin/catalog/services/calculation_processor.py",
+      "apps/admin/catalog/services/report_projection.py",
+      "apps/api/backend/calculator_engine/app/services/intake_application.py",
+      "support/tests/unit/test_material_consumption.py"
+    ],
+    "CalculationResult": [
+      "apps/admin/catalog/services/__init__.py",
+      "apps/admin/catalog/services/calculation_contracts.py",
+      "apps/admin/catalog/services/calculation_processor.py"
+    ],
+    "build_calculation_output_package": [
+      "apps/api/backend/calculator_engine/app/routers/reports.py",
+      "apps/api/backend/calculator_engine/app/services/calculation_output_package.py",
+      "support/tests/unit/test_calculation_output_package.py",
+      "support/tests/unit/test_calculation_output_package_warnings.py"
+    ],
+    "build_material_consumption_estimate": [
+      "apps/admin/catalog/services/__init__.py",
+      "apps/admin/catalog/services/material_consumption.py",
+      "apps/api/backend/calculator_engine/app/services/calculation_output_package.py",
+      "apps/api/backend/calculator_engine/app/services/material_consumption_projection.py",
+      "support/tests/unit/test_material_consumption.py"
+    ],
+    "build_material_consumption_estimate_from_submit_payload": [
+      "apps/api/backend/calculator_engine/app/services/calculation_output_package.py"
+    ],
+    "build_report_projection": [],
+    "human_report": [
+      "apps/admin/catalog/admin/admin_calculation_jobs.py",
+      "apps/admin/catalog/migrations/0006_calculationjob.py",
+      "apps/admin/catalog/models_catalog/model_calculation_jobs.py",
+      "apps/admin/catalog/services/calculation_contracts.py",
+      "apps/admin/catalog/services/calculation_processor.py",
+      "apps/api/backend/calculator_engine/app/routers/configurator_drafts.py",
+      "apps/api/backend/calculator_engine/app/routers/intake.py",
+      "apps/api/backend/calculator_engine/app/routers/reports.py",
+      "apps/api/backend/calculator_engine/app/services/calculation_output_package.py",
+      "apps/api/backend/calculator_engine/app/services/configurator_submit.py",
+      "apps/api/backend/calculator_engine/app/services/intake_application.py",
+      "docs/architecture/configurator_submit_consistency.md",
+      "support/tests/unit/test_boundary_docs.py",
+      "support/tests/unit/test_calculation_result_projections.py",
+      "support/tests/unit/test_calculation_scenario_matrix.py",
+      "support/tests/unit/test_configurator_flow_consistency.py",
+      "support/tests/unit/test_configurator_submit_consistency.py",
+      "support/tests/unit/test_intake_quote_api.py",
+      "support/tests/unit/test_price_quote.py",
+      "support/tests/unit/test_reports_api.py"
+    ],
+    "external_report": [
+      "apps/admin/catalog/admin/admin_calculation_jobs.py",
+      "apps/admin/catalog/migrations/0006_calculationjob.py",
+      "apps/admin/catalog/models_catalog/model_calculation_jobs.py",
+      "apps/admin/catalog/services/calculation_contracts.py",
+      "apps/admin/catalog/services/calculation_processor.py",
+      "apps/api/backend/calculator_engine/app/routers/configurator_drafts.py",
+      "apps/api/backend/calculator_engine/app/routers/intake.py",
+      "apps/api/backend/calculator_engine/app/routers/reports.py",
+      "apps/api/backend/calculator_engine/app/services/calculation_output_package.py",
+      "apps/api/backend/calculator_engine/app/services/configurator_submit.py",
+      "apps/api/backend/calculator_engine/app/services/intake_application.py",
+      "apps/api/backend/calculator_engine/app/services/material_consumption_projection.py",
+      "docs/architecture/configurator_submit_consistency.md",
+      "support/tests/unit/test_boundary_docs.py",
+      "support/tests/unit/test_calculation_result_projections.py",
+      "support/tests/unit/test_calculation_scenario_matrix.py",
+      "support/tests/unit/test_configurator_submit_consistency.py",
+      "support/tests/unit/test_intake_quote_api.py",
+      "support/tests/unit/test_price_quote.py",
+      "support/tests/unit/test_reports_api.py"
+    ],
+    "warning": [
+      "apps/admin/catalog/services/material_consumption.py",
+      "apps/admin/catalog/services/material_consumption_contracts.py",
+      "apps/api/backend/calculator_engine/app/schemas/calculation_output_package.py",
+      "apps/api/backend/calculator_engine/app/schemas/material_consumption.py",
+      "apps/api/backend/calculator_engine/app/services/calculation_output_package.py",
+      "apps/api/backend/calculator_engine/app/services/material_consumption_projection.py",
+      "docs/architecture/calculation_output_package.md",
+      "support/tests/unit/test_calculation_output_package.py",
+      "support/tests/unit/test_calculation_output_package_contracts.py",
+      "support/tests/unit/test_calculation_output_package_warnings.py"
+    ],
+    "provenance": [],
+    "reference_version": [],
+    "source_system": [
+      "apps/admin/catalog/migrations/0008_catalogsyncrun_material_external_id_and_more.py",
+      "apps/admin/catalog/models_catalog/model_catalog_sync.py",
+      "apps/admin/catalog/models_catalog/model_sync_metadata.py",
+      "apps/admin/catalog/services/catalog_sync.py",
+      "apps/admin/catalog/services/catalog_sync_alerts.py",
+      "apps/admin/catalog/services/projection_boundaries.py",
+      "apps/api/backend/calculator_engine/app/routers/catalog_sync.py",
+      "apps/api/backend/calculator_engine/app/services/material_consumption_projection.py",
+      "support/tests/unit/test_catalog_sync_alerts.py",
+      "support/tests/unit/test_catalog_sync_api.py",
+      "support/tests/unit/test_projection_boundaries.py"
+    ],
+    "used_catalog_source": [
+      "apps/api/backend/calculator_engine/app/schemas/calculation_output_package.py",
+      "apps/api/backend/calculator_engine/app/services/calculation_output_package.py"
+    ]
+  },
+  "focused_test_collection": "support/tests/unit/test_calculation_output_package.py::test_calculation_output_package_can_be_created\nsupport/tests/unit/test_calculation_output_package.py::test_quote_draft_and_order_draft_are_generated_from_submit_payload\nsupport/tests/unit/test_calculation_output_package.py::test_warnings_and_manual_custom_operations_are_preserved\nsupport/tests/unit/test_calculation_output_package.py::test_output_package_is_json_serializable\nsupport/tests/unit/test_calculation_output_package.py::test_output_package_fixtures_validate_successfully\nsupport/tests/unit/test_calculation_output_package_api.py::test_get_calculation_output_package_for_job\nsupport/tests/unit/test_calculation_output_package_api.py::test_get_calculation_output_package_for_missing_job\nsupport/tests/unit/test_calculation_output_package_contracts.py::test_output_package_response_fixture_validates\nsupport/tests/unit/test_calculation_output_package_contracts.py::test_output_package_warning_response_fixture_validates\nsupport/tests/unit/test_calculation_output_package_contracts.py::test_output_package_endpoint_contract_shape\nsupport/tests/unit/test_calculation_output_package_contracts.py::test_output_package_endpoint_preserves_warning_contract_shape\nsupport/tests/unit/test_calculation_output_package_warnings.py::test_output_package_generates_default_warnings_for_foil_and_waste\nsupport/tests/unit/test_calculation_output_package_warnings.py::test_output_package_generates_waste_warning_without_foil\nsupport/tests/unit/test_calculation_output_package_warnings.py::test_explicit_warning_is_merged_without_duplicates\nsupport/tests/unit/test_calculation_result_projections.py::test_calculation_job_snapshot_fixture_shape\nsupport/tests/unit/test_calculation_result_projections.py::test_human_report_fixture_is_calculator_projection\nsupport/tests/unit/test_calculation_result_projections.py::test_external_report_fixture_is_calculator_projection\nsupport/tests/unit/test_calculation_result_projections.py::test_price_breakdown_remains_explicit_and_separate_from_material_estimate\nsupport/tests/unit/test_calculation_result_projections.py::test_reports_endpoint_returns_calculator_owned_projection_shapes\nsupport/tests/unit/test_reports_api.py::test_get_job_report_after_intake\nsupport/tests/unit/test_reports_api.py::test_get_job_report_returns_404_for_missing_job\n\n21 tests collected in 0.82s",
+  "semantic_questions": [
+    "What is the exact Calculator-owned meaning of CalculationOutputPackage: result contract, order draft, execution instruction, or something else?",
+    "Which report forms are Calculator-owned projections versus external/accounting/order/production truth?",
+    "What are the exact human_report and external_report semantics, and which one is normative for machine consumers?",
+    "Which identifiers and timestamps are stable/replayable versus regenerated projections?",
+    "What warnings are produced, where are they sourced, and can warnings alter success/completion semantics?",
+    "How are material-consumption estimates embedded, and does P06 duplicate P05 construction logic?",
+    "Which source_system/catalog/reference/version fields are real provenance and which are placeholders, inferred, hard-coded, or absent?",
+    "Is the known `provenance_reference_versions` gap implemented, partially represented, or still absent?",
+    "Does any output package or report claim canonical order, customer, warehouse, accounting, prepress, or production authority?",
+    "Which values are snapshots from P01–P05 inputs and which are newly derived Calculator outputs?",
+    "Are report/output fixtures aligned with current schemas/services or preserving stale generations?",
+    "Are there duplicate, shadowed, legacy, placeholder, sandbox, demo, or manual-only report paths?",
+    "What idempotency/reproducibility semantics exist for regenerated output packages and reports?",
+    "What error/partial/failure semantics exist when optional report material, warnings, or references are unavailable?",
+    "What should be REUSE / EXTEND / ADAPT / REPLACE / NEW after semantic reconciliation?"
+  ],
+  "cross_packet_notes": {
+    "P01": [
+      "P06 packages price/calculation results produced from current P01 pricing semantics."
+    ],
+    "P02": [
+      "P06 report/output surfaces consume CalculationJob and CalculationResult evidence."
+    ],
+    "P03": [
+      "Configurator submit/output paths may surface P06 package/report projections."
+    ],
+    "P04": [
+      "Catalog/product/material/brand values in output remain projections/snapshots, not canonical Library truth."
+    ],
+    "P05": [
+      "P06 currently carries material-consumption evidence; P05 closeout identified duplicate construction and provenance gaps that must be reviewed here."
+    ],
+    "P07_or_P09": [
+      "HTTP/runtime exposure and external transport discovered here are evidence for later packets, not permission to widen authority."
+    ]
+  },
+  "segmentation_rule": "Multi-packet membership is intentional coupling evidence; packet membership is not final semantic classification.",
+  "canonical_mutation_performed": false,
+  "files": [
+    {
+      "path": "apps/admin/catalog/services/report_projection.py",
+      "role": "PRIMARY",
+      "sha256": "66e33a3e1ec5ec9af03e1d05505e93d724b533292c33044261e03300bb656f60",
+      "size_bytes": 2757,
+      "line_count": 83,
+      "python_shape": {
+        "functions": [
+          "_serialize_quote_line",
+          "_serialize_route_step",
+          "build_external_quote_response",
+          "build_human_quote_report"
+        ],
+        "classes": [],
+        "imports": [
+          "__future__.annotations",
+          "catalog.services.calculation_contracts.CalculationRequest",
+          "catalog.services.pricing.QuoteResult"
+        ]
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/reports.py",
+      "role": "PRIMARY",
+      "sha256": "c9f282b6aee0f64f8d49b3b7ebbf5f2489da2b15f2904f10cbd1acd7e4dd2b05",
+      "size_bytes": 6848,
+      "line_count": 224,
+      "python_shape": {
+        "functions": [
+          "_material_consumption_estimate_to_dict",
+          "get_calculation_job_report",
+          "get_job_material_consumption_estimate",
+          "get_job_output_package",
+          "get_job_report"
+        ],
+        "classes": [
+          "CalculationJobMetaResponse",
+          "CalculationJobReportData",
+          "CalculationJobReportEnvelope",
+          "CalculationJobReportNotFoundError",
+          "CalculationJobReportResult",
+          "CalculationOutputPackageEnvelope",
+          "MaterialConsumptionEstimateEnvelope"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.adapters.django_bootstrap.setup_django",
+          "calculator_engine.app.api_errors.ApiMeta",
+          "calculator_engine.app.api_errors.build_api_error_response",
+          "calculator_engine.app.api_errors.build_api_meta",
+          "calculator_engine.app.schemas.calculation_output_package.CalculationOutputPackageSchema",
+          "calculator_engine.app.schemas.material_consumption.MaterialConsumptionEstimateSchema",
+          "calculator_engine.app.schemas.reports.ExternalQuoteReportSchema",
+          "calculator_engine.app.schemas.reports.HumanQuoteReportSchema",
+          "calculator_engine.app.services.calculation_output_package.CalculationOutputPackageNotFoundError",
+          "calculator_engine.app.services.calculation_output_package.build_calculation_output_package_for_job",
+          "calculator_engine.app.services.material_consumption_projection.MaterialConsumptionProjectionNotFoundError",
+          "calculator_engine.app.services.material_consumption_projection.MaterialConsumptionProjectionValidationError",
+          "calculator_engine.app.services.material_consumption_projection.build_calculation_job_material_consumption_estimate",
+          "catalog.models.CalculationJob",
+          "dataclasses.asdict",
+          "decimal.Decimal",
+          "fastapi.APIRouter",
+          "pydantic.BaseModel",
+          "typing.Literal",
+          "uuid.UUID"
+        ]
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/schemas/calculation_output_package.py",
+      "role": "PRIMARY",
+      "sha256": "ff7d299a648c6e058307e74832fe3149e2348c9c354ddc0e39822289005a18ad",
+      "size_bytes": 3338,
+      "line_count": 130,
+      "python_shape": {
+        "functions": [],
+        "classes": [
+          "AccountingLineDraftSchema",
+          "CalculationOutputPackageSchema",
+          "ManualCustomOperationDraftSchema",
+          "OperationSequenceSchema",
+          "OrderDraftSchema",
+          "PrepressRequirementDraftSchema",
+          "PriceBreakdownSchema",
+          "ProductionMethodPlanSchema",
+          "QuoteDraftSchema",
+          "SourceContextSchema",
+          "ValidationWarningSchema"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.app.schemas.material_consumption.MaterialConsumptionEstimateSchema",
+          "calculator_engine.app.schemas.reports.QuoteLineSchema",
+          "calculator_engine.app.schemas.reports.QuoteRouteStepSchema",
+          "decimal.Decimal",
+          "pydantic.BaseModel",
+          "pydantic.Field",
+          "typing.Literal"
+        ]
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/schemas/reports.py",
+      "role": "PRIMARY",
+      "sha256": "f371b46b42672bde84297072dc428d9efc96177bd1df95041e5aa7eb23ffc664",
+      "size_bytes": 1424,
+      "line_count": 65,
+      "python_shape": {
+        "functions": [],
+        "classes": [
+          "ExternalQuoteReportSchema",
+          "HumanQuoteReportSchema",
+          "QuoteLineSchema",
+          "QuoteRouteStepSchema"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "decimal.Decimal",
+          "pydantic.BaseModel"
+        ]
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/calculation_output_package.py",
+      "role": "PRIMARY",
+      "sha256": "94dff0d6d795e3a45bd53a4a5ee87687f42b48f01a74661ec7002399e2a2cfd1",
+      "size_bytes": 17941,
+      "line_count": 515,
+      "python_shape": {
+        "functions": [
+          "_as_dict",
+          "_as_list",
+          "_build_submit_payload_like_from_job",
+          "_find_material_line",
+          "_route_codes_from_human_report",
+          "_summary_lines_from_human_report",
+          "build_accounting_line_drafts_from_submit_payload",
+          "build_calculation_output_package_for_job",
+          "build_calculation_output_package_from_submit_payload",
+          "build_default_validation_warnings_from_submit_payload",
+          "build_material_consumption_estimate_from_submit_payload",
+          "build_operation_sequence_from_submit_payload",
+          "build_order_draft_from_submit_payload",
+          "build_prepress_requirement_drafts_from_submit_payload",
+          "build_price_breakdown_from_submit_payload",
+          "build_production_method_plan_from_submit_payload",
+          "build_quote_draft_from_submit_payload",
+          "build_source_context_from_submit_payload",
+          "calculation_output_package_to_dict",
+          "merge_validation_warnings",
+          "price_breakdown_to_quote_draft_dict"
+        ],
+        "classes": [
+          "CalculationOutputPackageError",
+          "CalculationOutputPackageNotFoundError"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.adapters.django_bootstrap.setup_django",
+          "calculator_engine.app.schemas.calculation_output_package.AccountingLineDraftSchema",
+          "calculator_engine.app.schemas.calculation_output_package.CalculationOutputPackageSchema",
+          "calculator_engine.app.schemas.calculation_output_package.ManualCustomOperationDraftSchema",
+          "calculator_engine.app.schemas.calculation_output_package.OperationSequenceSchema",
+          "calculator_engine.app.schemas.calculation_output_package.OrderDraftSchema",
+          "calculator_engine.app.schemas.calculation_output_package.PrepressRequirementDraftSchema",
+          "calculator_engine.app.schemas.calculation_output_package.PriceBreakdownSchema",
+          "calculator_engine.app.schemas.calculation_output_package.ProductionMethodPlanSchema",
+          "calculator_engine.app.schemas.calculation_output_package.QuoteDraftSchema",
+          "calculator_engine.app.schemas.calculation_output_package.SourceContextSchema",
+          "calculator_engine.app.schemas.calculation_output_package.ValidationWarningSchema",
+          "catalog.models.CalculationJob",
+          "datetime.datetime",
+          "datetime.timezone",
+          "decimal.Decimal",
+          "json",
+          "typing.Any",
+          "uuid.UUID",
+          "uuid.uuid4"
+        ]
+      }
+    },
+    {
+      "path": "docs/architecture/calculation_output_package.md",
+      "role": "PRIMARY",
+      "sha256": "454aa7492f1078f4c404afd253a81b7357482a9ed212473857ce2d63f16f7b60",
+      "size_bytes": 3472,
+      "line_count": 131,
+      "python_shape": null
+    },
+    {
+      "path": "support/fixtures/calculator/business_card_quote_package_example.json",
+      "role": "PRIMARY",
+      "sha256": "59ebd8dadadd23637dcb292c2fddd152cd36858f357b46c30dca0a71edf6ab1d",
+      "size_bytes": 5559,
+      "line_count": 188,
+      "python_shape": null
+    },
+    {
+      "path": "support/fixtures/calculator/calculation_output_package_response_example.json",
+      "role": "PRIMARY",
+      "sha256": "d67f030e7f7402b348c9ccf4a081c2891a5540dd22f86188fb7bcad1a442e2f2",
+      "size_bytes": 6079,
+      "line_count": 193,
+      "python_shape": null
+    },
+    {
+      "path": "support/fixtures/calculator/calculation_output_package_with_warning_response_example.json",
+      "role": "PRIMARY",
+      "sha256": "c7222e75f67659ff614a28912a5c8060ccc568f73b7b0e7dcb27a5d6363009ac",
+      "size_bytes": 6436,
+      "line_count": 206,
+      "python_shape": null
+    },
+    {
+      "path": "support/fixtures/calculator/calculation_with_warning_example.json",
+      "role": "PRIMARY",
+      "sha256": "75bd42054f8e49ff91194057244daf5e02e8df50f19063f5115b53ca378945cf",
+      "size_bytes": 5753,
+      "line_count": 195,
+      "python_shape": null
+    },
+    {
+      "path": "support/fixtures/calculator/external_report_example.json",
+      "role": "PRIMARY",
+      "sha256": "952012fc8dff94bd30c687a55f50c5ead5bc2a464d98c6d4bfeb93d4d5b067ff",
+      "size_bytes": 884,
+      "line_count": 33,
+      "python_shape": null
+    },
+    {
+      "path": "support/fixtures/calculator/flyer_quote_package_example.json",
+      "role": "PRIMARY",
+      "sha256": "5443dfa96c01a915cf84667f95e3865d70177a5f40c8a4eb0d6897b7688b7cbd",
+      "size_bytes": 4747,
+      "line_count": 165,
+      "python_shape": null
+    },
+    {
+      "path": "support/fixtures/calculator/human_report_example.json",
+      "role": "PRIMARY",
+      "sha256": "137814b0d8cc4579c456cad6e1b24c8014bcb365cdcedc9bb1ef08244508816b",
+      "size_bytes": 1498,
+      "line_count": 58,
+      "python_shape": null
+    },
+    {
+      "path": "support/fixtures/calculator/manual_custom_operation_example.json",
+      "role": "PRIMARY",
+      "sha256": "a3019d0a76fc886a28a19b4606aa8e50b69a1f309bbfa02c29fcf1c2db3d4097",
+      "size_bytes": 294,
+      "line_count": 8,
+      "python_shape": null
+    },
+    {
+      "path": "support/fixtures/calculator/order_draft_package_example.json",
+      "role": "PRIMARY",
+      "sha256": "2f41919b89aac96a5992bd48db2a79ba53d83a746ffd6a8e052629627018f214",
+      "size_bytes": 5561,
+      "line_count": 188,
+      "python_shape": null
+    },
+    {
+      "path": "support/fixtures/calculator/quote_draft_example.json",
+      "role": "PRIMARY",
+      "sha256": "1d8777e0e1ffba29ecd13eb47a00d0a5995735badd4c4b89305f725aee33ca07",
+      "size_bytes": 574,
+      "line_count": 23,
+      "python_shape": null
+    },
+    {
+      "path": "support/tests/unit/test_calculation_output_package.py",
+      "role": "PRIMARY",
+      "sha256": "308a434b409ab4213e20d123b846e60f5e4a9b48e7d757f3e08a955e0236c864",
+      "size_bytes": 5110,
+      "line_count": 152,
+      "python_shape": {
+        "functions": [
+          "_build_submit_payload",
+          "_load_json",
+          "test_calculation_output_package_can_be_created",
+          "test_output_package_fixtures_validate_successfully",
+          "test_output_package_is_json_serializable",
+          "test_quote_draft_and_order_draft_are_generated_from_submit_payload",
+          "test_warnings_and_manual_custom_operations_are_preserved"
+        ],
+        "classes": [],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.app.main.app",
+          "calculator_engine.app.schemas.calculation_output_package.CalculationOutputPackageSchema",
+          "calculator_engine.app.schemas.calculation_output_package.ManualCustomOperationDraftSchema",
+          "calculator_engine.app.services.calculation_output_package.build_calculation_output_package_from_submit_payload",
+          "calculator_engine.app.services.calculation_output_package.calculation_output_package_to_dict",
+          "fastapi.testclient.TestClient",
+          "json",
+          "pathlib.Path"
+        ]
+      }
+    },
+    {
+      "path": "support/tests/unit/test_calculation_output_package_api.py",
+      "role": "PRIMARY",
+      "sha256": "be52afc55c8bac2e842be7e9f71c77bf224272c51a6f136d0ec1a91e51e20c61",
+      "size_bytes": 2363,
+      "line_count": 69,
+      "python_shape": {
+        "functions": [
+          "_create_job",
+          "test_get_calculation_output_package_for_job",
+          "test_get_calculation_output_package_for_missing_job"
+        ],
+        "classes": [],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.app.main.app",
+          "fastapi.testclient.TestClient"
+        ]
+      }
+    },
+    {
+      "path": "support/tests/unit/test_calculation_output_package_contracts.py",
+      "role": "PRIMARY",
+      "sha256": "096974596b263c936742775489f3e81aad8dc414e6aa483a4b999850da21ac45",
+      "size_bytes": 3392,
+      "line_count": 109,
+      "python_shape": {
+        "functions": [
+          "_create_job",
+          "_load_json",
+          "test_output_package_endpoint_contract_shape",
+          "test_output_package_endpoint_preserves_warning_contract_shape",
+          "test_output_package_response_fixture_validates",
+          "test_output_package_warning_response_fixture_validates"
+        ],
+        "classes": [],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.app.main.app",
+          "calculator_engine.app.schemas.calculation_output_package.CalculationOutputPackageSchema",
+          "fastapi.testclient.TestClient",
+          "json",
+          "pathlib.Path"
+        ]
+      }
+    },
+    {
+      "path": "support/tests/unit/test_calculation_output_package_warnings.py",
+      "role": "PRIMARY",
+      "sha256": "9f6b6ca20b365470088f963cc84f236cc01794ba047e89c9c226b9b2950f9556",
+      "size_bytes": 2932,
+      "line_count": 90,
+      "python_shape": {
+        "functions": [
+          "_build_submit_payload",
+          "test_explicit_warning_is_merged_without_duplicates",
+          "test_output_package_generates_default_warnings_for_foil_and_waste",
+          "test_output_package_generates_waste_warning_without_foil"
+        ],
+        "classes": [],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.app.main.app",
+          "calculator_engine.app.services.calculation_output_package.build_calculation_output_package_from_submit_payload",
+          "fastapi.testclient.TestClient"
+        ]
+      }
+    },
+    {
+      "path": "support/tests/unit/test_calculation_result_projections.py",
+      "role": "PRIMARY",
+      "sha256": "894da2263e77a1b756c412d69d8d1c1358a144bfbd4ec963ee99715722dc4b10",
+      "size_bytes": 3134,
+      "line_count": 91,
+      "python_shape": {
+        "functions": [
+          "_load_json",
+          "test_calculation_job_snapshot_fixture_shape",
+          "test_external_report_fixture_is_calculator_projection",
+          "test_human_report_fixture_is_calculator_projection",
+          "test_price_breakdown_remains_explicit_and_separate_from_material_estimate",
+          "test_reports_endpoint_returns_calculator_owned_projection_shapes"
+        ],
+        "classes": [],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.app.main.app",
+          "fastapi.testclient.TestClient",
+          "json",
+          "pathlib.Path"
+        ]
+      }
+    },
+    {
+      "path": "support/tests/unit/test_reports_api.py",
+      "role": "PRIMARY",
+      "sha256": "ca81142534b14779c8a8e8568d5a28d0a7f0e2e846e14a2e3b8dd1d4ead1d5df",
+      "size_bytes": 2293,
+      "line_count": 62,
+      "python_shape": {
+        "functions": [
+          "test_get_job_report_after_intake",
+          "test_get_job_report_returns_404_for_missing_job"
+        ],
+        "classes": [],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.app.main.app",
+          "fastapi.testclient.TestClient"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_calculation_jobs.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "b47a23a930c35a1a5944bc55cfc27844fc44c5ab645548ba43c562351d0e0c70",
+      "size_bytes": 1018,
+      "line_count": 42,
+      "python_shape": {
+        "functions": [],
+        "classes": [
+          "CalculationJobAdmin"
+        ],
+        "imports": [
+          "django.contrib.admin",
+          "models.CalculationJob"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0006_calculationjob.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "1ab3d06eaa44afa678d54746dffcb9e2c25a9a2b74fba66ac1105c73188a30ef",
+      "size_bytes": 4760,
+      "line_count": 115,
+      "python_shape": {
+        "functions": [],
+        "classes": [
+          "Migration"
+        ],
+        "imports": [
+          "django.db.migrations",
+          "django.db.models",
+          "uuid"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0008_catalogsyncrun_material_external_id_and_more.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "c36b204c7bf75b7b1b63d72bf97530ec5a05b796cc5632e796bca9a80154dde2",
+      "size_bytes": 7794,
+      "line_count": 214,
+      "python_shape": {
+        "functions": [],
+        "classes": [
+          "Migration"
+        ],
+        "imports": [
+          "django.db.migrations",
+          "django.db.models",
+          "django.db.models.deletion",
+          "uuid"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_calculation_jobs.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "92bbd56497f2ffae45152cc721595f3f657e9bbe9a6cebc02496cf5314abfac8",
+      "size_bytes": 2928,
+      "line_count": 83,
+      "python_shape": {
+        "functions": [
+          "__str__"
+        ],
+        "classes": [
+          "CalculationJob",
+          "CalculationSource",
+          "CalculationStatus",
+          "Meta"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "django.db.models",
+          "uuid.uuid4"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/services/calculation_contracts.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "a17ce61be77ea1e8b583b03c61095eccf81a76e3041dd7c819007e85a194d08c",
+      "size_bytes": 1673,
+      "line_count": 62,
+      "python_shape": {
+        "functions": [
+          "to_normalized_payload"
+        ],
+        "classes": [
+          "CalculationRequest",
+          "CalculationResult"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "dataclasses.dataclass",
+          "dataclasses.field",
+          "decimal.Decimal"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/services/calculation_processor.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "23937824dbb687db2c75db2b8eac6356eeaf7a9eb42a846b6310fb03f0cce08a",
+      "size_bytes": 7281,
+      "line_count": 234,
+      "python_shape": {
+        "functions": [
+          "build_calculation_result_from_job",
+          "create_calculation_job",
+          "fail_calculation_job",
+          "finalize_calculation_job",
+          "get_reused_calculation_job",
+          "process_calculation_request",
+          "run_calculation_request"
+        ],
+        "classes": [
+          "CalculationIdempotencyConflictError",
+          "CalculationProcessingError"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "catalog.models.CalculationJob",
+          "catalog.models.Material",
+          "catalog.models.ProductTemplate",
+          "catalog.services.calculation_contracts.CalculationRequest",
+          "catalog.services.calculation_contracts.CalculationResult",
+          "catalog.services.pricing.PricingDataError",
+          "catalog.services.pricing.build_price_quote",
+          "catalog.services.report_projection.build_external_quote_response",
+          "catalog.services.report_projection.build_human_quote_report",
+          "catalog.services.route_builder.RouteValidationError",
+          "decimal.Decimal",
+          "django.db.transaction",
+          "django.utils.timezone"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/services/material_consumption.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "4ecfd6daf023dc6110660f2d2746a4a72954195f78f07482eadf2296c1f25005",
+      "size_bytes": 2088,
+      "line_count": 69,
+      "python_shape": {
+        "functions": [
+          "_utc_now_iso",
+          "build_material_consumption_estimate",
+          "material_consumption_estimate_to_dict"
+        ],
+        "classes": [],
+        "imports": [
+          "__future__.annotations",
+          "dataclasses.asdict",
+          "datetime.datetime",
+          "datetime.timezone",
+          "decimal.Decimal",
+          "material_consumption_contracts.MaterialConsumptionEstimate",
+          "uuid.uuid4"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/services/material_consumption_contracts.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "9965177e1f7f5c051882f2f8451e05b2a2eb228aface1ac0593d0885b8f94c49",
+      "size_bytes": 842,
+      "line_count": 34,
+      "python_shape": {
+        "functions": [],
+        "classes": [
+          "MaterialConsumptionEstimate"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "dataclasses.dataclass",
+          "dataclasses.field",
+          "decimal.Decimal",
+          "typing.Literal"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/services/projection_boundaries.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "a76915db4809510d50c27e7880e01e0914e8f575798a41466b021b051c280546",
+      "size_bytes": 3458,
+      "line_count": 133,
+      "python_shape": {
+        "functions": [
+          "_normalize",
+          "assert_projection_usage",
+          "build_projection_boundary_descriptor"
+        ],
+        "classes": [
+          "ProjectionBoundaryDescriptor",
+          "ProjectionBoundaryError"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "dataclasses.dataclass",
+          "typing.Literal"
+        ]
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/catalog_sync.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "1b14463536af3d0edc601e7d4432954171e004a433c441ef2d1402a9b011fbdc",
+      "size_bytes": 1920,
+      "line_count": 71,
+      "python_shape": {
+        "functions": [
+          "get_latest_catalog_sync_run"
+        ],
+        "classes": [
+          "CatalogSyncRunData",
+          "CatalogSyncRunEnvelope"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.adapters.django_bootstrap.setup_django",
+          "calculator_engine.app.api_errors.ApiMeta",
+          "calculator_engine.app.api_errors.build_api_error_response",
+          "calculator_engine.app.api_errors.build_api_meta",
+          "catalog.models.CatalogSyncRun",
+          "fastapi.APIRouter",
+          "pydantic.BaseModel",
+          "typing.Literal"
+        ]
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/configurator_drafts.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "7645b628de876b9b6966c46be632c47d124ad1febfcd04b22376d90ae1345c1e",
+      "size_bytes": 18167,
+      "line_count": 591,
+      "python_shape": {
+        "functions": [
+          "_material_consumption_estimate_to_dict",
+          "_to_envelope",
+          "create_draft",
+          "get_draft",
+          "get_draft_context",
+          "get_draft_material_consumption_estimate",
+          "get_draft_quote_preview",
+          "patch_draft",
+          "submit_draft"
+        ],
+        "classes": [
+          "ConfiguratorClientSchema",
+          "ConfiguratorDraftContextData",
+          "ConfiguratorDraftContextEnvelope",
+          "ConfiguratorDraftCreateRequest",
+          "ConfiguratorDraftData",
+          "ConfiguratorDraftEnvelope",
+          "ConfiguratorDraftPatchRequest",
+          "ConfiguratorDraftQuoteLineSchema",
+          "ConfiguratorDraftQuotePreviewData",
+          "ConfiguratorDraftQuotePreviewEnvelope",
+          "ConfiguratorDraftQuoteRouteStepSchema",
+          "ConfiguratorDraftSubmitContextSchema",
+          "ConfiguratorDraftSubmitData",
+          "ConfiguratorDraftSubmitEnvelope",
+          "ConfiguratorDraftSubmitRequest",
+          "ConfiguratorMaterialOptionSchema",
+          "MaterialConsumptionEstimateEnvelope"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.app.api_errors.ApiMeta",
+          "calculator_engine.app.api_errors.build_api_error_response",
+          "calculator_engine.app.api_errors.build_api_meta",
+          "calculator_engine.app.dependencies.context.get_request_context",
+          "calculator_engine.app.schemas.material_consumption.MaterialConsumptionEstimateSchema",
+          "calculator_engine.app.schemas.reports.ExternalQuoteReportSchema",
+          "calculator_engine.app.schemas.reports.HumanQuoteReportSchema",
+          "calculator_engine.app.services.configurator_context.ConfiguratorContextNotFoundError",
+          "calculator_engine.app.services.configurator_context.ConfiguratorContextValidationError",
+          "calculator_engine.app.services.configurator_context.build_configurator_draft_context",
+          "calculator_engine.app.services.configurator_context.build_configurator_draft_quote_preview",
+          "calculator_engine.app.services.configurator_drafts.ConfiguratorDraftBrandError",
+          "calculator_engine.app.services.configurator_drafts.ConfiguratorDraftNotFoundError",
+          "calculator_engine.app.services.configurator_drafts.ConfiguratorDraftValidationError",
+          "calculator_engine.app.services.configurator_drafts.create_configurator_draft",
+          "calculator_engine.app.services.configurator_drafts.get_configurator_draft",
+          "calculator_engine.app.services.configurator_drafts.update_configurator_draft",
+          "calculator_engine.app.services.configurator_submit.ConfiguratorSubmitNotFoundError",
+          "calculator_engine.app.services.configurator_submit.ConfiguratorSubmitValidationError",
+          "calculator_engine.app.services.configurator_submit.submit_configurator_draft",
+          "calculator_engine.app.services.material_consumption_projection.MaterialConsumptionProjectionNotFoundError",
+          "calculator_engine.app.services.material_consumption_projection.MaterialConsumptionProjectionValidationError",
+          "calculator_engine.app.services.material_consumption_projection.build_draft_material_consumption_estimate",
+          "calculator_engine.shared.request_context.ResolvedRequestContext",
+          "dataclasses.asdict",
+          "decimal.Decimal",
+          "fastapi.APIRouter",
+          "fastapi.Body",
+          "fastapi.Depends",
+          "pydantic.BaseModel",
+          "pydantic.Field",
+          "typing.Any",
+          "typing.Literal"
+        ]
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/intake.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "a0be3fdb60c347f6ec75219f9a3088f4abe2ffcccfb7bd6d0cc98ffb00e8f13c",
+      "size_bytes": 5996,
+      "line_count": 192,
+      "python_shape": {
+        "functions": [
+          "intake_quote"
+        ],
+        "classes": [
+          "CalculationQuoteIntakeData",
+          "CalculationQuoteIntakeEnvelope",
+          "CalculationQuoteIntakeRequest",
+          "IntakeResolvedContextResponse"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.adapters.django_bootstrap.setup_django",
+          "calculator_engine.app.api_errors.ApiMeta",
+          "calculator_engine.app.api_errors.build_api_error_response",
+          "calculator_engine.app.api_errors.build_api_meta",
+          "calculator_engine.app.api_errors.build_intake_processing_error_response",
+          "calculator_engine.app.dependencies.context.get_request_context",
+          "calculator_engine.app.schemas.intake_v1.ExternalQuoteIntakeRequestV1",
+          "calculator_engine.app.schemas.reports.ExternalQuoteReportSchema",
+          "calculator_engine.app.schemas.reports.HumanQuoteReportSchema",
+          "calculator_engine.app.services.intake_alerts.notify_intake_alert",
+          "calculator_engine.app.services.intake_application.IntakeApplicationBrandError",
+          "calculator_engine.app.services.intake_application.IntakeApplicationIdempotencyConflictError",
+          "calculator_engine.app.services.intake_application.IntakeApplicationNormalizationError",
+          "calculator_engine.app.services.intake_application.IntakeApplicationProcessingError",
+          "calculator_engine.app.services.intake_application.process_quote_intake",
+          "calculator_engine.shared.request_context.ResolvedRequestContext",
+          "decimal.Decimal",
+          "fastapi.APIRouter",
+          "fastapi.Body",
+          "fastapi.Depends",
+          "pydantic.BaseModel",
+          "pydantic.Field",
+          "typing.Any",
+          "typing.Literal"
+        ]
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/schemas/material_consumption.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "b6deef1e235b697ea30516157a9746affb9430a8bc0ea287d4010119e15e3827",
+      "size_bytes": 679,
+      "line_count": 27,
+      "python_shape": {
+        "functions": [],
+        "classes": [
+          "MaterialConsumptionEstimateSchema"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "decimal.Decimal",
+          "pydantic.BaseModel",
+          "typing.Literal"
+        ]
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/configurator_submit.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "b8eb55e721efb8693ff4b3d0b44a33539271a4cd5468e13b894ab4b35ae356ea",
+      "size_bytes": 8171,
+      "line_count": 243,
+      "python_shape": {
+        "functions": [
+          "_as_decimal",
+          "_external_report_route_codes",
+          "_human_report_route_codes",
+          "_preview_route_codes",
+          "_validate_submit_matches_preview",
+          "submit_configurator_draft"
+        ],
+        "classes": [
+          "ConfiguratorDraftSubmitResult",
+          "ConfiguratorSubmitContext",
+          "ConfiguratorSubmitError",
+          "ConfiguratorSubmitNotFoundError",
+          "ConfiguratorSubmitValidationError"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.adapters.django_bootstrap.setup_django",
+          "calculator_engine.app.services.configurator_context.build_configurator_draft_quote_preview",
+          "calculator_engine.app.services.configurator_flow.resolve_configurator_draft_flow_state",
+          "calculator_engine.app.services.intake_application.IntakeApplicationBrandError",
+          "calculator_engine.app.services.intake_application.IntakeApplicationIdempotencyConflictError",
+          "calculator_engine.app.services.intake_application.IntakeApplicationNormalizationError",
+          "calculator_engine.app.services.intake_application.IntakeApplicationProcessingError",
+          "calculator_engine.app.services.intake_application.process_quote_intake",
+          "catalog.models.ConfiguratorDraft",
+          "dataclasses.dataclass",
+          "decimal.Decimal",
+          "django.utils.timezone"
+        ]
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/intake_application.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "2fa98208e31105e8b3deb8bcd948a906ac04063c1914a18addc814832f609a18",
+      "size_bytes": 5940,
+      "line_count": 174,
+      "python_shape": {
+        "functions": [
+          "process_quote_intake"
+        ],
+        "classes": [
+          "IntakeApplicationBrandError",
+          "IntakeApplicationError",
+          "IntakeApplicationIdempotencyConflictError",
+          "IntakeApplicationNormalizationError",
+          "IntakeApplicationProcessingError",
+          "IntakeQuoteSuccess",
+          "IntakeResolvedContext"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.app.intake_normalization.IntakeNormalizationError",
+          "calculator_engine.app.intake_normalization.normalize_quote_intake_payload",
+          "calculator_engine.app.services.intake_request_mapper.IntakeRequestMappingError",
+          "calculator_engine.app.services.intake_request_mapper.map_external_quote_intake_request",
+          "catalog.services.CalculationIdempotencyConflictError",
+          "catalog.services.CalculationProcessingError",
+          "catalog.services.CalculationRequest",
+          "catalog.services.process_calculation_request",
+          "catalog.services.resolve_brand_runtime_defaults",
+          "dataclasses.dataclass",
+          "decimal.Decimal",
+          "typing.Any"
+        ]
+      }
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/material_consumption_projection.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "cba65eb2eade3dba3b529f3b2a36a3ec86f712274b5306aac26628c95d835729",
+      "size_bytes": 5482,
+      "line_count": 170,
+      "python_shape": {
+        "functions": [
+          "_extract_material_line",
+          "build_calculation_job_material_consumption_estimate",
+          "build_draft_material_consumption_estimate"
+        ],
+        "classes": [
+          "MaterialConsumptionProjectionError",
+          "MaterialConsumptionProjectionNotFoundError",
+          "MaterialConsumptionProjectionValidationError"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.adapters.django_bootstrap.setup_django",
+          "calculator_engine.app.services.configurator_flow.resolve_configurator_draft_flow_state",
+          "catalog.models.CalculationJob",
+          "catalog.models.ConfiguratorDraft",
+          "catalog.models.Material",
+          "catalog.models.ProductTemplate",
+          "catalog.services.assert_projection_usage",
+          "catalog.services.build_material_consumption_estimate",
+          "catalog.services.build_price_quote"
+        ]
+      }
+    },
+    {
+      "path": "docs/architecture/configurator_submit_consistency.md",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "50481c310b5c1fccc865451be8b0cd350cbe5b5d9eecdf1dea737664d293cd63",
+      "size_bytes": 766,
+      "line_count": 37,
+      "python_shape": null
+    },
+    {
+      "path": "support/tests/unit/test_calculation_scenario_matrix.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "e365a6840c91c4ba6e85cf5521093f5006ef0396877f262afe80dd0b6eacf671",
+      "size_bytes": 4066,
+      "line_count": 121,
+      "python_shape": {
+        "functions": [
+          "_create_ready_draft",
+          "_load_scenarios",
+          "test_calculation_scenario_matrix_phase_a",
+          "test_scenario_matrix_fixture_is_valid_json"
+        ],
+        "classes": [],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.app.main.app",
+          "decimal.Decimal",
+          "fastapi.testclient.TestClient",
+          "json",
+          "pathlib.Path"
+        ]
+      }
+    },
+    {
+      "path": "support/tests/unit/test_configurator_flow_consistency.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "66371e602d5d8d6b57ab058e34c6e936ae3426bd067f55a6b200e3d01eeca7bb",
+      "size_bytes": 1700,
+      "line_count": 50,
+      "python_shape": {
+        "functions": [
+          "test_preview_material_estimate_and_submit_are_consistent"
+        ],
+        "classes": [],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.app.main.app",
+          "fastapi.testclient.TestClient"
+        ]
+      }
+    },
+    {
+      "path": "support/tests/unit/test_configurator_submit_consistency.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "5f79600fc2a39e2cb315864ad9c768436280c853cc02c84a65ab84e5fccdc6e2",
+      "size_bytes": 3759,
+      "line_count": 109,
+      "python_shape": {
+        "functions": [
+          "test_submit_matches_preview_and_saved_report",
+          "test_submitted_draft_stores_preview_snapshot_state"
+        ],
+        "classes": [],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.app.main.app",
+          "fastapi.testclient.TestClient"
+        ]
+      }
+    },
+    {
+      "path": "support/tests/unit/test_intake_quote_api.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "748e08add516aacec55d3ad1ca7d67e20d3341fc0bcf7e2d1c05d3fa1793fdda",
+      "size_bytes": 8827,
+      "line_count": 259,
+      "python_shape": {
+        "functions": [
+          "test_external_intake_quote_accepts_schema_v1_mobile_envelope",
+          "test_external_intake_quote_explicit_values_override_brand_defaults",
+          "test_external_intake_quote_rejects_bad_material",
+          "test_external_intake_quote_rejects_idempotency_conflict",
+          "test_external_intake_quote_rejects_invalid_quantity_format",
+          "test_external_intake_quote_rejects_unknown_brand",
+          "test_external_intake_quote_rejects_unknown_schema_version",
+          "test_external_intake_quote_reuses_existing_job_by_idempotency_key",
+          "test_external_intake_quote_uses_brand_defaults"
+        ],
+        "classes": [],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.app.main.app",
+          "fastapi.testclient.TestClient",
+          "uuid.uuid4"
+        ]
+      }
+    },
+    {
+      "path": "support/tests/unit/test_material_consumption.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "5047478655d2ee060611dd46c50049caac7cb62e482061d1ce7476835e680004",
+      "size_bytes": 4197,
+      "line_count": 124,
+      "python_shape": {
+        "functions": [
+          "test_build_material_consumption_estimate_standalone",
+          "test_calculation_job_material_consumption_estimate",
+          "test_draft_material_consumption_estimate",
+          "test_material_consumption_estimate_is_not_reservation"
+        ],
+        "classes": [],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.adapters.django_bootstrap.setup_django",
+          "calculator_engine.app.services.configurator_drafts.create_configurator_draft",
+          "calculator_engine.app.services.configurator_drafts.update_configurator_draft",
+          "calculator_engine.app.services.material_consumption_projection.build_calculation_job_material_consumption_estimate",
+          "calculator_engine.app.services.material_consumption_projection.build_draft_material_consumption_estimate",
+          "catalog.models.Material",
+          "catalog.models.ProductTemplate",
+          "catalog.services.build_material_consumption_estimate",
+          "catalog.services.calculation_contracts.CalculationRequest",
+          "catalog.services.process_calculation_request",
+          "decimal.Decimal"
+        ]
+      }
+    },
+    {
+      "path": "support/tests/unit/test_projection_boundaries.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "605430f1aff76672a733960571835ecb70ba8437036eb93ddee4dca506be0153",
+      "size_bytes": 2299,
+      "line_count": 76,
+      "python_shape": {
+        "functions": [
+          "test_library_material_allows_calculation_input_usage",
+          "test_library_material_is_projection_only",
+          "test_library_material_rejects_canonical_truth_usage",
+          "test_local_product_template_is_still_non_canonical_projection",
+          "test_ui_brand_rejects_global_registry_usage"
+        ],
+        "classes": [],
+        "imports": [
+          "__future__.annotations",
+          "calculator_engine.adapters.django_bootstrap.setup_django",
+          "catalog.services.ProjectionBoundaryError",
+          "catalog.services.assert_projection_usage",
+          "catalog.services.build_projection_boundary_descriptor"
+        ]
+      }
+    }
+  ]
+}

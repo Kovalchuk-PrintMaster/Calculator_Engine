@@ -1,0 +1,147 @@
+{
+  "schema_version": "calculator_l0_p10_internal_segmentation_v0_1",
+  "generated_at": "2026-10-08T19:44:43.630517+00:00",
+  "script_id": "forprint_calculator_l0_p10_internal_segmentation_v0_1",
+  "parent_packet": {
+    "id": "P10",
+    "name": "governance_coordination_and_legacy_state",
+    "status": "INTERNAL_SEGMENTATION_COMPLETE",
+    "purpose": "Coordination/governance, status drift, manifest integrity, Makefile/operator coverage and architecture eras."
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean": true
+  },
+  "source_packet_map": "tmp/l0_calculator_block2/calculator_l0_block2_packet_map_v0_4.json",
+  "exact_primary_file_count": 62,
+  "exact_test_file_count": 3,
+  "subpacket_count": 5,
+  "duplicate_path_count": 0,
+  "unassigned_path_count": 0,
+  "subpackets": [
+    {
+      "id": "P10-A",
+      "slug": "coordination_directives_status_and_current_control_state",
+      "purpose": "Blueprint source, received directives/prompts, indexes, current status and next-questions state. Reconstruct what coordination state is current versus historical.",
+      "file_count": 11,
+      "test_count": 0,
+      "files": [
+        "coordination/README.md",
+        "coordination/blueprint_source.yaml",
+        "coordination/prompts/index.yaml",
+        "coordination/prompts/received/2026-06-02__calculator_engine__apply-module-coordination-standard.md",
+        "coordination/prompts/received/2026-06-02__calculator_engine__directive__coordination-pull-and-calculator-focus-v1.md",
+        "coordination/prompts/received/2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md",
+        "coordination/prompts/received/2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1.md",
+        "coordination/prompts/received/2026-09-23__calculator_engine__directive__historical-candidate-gap-completion-v0-1.md",
+        "coordination/status/current_status.md",
+        "coordination/status/current_status.yaml",
+        "coordination/status/next_questions_for_blueprint.md"
+      ]
+    },
+    {
+      "id": "P10-B",
+      "slug": "coordination_completion_report_lineage",
+      "purpose": "Completion-report lineage and report-index integrity. Compare historical completion evidence with current coordination/status state without promoting old reports to current truth.",
+      "file_count": 6,
+      "test_count": 0,
+      "files": [
+        "coordination/reports/completion/2026-06-02__calculator_engine__report__blueprint-pull-self-check.md",
+        "coordination/reports/completion/2026-06-02__calculator_engine__report__phase-a-progress__responds-to-2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md",
+        "coordination/reports/completion/2026-06-02__calculator_engine__report__sync-checkpoint-before-catalog-alignment.md",
+        "coordination/reports/completion/2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap.md",
+        "coordination/reports/completion/2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause.md",
+        "coordination/reports/index.yaml"
+      ]
+    },
+    {
+      "id": "P10-C",
+      "slug": "operator_manifest_blueprint_sync_and_governance_tests",
+      "purpose": "Makefile/operator map, module manifest, root README, Blueprint sync/check scripts and governance/boundary regression tests.",
+      "file_count": 8,
+      "test_count": 3,
+      "files": [
+        "Makefile",
+        "README.md",
+        "forprint_module_manifest.yaml",
+        "scripts/check_blueprint_instructions.py",
+        "scripts/sync_blueprint_directives.py",
+        "support/tests/unit/test_blueprint_coordination.py",
+        "support/tests/unit/test_blueprint_sync_directives.py",
+        "support/tests/unit/test_boundary_docs.py"
+      ]
+    },
+    {
+      "id": "P10-D",
+      "slug": "current_architecture_boundaries_lifecycle_and_result_contract_docs",
+      "purpose": "Current architecture/boundary/lifecycle/result documentation that overlaps prior semantic packets and must be reconciled against proven implementation.",
+      "file_count": 11,
+      "test_count": 0,
+      "files": [
+        "docs/architecture/03-logging.md",
+        "docs/architecture/calculation_output_package.md",
+        "docs/architecture/calculation_scenario_coverage.md",
+        "docs/architecture/calculator_application_flow.md",
+        "docs/architecture/configurator_submit_consistency.md",
+        "docs/configurator_draft_lifecycle.md",
+        "docs/modules/pricing.md",
+        "docs/project_config/Calculator_Engine_Boundaries.md",
+        "docs/project_config/Calculator_Result_Projections.md",
+        "docs/project_config/check_list.md",
+        "docs/project_config/work_flow.md"
+      ]
+    },
+    {
+      "id": "P10-E",
+      "slug": "legacy_structural_db_ops_reference_and_architecture_era_docs",
+      "purpose": "Legacy/structural architecture, DB/operator/reference/style/module docs. Classify current-useful versus stale historical architecture eras.",
+      "file_count": 26,
+      "test_count": 0,
+      "files": [
+        "docs/README.md",
+        "docs/architecture/01-HandBook.md",
+        "docs/architecture/02-architecture.md",
+        "docs/architecture/04-db.md",
+        "docs/architecture/data-model.md",
+        "docs/architecture/decisions/ADR-0001-structure.md",
+        "docs/architecture/overview.md",
+        "docs/architecture/project_tree.md",
+        "docs/db/README.md",
+        "docs/db/backups.md",
+        "docs/db/indexing.md",
+        "docs/db/migrations.md",
+        "docs/db/schema.md",
+        "docs/db/schema/tables.md",
+        "docs/modules/admin.md",
+        "docs/modules/api.md",
+        "docs/modules/rules.md",
+        "docs/ops/ci.md",
+        "docs/ops/runbooks/local-dev.md",
+        "docs/project_config/project_structure.txt",
+        "docs/project_config/project_target",
+        "docs/project_config/script_structure.txt",
+        "docs/reference/constants.md",
+        "docs/reference/settings.md",
+        "docs/style/api_backend_conventions.md",
+        "docs/style/test.txt"
+      ]
+    }
+  ],
+  "review_order": [
+    "P10-A",
+    "P10-B",
+    "P10-C",
+    "P10-D",
+    "P10-E"
+  ],
+  "semantic_review_not_yet_performed": true,
+  "tests_executed": false,
+  "application_import_performed": false,
+  "db_access_performed": false,
+  "external_call_performed": false,
+  "canonical_mutation_performed": false,
+  "next": "P10-A semantic packet build/review"
+}

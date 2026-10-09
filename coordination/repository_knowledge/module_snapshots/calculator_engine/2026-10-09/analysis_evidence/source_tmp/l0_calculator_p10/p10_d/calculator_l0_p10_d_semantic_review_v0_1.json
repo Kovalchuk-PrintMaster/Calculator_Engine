@@ -1,0 +1,216 @@
+{
+  "schema_version": "calculator_l0_p10_d_semantic_review_v0_1",
+  "generated_at": "2026-10-08T20:45:23.025487+00:00",
+  "script_id": "forprint_calculator_l0_p10_d_semantic_review_closeout_v0_1",
+  "parent_packet": {
+    "id": "P10",
+    "name": "governance_coordination_and_legacy_state"
+  },
+  "packet": {
+    "id": "P10-D",
+    "name": "current_architecture_boundaries_lifecycle_and_result_contract_docs",
+    "status": "SEMANTIC_REVIEW_COMPLETE"
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean_before": true
+  },
+  "semantic_conclusions": {
+    "primary_document_count": 11,
+    "classification_counts": {
+      "CONTRADICTS": 2,
+      "CURRENT_USEFUL": 4,
+      "CURRENT_CANONICAL": 3,
+      "HISTORICAL_CONTEXT": 1,
+      "SUPERSEDED": 1
+    },
+    "logging_document_current": false,
+    "pricing_document_current": false,
+    "output_package_boundary_current": true,
+    "output_package_document_complete_against_p06": false,
+    "output_package_library_temporal_wording_current": false,
+    "scenario_coverage_boundary_current": true,
+    "application_flow_directionally_current": true,
+    "application_flow_complete_against_p02_p06": false,
+    "submit_consistency_policy_current": true,
+    "lifecycle_document_current_with_archive_as_future_state": true,
+    "calculator_boundaries_policy_current": true,
+    "calculator_boundaries_policy_globally_enforced": false,
+    "result_projection_policy_current": true,
+    "checklist_is_current_runtime_inventory": false,
+    "workflow_target_architecture_current": false,
+    "workflow_contains_reusable_engine_principles": true,
+    "single_reconciled_current_architecture_entry_point_present": false,
+    "implementation_authorized_by_p10_d_review": false
+  },
+  "findings": [
+    {
+      "id": "P10D-F01",
+      "title": "Logging documentation is stale against the current runtime",
+      "detail": "03-logging.md still uses obsolete src/... paths and explicitly claims setup_logging() runs at app startup. P07 proved it is not startup-wired and found duplicate request-id generations."
+    },
+    {
+      "id": "P10D-F02",
+      "title": "Pricing documentation describes the legacy placeholder generation",
+      "detail": "docs/modules/pricing.md presents tier selection, audience modifiers and deterministic placeholder values as the current MVP. P01 found none of the tier/segment behavior in the current pricing engine and retained the placeholder /price/quote path only as a live legacy contradiction."
+    },
+    {
+      "id": "P10D-F03",
+      "title": "Calculation Output Package boundary is broadly correct but incomplete",
+      "detail": "The document correctly denies canonical order/catalog/accounting/warehouse/CRM/Prepress/Gateway ownership and keeps accounting/prepress structures as drafts. It does not document regenerated projection IDs/timestamps, non-immutable package regeneration or the exact provenance-reference-version gap from P06."
+    },
+    {
+      "id": "P10D-F04",
+      "title": "Library temporal framing is stale in the output-package document",
+      "detail": "It says canonical product/service/material/operation definitions are expected to belong to Library 'in the future'. P04 already established Library as the canonical owner and Calculator as projection/cache consumer."
+    },
+    {
+      "id": "P10D-F05",
+      "title": "Application-flow documentation is directionally current but simplified",
+      "detail": "Configurator creation/update, preview, estimate, submit and saved result access remain valid, but the doc omits normalization, request context, idempotency, durable CalculationJob processing and downstream output-package construction."
+    },
+    {
+      "id": "P10D-F06",
+      "title": "Configurator lifecycle documentation handles archived carefully",
+      "detail": "The doc calls archived an optional later state rather than claiming an implemented transition. This is consistent with P03: runtime recognizes archived as terminal but exposes no archived transition."
+    },
+    {
+      "id": "P10D-F07",
+      "title": "Boundary documentation is the strongest current policy surface",
+      "detail": "Calculator_Engine_Boundaries.md correctly defines local catalog rows as projections and excludes canonical catalog, CRM identity/order, warehouse, accounting, Prepress and Gateway ownership."
+    },
+    {
+      "id": "P10D-F08",
+      "title": "Boundary policy is stronger than current enforcement",
+      "detail": "The boundary doc says runtime/test safeguards must enforce projection-only usage. P09 proved projection-boundary enforcement is not globally wired, so this must be read as canonical policy rather than evidence that enforcement is complete."
+    },
+    {
+      "id": "P10D-F09",
+      "title": "Result-projection ownership documentation remains current",
+      "detail": "Calculator_Result_Projections.md correctly separates calculation snapshots/reports from operational order, warehouse, accounting, CRM and payment truth and keeps downstream consumption from transferring ownership."
+    },
+    {
+      "id": "P10D-F10",
+      "title": "The checklist is an early project snapshot, not a current inventory",
+      "detail": "It records the small /health, /meta, /price/quote skeleton and logging/package foundations. P07 and later packets show a materially larger runtime and governance/persistence/integration surface."
+    },
+    {
+      "id": "P10D-F11",
+      "title": "work_flow.md target architecture is superseded by ecosystem ownership",
+      "detail": "Its reusable principles—stable engine, declarative rules, no eval, operation handlers—remain valuable, but the document assigns materials/products/compatibility/prices to Calculator-local DB/admin. Current architecture places canonical catalog semantics in Library and local Calculator structures in projection/cache roles."
+    },
+    {
+      "id": "P10D-F12",
+      "title": "Documentation has no single reconciled current architecture entry point",
+      "detail": "Canonical boundary/result-policy docs coexist with legacy pricing/logging docs, an early checklist and a superseded local-catalog target architecture. A future governed documentation reconciliation should separate current policy, current implementation state and historical design material."
+    }
+  ],
+  "primary_classifications": [
+    {
+      "path": "docs/architecture/03-logging.md",
+      "classification": "CONTRADICTS",
+      "role": "stale_logging_runtime_documentation",
+      "rationale": "Presents obsolete src/... paths and explicitly says setup_logging() is called at app startup, while P07 proved setup_logging is not startup-wired and request-id implementation has duplicate generations."
+    },
+    {
+      "path": "docs/architecture/calculation_output_package.md",
+      "classification": "CURRENT_USEFUL",
+      "role": "current_downstream_safe_output_boundary_document_with_gaps",
+      "rationale": "Correctly keeps quote/order/output artifacts Calculator-owned drafts/projections and denies downstream authority transfer. It is incomplete about regenerated IDs/timestamps, exact provenance-version gap and non-immutable package regeneration, and still frames Library canonical catalog as future."
+    },
+    {
+      "path": "docs/architecture/calculation_scenario_coverage.md",
+      "classification": "CURRENT_USEFUL",
+      "role": "scenario_hardening_policy",
+      "rationale": "Correctly treats local scenario inputs as non-canonical development evidence and preserves CRM/warehouse/catalog boundaries. It is a hardening policy, not a complete description of current runtime coverage."
+    },
+    {
+      "path": "docs/architecture/calculator_application_flow.md",
+      "classification": "CURRENT_USEFUL",
+      "role": "simplified_current_calculator_application_flow",
+      "rationale": "The configurator/preview/estimate/submit/report sequence and ownership boundary remain aligned, but the document omits the richer normalization, idempotency, CalculationJob and output-package chain proven in P02/P06."
+    },
+    {
+      "path": "docs/architecture/configurator_submit_consistency.md",
+      "classification": "CURRENT_CANONICAL",
+      "role": "preview_submit_report_consistency_policy",
+      "rationale": "The policy matches the current Calculator-owned preview/submit/report consistency contract and does not widen downstream authority."
+    },
+    {
+      "path": "docs/configurator_draft_lifecycle.md",
+      "classification": "CURRENT_USEFUL",
+      "role": "runtime_lifecycle_policy_with_optional_unimplemented_archive_state",
+      "rationale": "Accurately lists draft -> configuration_in_progress -> quote_ready -> submitted and labels archived as an optional later state. It does not capture the stale Django model choices or missing archived transition implementation found in P03."
+    },
+    {
+      "path": "docs/modules/pricing.md",
+      "classification": "CONTRADICTS",
+      "role": "legacy_placeholder_pricing_generation",
+      "rationale": "Describes tier selection, b2c/b2b/partner modifiers and deterministic placeholder values as current MVP behavior. P01 proved current pricing is Django MaterialPrice/OperationPrice + build_price_quote, with no implemented tiers or audience modifiers; the placeholder route survives only as a legacy mounted contradiction."
+    },
+    {
+      "path": "docs/project_config/Calculator_Engine_Boundaries.md",
+      "classification": "CURRENT_CANONICAL",
+      "role": "calculator_ownership_and_projection_boundary_policy",
+      "rationale": "Correctly defines Calculator-owned calculation outputs and explicitly excludes canonical catalog, CRM/order, warehouse, accounting, Prepress and Gateway authority. Its projection safeguard language is normative policy; P09 separately shows global enforcement is incomplete."
+    },
+    {
+      "path": "docs/project_config/Calculator_Result_Projections.md",
+      "classification": "CURRENT_CANONICAL",
+      "role": "calculator_result_projection_ownership_policy",
+      "rationale": "Correctly treats calculation result projections as Calculator-owned snapshots/views and denies order, warehouse, accounting, CRM and payment authority transfer."
+    },
+    {
+      "path": "docs/project_config/check_list.md",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "early_runtime_snapshot_checklist",
+      "rationale": "Captures an earlier small FastAPI/logging/package/CI snapshot. It is useful history but no longer sufficient as current runtime inventory after the 11-router application and later Django/integration/governance evolution."
+    },
+    {
+      "path": "docs/project_config/work_flow.md",
+      "classification": "SUPERSEDED",
+      "role": "pre_blueprint_local_catalog_admin_target_architecture",
+      "rationale": "Contains reusable declarative-engine ideas, but its target architecture puts materials, product types, compatibility, pricing and configuration truth in Calculator-local DB/admin. That ownership model is superseded by the current Library-canonical / Calculator-projection boundary."
+    }
+  ],
+  "reuse_extend_adapt_replace_new": {
+    "REUSE": [
+      "Calculator_Engine_Boundaries.md as the canonical ownership/projection policy baseline.",
+      "Calculator_Result_Projections.md as the canonical result-ownership policy.",
+      "Configurator preview/submit/report consistency policy.",
+      "Scenario-coverage noncanonical-input boundary.",
+      "Reusable declarative-engine principles from work_flow.md: stable operation handlers, declarative rules, no arbitrary Python/eval in admin data."
+    ],
+    "EXTEND": [
+      "Calculation Output Package docs with regenerated-ID/timestamp behavior, non-immutable package reconstruction and exact provenance-reference-version limitations.",
+      "Application-flow docs with normalization, context, idempotency, CalculationJob and output-package stages.",
+      "Lifecycle docs with explicit model/runtime mismatch and absence of an archived transition until repaired.",
+      "Boundary docs with a clear distinction between normative policy and currently enforced safeguards."
+    ],
+    "ADAPT": [
+      "03-logging.md to actual repository paths, startup wiring and the current request-id implementation.",
+      "Calculation Output Package Library wording from future ownership to current canonical Library ownership.",
+      "The early check_list.md into either dated historical evidence or a current generated/runtime inventory, but not both."
+    ],
+    "REPLACE": [
+      "docs/modules/pricing.md current-MVP narrative with the real Django pricing path and an explicit legacy /price/quote note.",
+      "work_flow.md local-catalog/admin ownership target with an ecosystem-aligned architecture where Library is canonical and Calculator consumes projections."
+    ],
+    "NEW": [
+      "None authorized during P10-D semantic review.",
+      "A future governed docs reconciliation may create one current architecture index separating policy, implemented state, known gaps and historical design docs."
+    ]
+  },
+  "tests_executed": false,
+  "make_target_executed": false,
+  "script_executed": false,
+  "coordination_command_executed": false,
+  "blueprint_sync_executed": false,
+  "external_call_performed": false,
+  "db_access_performed": false,
+  "canonical_mutation_performed": false,
+  "next": "P10-E semantic packet build/review"
+}

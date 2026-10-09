@@ -1,0 +1,1389 @@
+{
+  "schema_version": "calculator_l0_p08_c_semantic_packet_manifest_v0_1",
+  "generated_at": "2026-10-08T14:49:45.607655+00:00",
+  "script_id": "forprint_calculator_l0_p08_c_semantic_packet_builder_v0_1",
+  "parent_packet": {
+    "id": "P08",
+    "name": "django_admin_persistence_and_database_substrate"
+  },
+  "packet": {
+    "id": "P08-C",
+    "name": "django_migration_lineage_and_schema_history",
+    "status": "PACKET_READY_FOR_SEMANTIC_REVIEW",
+    "purpose": "Django migration history and schema-evolution evidence; historical lineage is not treated as current semantic authority."
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean": true
+  },
+  "prerequisites": {
+    "p01_to_p07": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_internal_segmentation": "INTERNAL_SEGMENTATION_COMPLETE",
+    "p08_a": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_b": "SEMANTIC_REVIEW_COMPLETE"
+  },
+  "primary_file_count": 11,
+  "migration_module_count": 10,
+  "package_marker_count": 1,
+  "supporting_current_model_file_count": 22,
+  "primary_files": [
+    "apps/admin/catalog/migrations/0001_initial.py",
+    "apps/admin/catalog/migrations/0002_materialprice_operationprice.py",
+    "apps/admin/catalog/migrations/0003_material_name_i18n_materialcategory_description_i18n_and_more.py",
+    "apps/admin/catalog/migrations/0004_backfill_i18n_fields.py",
+    "apps/admin/catalog/migrations/0005_uiskin_uibrand_uibrandproducttemplatevisibility.py",
+    "apps/admin/catalog/migrations/0006_calculationjob.py",
+    "apps/admin/catalog/migrations/0007_configuratordraft.py",
+    "apps/admin/catalog/migrations/0008_catalogsyncrun_material_external_id_and_more.py",
+    "apps/admin/catalog/migrations/0009_impositionjob_and_more.py",
+    "apps/admin/catalog/migrations/0010_alter_configuratordraft_status.py",
+    "apps/admin/catalog/migrations/__init__.py"
+  ],
+  "migration_records": [
+    {
+      "path": "apps/admin/catalog/migrations/0001_initial.py",
+      "sha256": "1e482ab1cd4ea8453799be7c6caca0b53c002bb7dc948767836710924be3d7d9",
+      "size_bytes": 17991,
+      "is_migration_module": true,
+      "dependencies": [],
+      "operations": [
+        {
+          "operation": "CreateModel",
+          "model_name": null,
+          "name": "FinishingKind",
+          "old_name": null,
+          "new_name": null,
+          "field_name": null,
+          "call_summary": "migrations.CreateModel(name='FinishingKind', fields=[('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')), ('code', models.CharField(db_index=True, max_length=64, unique=True)), ('name_uk', models.CharField(max_length=255))], options={'verbose_name': 'Finishing Kind', 'verbose_name_plural': 'Finishing Kind', 'db_table': 'finishing_kind'})"
+        },
+        {
+          "operation": "CreateModel",
+          "model_name": null,
+          "name": "MaterialCategory",
+          "old_name": null,
+          "new_name": null,
+          "field_name": null,
+          "call_summary": "migrations.CreateModel(name='MaterialCategory', fields=[('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')), ('code', models.CharField(db_index=True, max_length=64, unique=True)), ('name_uk', models.CharField(max_length=255)), ('description', models.TextField(blank=True, default='')), ('form_factor', models.CharField(choices=[('sheet', 'Sheet'), ('roll', 'Roll'), ('other', 'Other')], db_index=True, default='sheet', max_length=16)), ('active', models.BooleanField(db_index=True, default=True)), ('sort_order', models.PositiveIntegerField(db_index=True, default=100))], options={'verbose_name': 'Material category', 'verbose_name_plural': 'Material categories', 'db_table': 'material_categories', 'ordering': ['sort_order', 'name_uk']})"
+        },
+        {
+          "operation": "CreateModel",
+          "model_name": null,
+          "name": "OperationType",
+          "old_name": null,
+          "new_name": null,
+          "field_name": null,
+          "call_summary": "migrations.CreateModel(name='OperationType', fields=[('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')), ('code', models.CharField(db_index=True, max_length=64, unique=True)), ('name_uk', models.CharField(max_length=255)), ('group', models.CharField(choices=[('print', 'Print'), ('finishing', 'Finishing'), ('cutting', 'Cutting'), ('assembly', 'Assembly'), ('service', 'Service')], db_index=True, max_length=32)), ('handler_code', models.CharField(max_length=64, unique=True)), ('description', models.TextField(blank=True, default='')), ('requires_setup', models.BooleanField(default=False)), ('active', models.BooleanField(db_index=True, default=True)), ('sort_order', models.PositiveIntegerField(db_index=True, default=100))], options={'verbose_name': 'Operation type', 'verbose_name_plural': 'Operation types', 'db_table': 'operation_types', 'ordering': ['group', 'sort_order', 'name_uk']})"
+        },
+        {
+          "operation": "CreateModel",
+          "model_name": null,
+          "name": "ProductKindName",
+          "old_name": null,
+          "new_name": null,
+          "field_name": null,
+          "call_summary": "migrations.CreateModel(name='ProductKindName', fields=[('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')), ('code', models.CharField(db_index=True, max_length=64, unique=True)), ('name_uk', models.CharField(max_length=255))], options={'verbose_name': 'Product kind name', 'verbose_name_plural': 'Product kind names', 'db_table': 'product_kind_names'})"
+        },
+        {
+          "operation": "CreateModel",
+          "model_name": null,
+          "name": "ProductTemplate",
+          "old_name": null,
+          "new_name": null,
+          "field_name": null,
+          "call_summary": "migrations.CreateModel(name='ProductTemplate', fields=[('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')), ('code', models.CharField(db_index=True, max_length=64, unique=True)), ('name_uk', models.CharField(max_length=255)), ('description', models.TextField(blank=True, default='')), ('active', models.BooleanField(db_index=True, default=True)), ('sort_order', models.PositiveIntegerField(db_index=True, default=100)), ('allowed_material_categories_json', models.JSONField(blank=True, default=list)), ('parameter_schema_json', models.JSONField(blank=True, default=dict)), ('ui_schema_json', models.JSONField(blank=True, default=dict)), ('route_profile', models.CharField(blank=True, default='', max_length=64)), ('pricing_profile', models.CharField(blank=True, default='', max_length=64))], options={'verbose_name': 'Product template', 'verbose_name_plural': 'Product templates', 'db_table': 'product_templates', 'ordering': ['sort_order', 'name_uk']"
+        },
+        {
+          "operation": "CreateModel",
+          "model_name": null,
+          "name": "ProductType",
+          "old_name": null,
+          "new_name": null,
+          "field_name": null,
+          "call_summary": "migrations.CreateModel(name='ProductType', fields=[('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')), ('code', models.CharField(db_index=True, max_length=64, unique=True)), ('name_uk', models.CharField(max_length=255)), ('description', models.TextField(blank=True, default='')), ('active', models.BooleanField(db_index=True, default=True)), ('sort_order', models.PositiveIntegerField(db_index=True, default=100))], options={'verbose_name': 'Product type', 'verbose_name_plural': 'Product types', 'db_table': 'product_types', 'ordering': ['sort_order', 'name_uk']})"
+        },
+        {
+          "operation": "CreateModel",
+          "model_name": null,
+          "name": "Material",
+          "old_name": null,
+          "new_name": null,
+          "field_name": null,
+          "call_summary": "migrations.CreateModel(name='Material', fields=[('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')), ('code', models.CharField(db_index=True, max_length=64, unique=True)), ('name_uk', models.CharField(max_length=255)), ('form_factor', models.CharField(choices=[('sheet', 'Sheet'), ('roll', 'Roll'), ('other', 'Other')], db_index=True, default='sheet', max_length=16)), ('density_gsm', models.PositiveIntegerField(blank=True, null=True)), ('thickness_um', models.PositiveIntegerField(blank=True, null=True)), ('width_mm', models.DecimalField(blank=True, decimal_places=2, max_digits=10, null=True)), ('height_mm', models.DecimalField(blank=True, decimal_places=2, max_digits=10, null=True)), ('vendor_name', models.CharField(blank=True, default='', max_length=255)), ('is_printable', models.BooleanField(db_index=True, default=True)), ('active', models.BooleanField(db_index=True, default=True)), ('metadata_json', models.JSONField(blank=True, default="
+        },
+        {
+          "operation": "CreateModel",
+          "model_name": null,
+          "name": "MaterialOperationCapability",
+          "old_name": null,
+          "new_name": null,
+          "field_name": null,
+          "call_summary": "migrations.CreateModel(name='MaterialOperationCapability', fields=[('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')), ('is_allowed', models.BooleanField(db_index=True, default=True)), ('priority', models.PositiveIntegerField(db_index=True, default=100)), ('constraints_json', models.JSONField(blank=True, default=dict)), ('notes', models.TextField(blank=True, default='')), ('active', models.BooleanField(db_index=True, default=True)), ('material', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='operation_capabilities', to='catalog.material')), ('operation_type', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='material_capabilities', to='catalog.operationtype'))], options={'verbose_name': 'Material operation capability', 'verbose_name_plural': 'Material operation capabilities', 'db_table': 'material_operation_capabilities', 'ordering': ['material_id', 'priority', 'operation_type_id'"
+        },
+        {
+          "operation": "CreateModel",
+          "model_name": null,
+          "name": "ProductTemplateOperation",
+          "old_name": null,
+          "new_name": null,
+          "field_name": null,
+          "call_summary": "migrations.CreateModel(name='ProductTemplateOperation', fields=[('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')), ('is_required', models.BooleanField(db_index=True, default=False)), ('is_optional', models.BooleanField(db_index=True, default=True)), ('default_enabled', models.BooleanField(default=False)), ('sequence_order', models.PositiveIntegerField(db_index=True, default=100)), ('constraints_json', models.JSONField(blank=True, default=dict)), ('active', models.BooleanField(db_index=True, default=True)), ('operation_type', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='template_operations', to='catalog.operationtype')), ('product_template', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='template_operations', to='catalog.producttemplate'))], options={'verbose_name': 'Product template operation', 'verbose_name_plural': 'Product template operations', 'db_table': 'product_templa"
+        },
+        {
+          "operation": "AddField",
+          "model_name": "producttemplate",
+          "name": "product_type",
+          "old_name": null,
+          "new_name": null,
+          "field_name": "product_type",
+          "call_summary": "migrations.AddField(model_name='producttemplate', name='product_type', field=models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='templates', to='catalog.producttype'))"
+        },
+        {
+          "operation": "CreateModel",
+          "model_name": null,
+          "name": "Size",
+          "old_name": null,
+          "new_name": null,
+          "field_name": null,
+          "call_summary": "migrations.CreateModel(name='Size', fields=[('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')), ('code', models.CharField(db_index=True, max_length=64, unique=True)), ('width_mm', models.PositiveIntegerField()), ('height_mm', models.PositiveIntegerField()), ('label_uk', models.CharField(max_length=255)), ('label_ru', models.CharField(blank=True, default='', max_length=255)), ('label_en', models.CharField(blank=True, default='', max_length=255)), ('name_uk', models.CharField(blank=True, default='', max_length=255)), ('name_ru', models.CharField(blank=True, default='', max_length=255)), ('name_en', models.CharField(blank=True, default='', max_length=255)), ('is_vertical', models.BooleanField(default=False)), ('created_at', models.DateTimeField(auto_now_add=True)), ('updated_at', models.DateTimeField(auto_now=True)), ('kind', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='sizes', to='ca"
+        },
+        {
+          "operation": "CreateModel",
+          "model_name": null,
+          "name": "MaterialAlias",
+          "old_name": null,
+          "new_name": null,
+          "field_name": null,
+          "call_summary": "migrations.CreateModel(name='MaterialAlias', fields=[('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')), ('alias', models.CharField(db_index=True, max_length=255)), ('material', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='aliases', to='catalog.material'))], options={'verbose_name': 'Material alias', 'verbose_name_plural': 'Material aliases', 'db_table': 'material_aliases', 'unique_together': {('material', 'alias')}})"
+        },
+        {
+          "operation": "AddIndex",
+          "model_name": "material",
+          "name": null,
+          "old_name": null,
+          "new_name": null,
+          "field_name": null,
+          "call_summary": "migrations.AddIndex(model_name='material', index=models.Index(fields=['category', 'active'], name='materials_categor_b1430c_idx'))"
+        },
+        {
+          "operation": "AddIndex",
+          "model_name": "material",
+          "name": null,
+          "old_name": null,
+          "new_name": null,
+          "field_name": null,
+          "call_summary": "migrations.AddIndex(model_name='material', index=models.Index(fields=['form_factor', 'active'], name='materials_form_fa_5fe84b_idx'))"
+        },
+        {
+          "operation": "AddIndex",
+          "model_name": "materialoperationcapability",
+          "name": null,
+          "old_name": null,
+          "new_name": null,
+          "field_name": null,
+          "call_summary": "migrations.AddIndex(model_name='materialoperationcapability', index=models.Index(fields=['material', 'active'], name='material_op_materia_98926c_idx'))"
+        },
+        {
+          "operation": "AddIndex",
+          "model_name": "materialoperationcapability",
+          "name": null,
+          "old_name": null,
+          "new_name": null,
+          "field_name": null,
+          "call_summary": "migrations.AddIndex(model_name='materialoperationcapability', index=models.Index(fields=['operation_type', 'active'], name='material_op_operati_db50c0_idx'))"
+        },
+        {
+          "operation": "AddConstraint",
+          "model_name": "materialoperationcapability",
+          "name": null,
+          "old_name": null,
+          "new_name": null,
+          "field_name": null,
+          "call_summary": "migrations.AddConstraint(model_name='materialoperationcapability', constraint=models.UniqueConstraint(fields=('material', 'operation_type'), name='uq_material_operation_capability'))"
+        },
+        {
+          "operation": "AddIndex",
+          "model_name": "producttemplateoperation",
+          "name": null,
+          "old_name": null,
+          "new_name": null,
+          "field_name": null,
+          "call_summary": "migrations.AddIndex(model_name='producttemplateoperation', index=models.Index(fields=['product_template', 'active'], name='product_tem_product_f4b456_idx'))"
+        },
+        {
+          "operation": "AddIndex",
+          "model_name": "producttemplateoperation",
+          "name": null,
+          "old_name": null,
+          "new_name": null,
+          "field_name": null,
+          "call_summary": "migrations.AddIndex(model_name='producttemplateoperation', index=models.Index(fields=['operation_type', 'active'], name='product_tem_operati_97354b_idx'))"
+        },
+        {
+          "operation": "AddConstraint",
+          "model_name": "producttemplateoperation",
+          "name": null,
+          "old_name": null,
+          "new_name": null,
+          "field_name": null,
+          "call_summary": "migrations.AddConstraint(model_name='producttemplateoperation', constraint=models.UniqueConstraint(fields=('product_template', 'operation_type'), name='uq_product_template_operation'))"
+        },
+        {
+          "operation": "AddIndex",
+          "model_name": "producttemplate",
+          "name": null,
+          "old_name": null,
+          "new_name": null,
+          "field_name": null,
+          "call_summary": "migrations.AddIndex(model_name='producttemplate', index=models.Index(fields=['product_type', 'active'], name='product_tem_product_fe1ff5_idx'))"
+        },
+        {
+          "operation": "AddConstraint",
+          "model_name": "size",
+          "name": null,
+          "old_name": null,
+          "new_name": null,
+          "field_name": null,
+          "call_summary": "migrations.AddConstraint(model_name='size', constraint=models.UniqueConstraint(fields=('code',), name='uq_sizes_code'))"
+        }
+      ],
+      "operation_counts": {
+        "AddConstraint": 3,
+        "AddField": 1,
+        "AddIndex": 7,
+        "CreateModel": 11
+      },
+      "has_runpython": false,
+      "has_runsql": false,
+      "has_destructive_or_rename_operation": false,
+      "defined_functions": []
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0002_materialprice_operationprice.py",
+      "sha256": "584c82987608be09b19a0e09cb294da9d93ae82e180529db28084d9eec8a4101",
+      "size_bytes": 3750,
+      "is_migration_module": true,
+      "dependencies": [
+        [
+          "catalog",
+          "0001_initial"
+        ]
+      ],
+      "operations": [
+        {
+          "operation": "CreateModel",
+          "model_name": null,
+          "name": "MaterialPrice",
+          "old_name": null,
+          "new_name": null,
+          "field_name": null,
+          "call_summary": "migrations.CreateModel(name='MaterialPrice', fields=[('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')), ('price', models.DecimalField(decimal_places=2, max_digits=12)), ('unit', models.CharField(choices=[('item', 'Item'), ('sheet', 'Sheet'), ('order', 'Order')], db_index=True, default='sheet', max_length=16)), ('waste_percent', models.DecimalField(decimal_places=2, default=Decimal('0.00'), max_digits=5)), ('active', models.BooleanField(db_index=True, default=True)), ('notes', models.TextField(blank=True, default='')), ('material', models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, related_name='price', to='catalog.material'))], options={'verbose_name': 'Material price', 'verbose_name_plural': 'Material prices', 'db_table': 'material_prices', 'ordering': ['material__name_uk']})"
+        },
+        {
+          "operation": "CreateModel",
+          "model_name": null,
+          "name": "OperationPrice",
+          "old_name": null,
+          "new_name": null,
+          "field_name": null,
+          "call_summary": "migrations.CreateModel(name='OperationPrice', fields=[('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')), ('setup_price', models.DecimalField(decimal_places=2, default=Decimal('0.00'), max_digits=12)), ('unit_price', models.DecimalField(decimal_places=2, default=Decimal('0.00'), max_digits=12)), ('unit', models.CharField(choices=[('item', 'Item'), ('sheet', 'Sheet'), ('order', 'Order')], db_index=True, default='item', max_length=16)), ('active', models.BooleanField(db_index=True, default=True)), ('notes', models.TextField(blank=True, default='')), ('operation_type', models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, related_name='price', to='catalog.operationtype'))], options={'verbose_name': 'Operation price', 'verbose_name_plural': 'Operation prices', 'db_table': 'operation_prices', 'ordering': ['operation_type__group', 'operation_type__sort_order', 'operation_type__name_uk']})"
+        }
+      ],
+      "operation_counts": {
+        "CreateModel": 2
+      },
+      "has_runpython": false,
+      "has_runsql": false,
+      "has_destructive_or_rename_operation": false,
+      "defined_functions": []
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0003_material_name_i18n_materialcategory_description_i18n_and_more.py",
+      "sha256": "8e305f36a6e4746b365ec544e169888050825b49e2da128f594b39abecd7d1b8",
+      "size_bytes": 1821,
+      "is_migration_module": true,
+      "dependencies": [
+        [
+          "catalog",
+          "0002_materialprice_operationprice"
+        ]
+      ],
+      "operations": [
+        {
+          "operation": "AddField",
+          "model_name": "material",
+          "name": "name_i18n",
+          "old_name": null,
+          "new_name": null,
+          "field_name": "name_i18n",
+          "call_summary": "migrations.AddField(model_name='material', name='name_i18n', field=models.JSONField(blank=True, default=dict))"
+        },
+        {
+          "operation": "AddField",
+          "model_name": "materialcategory",
+          "name": "description_i18n",
+          "old_name": null,
+          "new_name": null,
+          "field_name": "description_i18n",
+          "call_summary": "migrations.AddField(model_name='materialcategory', name='description_i18n', field=models.JSONField(blank=True, default=dict))"
+        },
+        {
+          "operation": "AddField",
+          "model_name": "materialcategory",
+          "name": "name_i18n",
+          "old_name": null,
+          "new_name": null,
+          "field_name": "name_i18n",
+          "call_summary": "migrations.AddField(model_name='materialcategory', name='name_i18n', field=models.JSONField(blank=True, default=dict))"
+        },
+        {
+          "operation": "AddField",
+          "model_name": "operationtype",
+          "name": "description_i18n",
+          "old_name": null,
+          "new_name": null,
+          "field_name": "description_i18n",
+          "call_summary": "migrations.AddField(model_name='operationtype', name='description_i18n', field=models.JSONField(blank=True, default=dict))"
+        },
+        {
+          "operation": "AddField",
+          "model_name": "operationtype",
+          "name": "name_i18n",
+          "old_name": null,
+          "new_name": null,
+          "field_name": "name_i18n",
+          "call_summary": "migrations.AddField(model_name='operationtype', name='name_i18n', field=models.JSONField(blank=True, default=dict))"
+        },
+        {
+          "operation": "AddField",
+          "model_name": "producttemplate",
+          "name": "description_i18n",
+          "old_name": null,
+          "new_name": null,
+          "field_name": "description_i18n",
+          "call_summary": "migrations.AddField(model_name='producttemplate', name='description_i18n', field=models.JSONField(blank=True, default=dict))"
+        },
+        {
+          "operation": "AddField",
+          "model_name": "producttemplate",
+          "name": "name_i18n",
+          "old_name": null,
+          "new_name": null,
+          "field_name": "name_i18n",
+          "call_summary": "migrations.AddField(model_name='producttemplate', name='name_i18n', field=models.JSONField(blank=True, default=dict))"
+        },
+        {
+          "operation": "AddField",
+          "model_name": "producttype",
+          "name": "description_i18n",
+          "old_name": null,
+          "new_name": null,
+          "field_name": "description_i18n",
+          "call_summary": "migrations.AddField(model_name='producttype', name='description_i18n', field=models.JSONField(blank=True, default=dict))"
+        },
+        {
+          "operation": "AddField",
+          "model_name": "producttype",
+          "name": "name_i18n",
+          "old_name": null,
+          "new_name": null,
+          "field_name": "name_i18n",
+          "call_summary": "migrations.AddField(model_name='producttype', name='name_i18n', field=models.JSONField(blank=True, default=dict))"
+        }
+      ],
+      "operation_counts": {
+        "AddField": 9
+      },
+      "has_runpython": false,
+      "has_runsql": false,
+      "has_destructive_or_rename_operation": false,
+      "defined_functions": []
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0004_backfill_i18n_fields.py",
+      "sha256": "14e666e8e07b29d77f23c56dfcf46fa6c128cb7e6af66979f732c8bfe40da500",
+      "size_bytes": 2010,
+      "is_migration_module": true,
+      "dependencies": [
+        [
+          "catalog",
+          "0003_material_name_i18n_materialcategory_description_i18n_and_more"
+        ]
+      ],
+      "operations": [
+        {
+          "operation": "RunPython",
+          "model_name": null,
+          "name": null,
+          "old_name": null,
+          "new_name": null,
+          "field_name": null,
+          "call_summary": "migrations.RunPython(backfill_i18n_fields, migrations.RunPython.noop)"
+        }
+      ],
+      "operation_counts": {
+        "RunPython": 1
+      },
+      "has_runpython": true,
+      "has_runsql": false,
+      "has_destructive_or_rename_operation": false,
+      "defined_functions": [
+        "backfill_i18n_fields"
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0005_uiskin_uibrand_uibrandproducttemplatevisibility.py",
+      "sha256": "9a68ce9ee34b4dd23159e3f7993879306d4947989c40a12abb66f66e1a27bd31",
+      "size_bytes": 5075,
+      "is_migration_module": true,
+      "dependencies": [
+        [
+          "catalog",
+          "0004_backfill_i18n_fields"
+        ]
+      ],
+      "operations": [
+        {
+          "operation": "CreateModel",
+          "model_name": null,
+          "name": "UiSkin",
+          "old_name": null,
+          "new_name": null,
+          "field_name": null,
+          "call_summary": "migrations.CreateModel(name='UiSkin', fields=[('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')), ('code', models.CharField(db_index=True, max_length=64, unique=True)), ('name', models.CharField(max_length=255)), ('theme_json', models.JSONField(blank=True, default=dict)), ('active', models.BooleanField(db_index=True, default=True)), ('sort_order', models.PositiveIntegerField(db_index=True, default=100))], options={'verbose_name': 'UI skin', 'verbose_name_plural': 'UI skins', 'db_table': 'ui_skins', 'ordering': ['sort_order', 'name']})"
+        },
+        {
+          "operation": "CreateModel",
+          "model_name": null,
+          "name": "UiBrand",
+          "old_name": null,
+          "new_name": null,
+          "field_name": null,
+          "call_summary": "migrations.CreateModel(name='UiBrand', fields=[('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')), ('code', models.CharField(db_index=True, max_length=64, unique=True)), ('name', models.CharField(max_length=255)), ('region_code', models.CharField(blank=True, db_index=True, default='', max_length=16)), ('default_locale', models.CharField(default='en', max_length=16)), ('default_currency', models.CharField(default='USD', max_length=8)), ('settings_json', models.JSONField(blank=True, default=dict)), ('active', models.BooleanField(db_index=True, default=True)), ('sort_order', models.PositiveIntegerField(db_index=True, default=100)), ('default_skin', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.PROTECT, related_name='brands', to='catalog.uiskin'))], options={'verbose_name': 'UI brand', 'verbose_name_plural': 'UI brands', 'db_table': 'ui_brands', 'ordering': ['sort_order', 'name']})"
+        },
+        {
+          "operation": "CreateModel",
+          "model_name": null,
+          "name": "UiBrandProductTemplateVisibility",
+          "old_name": null,
+          "new_name": null,
+          "field_name": null,
+          "call_summary": "migrations.CreateModel(name='UiBrandProductTemplateVisibility', fields=[('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')), ('is_visible', models.BooleanField(db_index=True, default=True)), ('default_enabled', models.BooleanField(db_index=True, default=True)), ('active', models.BooleanField(db_index=True, default=True)), ('sort_order', models.PositiveIntegerField(db_index=True, default=100)), ('brand', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='template_visibilities', to='catalog.uibrand')), ('product_template', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='brand_visibilities', to='catalog.producttemplate'))], options={'verbose_name': 'UI brand product template visibility', 'verbose_name_plural': 'UI brand product template visibilities', 'db_table': 'ui_brand_product_template_visibilities', 'ordering': ['brand_id', 'sort_order', 'product_template_id'], 'indexes': [models.I"
+        }
+      ],
+      "operation_counts": {
+        "CreateModel": 3
+      },
+      "has_runpython": false,
+      "has_runsql": false,
+      "has_destructive_or_rename_operation": false,
+      "defined_functions": []
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0006_calculationjob.py",
+      "sha256": "1ab3d06eaa44afa678d54746dffcb9e2c25a9a2b74fba66ac1105c73188a30ef",
+      "size_bytes": 4760,
+      "is_migration_module": true,
+      "dependencies": [
+        [
+          "catalog",
+          "0005_uiskin_uibrand_uibrandproducttemplatevisibility"
+        ]
+      ],
+      "operations": [
+        {
+          "operation": "CreateModel",
+          "model_name": null,
+          "name": "CalculationJob",
+          "old_name": null,
+          "new_name": null,
+          "field_name": null,
+          "call_summary": "migrations.CreateModel(name='CalculationJob', fields=[('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')), ('public_id', models.UUIDField(db_index=True, default=uuid.uuid4, editable=False, unique=True)), ('source', models.CharField(choices=[('manual', 'Manual'), ('external', 'External')], db_index=True, default='manual', max_length=16)), ('status', models.CharField(choices=[('pending', 'Pending'), ('completed', 'Completed'), ('failed', 'Failed')], db_index=True, default='pending', max_length=16)), ('brand_code', models.CharField(blank=True, db_index=True, default='', max_length=64)), ('customer_ref', models.CharField(blank=True, db_index=True, default='', max_length=128)), ('external_order_id', models.CharField(blank=True, db_index=True, default='', max_length=128)), ('external_customer_id', models.CharField(blank=True, db_index=True, default='', max_length=128)), ('idempotency_key', models.CharField(blank=True, db_index=True, max_length"
+        }
+      ],
+      "operation_counts": {
+        "CreateModel": 1
+      },
+      "has_runpython": false,
+      "has_runsql": false,
+      "has_destructive_or_rename_operation": false,
+      "defined_functions": []
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0007_configuratordraft.py",
+      "sha256": "66453bbd0c93533ec243f9a12d571ff4ad29d1aa797b04607ecf2e80ae58acde",
+      "size_bytes": 2327,
+      "is_migration_module": true,
+      "dependencies": [
+        [
+          "catalog",
+          "0006_calculationjob"
+        ]
+      ],
+      "operations": [
+        {
+          "operation": "CreateModel",
+          "model_name": null,
+          "name": "ConfiguratorDraft",
+          "old_name": null,
+          "new_name": null,
+          "field_name": null,
+          "call_summary": "migrations.CreateModel(name='ConfiguratorDraft', fields=[('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')), ('public_id', models.UUIDField(db_index=True, default=uuid.uuid4, editable=False, unique=True)), ('status', models.CharField(choices=[('draft', 'Draft'), ('quoted', 'Quoted'), ('submitted', 'Submitted')], db_index=True, default='draft', max_length=16)), ('brand_code', models.CharField(blank=True, default='', max_length=64)), ('product_template_code', models.CharField(blank=True, default='', max_length=128)), ('material_code', models.CharField(blank=True, default='', max_length=128)), ('quantity', models.PositiveIntegerField(blank=True, null=True)), ('selected_operation_codes_json', models.JSONField(blank=True, default=list)), ('locale', models.CharField(blank=True, default='', max_length=16)), ('currency', models.CharField(blank=True, default='', max_length=8)), ('client_meta_json', models.JSONField(blank=True, default=dict)), ('"
+        }
+      ],
+      "operation_counts": {
+        "CreateModel": 1
+      },
+      "has_runpython": false,
+      "has_runsql": false,
+      "has_destructive_or_rename_operation": false,
+      "defined_functions": []
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0008_catalogsyncrun_material_external_id_and_more.py",
+      "sha256": "c36b204c7bf75b7b1b63d72bf97530ec5a05b796cc5632e796bca9a80154dde2",
+      "size_bytes": 7794,
+      "is_migration_module": true,
+      "dependencies": [
+        [
+          "catalog",
+          "0007_configuratordraft"
+        ]
+      ],
+      "operations": [
+        {
+          "operation": "CreateModel",
+          "model_name": null,
+          "name": "CatalogSyncRun",
+          "old_name": null,
+          "new_name": null,
+          "field_name": null,
+          "call_summary": "migrations.CreateModel(name='CatalogSyncRun', fields=[('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')), ('public_id', models.UUIDField(db_index=True, default=uuid.uuid4, editable=False, unique=True)), ('source_system', models.CharField(db_index=True, default='library', max_length=32)), ('sync_mode', models.CharField(default='full', max_length=32)), ('status', models.CharField(choices=[('started', 'Started'), ('success', 'Success'), ('partial', 'Partial'), ('failed', 'Failed')], db_index=True, default='started', max_length=16)), ('created_count', models.PositiveIntegerField(default=0)), ('updated_count', models.PositiveIntegerField(default=0)), ('skipped_count', models.PositiveIntegerField(default=0)), ('error_count', models.PositiveIntegerField(default=0)), ('started_at', models.DateTimeField(auto_now_add=True)), ('finished_at', models.DateTimeField(blank=True, null=True)), ('meta_json', models.JSONField(blank=True, default=dict))], o"
+        },
+        {
+          "operation": "AddField",
+          "model_name": "material",
+          "name": "external_id",
+          "old_name": null,
+          "new_name": null,
+          "field_name": "external_id",
+          "call_summary": "migrations.AddField(model_name='material', name='external_id', field=models.CharField(blank=True, db_index=True, default='', max_length=128))"
+        },
+        {
+          "operation": "AddField",
+          "model_name": "material",
+          "name": "source_system",
+          "old_name": null,
+          "new_name": null,
+          "field_name": "source_system",
+          "call_summary": "migrations.AddField(model_name='material', name='source_system', field=models.CharField(choices=[('local', 'Local'), ('library', 'Library')], db_index=True, default='local', max_length=16))"
+        },
+        {
+          "operation": "AddField",
+          "model_name": "material",
+          "name": "source_updated_at",
+          "old_name": null,
+          "new_name": null,
+          "field_name": "source_updated_at",
+          "call_summary": "migrations.AddField(model_name='material', name='source_updated_at', field=models.DateTimeField(blank=True, null=True))"
+        },
+        {
+          "operation": "AddField",
+          "model_name": "materialcategory",
+          "name": "external_id",
+          "old_name": null,
+          "new_name": null,
+          "field_name": "external_id",
+          "call_summary": "migrations.AddField(model_name='materialcategory', name='external_id', field=models.CharField(blank=True, db_index=True, default='', max_length=128))"
+        },
+        {
+          "operation": "AddField",
+          "model_name": "materialcategory",
+          "name": "source_system",
+          "old_name": null,
+          "new_name": null,
+          "field_name": "source_system",
+          "call_summary": "migrations.AddField(model_name='materialcategory', name='source_system', field=models.CharField(choices=[('local', 'Local'), ('library', 'Library')], db_index=True, default='local', max_length=16))"
+        },
+        {
+          "operation": "AddField",
+          "model_name": "materialcategory",
+          "name": "source_updated_at",
+          "old_name": null,
+          "new_name": null,
+          "field_name": "source_updated_at",
+          "call_summary": "migrations.AddField(model_name='materialcategory', name='source_updated_at', field=models.DateTimeField(blank=True, null=True))"
+        },
+        {
+          "operation": "AddField",
+          "model_name": "operationtype",
+          "name": "external_id",
+          "old_name": null,
+          "new_name": null,
+          "field_name": "external_id",
+          "call_summary": "migrations.AddField(model_name='operationtype', name='external_id', field=models.CharField(blank=True, db_index=True, default='', max_length=128))"
+        },
+        {
+          "operation": "AddField",
+          "model_name": "operationtype",
+          "name": "source_system",
+          "old_name": null,
+          "new_name": null,
+          "field_name": "source_system",
+          "call_summary": "migrations.AddField(model_name='operationtype', name='source_system', field=models.CharField(choices=[('local', 'Local'), ('library', 'Library')], db_index=True, default='local', max_length=16))"
+        },
+        {
+          "operation": "AddField",
+          "model_name": "operationtype",
+          "name": "source_updated_at",
+          "old_name": null,
+          "new_name": null,
+          "field_name": "source_updated_at",
+          "call_summary": "migrations.AddField(model_name='operationtype', name='source_updated_at', field=models.DateTimeField(blank=True, null=True))"
+        },
+        {
+          "operation": "AddField",
+          "model_name": "producttemplate",
+          "name": "external_id",
+          "old_name": null,
+          "new_name": null,
+          "field_name": "external_id",
+          "call_summary": "migrations.AddField(model_name='producttemplate', name='external_id', field=models.CharField(blank=True, db_index=True, default='', max_length=128))"
+        },
+        {
+          "operation": "AddField",
+          "model_name": "producttemplate",
+          "name": "source_system",
+          "old_name": null,
+          "new_name": null,
+          "field_name": "source_system",
+          "call_summary": "migrations.AddField(model_name='producttemplate', name='source_system', field=models.CharField(choices=[('local', 'Local'), ('library', 'Library')], db_index=True, default='local', max_length=16))"
+        },
+        {
+          "operation": "AddField",
+          "model_name": "producttemplate",
+          "name": "source_updated_at",
+          "old_name": null,
+          "new_name": null,
+          "field_name": "source_updated_at",
+          "call_summary": "migrations.AddField(model_name='producttemplate', name='source_updated_at', field=models.DateTimeField(blank=True, null=True))"
+        },
+        {
+          "operation": "AddField",
+          "model_name": "producttype",
+          "name": "external_id",
+          "old_name": null,
+          "new_name": null,
+          "field_name": "external_id",
+          "call_summary": "migrations.AddField(model_name='producttype', name='external_id', field=models.CharField(blank=True, db_index=True, default='', max_length=128))"
+        },
+        {
+          "operation": "AddField",
+          "model_name": "producttype",
+          "name": "source_system",
+          "old_name": null,
+          "new_name": null,
+          "field_name": "source_system",
+          "call_summary": "migrations.AddField(model_name='producttype', name='source_system', field=models.CharField(choices=[('local', 'Local'), ('library', 'Library')], db_index=True, default='local', max_length=16))"
+        },
+        {
+          "operation": "AddField",
+          "model_name": "producttype",
+          "name": "source_updated_at",
+          "old_name": null,
+          "new_name": null,
+          "field_name": "source_updated_at",
+          "call_summary": "migrations.AddField(model_name='producttype', name='source_updated_at', field=models.DateTimeField(blank=True, null=True))"
+        },
+        {
+          "operation": "AddField",
+          "model_name": "uibrand",
+          "name": "external_id",
+          "old_name": null,
+          "new_name": null,
+          "field_name": "external_id",
+          "call_summary": "migrations.AddField(model_name='uibrand', name='external_id', field=models.CharField(blank=True, db_index=True, default='', max_length=128))"
+        },
+        {
+          "operation": "AddField",
+          "model_name": "uibrand",
+          "name": "source_system",
+          "old_name": null,
+          "new_name": null,
+          "field_name": "source_system",
+          "call_summary": "migrations.AddField(model_name='uibrand', name='source_system', field=models.CharField(choices=[('local', 'Local'), ('library', 'Library')], db_index=True, default='local', max_length=16))"
+        },
+        {
+          "operation": "AddField",
+          "model_name": "uibrand",
+          "name": "source_updated_at",
+          "old_name": null,
+          "new_name": null,
+          "field_name": "source_updated_at",
+          "call_summary": "migrations.AddField(model_name='uibrand', name='source_updated_at', field=models.DateTimeField(blank=True, null=True))"
+        },
+        {
+          "operation": "CreateModel",
+          "model_name": null,
+          "name": "CatalogSyncIssue",
+          "old_name": null,
+          "new_name": null,
+          "field_name": null,
+          "call_summary": "migrations.CreateModel(name='CatalogSyncIssue', fields=[('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')), ('entity_type', models.CharField(db_index=True, max_length=64)), ('external_id', models.CharField(blank=True, db_index=True, default='', max_length=128)), ('code', models.CharField(db_index=True, max_length=64)), ('message', models.TextField()), ('payload_json', models.JSONField(blank=True, default=dict)), ('created_at', models.DateTimeField(auto_now_add=True)), ('run', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='issues', to='catalog.catalogsyncrun'))], options={'db_table': 'catalog_sync_issues', 'ordering': ('-created_at',)})"
+        }
+      ],
+      "operation_counts": {
+        "AddField": 18,
+        "CreateModel": 2
+      },
+      "has_runpython": false,
+      "has_runsql": false,
+      "has_destructive_or_rename_operation": false,
+      "defined_functions": []
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0009_impositionjob_and_more.py",
+      "sha256": "a88f552c740bb7b95f3aed33e14492b6d955645f2de0d43ece4248d812cca4c9",
+      "size_bytes": 3294,
+      "is_migration_module": true,
+      "dependencies": [
+        [
+          "catalog",
+          "0008_catalogsyncrun_material_external_id_and_more"
+        ]
+      ],
+      "operations": [
+        {
+          "operation": "CreateModel",
+          "model_name": null,
+          "name": "ImpositionJob",
+          "old_name": null,
+          "new_name": null,
+          "field_name": null,
+          "call_summary": "migrations.CreateModel(name='ImpositionJob', fields=[('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')), ('public_id', models.UUIDField(db_index=True, default=uuid.uuid4, editable=False, unique=True)), ('status', models.CharField(choices=[('pending', 'Pending'), ('completed', 'Completed'), ('failed', 'Failed'), ('manual_required', 'Manual Required')], db_index=True, default='pending', max_length=32)), ('engine_code', models.CharField(blank=True, default='mock', max_length=64)), ('layout_mode', models.CharField(blank=True, default='none', max_length=32)), ('product_template_code', models.CharField(blank=True, default='', max_length=128)), ('material_code', models.CharField(blank=True, default='', max_length=128)), ('quantity', models.PositiveIntegerField(default=0)), ('request_json', models.JSONField(blank=True, default=dict)), ('result_json', models.JSONField(blank=True, default=dict)), ('input_file_path', models.TextField(blank=True, d"
+        },
+        {
+          "operation": "AddField",
+          "model_name": "producttemplate",
+          "name": "allowed_layout_modes_json",
+          "old_name": null,
+          "new_name": null,
+          "field_name": "allowed_layout_modes_json",
+          "call_summary": "migrations.AddField(model_name='producttemplate', name='allowed_layout_modes_json', field=models.JSONField(blank=True, default=list))"
+        },
+        {
+          "operation": "AddField",
+          "model_name": "producttemplate",
+          "name": "layout_profile",
+          "old_name": null,
+          "new_name": null,
+          "field_name": "layout_profile",
+          "call_summary": "migrations.AddField(model_name='producttemplate', name='layout_profile', field=models.CharField(choices=[('none', 'None'), ('n_up', 'N-up'), ('step_repeat', 'Step & Repeat'), ('manual', 'Manual')], default='none', max_length=32))"
+        },
+        {
+          "operation": "AddField",
+          "model_name": "producttemplate",
+          "name": "requires_imposition",
+          "old_name": null,
+          "new_name": null,
+          "field_name": "requires_imposition",
+          "call_summary": "migrations.AddField(model_name='producttemplate', name='requires_imposition', field=models.BooleanField(default=False))"
+        }
+      ],
+      "operation_counts": {
+        "AddField": 3,
+        "CreateModel": 1
+      },
+      "has_runpython": false,
+      "has_runsql": false,
+      "has_destructive_or_rename_operation": false,
+      "defined_functions": []
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0010_alter_configuratordraft_status.py",
+      "sha256": "33509c212058b53f99fc58ae02253b80d281ddee22b346b08ec0f16e287ba777",
+      "size_bytes": 593,
+      "is_migration_module": true,
+      "dependencies": [
+        [
+          "catalog",
+          "0009_impositionjob_and_more"
+        ]
+      ],
+      "operations": [
+        {
+          "operation": "AlterField",
+          "model_name": "configuratordraft",
+          "name": "status",
+          "old_name": null,
+          "new_name": null,
+          "field_name": "status",
+          "call_summary": "migrations.AlterField(model_name='configuratordraft', name='status', field=models.CharField(choices=[('draft', 'Draft'), ('quoted', 'Quoted'), ('submitted', 'Submitted')], db_index=True, default='draft', max_length=32))"
+        }
+      ],
+      "operation_counts": {
+        "AlterField": 1
+      },
+      "has_runpython": false,
+      "has_runsql": false,
+      "has_destructive_or_rename_operation": false,
+      "defined_functions": []
+    },
+    {
+      "path": "apps/admin/catalog/migrations/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "is_migration_module": false,
+      "dependencies": [],
+      "operations": [],
+      "operation_counts": {},
+      "has_runpython": false,
+      "has_runsql": false,
+      "has_destructive_or_rename_operation": false,
+      "defined_functions": []
+    }
+  ],
+  "migration_graph": {
+    "local_nodes": [
+      "0001_initial",
+      "0002_materialprice_operationprice",
+      "0003_material_name_i18n_materialcategory_description_i18n_and_more",
+      "0004_backfill_i18n_fields",
+      "0005_uiskin_uibrand_uibrandproducttemplatevisibility",
+      "0006_calculationjob",
+      "0007_configuratordraft",
+      "0008_catalogsyncrun_material_external_id_and_more",
+      "0009_impositionjob_and_more",
+      "0010_alter_configuratordraft_status"
+    ],
+    "local_edges": [
+      [
+        "0001_initial",
+        "0002_materialprice_operationprice"
+      ],
+      [
+        "0002_materialprice_operationprice",
+        "0003_material_name_i18n_materialcategory_description_i18n_and_more"
+      ],
+      [
+        "0003_material_name_i18n_materialcategory_description_i18n_and_more",
+        "0004_backfill_i18n_fields"
+      ],
+      [
+        "0004_backfill_i18n_fields",
+        "0005_uiskin_uibrand_uibrandproducttemplatevisibility"
+      ],
+      [
+        "0005_uiskin_uibrand_uibrandproducttemplatevisibility",
+        "0006_calculationjob"
+      ],
+      [
+        "0006_calculationjob",
+        "0007_configuratordraft"
+      ],
+      [
+        "0007_configuratordraft",
+        "0008_catalogsyncrun_material_external_id_and_more"
+      ],
+      [
+        "0008_catalogsyncrun_material_external_id_and_more",
+        "0009_impositionjob_and_more"
+      ],
+      [
+        "0009_impositionjob_and_more",
+        "0010_alter_configuratordraft_status"
+      ]
+    ],
+    "external_dependencies": [],
+    "roots": [
+      "0001_initial"
+    ],
+    "leaves": [
+      "0010_alter_configuratordraft_status"
+    ],
+    "branch_points": [],
+    "merge_points": [],
+    "dangling_local_dependencies": []
+  },
+  "operation_totals": {
+    "AddConstraint": 3,
+    "AddField": 31,
+    "AddIndex": 7,
+    "AlterField": 1,
+    "CreateModel": 21,
+    "RunPython": 1
+  },
+  "data_migrations": [
+    "apps/admin/catalog/migrations/0004_backfill_i18n_fields.py"
+  ],
+  "destructive_or_rename_migrations": [],
+  "created_models": [
+    {
+      "model": "FinishingKind",
+      "migration": "apps/admin/catalog/migrations/0001_initial.py"
+    },
+    {
+      "model": "MaterialCategory",
+      "migration": "apps/admin/catalog/migrations/0001_initial.py"
+    },
+    {
+      "model": "OperationType",
+      "migration": "apps/admin/catalog/migrations/0001_initial.py"
+    },
+    {
+      "model": "ProductKindName",
+      "migration": "apps/admin/catalog/migrations/0001_initial.py"
+    },
+    {
+      "model": "ProductTemplate",
+      "migration": "apps/admin/catalog/migrations/0001_initial.py"
+    },
+    {
+      "model": "ProductType",
+      "migration": "apps/admin/catalog/migrations/0001_initial.py"
+    },
+    {
+      "model": "Material",
+      "migration": "apps/admin/catalog/migrations/0001_initial.py"
+    },
+    {
+      "model": "MaterialOperationCapability",
+      "migration": "apps/admin/catalog/migrations/0001_initial.py"
+    },
+    {
+      "model": "ProductTemplateOperation",
+      "migration": "apps/admin/catalog/migrations/0001_initial.py"
+    },
+    {
+      "model": "Size",
+      "migration": "apps/admin/catalog/migrations/0001_initial.py"
+    },
+    {
+      "model": "MaterialAlias",
+      "migration": "apps/admin/catalog/migrations/0001_initial.py"
+    },
+    {
+      "model": "MaterialPrice",
+      "migration": "apps/admin/catalog/migrations/0002_materialprice_operationprice.py"
+    },
+    {
+      "model": "OperationPrice",
+      "migration": "apps/admin/catalog/migrations/0002_materialprice_operationprice.py"
+    },
+    {
+      "model": "UiSkin",
+      "migration": "apps/admin/catalog/migrations/0005_uiskin_uibrand_uibrandproducttemplatevisibility.py"
+    },
+    {
+      "model": "UiBrand",
+      "migration": "apps/admin/catalog/migrations/0005_uiskin_uibrand_uibrandproducttemplatevisibility.py"
+    },
+    {
+      "model": "UiBrandProductTemplateVisibility",
+      "migration": "apps/admin/catalog/migrations/0005_uiskin_uibrand_uibrandproducttemplatevisibility.py"
+    },
+    {
+      "model": "CalculationJob",
+      "migration": "apps/admin/catalog/migrations/0006_calculationjob.py"
+    },
+    {
+      "model": "ConfiguratorDraft",
+      "migration": "apps/admin/catalog/migrations/0007_configuratordraft.py"
+    },
+    {
+      "model": "CatalogSyncRun",
+      "migration": "apps/admin/catalog/migrations/0008_catalogsyncrun_material_external_id_and_more.py"
+    },
+    {
+      "model": "CatalogSyncIssue",
+      "migration": "apps/admin/catalog/migrations/0008_catalogsyncrun_material_external_id_and_more.py"
+    },
+    {
+      "model": "ImpositionJob",
+      "migration": "apps/admin/catalog/migrations/0009_impositionjob_and_more.py"
+    }
+  ],
+  "supporting_current_model_files": [
+    "apps/admin/catalog/models.py",
+    "apps/admin/catalog/models_catalog/__init__.py",
+    "apps/admin/catalog/models_catalog/model_calculation_jobs.py",
+    "apps/admin/catalog/models_catalog/model_catalog_sync.py",
+    "apps/admin/catalog/models_catalog/model_configurator_draft.py",
+    "apps/admin/catalog/models_catalog/model_finishing_kind.py",
+    "apps/admin/catalog/models_catalog/model_imposition_job.py",
+    "apps/admin/catalog/models_catalog/model_material_aliases.py",
+    "apps/admin/catalog/models_catalog/model_material_categories.py",
+    "apps/admin/catalog/models_catalog/model_material_operation_capabilities.py",
+    "apps/admin/catalog/models_catalog/model_materials.py",
+    "apps/admin/catalog/models_catalog/model_operation_types.py",
+    "apps/admin/catalog/models_catalog/model_pricing.py",
+    "apps/admin/catalog/models_catalog/model_product_kind_name.py",
+    "apps/admin/catalog/models_catalog/model_product_template_operations.py",
+    "apps/admin/catalog/models_catalog/model_product_templates.py",
+    "apps/admin/catalog/models_catalog/model_product_types.py",
+    "apps/admin/catalog/models_catalog/model_sizes.py",
+    "apps/admin/catalog/models_catalog/model_sync_metadata.py",
+    "apps/admin/catalog/models_catalog/model_ui_brand_product_template_visibility.py",
+    "apps/admin/catalog/models_catalog/model_ui_brands.py",
+    "apps/admin/catalog/models_catalog/model_ui_skins.py"
+  ],
+  "supporting_current_model_records": [
+    {
+      "path": "apps/admin/catalog/models.py",
+      "sha256": "166e5fb1c595ea98834dc2dcbc19eadffb22aa07f31125f1e712e6280a13991a",
+      "size_bytes": 1324,
+      "classes": []
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/__init__.py",
+      "sha256": "51b8d39220df40787dfb4420d1c70de9cd123605f260e6602a4c7c9406555ef1",
+      "size_bytes": 218,
+      "classes": []
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_calculation_jobs.py",
+      "sha256": "92bbd56497f2ffae45152cc721595f3f657e9bbe9a6cebc02496cf5314abfac8",
+      "size_bytes": 2928,
+      "classes": [
+        {
+          "name": "CalculationSource",
+          "bases": [
+            "models.TextChoices"
+          ]
+        },
+        {
+          "name": "CalculationStatus",
+          "bases": [
+            "models.TextChoices"
+          ]
+        },
+        {
+          "name": "CalculationJob",
+          "bases": [
+            "models.Model"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_catalog_sync.py",
+      "sha256": "93a34825a5c2ba3a228f65ac56edf552441ba2ad07a9560cc06fccc9a5a35fc2",
+      "size_bytes": 2016,
+      "classes": [
+        {
+          "name": "CatalogSyncRun",
+          "bases": [
+            "models.Model"
+          ]
+        },
+        {
+          "name": "CatalogSyncIssue",
+          "bases": [
+            "models.Model"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_configurator_draft.py",
+      "sha256": "18d56dbc3593f97a80c475ceb7c2bed7b0ae643561b0422a0a3b8b18927c11d1",
+      "size_bytes": 1490,
+      "classes": [
+        {
+          "name": "ConfiguratorDraft",
+          "bases": [
+            "models.Model"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_finishing_kind.py",
+      "sha256": "be2206f16d2ff2344cd2ceecbf355784c9fac5edca63f76a82c3667e80aea449",
+      "size_bytes": 428,
+      "classes": [
+        {
+          "name": "FinishingKind",
+          "bases": [
+            "models.Model"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_imposition_job.py",
+      "sha256": "467f4535d1245638218c65cc56436b8d0ece3ddad588cd1d2d8280a3ba3634cb",
+      "size_bytes": 1554,
+      "classes": [
+        {
+          "name": "ImpositionJob",
+          "bases": [
+            "models.Model"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_material_aliases.py",
+      "sha256": "3ee8ee8291448dbd42c4c6db01ab93f2140d8a34e1e4b782edd559cd9f927cc7",
+      "size_bytes": 566,
+      "classes": [
+        {
+          "name": "MaterialAlias",
+          "bases": [
+            "models.Model"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_material_categories.py",
+      "sha256": "64085adebc8870a1a6b103b39f46d27fdfd43df4a8bb4a9601d94aa028cfa906",
+      "size_bytes": 1426,
+      "classes": [
+        {
+          "name": "FormFactor",
+          "bases": [
+            "models.TextChoices"
+          ]
+        },
+        {
+          "name": "MaterialCategory",
+          "bases": [
+            "SyncMetadataMixin",
+            "models.Model"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_material_operation_capabilities.py",
+      "sha256": "2e0c6bd1a51a7a0d13c9a6632aab95b1fe9a5eb291bf85becb547730f7211eb4",
+      "size_bytes": 1400,
+      "classes": [
+        {
+          "name": "MaterialOperationCapability",
+          "bases": [
+            "models.Model"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_materials.py",
+      "sha256": "199fbb02603992efcd11d4259d95328c2ec1bb616ea960f19c0c158598a2875b",
+      "size_bytes": 1826,
+      "classes": [
+        {
+          "name": "Material",
+          "bases": [
+            "SyncMetadataMixin",
+            "models.Model"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_operation_types.py",
+      "sha256": "3ebb7c0f35ed0024bdd33135c58f5e817010636c97a42719d9eeffa12f86731e",
+      "size_bytes": 1605,
+      "classes": [
+        {
+          "name": "OperationGroup",
+          "bases": [
+            "models.TextChoices"
+          ]
+        },
+        {
+          "name": "OperationType",
+          "bases": [
+            "SyncMetadataMixin",
+            "models.Model"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_pricing.py",
+      "sha256": "37551314066cacb02850d69113d6bdf479a3e02af10b4843ca11328ae9495e3f",
+      "size_bytes": 2170,
+      "classes": [
+        {
+          "name": "PriceUnit",
+          "bases": [
+            "models.TextChoices"
+          ]
+        },
+        {
+          "name": "MaterialPrice",
+          "bases": [
+            "models.Model"
+          ]
+        },
+        {
+          "name": "OperationPrice",
+          "bases": [
+            "models.Model"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_product_kind_name.py",
+      "sha256": "5484f867aec23fa2762b437e39e5747338d275417883eeb6324862ef21d172b7",
+      "size_bytes": 389,
+      "classes": [
+        {
+          "name": "ProductKindName",
+          "bases": [
+            "models.Model"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_product_template_operations.py",
+      "sha256": "8aa4448df880084093dd8c61419b91d0876c92354ee9487196a28118369e6958",
+      "size_bytes": 1511,
+      "classes": [
+        {
+          "name": "ProductTemplateOperation",
+          "bases": [
+            "models.Model"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_product_templates.py",
+      "sha256": "58c2b00a837cf062caf75a30d692b9a0a2a3c2ed021b65f8520d88fc4693c0ff",
+      "size_bytes": 2163,
+      "classes": [
+        {
+          "name": "ProductTemplate",
+          "bases": [
+            "SyncMetadataMixin",
+            "models.Model"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_product_types.py",
+      "sha256": "ef76bf2a360a4f5ed846083b72983efca882076344b9e58287ae0d09ae242993",
+      "size_bytes": 1151,
+      "classes": [
+        {
+          "name": "ProductType",
+          "bases": [
+            "SyncMetadataMixin",
+            "models.Model"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_sizes.py",
+      "sha256": "dc0e138fb33fd605ef223da4500d4b86815e5073ffe01c943780fb3e06b3f0fe",
+      "size_bytes": 1355,
+      "classes": [
+        {
+          "name": "Size",
+          "bases": [
+            "models.Model"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_sync_metadata.py",
+      "sha256": "06a2b3f4020d3143316a1264b5fcd4da28e4228b96fd3fc165d845ca45e7a87e",
+      "size_bytes": 586,
+      "classes": [
+        {
+          "name": "SyncSourceSystem",
+          "bases": [
+            "models.TextChoices"
+          ]
+        },
+        {
+          "name": "SyncMetadataMixin",
+          "bases": [
+            "models.Model"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_ui_brand_product_template_visibility.py",
+      "sha256": "c51da35d56357666c095fa2fe75fb239799b350107bcd55393861b8411c75e8d",
+      "size_bytes": 1381,
+      "classes": [
+        {
+          "name": "UiBrandProductTemplateVisibility",
+          "bases": [
+            "models.Model"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_ui_brands.py",
+      "sha256": "a56ce8e23d35b78b0db4d66d4b2173993430fa7576b64f2670d49f0a7dcb3d59",
+      "size_bytes": 1067,
+      "classes": [
+        {
+          "name": "UiBrand",
+          "bases": [
+            "SyncMetadataMixin",
+            "models.Model"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_ui_skins.py",
+      "sha256": "9c4cbc6dc4d30caf57381559fa907b70417950a76d7c5647c8ce74ec4e09ebb5",
+      "size_bytes": 587,
+      "classes": [
+        {
+          "name": "UiSkin",
+          "bases": [
+            "models.Model"
+          ]
+        }
+      ]
+    }
+  ],
+  "semantic_questions": [
+    "What chronological schema generations exist from 0001 through the current migration head?",
+    "Which current models originated in 0001 and which were added later?",
+    "Which migrations are schema-only, data migrations, backfills, or compatibility transitions?",
+    "Does the migration lineage explain current legacy candidates such as FinishingKind, ProductKindName, MaterialAlias and Size?",
+    "Which historical models/fields survived into the current P08-B effective model registry and which were replaced or renamed?",
+    "When were current pricing models introduced and did later migrations add version/history semantics?",
+    "When were CalculationJob, ConfiguratorDraft, sync metadata/catalog-sync, and ImpositionJob introduced?",
+    "Does migration history explain the current ConfiguratorDraft status mismatch found in P03/P08-B?",
+    "Do any migrations create unmanaged/mirrored-table semantics, despite all current models being managed=True?",
+    "Are there destructive schema operations (DeleteModel/RemoveField/Rename*) that require special lineage interpretation?",
+    "Do RunPython/RunSQL operations encode important semantic state not visible in current model definitions?",
+    "Is there migration branching, merge history, dependency ambiguity, or a single linear chain?",
+    "Which P08-B retirement candidates are demonstrably historical residue versus still intentional current schema?",
+    "What should be REUSE / EXTEND / ADAPT / REPLACE / NEW after migration-lineage reconciliation?"
+  ],
+  "cross_packet_notes": {
+    "P01": "Pricing migration introduction/history should explain the current one-row pricing generation.",
+    "P02": "CalculationJob introduction is historical evidence for current durable snapshot semantics.",
+    "P03": "ConfiguratorDraft migrations must be reconciled with the known runtime/model status mismatch.",
+    "P04": "Sync metadata and catalog-sync schema introduction should explain the current local projection generation.",
+    "P05": "ImpositionJob migration lineage should explain current local mock-backed execution evidence.",
+    "P06": "Migration history can confirm whether exact source/reference-version provenance was ever added.",
+    "P08_A": "Admin/operator mutability is not migration authority.",
+    "P08_B": "Current model semantics are the present state; P08-C explains how that state evolved.",
+    "P10": "Historical/legacy classifications will later be reconciled with governance/docs before retirement."
+  },
+  "semantic_rule": "Migration history is schema lineage evidence, not present-day business authority. Current behavior is reconciled against P08-B and earlier semantic packets.",
+  "canonical_mutation_performed": false
+}

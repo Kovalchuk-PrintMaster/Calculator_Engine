@@ -1,0 +1,1879 @@
+{
+  "schema_version": "calculator_l0_p08_synthesis_v0_1",
+  "generated_at": "2026-10-08T16:43:31.458724+00:00",
+  "script_id": "forprint_calculator_l0_p08_synthesis_v0_1",
+  "packet": {
+    "id": "P08",
+    "name": "django_admin_persistence_and_database_substrate",
+    "status": "SEMANTIC_SYNTHESIS_COMPLETE"
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean_before": true
+  },
+  "segmentation": {
+    "status": "INTERNAL_SEGMENTATION_COMPLETE",
+    "subpacket_count": 7,
+    "subpacket_file_counts": {
+      "P08-A": 21,
+      "P08-B": 22,
+      "P08-C": 11,
+      "P08-D": 6,
+      "P08-E": 26,
+      "P08-F": 9,
+      "P08-G": 11
+    },
+    "exact_segmented_file_count": 106,
+    "duplicate_segmented_path_count": 0
+  },
+  "subpacket_statuses": {
+    "P08-A": "SEMANTIC_REVIEW_COMPLETE",
+    "P08-B": "SEMANTIC_REVIEW_COMPLETE",
+    "P08-C": "SEMANTIC_REVIEW_COMPLETE",
+    "P08-D": "SEMANTIC_REVIEW_COMPLETE",
+    "P08-E": "SEMANTIC_REVIEW_COMPLETE",
+    "P08-F": "SEMANTIC_REVIEW_COMPLETE",
+    "P08-G": "SEMANTIC_REVIEW_COMPLETE"
+  },
+  "core_conclusions": [
+    {
+      "id": "P08-S01",
+      "title": "Django ORM is the current primary persistence generation",
+      "detail": "Current business reads/writes, admin operations and FastAPI business flows converge on Django ORM. The FastAPI bridge uses setup_django(), while the current managed schema lineage is the ten-step Django migration chain."
+    },
+    {
+      "id": "P08-S02",
+      "title": "Local persistence does not widen canonical domain authority",
+      "detail": "Calculator owns calculation/pricing/job evidence. Library-origin catalog rows remain noncanonical projections; CRM, Operational Registry, Accounting, Warehouse and Prepress authority is not transferred merely because Calculator persists local rows."
+    },
+    {
+      "id": "P08-S03",
+      "title": "The Django model layer mixes local truth, Library projections and hybrid overlays",
+      "detail": "CalculationJob/CatalogSyncRun/ImpositionJob are local evidence; Material/Product/Operation/UiBrand families include Library projections; ProductTemplate and UiBrand also carry Calculator-local overlay fields. Provenance is coarse and field-level origin is not represented."
+    },
+    {
+      "id": "P08-S04",
+      "title": "Current Django schema lineage is coherent but preserves historical semantic debt",
+      "detail": "Django migrations are linear, non-destructive and current. They also preserve stale ConfiguratorDraft status choices, lack exact source/reference-version provenance, lack pricing history/effective-period structures, and retain old dictionary models."
+    },
+    {
+      "id": "P08-S05",
+      "title": "Operator seed/sync commands can mutate production-looking local state without adequate safety boundaries",
+      "detail": "Foundation/i18n/UI seeds can overwrite Library-derived projections while leaving Library provenance stale; the pricing demo overwrites current pricing policy; the catalog sync command defaults to fake data that is persisted as Library-sourced."
+    },
+    {
+      "id": "P08-S06",
+      "title": "Service-layer mutation is concentrated but contains durability/correctness gaps",
+      "detail": "Direct ORM mutation is concentrated in CalculationJob processing, catalog sync and imposition job creation. Failed CalculationJob state is rolled back on the normal exception path; catalog sync executes each entity twice and can leave STARTED partial state; imposition persists terminal mock evidence without full material/layout policy validation."
+    },
+    {
+      "id": "P08-S07",
+      "title": "Legacy SQLAlchemy is residual rather than a second current business persistence stack",
+      "detail": "SQLAlchemy Material and Session have no bounded current consumers. The engine remains live only through the mounted legacy /materials skeleton and db_ping. The old SQLAlchemy Material and current Django Material both claim table 'materials' with incompatible contracts."
+    },
+    {
+      "id": "P08-S08",
+      "title": "Alembic is historical/superseded migration lineage, not current migration authority",
+      "detail": "The six-revision Alembic graph is complete but branched/merged and represents an older schema generation. Current Makefile migration entrypoint is Django admin-migrate; Alembic docs are stale."
+    },
+    {
+      "id": "P08-S09",
+      "title": "SQLAlchemy Base/Material/Session are retirement candidates; Engine is not yet",
+      "detail": "P08-G resolved Alembic as no longer blocking Base/Material/Session retirement candidacy. Engine removal remains blocked by the mounted legacy /materials route and db_ping dependency."
+    },
+    {
+      "id": "P08-S10",
+      "title": "PostgreSQL dump/restore tooling remains a distinct supported operator capability",
+      "detail": "Selective dump is DB-read-only; restore has destructive modes guarded by interactive default-no confirmations. Restore still lacks schema-generation compatibility and explicit environment/database identity checks."
+    }
+  ],
+  "classification_summary": {
+    "entry_count": 106,
+    "counts": {
+      "CANDIDATE_RETIREMENT": 9,
+      "CONTRADICTS": 10,
+      "CURRENT_CANONICAL": 31,
+      "CURRENT_USEFUL": 20,
+      "HISTORICAL_CONTEXT": 16,
+      "SUPERSEDED": 2,
+      "UNCERTAIN_NEEDS_RECONCILIATION": 18
+    },
+    "paths_by_classification": {
+      "CANDIDATE_RETIREMENT": [
+        "apps/admin/catalog/admin.py",
+        "apps/admin/catalog/models_catalog/model_finishing_kind.py",
+        "apps/admin/catalog/models_catalog/model_material_aliases.py",
+        "apps/admin/catalog/models_catalog/model_product_kind_name.py",
+        "apps/admin/catalog/tests.py",
+        "apps/admin/catalog/views.py",
+        "apps/api/backend/calculator_engine/adapters/db/base.py",
+        "apps/api/backend/calculator_engine/adapters/db/models/material.py",
+        "apps/api/backend/calculator_engine/adapters/db/session.py"
+      ],
+      "CONTRADICTS": [
+        "apps/admin/catalog/management/commands/seed_catalog_foundation.py",
+        "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py",
+        "apps/admin/catalog/management/commands/sync_catalog_from_library.py",
+        "apps/admin/catalog/models_catalog/model_configurator_draft.py",
+        "apps/admin/catalog/services/calculation_processor.py",
+        "apps/admin/catalog/services/catalog_sync.py",
+        "apps/admin/catalog/services/catalog_sync_alerts.py",
+        "apps/admin/catalog/services/imposition_service.py",
+        "apps/admin/catalog/services/library_client_http.py",
+        "docs/db/migrations.md"
+      ],
+      "CURRENT_CANONICAL": [
+        "apps/admin/calc_admin/urls.py",
+        "apps/admin/catalog/admin/admin_pricing.py",
+        "apps/admin/catalog/models_catalog/model_calculation_jobs.py",
+        "apps/admin/catalog/models_catalog/model_catalog_sync.py",
+        "apps/admin/catalog/models_catalog/model_imposition_job.py",
+        "apps/admin/catalog/models_catalog/model_material_categories.py",
+        "apps/admin/catalog/models_catalog/model_material_operation_capabilities.py",
+        "apps/admin/catalog/models_catalog/model_materials.py",
+        "apps/admin/catalog/models_catalog/model_operation_types.py",
+        "apps/admin/catalog/models_catalog/model_pricing.py",
+        "apps/admin/catalog/models_catalog/model_product_template_operations.py",
+        "apps/admin/catalog/models_catalog/model_product_templates.py",
+        "apps/admin/catalog/models_catalog/model_product_types.py",
+        "apps/admin/catalog/models_catalog/model_sync_metadata.py",
+        "apps/admin/catalog/models_catalog/model_ui_brand_product_template_visibility.py",
+        "apps/admin/catalog/models_catalog/model_ui_brands.py",
+        "apps/admin/catalog/models_catalog/model_ui_skins.py",
+        "apps/admin/catalog/services/availability.py",
+        "apps/admin/catalog/services/brand_projection.py",
+        "apps/admin/catalog/services/brand_runtime.py",
+        "apps/admin/catalog/services/calculation_contracts.py",
+        "apps/admin/catalog/services/imposition_contracts.py",
+        "apps/admin/catalog/services/library_client.py",
+        "apps/admin/catalog/services/material_consumption.py",
+        "apps/admin/catalog/services/material_consumption_contracts.py",
+        "apps/admin/catalog/services/pricing.py",
+        "apps/admin/catalog/services/projection.py",
+        "apps/admin/catalog/services/projection_boundaries.py",
+        "apps/admin/catalog/services/report_projection.py",
+        "apps/admin/catalog/services/route_builder.py",
+        "apps/api/backend/calculator_engine/adapters/django_bootstrap.py"
+      ],
+      "CURRENT_USEFUL": [
+        "apps/admin/__init__.py",
+        "apps/admin/calc_admin/__init__.py",
+        "apps/admin/calc_admin/asgi.py",
+        "apps/admin/calc_admin/wsgi.py",
+        "apps/admin/catalog/__init__.py",
+        "apps/admin/catalog/management/commands/diag_admin.py",
+        "apps/admin/catalog/migrations/__init__.py",
+        "apps/admin/catalog/models.py",
+        "apps/admin/catalog/models_catalog/__init__.py",
+        "apps/admin/catalog/services/__init__.py",
+        "apps/admin/catalog/services/imposition_provider_mock.py",
+        "apps/admin/catalog/services/library_client_fake.py",
+        "apps/admin/catalog/services/library_settings.py",
+        "apps/admin/catalog/utils/__init__.py",
+        "apps/admin/catalog/utils/i18n.py",
+        "apps/admin/manage.py",
+        "apps/api/backend/calculator_engine/adapters/db/__init__.py",
+        "apps/api/backend/calculator_engine/adapters/db/engine.py",
+        "support/db/db_dump_select.py",
+        "support/db/db_restore.py"
+      ],
+      "HISTORICAL_CONTEXT": [
+        "apps/admin/catalog/migrations/0001_initial.py",
+        "apps/admin/catalog/migrations/0002_materialprice_operationprice.py",
+        "apps/admin/catalog/migrations/0003_material_name_i18n_materialcategory_description_i18n_and_more.py",
+        "apps/admin/catalog/migrations/0004_backfill_i18n_fields.py",
+        "apps/admin/catalog/migrations/0005_uiskin_uibrand_uibrandproducttemplatevisibility.py",
+        "apps/admin/catalog/migrations/0006_calculationjob.py",
+        "apps/admin/catalog/migrations/0007_configuratordraft.py",
+        "apps/admin/catalog/migrations/0008_catalogsyncrun_material_external_id_and_more.py",
+        "apps/admin/catalog/migrations/0009_impositionjob_and_more.py",
+        "apps/admin/catalog/migrations/0010_alter_configuratordraft_status.py",
+        "infra/db/alembic/versions/20251109_0001_init_materials.py",
+        "infra/db/alembic/versions/20251111_0002_print_colors.py",
+        "infra/db/alembic/versions/20251111_0003_catalog_core.py",
+        "infra/db/alembic/versions/20251111_0004_pk_fix_print_colors.py",
+        "infra/db/alembic/versions/20251111_0005_seed_basics.py",
+        "infra/db/alembic/versions/20251111_0006_merge_heads.py"
+      ],
+      "SUPERSEDED": [
+        "infra/db/alembic.ini",
+        "infra/db/alembic/env.py"
+      ],
+      "UNCERTAIN_NEEDS_RECONCILIATION": [
+        "apps/admin/calc_admin/settings.py",
+        "apps/admin/catalog/admin/__init__.py",
+        "apps/admin/catalog/admin/admin_calculation_jobs.py",
+        "apps/admin/catalog/admin/admin_capabilities.py",
+        "apps/admin/catalog/admin/admin_material_categories.py",
+        "apps/admin/catalog/admin/admin_materials.py",
+        "apps/admin/catalog/admin/admin_operation_types.py",
+        "apps/admin/catalog/admin/admin_product_templates.py",
+        "apps/admin/catalog/admin/admin_product_types.py",
+        "apps/admin/catalog/admin/admin_sizes.py",
+        "apps/admin/catalog/admin/admin_ui.py",
+        "apps/admin/catalog/apps.py",
+        "apps/admin/catalog/management/commands/seed_catalog_i18n_demo.py",
+        "apps/admin/catalog/management/commands/seed_ui_demo.py",
+        "apps/admin/catalog/models_catalog/model_sizes.py",
+        "apps/api/backend/calculator_engine/adapters/cache/__init__.py",
+        "apps/api/backend/calculator_engine/adapters/storage/__init__.py",
+        "apps/api/backend/calculator_engine/scripts/db_ping.py"
+      ]
+    },
+    "entries": [
+      {
+        "packet": "P08-A",
+        "path": "apps/admin/__init__.py",
+        "classification": "CURRENT_USEFUL",
+        "role": "package_marker"
+      },
+      {
+        "packet": "P08-A",
+        "path": "apps/admin/calc_admin/__init__.py",
+        "classification": "CURRENT_USEFUL",
+        "role": "django_project_package_marker"
+      },
+      {
+        "packet": "P08-A",
+        "path": "apps/admin/calc_admin/asgi.py",
+        "classification": "CURRENT_USEFUL",
+        "role": "standard_django_asgi_entrypoint"
+      },
+      {
+        "packet": "P08-A",
+        "path": "apps/admin/calc_admin/settings.py",
+        "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+        "role": "explicit_dev_only_settings"
+      },
+      {
+        "packet": "P08-A",
+        "path": "apps/admin/calc_admin/urls.py",
+        "classification": "CURRENT_CANONICAL",
+        "role": "admin_only_url_surface"
+      },
+      {
+        "packet": "P08-A",
+        "path": "apps/admin/calc_admin/wsgi.py",
+        "classification": "CURRENT_USEFUL",
+        "role": "standard_django_wsgi_entrypoint"
+      },
+      {
+        "packet": "P08-A",
+        "path": "apps/admin/catalog/__init__.py",
+        "classification": "CURRENT_USEFUL",
+        "role": "catalog_package_marker"
+      },
+      {
+        "packet": "P08-A",
+        "path": "apps/admin/catalog/admin.py",
+        "classification": "CANDIDATE_RETIREMENT",
+        "role": "shadowed_admin_entry_file"
+      },
+      {
+        "packet": "P08-A",
+        "path": "apps/admin/catalog/admin/__init__.py",
+        "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+        "role": "duplicate_admin_autoload_mechanisms"
+      },
+      {
+        "packet": "P08-A",
+        "path": "apps/admin/catalog/admin/admin_calculation_jobs.py",
+        "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+        "role": "editable_durable_snapshot_surface"
+      },
+      {
+        "packet": "P08-A",
+        "path": "apps/admin/catalog/admin/admin_capabilities.py",
+        "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+        "role": "editable_local_catalog_projection_surface"
+      },
+      {
+        "packet": "P08-A",
+        "path": "apps/admin/catalog/admin/admin_material_categories.py",
+        "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+        "role": "editable_local_catalog_projection_surface"
+      },
+      {
+        "packet": "P08-A",
+        "path": "apps/admin/catalog/admin/admin_materials.py",
+        "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+        "role": "editable_local_catalog_projection_surface"
+      },
+      {
+        "packet": "P08-A",
+        "path": "apps/admin/catalog/admin/admin_operation_types.py",
+        "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+        "role": "editable_local_catalog_projection_surface"
+      },
+      {
+        "packet": "P08-A",
+        "path": "apps/admin/catalog/admin/admin_pricing.py",
+        "classification": "CURRENT_CANONICAL",
+        "role": "calculator_owned_pricing_operator_surface"
+      },
+      {
+        "packet": "P08-A",
+        "path": "apps/admin/catalog/admin/admin_product_templates.py",
+        "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+        "role": "editable_local_catalog_projection_surface"
+      },
+      {
+        "packet": "P08-A",
+        "path": "apps/admin/catalog/admin/admin_product_types.py",
+        "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+        "role": "editable_local_catalog_projection_surface"
+      },
+      {
+        "packet": "P08-A",
+        "path": "apps/admin/catalog/admin/admin_sizes.py",
+        "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+        "role": "bulk_import_local_catalog_projection_surface"
+      },
+      {
+        "packet": "P08-A",
+        "path": "apps/admin/catalog/admin/admin_ui.py",
+        "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+        "role": "editable_local_ui_catalog_projection_surface"
+      },
+      {
+        "packet": "P08-A",
+        "path": "apps/admin/catalog/apps.py",
+        "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+        "role": "broad_auto_registration_policy"
+      },
+      {
+        "packet": "P08-A",
+        "path": "apps/admin/manage.py",
+        "classification": "CURRENT_USEFUL",
+        "role": "django_operator_entrypoint"
+      },
+      {
+        "packet": "P08-B",
+        "path": "apps/admin/catalog/models.py",
+        "classification": "CURRENT_USEFUL",
+        "role": "dynamic_catalog_model_namespace",
+        "rationale": "Current dynamic export surface for catalog models. It also exports abstract/imported model subclasses and compatibility aliases, so it is a namespace mechanism rather than persistence authority."
+      },
+      {
+        "packet": "P08-B",
+        "path": "apps/admin/catalog/models_catalog/__init__.py",
+        "classification": "CURRENT_USEFUL",
+        "role": "partial_package_exports",
+        "rationale": "Convenience exports for a subset of model classes; the full effective model set is discovered by catalog.models."
+      },
+      {
+        "packet": "P08-B",
+        "path": "apps/admin/catalog/models_catalog/model_calculation_jobs.py",
+        "classification": "CURRENT_CANONICAL",
+        "role": "calculator_local_durable_calculation_snapshot",
+        "rationale": "Current Calculator-owned job/result snapshot. External/customer/catalog identifiers are persisted as string snapshots, not foreign-domain ownership."
+      },
+      {
+        "packet": "P08-B",
+        "path": "apps/admin/catalog/models_catalog/model_catalog_sync.py",
+        "classification": "CURRENT_CANONICAL",
+        "role": "calculator_local_catalog_sync_audit_evidence",
+        "rationale": "Current run/issue evidence for importing noncanonical Library projections. FAILED is declared but current orchestrator does not demonstrate the full declared lifecycle."
+      },
+      {
+        "packet": "P08-B",
+        "path": "apps/admin/catalog/models_catalog/model_configurator_draft.py",
+        "classification": "CONTRADICTS",
+        "role": "live_draft_persistence_with_stale_status_enum",
+        "rationale": "Live persistence model retains draft/quoted/submitted while current runtime lifecycle recognizes draft/configuration_in_progress/quote_ready/submitted/archived."
+      },
+      {
+        "packet": "P08-B",
+        "path": "apps/admin/catalog/models_catalog/model_finishing_kind.py",
+        "classification": "CANDIDATE_RETIREMENT",
+        "role": "unreferenced_legacy_local_dictionary_candidate",
+        "rationale": "No bounded current service/API/test consumer was discovered in P08-B; retain only as lineage evidence until P08-C."
+      },
+      {
+        "packet": "P08-B",
+        "path": "apps/admin/catalog/models_catalog/model_imposition_job.py",
+        "classification": "CURRENT_CANONICAL",
+        "role": "calculator_local_imposition_execution_evidence",
+        "rationale": "Current local imposition audit/result record only. It is not Prepress/production truth; runtime is currently mock-backed."
+      },
+      {
+        "packet": "P08-B",
+        "path": "apps/admin/catalog/models_catalog/model_material_aliases.py",
+        "classification": "CANDIDATE_RETIREMENT",
+        "role": "local_material_alias_dictionary_candidate",
+        "rationale": "Persisted alias table has no bounded current service/API/test consumer in P08-B; final retirement requires lineage review."
+      },
+      {
+        "packet": "P08-B",
+        "path": "apps/admin/catalog/models_catalog/model_material_categories.py",
+        "classification": "CURRENT_CANONICAL",
+        "role": "current_local_library_projection",
+        "rationale": "Current Calculator-local projection model; Library remains canonical semantic owner."
+      },
+      {
+        "packet": "P08-B",
+        "path": "apps/admin/catalog/models_catalog/model_material_operation_capabilities.py",
+        "classification": "CURRENT_CANONICAL",
+        "role": "calculator_local_material_operation_overlay",
+        "rationale": "Current calculation/route capability overlay with pair uniqueness; it is local Calculator configuration, not Library truth."
+      },
+      {
+        "packet": "P08-B",
+        "path": "apps/admin/catalog/models_catalog/model_materials.py",
+        "classification": "CURRENT_CANONICAL",
+        "role": "current_local_library_material_projection",
+        "rationale": "Current calculation input projection/cache; canonical material semantics remain in Library."
+      },
+      {
+        "packet": "P08-B",
+        "path": "apps/admin/catalog/models_catalog/model_operation_types.py",
+        "classification": "CURRENT_CANONICAL",
+        "role": "current_local_library_operation_projection",
+        "rationale": "Current local operation projection used by routing/pricing; not global operation authority."
+      },
+      {
+        "packet": "P08-B",
+        "path": "apps/admin/catalog/models_catalog/model_pricing.py",
+        "classification": "CURRENT_CANONICAL",
+        "role": "calculator_owned_current_pricing_policy",
+        "rationale": "Current MaterialPrice/OperationPrice policy storage. One-to-one cardinality means one current row per material/operation; no effective-period/version/tier/segment history is persisted."
+      },
+      {
+        "packet": "P08-B",
+        "path": "apps/admin/catalog/models_catalog/model_product_kind_name.py",
+        "classification": "CANDIDATE_RETIREMENT",
+        "role": "legacy_product_naming_dictionary_candidate",
+        "rationale": "No bounded current runtime consumer was discovered, while ProductType is the active product-type model."
+      },
+      {
+        "packet": "P08-B",
+        "path": "apps/admin/catalog/models_catalog/model_product_template_operations.py",
+        "classification": "CURRENT_CANONICAL",
+        "role": "calculator_local_template_operation_overlay",
+        "rationale": "Current route/configuration overlay with unique template+operation pair; semantic flag combinations are not DB-constrained."
+      },
+      {
+        "packet": "P08-B",
+        "path": "apps/admin/catalog/models_catalog/model_product_templates.py",
+        "classification": "CURRENT_CANONICAL",
+        "role": "hybrid_library_projection_plus_calculator_local_overlays",
+        "rationale": "Current Library-origin template projection also stores local imposition/layout fields that current Library sync does not populate."
+      },
+      {
+        "packet": "P08-B",
+        "path": "apps/admin/catalog/models_catalog/model_product_types.py",
+        "classification": "CURRENT_CANONICAL",
+        "role": "current_local_library_product_type_projection",
+        "rationale": "Current ProductType projection. ProductKind is only a compatibility alias to the same class, not a second table."
+      },
+      {
+        "packet": "P08-B",
+        "path": "apps/admin/catalog/models_catalog/model_sizes.py",
+        "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+        "role": "operator_managed_local_size_dictionary",
+        "rationale": "Current managed model/admin surface but no bounded calculation/API consumer was discovered; P08-C should resolve lineage/retention."
+      },
+      {
+        "packet": "P08-B",
+        "path": "apps/admin/catalog/models_catalog/model_sync_metadata.py",
+        "classification": "CURRENT_CANONICAL",
+        "role": "abstract_projection_origin_metadata",
+        "rationale": "Abstract mixin used by Library-origin projections. Its absence from the effective concrete model registry is expected, not drift."
+      },
+      {
+        "packet": "P08-B",
+        "path": "apps/admin/catalog/models_catalog/model_ui_brand_product_template_visibility.py",
+        "classification": "CURRENT_CANONICAL",
+        "role": "calculator_local_brand_visibility_overlay",
+        "rationale": "Current local UI/configuration overlay; not part of current Library import contract."
+      },
+      {
+        "packet": "P08-B",
+        "path": "apps/admin/catalog/models_catalog/model_ui_brands.py",
+        "classification": "CURRENT_CANONICAL",
+        "role": "hybrid_library_brand_projection_with_local_skin_reference",
+        "rationale": "Current brand projection imported from Library but linked to local UiSkin, so row-level source metadata is coarser than field provenance."
+      },
+      {
+        "packet": "P08-B",
+        "path": "apps/admin/catalog/models_catalog/model_ui_skins.py",
+        "classification": "CURRENT_CANONICAL",
+        "role": "calculator_local_ui_skin_configuration",
+        "rationale": "Current local UI configuration required by UiBrand sync/projection; no current Library UiSkin import contract is proven."
+      },
+      {
+        "packet": "P08-C",
+        "path": "apps/admin/catalog/migrations/__init__.py",
+        "classification": "CURRENT_USEFUL",
+        "role": "django_migration_package_marker",
+        "rationale": "Structural package marker for the current Django migration lineage."
+      },
+      {
+        "packet": "P08-C",
+        "path": "apps/admin/catalog/migrations/0001_initial.py",
+        "classification": "HISTORICAL_CONTEXT",
+        "role": "initial_catalog_schema_generation",
+        "rationale": "Initial foundation schema: 11 catalog models, current overlays and several still-present dictionary models. It is lineage evidence, not present-day domain authority."
+      },
+      {
+        "packet": "P08-C",
+        "path": "apps/admin/catalog/migrations/0002_materialprice_operationprice.py",
+        "classification": "HISTORICAL_CONTEXT",
+        "role": "initial_current_state_pricing_generation",
+        "rationale": "Introduced the one-row-per-material/operation pricing generation still used today; no later pricing history/version migration exists."
+      },
+      {
+        "packet": "P08-C",
+        "path": "apps/admin/catalog/migrations/0003_material_name_i18n_materialcategory_description_i18n_and_more.py",
+        "classification": "HISTORICAL_CONTEXT",
+        "role": "additive_i18n_schema_generation",
+        "rationale": "Added i18n JSON fields without removing the original Ukrainian name/description fields."
+      },
+      {
+        "packet": "P08-C",
+        "path": "apps/admin/catalog/migrations/0004_backfill_i18n_fields.py",
+        "classification": "HISTORICAL_CONTEXT",
+        "role": "one_way_ukrainian_i18n_backfill",
+        "rationale": "Only data migration in the chain. Copies legacy Ukrainian values into {'uk': ...} when i18n JSON is empty; reverse operation is RunPython.noop."
+      },
+      {
+        "packet": "P08-C",
+        "path": "apps/admin/catalog/migrations/0005_uiskin_uibrand_uibrandproducttemplatevisibility.py",
+        "classification": "HISTORICAL_CONTEXT",
+        "role": "local_ui_brand_overlay_generation",
+        "rationale": "Introduced UiSkin, UiBrand and brand/template visibility before Library sync metadata existed."
+      },
+      {
+        "packet": "P08-C",
+        "path": "apps/admin/catalog/migrations/0006_calculationjob.py",
+        "classification": "HISTORICAL_CONTEXT",
+        "role": "calculation_job_snapshot_generation",
+        "rationale": "Introduced CalculationJob in essentially its current durable snapshot form; no later CalculationJob schema migration appears."
+      },
+      {
+        "packet": "P08-C",
+        "path": "apps/admin/catalog/migrations/0007_configuratordraft.py",
+        "classification": "HISTORICAL_CONTEXT",
+        "role": "initial_configurator_draft_generation",
+        "rationale": "Introduced draft/quoted/submitted persistence choices that later diverged from runtime lifecycle semantics."
+      },
+      {
+        "packet": "P08-C",
+        "path": "apps/admin/catalog/migrations/0008_catalogsyncrun_material_external_id_and_more.py",
+        "classification": "HISTORICAL_CONTEXT",
+        "role": "library_projection_sync_metadata_generation",
+        "rationale": "Introduced CatalogSyncRun/Issue and coarse source metadata on six projection models; existing rows defaulted to local/blank/no timestamp and no source-version identity was added."
+      },
+      {
+        "packet": "P08-C",
+        "path": "apps/admin/catalog/migrations/0009_impositionjob_and_more.py",
+        "classification": "HISTORICAL_CONTEXT",
+        "role": "imposition_and_local_template_layout_generation",
+        "rationale": "Introduced ImpositionJob and Calculator-local ProductTemplate layout/imposition fields, explaining the current hybrid ProductTemplate row semantics."
+      },
+      {
+        "packet": "P08-C",
+        "path": "apps/admin/catalog/migrations/0010_alter_configuratordraft_status.py",
+        "classification": "HISTORICAL_CONTEXT",
+        "role": "configurator_status_width_only_hardening",
+        "rationale": "Expanded status max_length from 16 to 32 but deliberately retained the stale draft/quoted/submitted choices; it did not align persistence to runtime lifecycle."
+      },
+      {
+        "packet": "P08-D",
+        "path": "apps/admin/catalog/management/commands/diag_admin.py",
+        "classification": "CURRENT_USEFUL",
+        "role": "read_only_admin_diagnostic_surface",
+        "rationale": "Inspects installed apps/admin registration/import paths only. It does not perform ORM mutation or external transport, though import errors are printed rather than raised."
+      },
+      {
+        "packet": "P08-D",
+        "path": "apps/admin/catalog/management/commands/seed_catalog_foundation.py",
+        "classification": "CONTRADICTS",
+        "role": "unguarded_foundation_seed_over_local_library_projections",
+        "rationale": "Atomic/idempotent-by-code bootstrap logic is useful, but it directly overwrites Library-origin projection fields without updating provenance and is not named/help-marked as demo or protected by environment/confirmation/dry-run guards."
+      },
+      {
+        "packet": "P08-D",
+        "path": "apps/admin/catalog/management/commands/seed_catalog_i18n_demo.py",
+        "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+        "role": "explicit_demo_i18n_overwrite_surface",
+        "rationale": "Clearly marked demo, but replaces whole i18n JSON fields on matching current rows and can leave Library provenance metadata claiming Library origin for locally overwritten translations."
+      },
+      {
+        "packet": "P08-D",
+        "path": "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py",
+        "classification": "CONTRADICTS",
+        "role": "unguarded_demo_over_current_pricing_policy",
+        "rationale": "Clearly marked demo but update_or_create writes directly into the current one-row pricing policy generation. There is no environment/confirmation/dry-run gate and no price history to recover the overwritten policy."
+      },
+      {
+        "packet": "P08-D",
+        "path": "apps/admin/catalog/management/commands/seed_ui_demo.py",
+        "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+        "role": "demo_ui_seed_with_hybrid_brand_provenance_risk",
+        "rationale": "Atomic/idempotent demo seed for local UiSkin/visibility overlays, but UiBrand update_or_create can overwrite an existing Library-projected brand while preserving its Library provenance metadata."
+      },
+      {
+        "packet": "P08-D",
+        "path": "apps/admin/catalog/management/commands/sync_catalog_from_library.py",
+        "classification": "CONTRADICTS",
+        "role": "manual_sync_surface_with_fake_provenance_and_transport_boundary_gaps",
+        "rationale": "Explicit manual sync surface, but defaults to the FakeLibraryCatalogClient while run/synced rows are marked source=library, inherits P04 double-execution/failure gaps, supports direct Library HTTP, and dispatches direct Telegram alerts on issues."
+      },
+      {
+        "packet": "P08-E",
+        "path": "apps/admin/catalog/services/__init__.py",
+        "classification": "CURRENT_USEFUL",
+        "role": "service_facade_exports",
+        "rationale": "Current package facade for calculation/catalog helpers. It also exports low-level CalculationJob create/finalize helpers, so callers can bypass the preferred process_calculation_request orchestration."
+      },
+      {
+        "packet": "P08-E",
+        "path": "apps/admin/catalog/services/availability.py",
+        "classification": "CURRENT_CANONICAL",
+        "role": "current_template_material_operation_compatibility",
+        "rationale": "Current local compatibility resolver over Calculator projections/overlays. JSON constraint payloads are surfaced but not enforced."
+      },
+      {
+        "packet": "P08-E",
+        "path": "apps/admin/catalog/services/brand_projection.py",
+        "classification": "CURRENT_CANONICAL",
+        "role": "current_local_brand_catalog_projection",
+        "rationale": "Current read projection over UiBrand/template visibility; it remains noncanonical global brand truth."
+      },
+      {
+        "packet": "P08-E",
+        "path": "apps/admin/catalog/services/brand_runtime.py",
+        "classification": "CURRENT_CANONICAL",
+        "role": "current_brand_locale_currency_defaults",
+        "rationale": "Current read path for brand-local runtime defaults consumed by intake normalization."
+      },
+      {
+        "packet": "P08-E",
+        "path": "apps/admin/catalog/services/calculation_contracts.py",
+        "classification": "CURRENT_CANONICAL",
+        "role": "current_calculation_request_result_contracts",
+        "rationale": "Current Calculator-local normalized request/result service contracts."
+      },
+      {
+        "packet": "P08-E",
+        "path": "apps/admin/catalog/services/calculation_processor.py",
+        "classification": "CONTRADICTS",
+        "role": "current_job_orchestrator_with_failed_state_durability_and_concurrency_gaps",
+        "rationale": "Current calculation path is live, but its atomic wrapper saves failed status then re-raises, causing the normal failure transaction to roll back; no select_for_update protects concurrent idempotent creation."
+      },
+      {
+        "packet": "P08-E",
+        "path": "apps/admin/catalog/services/catalog_sync.py",
+        "classification": "CONTRADICTS",
+        "role": "current_catalog_sync_orchestrator_with_double_execution_and_failure_gaps",
+        "rationale": "Current Library projection writer executes every entity sync twice, records only second-pass counters, lacks an outer failure transition and has no global transaction boundary."
+      },
+      {
+        "packet": "P08-E",
+        "path": "apps/admin/catalog/services/catalog_sync_alerts.py",
+        "classification": "CONTRADICTS",
+        "role": "current_sync_issue_projection_with_direct_telegram_transport",
+        "rationale": "Useful alert projection logic is coupled directly to Telegram transport, deferred to P09 reconciliation."
+      },
+      {
+        "packet": "P08-E",
+        "path": "apps/admin/catalog/services/imposition_contracts.py",
+        "classification": "CURRENT_CANONICAL",
+        "role": "current_imposition_provider_contract",
+        "rationale": "Current Calculator-local provider-neutral request/result contract."
+      },
+      {
+        "packet": "P08-E",
+        "path": "apps/admin/catalog/services/imposition_provider_mock.py",
+        "classification": "CURRENT_USEFUL",
+        "role": "mock_imposition_provider",
+        "rationale": "Useful deterministic mock/sandbox provider; not production Prepress execution truth."
+      },
+      {
+        "packet": "P08-E",
+        "path": "apps/admin/catalog/services/imposition_service.py",
+        "classification": "CONTRADICTS",
+        "role": "current_imposition_job_writer_hardwired_to_mock",
+        "rationale": "Current writer is hardwired to MockImpositionProvider, does not validate Material, requires_imposition or allowed layout modes, and persists a terminal local job immediately."
+      },
+      {
+        "packet": "P08-E",
+        "path": "apps/admin/catalog/services/library_client.py",
+        "classification": "CURRENT_CANONICAL",
+        "role": "provider_neutral_library_projection_port",
+        "rationale": "Current DTO/Protocol boundary for catalog projection inputs; transport ownership remains outside this contract."
+      },
+      {
+        "packet": "P08-E",
+        "path": "apps/admin/catalog/services/library_client_fake.py",
+        "classification": "CURRENT_USEFUL",
+        "role": "synthetic_library_client_for_test_or_sandbox",
+        "rationale": "Useful deterministic-ish synthetic source, but must not be represented as canonical Library provenance."
+      },
+      {
+        "packet": "P08-E",
+        "path": "apps/admin/catalog/services/library_client_http.py",
+        "classification": "CONTRADICTS",
+        "role": "direct_calculator_to_library_http_adapter",
+        "rationale": "Implemented and config-gated, but direct cross-module HTTP transport conflicts with Integration Gateway ownership pending P09."
+      },
+      {
+        "packet": "P08-E",
+        "path": "apps/admin/catalog/services/library_settings.py",
+        "classification": "CURRENT_USEFUL",
+        "role": "library_http_adapter_configuration",
+        "rationale": "Current configuration helper for the direct HTTP adapter; retained as P09 transport evidence."
+      },
+      {
+        "packet": "P08-E",
+        "path": "apps/admin/catalog/services/material_consumption.py",
+        "classification": "CURRENT_CANONICAL",
+        "role": "current_calculation_derived_material_estimate_builder",
+        "rationale": "Current Calculator estimate builder; generated estimate_id/created_at make repeated projections non-stable and actual_material_quantity is an estimated effective quantity, not observed warehouse usage."
+      },
+      {
+        "packet": "P08-E",
+        "path": "apps/admin/catalog/services/material_consumption_contracts.py",
+        "classification": "CURRENT_CANONICAL",
+        "role": "current_material_estimate_contract",
+        "rationale": "Current Calculator-local estimate contract, explicitly not stock/reservation truth."
+      },
+      {
+        "packet": "P08-E",
+        "path": "apps/admin/catalog/services/pricing.py",
+        "classification": "CURRENT_CANONICAL",
+        "role": "current_pricing_read_and_quote_service",
+        "rationale": "Current P01 pricing implementation over MaterialPrice/OperationPrice; the 'demo price quote' docstring is stale wording, not a separate demo path."
+      },
+      {
+        "packet": "P08-E",
+        "path": "apps/admin/catalog/services/projection.py",
+        "classification": "CURRENT_CANONICAL",
+        "role": "current_configuration_preview_projection",
+        "rationale": "Current read projection over local catalog state for UI/configuration."
+      },
+      {
+        "packet": "P08-E",
+        "path": "apps/admin/catalog/services/projection_boundaries.py",
+        "classification": "CURRENT_CANONICAL",
+        "role": "noncanonical_projection_usage_guard",
+        "rationale": "Current explicit ownership guard, but it is not invoked inside the core calculation/pricing/availability/projection services in this packet."
+      },
+      {
+        "packet": "P08-E",
+        "path": "apps/admin/catalog/services/report_projection.py",
+        "classification": "CURRENT_CANONICAL",
+        "role": "current_human_and_external_quote_projection",
+        "rationale": "Current pure report projection consumed by CalculationJob processing; not downstream canonical truth."
+      },
+      {
+        "packet": "P08-E",
+        "path": "apps/admin/catalog/services/route_builder.py",
+        "classification": "CURRENT_CANONICAL",
+        "role": "current_local_route_projection",
+        "rationale": "Current route builder over compatibility overlays. It does not interpret is_optional or constraint JSON as route-selection guards."
+      },
+      {
+        "packet": "P08-E",
+        "path": "apps/admin/catalog/tests.py",
+        "classification": "CANDIDATE_RETIREMENT",
+        "role": "empty_django_test_scaffold",
+        "rationale": "Default empty Django scaffold; real regression tests live under support/tests/unit."
+      },
+      {
+        "packet": "P08-E",
+        "path": "apps/admin/catalog/utils/__init__.py",
+        "classification": "CURRENT_USEFUL",
+        "role": "i18n_utility_exports",
+        "rationale": "Small package facade for current i18n helpers."
+      },
+      {
+        "packet": "P08-E",
+        "path": "apps/admin/catalog/utils/i18n.py",
+        "classification": "CURRENT_USEFUL",
+        "role": "local_i18n_fallback_helpers",
+        "rationale": "Simple normalization/fallback helper with no persistence or authority behavior."
+      },
+      {
+        "packet": "P08-E",
+        "path": "apps/admin/catalog/views.py",
+        "classification": "CANDIDATE_RETIREMENT",
+        "role": "empty_django_view_scaffold",
+        "rationale": "Default empty Django scaffold; no current view behavior exists here."
+      },
+      {
+        "packet": "P08-F",
+        "path": "apps/api/backend/calculator_engine/adapters/cache/__init__.py",
+        "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+        "role": "empty_cache_package_scaffold",
+        "rationale": "Empty and unreferenced in the bounded P08-F scan. Keep unresolved until P11 decides whether this structural package marker remains part of the intended runtime layout."
+      },
+      {
+        "packet": "P08-F",
+        "path": "apps/api/backend/calculator_engine/adapters/db/__init__.py",
+        "classification": "CURRENT_USEFUL",
+        "role": "db_adapter_package_marker",
+        "rationale": "Empty package marker for a DB adapter package that still contains one live engine dependency through the mounted legacy /materials skeleton."
+      },
+      {
+        "packet": "P08-F",
+        "path": "apps/api/backend/calculator_engine/adapters/db/base.py",
+        "classification": "CANDIDATE_RETIREMENT",
+        "role": "sqlalchemy_declarative_base_for_unreferenced_legacy_model_generation",
+        "rationale": "Only bounded consumer is the unreferenced SQLAlchemy Material model. P08-G must confirm whether Alembic still depends on this metadata before retirement."
+      },
+      {
+        "packet": "P08-F",
+        "path": "apps/api/backend/calculator_engine/adapters/db/engine.py",
+        "classification": "CURRENT_USEFUL",
+        "role": "legacy_sqlalchemy_engine_still_live_via_materials_skeleton",
+        "rationale": "Not the main business persistence path, but still imported by the mounted /materials skeleton and by db_ping. It cannot be retired before those dependencies are reconciled."
+      },
+      {
+        "packet": "P08-F",
+        "path": "apps/api/backend/calculator_engine/adapters/db/models/material.py",
+        "classification": "CANDIDATE_RETIREMENT",
+        "role": "unreferenced_sqlalchemy_material_schema_generation",
+        "rationale": "No bounded live consumer. It maps the same 'materials' table as the current Django Material while declaring an obsolete incompatible column contract."
+      },
+      {
+        "packet": "P08-F",
+        "path": "apps/api/backend/calculator_engine/adapters/db/session.py",
+        "classification": "CANDIDATE_RETIREMENT",
+        "role": "unreferenced_parallel_sqlalchemy_transaction_stack",
+        "rationale": "No bounded consumer imports get_db/db_session. Importing the module would eagerly call get_engine() while creating SessionLocal, even though no connection is opened until use."
+      },
+      {
+        "packet": "P08-F",
+        "path": "apps/api/backend/calculator_engine/adapters/django_bootstrap.py",
+        "classification": "CURRENT_CANONICAL",
+        "role": "current_fastapi_to_django_orm_bridge",
+        "rationale": "Widely imported by current FastAPI routers/services and focused tests; guarded against repeated Django initialization and used by the current business persistence paths."
+      },
+      {
+        "packet": "P08-F",
+        "path": "apps/api/backend/calculator_engine/adapters/storage/__init__.py",
+        "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+        "role": "empty_storage_package_scaffold",
+        "rationale": "Empty and unreferenced in the bounded scan. Structural intent belongs to P11 rather than P08-F deletion."
+      },
+      {
+        "packet": "P08-F",
+        "path": "apps/api/backend/calculator_engine/scripts/db_ping.py",
+        "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+        "role": "legacy_sqlalchemy_db_diagnostic_without_bounded_operator_reference",
+        "rationale": "Read-only connectivity diagnostic over the SQLAlchemy engine, but no bounded tracked operator reference was found and successful output prints the full configured DSN."
+      },
+      {
+        "packet": "P08-G",
+        "path": "docs/db/migrations.md",
+        "classification": "CONTRADICTS",
+        "role": "stale_alembic_migration_policy_document",
+        "rationale": "Still presents Alembic as the migration system and claims migration SQL should be idempotent, while the operator map exposes Django admin-migrate and the tracked Alembic revisions contain ordinary non-idempotent create/drop operations."
+      },
+      {
+        "packet": "P08-G",
+        "path": "infra/db/alembic.ini",
+        "classification": "SUPERSEDED",
+        "role": "legacy_alembic_configuration",
+        "rationale": "Configuration for the superseded SQLAlchemy/Alembic schema generation. It is referenced by stale Alembic docs, not by the current Makefile migration entrypoint."
+      },
+      {
+        "packet": "P08-G",
+        "path": "infra/db/alembic/env.py",
+        "classification": "SUPERSEDED",
+        "role": "legacy_alembic_environment_over_sqlalchemy_base",
+        "rationale": "Uses the old SQLAlchemy Base/settings path. It imports Base but no mapped model module, so env.py itself does not populate target_metadata with the legacy Material table for reliable autogenerate."
+      },
+      {
+        "packet": "P08-G",
+        "path": "infra/db/alembic/versions/20251109_0001_init_materials.py",
+        "classification": "HISTORICAL_CONTEXT",
+        "role": "legacy_materials_schema_origin",
+        "rationale": "Creates the old materials(code,name,price_per_unit,...) schema that is incompatible with current Django Material."
+      },
+      {
+        "packet": "P08-G",
+        "path": "infra/db/alembic/versions/20251111_0002_print_colors.py",
+        "classification": "HISTORICAL_CONTEXT",
+        "role": "legacy_print_color_schema_branch",
+        "rationale": "Historical branch adding print-color tables and seed rows."
+      },
+      {
+        "packet": "P08-G",
+        "path": "infra/db/alembic/versions/20251111_0003_catalog_core.py",
+        "classification": "HISTORICAL_CONTEXT",
+        "role": "legacy_catalog_schema_expansion",
+        "rationale": "Historical SQLAlchemy-era catalog tables; not the current managed Django migration lineage."
+      },
+      {
+        "packet": "P08-G",
+        "path": "infra/db/alembic/versions/20251111_0004_pk_fix_print_colors.py",
+        "classification": "HISTORICAL_CONTEXT",
+        "role": "legacy_print_color_pk_fix",
+        "rationale": "Historical branch continuation for print-color relation primary-key semantics."
+      },
+      {
+        "packet": "P08-G",
+        "path": "infra/db/alembic/versions/20251111_0005_seed_basics.py",
+        "classification": "HISTORICAL_CONTEXT",
+        "role": "legacy_catalog_seed_migration",
+        "rationale": "Historical migration that inserts catalog/material seed data directly into the old schema. It is evidence of an earlier local-catalog architecture, not current Library authority."
+      },
+      {
+        "packet": "P08-G",
+        "path": "infra/db/alembic/versions/20251111_0006_merge_heads.py",
+        "classification": "HISTORICAL_CONTEXT",
+        "role": "legacy_alembic_branch_merge",
+        "rationale": "No-op merge revision joining the 0004 and 0005 branch heads. A comment still mentions 0002 as a head, but executable metadata uses 0004."
+      },
+      {
+        "packet": "P08-G",
+        "path": "support/db/db_dump_select.py",
+        "classification": "CURRENT_USEFUL",
+        "role": "supported_selective_postgres_backup_operator_tool",
+        "rationale": "Current Makefile target. Reads DB state and creates/verifies selected-table dump artifacts without mutating database contents."
+      },
+      {
+        "packet": "P08-G",
+        "path": "support/db/db_restore.py",
+        "classification": "CURRENT_USEFUL",
+        "role": "supported_interactive_postgres_restore_operator_tool",
+        "rationale": "Current Makefile target. Intentionally destructive modes are interactive and default confirmations to no, but schema-generation compatibility and environment identity are not independently enforced."
+      }
+    ]
+  },
+  "findings_by_subpacket": {
+    "P08-A": [
+      {
+        "id": "P08A-F01",
+        "severity": "architecture_boundary_confirmed",
+        "title": "Django is an operator/admin shell over Calculator-local persistence",
+        "detail": "The Django URLconf exposes only /admin/. ASGI/WSGI/manage.py select the Django settings module, and no public business API routes are defined in this shell."
+      },
+      {
+        "id": "P08A-F02",
+        "severity": "startup_boundary_confirmed",
+        "title": "Django startup does not implicitly seed or sync external data",
+        "detail": "CatalogConfig.ready imports models/admin and registers admin classes only. No seed command, Library sync, background task or external transport is invoked during startup."
+      },
+      {
+        "id": "P08A-F03",
+        "severity": "operator_authority_risk",
+        "title": "Library-origin local catalog projections are directly editable in Django admin",
+        "detail": "Material, categories, operation types, product types/templates, capabilities and UI projection models are exposed as normal editable admin models. These writes affect Calculator-local rows only, but can diverge from Library canonical semantics established in P04."
+      },
+      {
+        "id": "P08A-F04",
+        "severity": "audit_integrity_risk",
+        "title": "CalculationJob durable snapshots are only partially read-only in admin",
+        "detail": "CalculationJobAdmin protects IDs/timestamps/request/report/error JSON but leaves source/status/refs/quantity/currency/total and other persisted fields editable. P02/P06 treat CalculationJob as durable execution/result evidence, so unrestricted operator edits can weaken audit semantics."
+      },
+      {
+        "id": "P08A-F05",
+        "severity": "broad_mutation_surface",
+        "title": "CatalogConfig auto-registers every otherwise-unregistered catalog model",
+        "detail": "CatalogConfig.ready iterates all app models and registers missing models dynamically. With django-import-export available, those fallback registrations receive generated import/export resources automatically."
+      },
+      {
+        "id": "P08A-F06",
+        "severity": "broad_mutation_surface",
+        "title": "Fallback auto-admin exposes execution/sync state models without explicit per-model policy",
+        "detail": "Current effective registry includes generic auto-admin registrations such as ConfiguratorDraft, CatalogSyncRun/CatalogSyncIssue and ImpositionJob. Their edit/import policy is inherited from the fallback rather than reviewed explicitly."
+      },
+      {
+        "id": "P08A-F07",
+        "severity": "bulk_import_boundary_risk",
+        "title": "Size admin can bulk upsert local catalog data through import/export",
+        "detail": "SizeAdmin uses ImportExportModelAdmin and upserts by code. This is a valid operator tool, but it bypasses the Library sync path and therefore must remain clearly local/noncanonical."
+      },
+      {
+        "id": "P08A-F08",
+        "severity": "deployment_gap",
+        "title": "Django settings are explicitly development-oriented, not production-ready",
+        "detail": "DEBUG is hard-coded true, secure session/CSRF cookies are disabled, password validators are empty, and local HTTP origins are trusted. manage.py check --deploy reports deployment-security warnings."
+      },
+      {
+        "id": "P08A-F09",
+        "severity": "configuration_fallback_risk",
+        "title": "Missing/broken .env silently falls back to development secrets and DB credentials",
+        "detail": "dotenv loading catches every exception, SECRET_KEY has a fixed development fallback, and PostgreSQL name/user/password/host/port all have hard-coded defaults."
+      },
+      {
+        "id": "P08A-F10",
+        "severity": "configuration_drift",
+        "title": "MIGRATION_MODULES comment does not match its empty no-op value",
+        "detail": "settings.py says Django should not create migrations for mirrored tables, but MIGRATION_MODULES is an empty dict and the repository contains a normal Django migration lineage. This comment/config intent is stale or incomplete."
+      },
+      {
+        "id": "P08A-F11",
+        "severity": "duplicate_loading",
+        "title": "Admin package uses two autoload mechanisms",
+        "detail": "catalog.admin.__init__ first imports every sibling module through pkgutil, then explicitly star-imports the same admin modules. Python import caching prevents duplicate execution, but the second mechanism is redundant and maintenance-prone."
+      },
+      {
+        "id": "P08A-F12",
+        "severity": "shadowed_surface",
+        "title": "catalog/admin.py is shadowed by the catalog/admin package",
+        "detail": "Effective import resolution loads catalog/admin/__init__.py as catalog.admin. The same-named admin.py entry file is not the active normal import target and is a retirement/reconciliation candidate."
+      },
+      {
+        "id": "P08A-F13",
+        "severity": "silent_capability_drift",
+        "title": "Import/export fallback catches any exception and silently changes admin capability",
+        "detail": "CatalogConfig.ready wraps django-import-export imports in broad except Exception. An import/configuration defect can silently downgrade all fallback registrations from ImportExportModelAdmin to plain ModelAdmin."
+      },
+      {
+        "id": "P08A-F14",
+        "severity": "ownership_boundary_confirmed",
+        "title": "Admin writes do not by themselves become canonical cross-module truth",
+        "detail": "No P08-A path posts to Accounting, mutates Warehouse, creates Prepress jobs, writes CRM identity, or updates Library directly. The risk is local divergence/metadata mutation, not direct cross-module authority acquisition."
+      }
+    ],
+    "P08-B": [
+      {
+        "id": "P08B-F01",
+        "severity": "expected_model_registry_shape",
+        "title": "The 22→21 model-count difference is explained by the abstract SyncMetadataMixin",
+        "detail": "P08-B contains 22 source model subclasses, but SyncMetadataMixin is abstract and therefore has no concrete Django model/table. The effective catalog registry correctly contains 21 concrete models."
+      },
+      {
+        "id": "P08B-F02",
+        "severity": "ownership_boundary_confirmed",
+        "title": "Persistence does not collapse Calculator/Library/other-module authority boundaries",
+        "detail": "Calculator owns local calculation jobs, pricing policy, local route/capability/UI overlays and sync evidence. Library-origin catalog rows remain local projections; customer/order/accounting/warehouse/prepress authority is not acquired by persistence."
+      },
+      {
+        "id": "P08B-F03",
+        "severity": "provenance_gap",
+        "title": "Library projection metadata is coarse and unversioned",
+        "detail": "Synced projection models carry external_id, source_system and source_updated_at only. external_id is not unique, there is no source revision/hash/reference version, and P04 sync identity is code rather than external_id."
+      },
+      {
+        "id": "P08B-F04",
+        "severity": "hybrid_row_provenance",
+        "title": "ProductTemplate mixes Library projection fields with Calculator-local imposition fields",
+        "detail": "Library sync updates the template/catalog/pricing/route projection fields but does not update layout_profile, allowed_layout_modes_json or requires_imposition. One row therefore has mixed field ownership with no field-level provenance."
+      },
+      {
+        "id": "P08B-F05",
+        "severity": "hybrid_row_provenance",
+        "title": "UiBrand mixes Library projection data with a local UiSkin reference",
+        "detail": "UiBrand is marked with Library source metadata during sync, but default_skin resolves a pre-existing local UiSkin. The source marker describes the row too coarsely to reconstruct field ownership."
+      },
+      {
+        "id": "P08B-F06",
+        "severity": "local_overlay_confirmed",
+        "title": "Capability, template-operation and brand-visibility models are Calculator-local overlays",
+        "detail": "MaterialOperationCapability, ProductTemplateOperation and UiBrandProductTemplateVisibility use local FKs and pair uniqueness without Library sync metadata. They support calculation/configuration semantics rather than canonical catalog ownership."
+      },
+      {
+        "id": "P08B-F07",
+        "severity": "pricing_history_gap",
+        "title": "Pricing persistence represents only one current policy row per material/operation",
+        "detail": "MaterialPrice.material and OperationPrice.operation_type are OneToOne fields. No effective_from/effective_to/version/tier/segment fields exist, so prior price states cannot be reconstructed from these models alone."
+      },
+      {
+        "id": "P08B-F08",
+        "severity": "pricing_constraint_gap",
+        "title": "Important numeric pricing invariants are not DB-constrained",
+        "detail": "The pricing models contain no explicit CheckConstraint for non-negative prices or bounded waste_percent. Those invariants are not enforced by the model schema itself."
+      },
+      {
+        "id": "P08B-F09",
+        "severity": "snapshot_semantics_confirmed",
+        "title": "CalculationJob is a durable local snapshot with string external/catalog references",
+        "detail": "CalculationJob persists normalized/raw requests, reports, totals and lifecycle evidence. Customer/order/product/material/brand refs are strings rather than cross-domain FKs, which preserves snapshot independence but does not preserve exact source versions."
+      },
+      {
+        "id": "P08B-F10",
+        "severity": "lifecycle_alignment_confirmed",
+        "title": "CalculationJob model lifecycle aligns with current processing runtime",
+        "detail": "pending/completed/failed and manual/external match the current calculation processor, and idempotency_key is nullable+unique."
+      },
+      {
+        "id": "P08B-F11",
+        "severity": "lifecycle_contradiction",
+        "title": "ConfiguratorDraft persisted status choices contradict the current runtime lifecycle",
+        "detail": "The model persists draft/quoted/submitted; runtime recognizes draft/configuration_in_progress/quote_ready/submitted/archived. quoted is stale while three runtime states are absent from model choices."
+      },
+      {
+        "id": "P08B-F12",
+        "severity": "lifecycle_gap",
+        "title": "CatalogSyncRun declares FAILED but the current sync orchestrator does not transition to it",
+        "detail": "The model supports started/success/partial/failed, while the current run path finalizes only success/partial and can strand STARTED on top-level failures, confirming the P04 mismatch."
+      },
+      {
+        "id": "P08B-F13",
+        "severity": "lifecycle_gap",
+        "title": "ImpositionJob persistence is broader than the current mock-backed runtime",
+        "detail": "The model supports pending/completed/failed/manual_required, while current build_imposition_job synchronously persists the mock result as a terminal job; pending/failed transitions are not demonstrated by the current provider path."
+      },
+      {
+        "id": "P08B-F14",
+        "severity": "referential_semantics_gap",
+        "title": "Several semantic relationships are encoded in JSON/string codes rather than DB relations",
+        "detail": "Examples include allowed material category codes, selected operation codes, parameter/UI schemas, report/request snapshots and external refs. This is useful for snapshots and flexible schemas but leaves referential/shape invariants to service code."
+      },
+      {
+        "id": "P08B-F15",
+        "severity": "constraint_gap",
+        "title": "ProductTemplateOperation flag combinations are not schema-constrained",
+        "detail": "The unique template+operation pair is enforced, but no CheckConstraint reconciles is_required, is_optional and default_enabled. Contradictory flag combinations can therefore exist at persistence level."
+      },
+      {
+        "id": "P08B-F16",
+        "severity": "identity_gap",
+        "title": "Library sync external identity is metadata rather than a constrained identity key",
+        "detail": "external_id is optional/non-unique and no (source_system, external_id) uniqueness constraint exists. Current sync looks rows up by unique local code, so source identity changes/collisions require explicit reconciliation."
+      },
+      {
+        "id": "P08B-F17",
+        "severity": "legacy_residue",
+        "title": "Several local dictionary models have no bounded current runtime consumer",
+        "detail": "FinishingKind, ProductKindName and MaterialAlias have no P08-B service/API/test consumer; Size is operator-managed but likewise lacks a bounded runtime consumer. They are lineage/retirement candidates for P08-C rather than deletion targets during P08-B."
+      },
+      {
+        "id": "P08B-F18",
+        "severity": "compatibility_residue",
+        "title": "ProductKind is only a compatibility alias to ProductType",
+        "detail": "ProductKind = ProductType creates no second table/model. The separate ProductKindName model is a distinct older naming surface."
+      },
+      {
+        "id": "P08B-F19",
+        "severity": "schema_generation_confirmed",
+        "title": "All 21 concrete catalog models are Django-managed",
+        "detail": "No current concrete P08-B model has managed=False. This reinforces that the P08-A comment about mirrored/non-migrated tables is stale or incomplete."
+      },
+      {
+        "id": "P08B-F20",
+        "severity": "authority_boundary_confirmed",
+        "title": "No cross-app foreign key establishes foreign-domain authority",
+        "detail": "All effective model relations point inside the catalog app. CRM/customer, external order, Accounting, Warehouse and Prepress references are not modeled as owned foreign-domain rows."
+      }
+    ],
+    "P08-C": [
+      {
+        "id": "P08C-F01",
+        "severity": "lineage_confirmed",
+        "title": "The tracked Django migration lineage is one linear chain",
+        "detail": "0001_initial -> ... -> 0010_alter_configuratordraft_status has one root, one leaf, zero branches, zero merge points and no external migration dependencies."
+      },
+      {
+        "id": "P08C-F02",
+        "severity": "non_destructive_history",
+        "title": "No tracked migration deletes or renames a model/field",
+        "detail": "The chain contains CreateModel/AddField/AddIndex/AddConstraint/AlterField and one RunPython only. No DeleteModel, RemoveField, RenameModel, RenameField or RunSQL appears."
+      },
+      {
+        "id": "P08C-F03",
+        "severity": "foundation_lineage",
+        "title": "FinishingKind, ProductKindName, MaterialAlias and Size all originate in 0001 and were never schema-retired",
+        "detail": "These P08-B candidate-retirement/uncertain models are not proven obsolete by migration history. They survived unchanged structurally from the initial schema and still have current model definitions."
+      },
+      {
+        "id": "P08C-F04",
+        "severity": "retirement_boundary",
+        "title": "Migration lineage alone does not authorize retirement of the old dictionary models",
+        "detail": "P08-B found no bounded runtime consumers for FinishingKind/ProductKindName/MaterialAlias and no bounded runtime consumer for Size beyond operator/admin usage, but P08-C finds no migration-level deprecation marker or replacement transition. Retirement therefore remains a P10/current-dependency decision, not a P08-C conclusion."
+      },
+      {
+        "id": "P08C-F05",
+        "severity": "pricing_generation_confirmed",
+        "title": "The current-state-only pricing model has existed unchanged since 0002",
+        "detail": "0002 introduced MaterialPrice/OperationPrice with OneToOne subjects. No later migration adds effective dates, policy versions, tiers or segments, confirming that pricing history was never added to this lineage."
+      },
+      {
+        "id": "P08C-F06",
+        "severity": "i18n_lineage_confirmed",
+        "title": "Internationalization was added alongside, not instead of, legacy Ukrainian fields",
+        "detail": "0003 adds JSON i18n fields; 0004 backfills only empty i18n values from name_uk/description into the 'uk' key. The original fields remain present and current models still use them as fallback values."
+      },
+      {
+        "id": "P08C-F07",
+        "severity": "one_way_data_migration",
+        "title": "0004 is the only data migration and its reverse is a no-op",
+        "detail": "RunPython(backfill_i18n_fields, RunPython.noop) makes the backfill intentionally non-reversing. It does not destroy the legacy fields; it duplicates their values into i18n JSON where those dictionaries are empty."
+      },
+      {
+        "id": "P08C-F08",
+        "severity": "ui_generation_confirmed",
+        "title": "UI skin/brand/visibility predates Library sync provenance",
+        "detail": "0005 creates UiSkin, UiBrand and UiBrandProductTemplateVisibility. Only in 0008 does UiBrand receive Library/local sync metadata; UiSkin and visibility remain local, explaining the hybrid UiBrand ownership found in P08-B."
+      },
+      {
+        "id": "P08C-F09",
+        "severity": "snapshot_lineage_confirmed",
+        "title": "CalculationJob entered the schema in durable snapshot form in 0006",
+        "detail": "0006 already contains public_id, lifecycle status, idempotency key, external/customer refs, normalized/raw request snapshots, reports, totals and timestamps. There is no subsequent CalculationJob schema migration in this chain."
+      },
+      {
+        "id": "P08C-F10",
+        "severity": "lifecycle_history_confirmed",
+        "title": "ConfiguratorDraft status mismatch is historically baked into persistence",
+        "detail": "0007 introduced draft/quoted/submitted. 0010 only expands max_length 16->32 and retains exactly the same choices. It never added configuration_in_progress, quote_ready or archived."
+      },
+      {
+        "id": "P08C-F11",
+        "severity": "provenance_origin_gap",
+        "title": "0008 begins projection provenance without reconstructing prior origin",
+        "detail": "external_id defaults blank, source_system defaults local and source_updated_at is nullable on six existing models. There is no RunPython to classify pre-existing rows, so the migration itself cannot establish historical Library origin."
+      },
+      {
+        "id": "P08C-F12",
+        "severity": "provenance_version_gap",
+        "title": "No migration ever adds exact Library source/reference versions",
+        "detail": "The migration chain adds external_id/source_system/source_updated_at only. No source revision, source hash, source version or reference-version field appears, matching the confirmed P06/P08-B gap."
+      },
+      {
+        "id": "P08C-F13",
+        "severity": "hybrid_template_lineage_confirmed",
+        "title": "ProductTemplate becomes explicitly hybrid in 0009",
+        "detail": "0009 adds allowed_layout_modes_json, layout_profile and requires_imposition to the pre-existing catalog projection. Existing rows receive local defaults, and no Library-source provenance is attached to those fields."
+      },
+      {
+        "id": "P08C-F14",
+        "severity": "imposition_lineage_confirmed",
+        "title": "ImpositionJob and template imposition fields were introduced together",
+        "detail": "0009 creates ImpositionJob and adds the three ProductTemplate layout/imposition fields in one schema generation, supporting the P05 interpretation that these are Calculator-local imposition semantics."
+      },
+      {
+        "id": "P08C-F15",
+        "severity": "managed_schema_confirmed",
+        "title": "Migration history contains no mirrored/unmanaged-table transition",
+        "detail": "P08-B found all 21 concrete current models managed=True, and P08-C contains no SeparateDatabaseAndState/RunSQL/unmanaged transition that would support the stale P08-A 'mirrored tables' settings comment."
+      },
+      {
+        "id": "P08C-F16",
+        "severity": "constraint_residue",
+        "title": "Size code uniqueness is redundantly represented from the initial schema",
+        "detail": "0001 creates Size.code with unique=True and also adds uq_sizes_code over the same field. The current Size model retains both the field uniqueness and explicit UniqueConstraint semantics."
+      },
+      {
+        "id": "P08C-F17",
+        "severity": "db_state_boundary",
+        "title": "Tracked migration lineage does not prove which migrations are applied in any live database",
+        "detail": "P08-C intentionally does not inspect django_migrations or connect to a database. This closeout establishes source/schema lineage only, not deployment DB state."
+      }
+    ],
+    "P08-D": [
+      {
+        "id": "P08D-F01",
+        "severity": "operator_surface_confirmed",
+        "title": "All six P08-D files are explicit Django management-command surfaces",
+        "detail": "None is startup code. P08-A already proved startup does not invoke seed/sync, and the P08-D bounded invocation scan found no tracked invocation references in Makefile/.github/scripts/support/docs/coordination/infra/apps outside the command files."
+      },
+      {
+        "id": "P08D-F02",
+        "severity": "diagnostic_surface_confirmed",
+        "title": "diag_admin is read-only with respect to persistence and external systems",
+        "detail": "It lists installed apps, calls admin autodiscovery and reports registered/admin/model import paths. No ORM create/update/delete/save or transport call is present."
+      },
+      {
+        "id": "P08D-F03",
+        "severity": "diagnostic_failure_semantics",
+        "title": "diag_admin can report an import failure without failing the command",
+        "detail": "The catalog import block catches Exception and writes to stderr without re-raising CommandError. An operator/automation can therefore receive a successful process exit despite a diagnostic import failure."
+      },
+      {
+        "id": "P08D-F04",
+        "severity": "idempotent_but_mutating_bootstrap",
+        "title": "seed_catalog_foundation is transactionally repeatable by local code identity, not non-mutating",
+        "detail": "It uses update_or_create keyed by code or template+operation and runs inside transaction.atomic. Repeated execution converges to its hard-coded state rather than creating duplicates."
+      },
+      {
+        "id": "P08D-F05",
+        "severity": "projection_provenance_contradiction",
+        "title": "seed_catalog_foundation can overwrite Library-projected fields while leaving Library provenance unchanged",
+        "detail": "MaterialCategory, OperationType, ProductType and ProductTemplate carry SyncMetadataMixin provenance. The seed updates semantic fields by code but does not update external_id/source_system/source_updated_at. If an existing row is Library-sourced, local seed content can therefore still appear Library-provenanced."
+      },
+      {
+        "id": "P08D-F06",
+        "severity": "local_overlay_reconciliation",
+        "title": "seed_catalog_foundation deactivates template-operation rows not present in its hard-coded operation list",
+        "detail": "For each seeded ProductTemplate it excludes the configured operation codes and calls update(active=False). There is no deletion, but operator-added/current local overlay rows can be disabled."
+      },
+      {
+        "id": "P08D-F07",
+        "severity": "operator_guard_gap",
+        "title": "seed_catalog_foundation is not explicitly marked demo and has no dry-run/confirmation/environment gate",
+        "detail": "Its command/help call it a base catalog foundation seed. It accepts no CLI options and can directly rewrite current local projections."
+      },
+      {
+        "id": "P08D-F08",
+        "severity": "demo_overwrite_semantics",
+        "title": "seed_catalog_i18n_demo is explicit demo but replaces whole i18n dictionaries",
+        "detail": "For each matching code it setattr()s the supplied name_i18n/description_i18n payload then save(update_fields=...). It does not merge per-locale keys, so languages not present in the hard-coded demo dictionary can be removed."
+      },
+      {
+        "id": "P08D-F09",
+        "severity": "projection_provenance_contradiction",
+        "title": "i18n demo writes can leave stale Library provenance",
+        "detail": "The demo updates Library-projection model fields without touching SyncMetadataMixin. A row can retain source_system=library/source_updated_at from an earlier sync after local demo translations replace its i18n JSON."
+      },
+      {
+        "id": "P08D-F10",
+        "severity": "pricing_policy_risk",
+        "title": "seed_catalog_pricing_demo overwrites the live current-state pricing policy generation",
+        "detail": "OperationPrice and MaterialPrice are update_or_create'd on their OneToOne subjects with hard-coded demo values. P08-B/P08-C proved there is no persisted pricing version history/effective period to recover the replaced prior state."
+      },
+      {
+        "id": "P08D-F11",
+        "severity": "operator_guard_gap",
+        "title": "The pricing demo has no environment/confirmation/dry-run gate",
+        "detail": "The name/help explicitly say demo, but the command can still mutate current pricing wherever invoked. A missing required OperationType raises inside the atomic transaction; the optional sample material is simply skipped."
+      },
+      {
+        "id": "P08D-F12",
+        "severity": "hybrid_provenance_risk",
+        "title": "seed_ui_demo can overwrite Library-projected UiBrand fields while preserving source metadata",
+        "detail": "UiSkin and visibility are Calculator-local overlays, but UiBrand is a hybrid Library projection. update_or_create(code=...) changes brand/default-skin/runtime fields and omits external_id/source_system/source_updated_at."
+      },
+      {
+        "id": "P08D-F13",
+        "severity": "sync_fake_provenance_contradiction",
+        "title": "sync_catalog_from_library defaults to fake data but persists it as Library-sourced",
+        "detail": "--source defaults to fake. FakeLibraryCatalogClient supplies synthetic DTOs, while run_catalog_sync records source_system='library' and entity sync functions set SyncSourceSystem.LIBRARY. A default manual sync can therefore create/update rows that look Library-origin."
+      },
+      {
+        "id": "P08D-F14",
+        "severity": "known_sync_defect_inherited",
+        "title": "The command calls run_catalog_sync once but inherits the P04 double-execution defect inside that orchestrator",
+        "detail": "sync_catalog_from_library invokes run_catalog_sync exactly once. Inside run_catalog_sync each entity sync function is called twice, and only the second call contributes to run counters."
+      },
+      {
+        "id": "P08D-F15",
+        "severity": "incremental_semantics_gap",
+        "title": "The command exposes incremental/since but underlying sync does not apply since uniformly",
+        "detail": "The command parses --mode and --since and forwards since. P04 established that operation-type and product-type fetches ignore since, so operator-facing incremental mode is only partially incremental."
+      },
+      {
+        "id": "P08D-F16",
+        "severity": "failure_semantics_gap",
+        "title": "The sync command inherits the CatalogSyncRun FAILED-state gap",
+        "detail": "The command provides no wrapper that converts top-level client/orchestrator failure into CatalogSyncRun.Status.FAILED. P04/P08-B established FAILED is declared but not reached by the current orchestrator."
+      },
+      {
+        "id": "P08D-F17",
+        "severity": "transport_boundary_contradiction",
+        "title": "Explicit --source http uses direct Calculator→Library HTTP transport",
+        "detail": "LibraryHttpClient is instantiated directly by the command. It requires CALC_LIBRARY_BASE_URL before access, which is a useful explicit gate, but direct cross-module HTTP transport remains a P09 contradiction against Integration Gateway ownership."
+      },
+      {
+        "id": "P08D-F18",
+        "severity": "transport_boundary_contradiction",
+        "title": "The sync command can directly send Telegram alerts",
+        "detail": "notify_catalog_sync_issues(run) imports Calculator's Telegram adapter and sends when error_count > 0. This can occur even for fake-source runs and remains a P09 transport-boundary issue."
+      },
+      {
+        "id": "P08D-F19",
+        "severity": "operator_guard_gap",
+        "title": "The sync command has no dry-run or confirmation guard",
+        "detail": "It exposes source/mode/since only. There is no --dry-run/--confirm/--yes gate before DB mutation or optional external HTTP/Telegram behavior."
+      },
+      {
+        "id": "P08D-F20",
+        "severity": "authority_boundary_confirmed",
+        "title": "Management commands do not acquire canonical business authority merely by writing rows",
+        "detail": "Seed/sync writes are Calculator-local persistence actions. Library remains canonical catalog owner; pricing is Calculator-owned; CRM, Operational Registry, Accounting, Warehouse and Prepress authority is not created by these commands."
+      }
+    ],
+    "P08-E": [
+      {
+        "id": "P08E-F01",
+        "severity": "packet_signal_limit",
+        "title": "The packet's read-only ORM count is a syntactic lower bound, not the semantic consumer count",
+        "detail": "The packet reports two read-only ORM files because its regex only catches simple .objects.filter/get shapes. availability.py and projection.py query through .objects.select_related(...).filter, brand_projection.py queries a reverse manager, and catalog_sync_alerts.py queries run.issues. Together with brand_runtime.py and pricing.py, six read-only service files directly trigger ORM reads."
+      },
+      {
+        "id": "P08E-F02",
+        "severity": "failure_durability_contradiction",
+        "title": "The normal CalculationJob failure path does not durably persist its failed row",
+        "detail": "process_calculation_request is wrapped in transaction.atomic. On calculation exception it calls fail_calculation_job(job, exc), which saves status='failed', and then immediately re-raises. Leaving the atomic block with that exception rolls back the new job and failed-status save."
+      },
+      {
+        "id": "P08E-F03",
+        "severity": "idempotency_concurrency_gap",
+        "title": "Calculation idempotency remains sequentially correct but concurrency-safe replay is not proven",
+        "detail": "The processor checks idempotency_key with filter().first() before creating a new job, but no select_for_update/row lock is present. The model's unique key protects duplication at DB level, but concurrent same-key requests can still race into creation rather than deterministic replay."
+      },
+      {
+        "id": "P08E-F04",
+        "severity": "service_facade_gap",
+        "title": "Low-level CalculationJob mutation helpers are exported by the service facade",
+        "detail": "catalog.services exports create_calculation_job and finalize_calculation_job in addition to process_calculation_request. The preferred atomic/idempotency orchestration is therefore not the only public service-level mutation surface."
+      },
+      {
+        "id": "P08E-F05",
+        "severity": "sync_counter_contradiction",
+        "title": "Catalog sync first-pass mutations are omitted from run counters",
+        "detail": "run_catalog_sync calls every entity sync function twice and assigns stats twice. Only the second stats object is accumulated. Rows created/updated during pass one usually become skipped in pass two, so CatalogSyncRun counters do not describe the actual mutations performed."
+      },
+      {
+        "id": "P08E-F06",
+        "severity": "sync_issue_duplication_risk",
+        "title": "The double sync pass can duplicate CatalogSyncIssue evidence",
+        "detail": "Each entity sync catches per-item exceptions and creates CatalogSyncIssue. A deterministic bad item is processed twice, so two issue rows can be created while run.error_count only accumulates the second pass."
+      },
+      {
+        "id": "P08E-F07",
+        "severity": "sync_failure_durability_gap",
+        "title": "Top-level catalog client/orchestrator failure can leave a STARTED run with already committed partial projection writes",
+        "detail": "Catalog sync has no transaction.atomic and no outer try/finally/FAILED transition. Fetch-level exceptions occur outside the per-item try block; earlier autocommitted entity writes remain while the run can remain STARTED."
+      },
+      {
+        "id": "P08E-F08",
+        "severity": "constraint_semantics_gap",
+        "title": "Material/template operation constraint JSON is carried through but not enforced",
+        "detail": "availability.py exposes material_constraints and template_constraints from constraints_json, but neither availability nor route_builder interprets those dictionaries when deciding whether an operation is usable."
+      },
+      {
+        "id": "P08E-F09",
+        "severity": "route_semantics_gap",
+        "title": "is_optional is not a route-selection guard",
+        "detail": "AvailableOperation includes is_optional, but route_builder selects operations based on required, default_enabled or explicit selected code. A template operation can therefore be explicitly selected without route_builder checking is_optional."
+      },
+      {
+        "id": "P08E-F10",
+        "severity": "boundary_enforcement_gap",
+        "title": "Projection-boundary policy exists but is not enforced inside the core calculation service chain",
+        "detail": "assert_projection_usage/build_projection_boundary_descriptor are defined/exported, but calculation_processor, pricing, availability, route_builder and projection do not call them. Enforcement therefore depends on upstream callers/other paths rather than being a service invariant."
+      },
+      {
+        "id": "P08E-F11",
+        "severity": "pricing_semantics_confirmed",
+        "title": "pricing.py is the current read-only pricing implementation despite a stale demo docstring",
+        "detail": "It reads MaterialPrice/OperationPrice and builds the quote consumed by CalculationJob processing. The phrase 'simple demo price quote' is stale wording and should not be interpreted as a separate inactive generation."
+      },
+      {
+        "id": "P08E-F12",
+        "severity": "imposition_boundary_contradiction",
+        "title": "The current imposition writer persists terminal mock evidence without validating all declared template/material semantics",
+        "detail": "build_imposition_job validates an active ProductTemplate but does not load/validate Material, does not enforce requires_imposition or allowed_layout_modes_json, hard-wires MockImpositionProvider, and immediately creates a terminal ImpositionJob with finished_at."
+      },
+      {
+        "id": "P08E-F13",
+        "severity": "projection_stability_gap",
+        "title": "Material-consumption estimates are regenerated artifacts, not stable persisted evidence",
+        "detail": "build_material_consumption_estimate creates a new UUID and current timestamp on every call. Re-reading the same logical calculation therefore produces a different estimate identity even when the numerical estimate is unchanged."
+      },
+      {
+        "id": "P08E-F14",
+        "severity": "naming_semantics_gap",
+        "title": "actual_material_quantity remains estimated effective quantity, not observed physical consumption",
+        "detail": "The builder derives waste from requested_quantity versus the supplied actual_material_quantity, while P05 callers populate that value from pricing/imposition estimates. Nothing in this service observes Warehouse or production consumption."
+      },
+      {
+        "id": "P08E-F15",
+        "severity": "report_boundary_confirmed",
+        "title": "Human/external reports are pure Calculator projections and are persisted only through CalculationJob",
+        "detail": "report_projection contains no ORM or transport. calculation_processor builds both projections and stores them in the local job snapshot; neither becomes Accounting/Order/Prepress/Warehouse truth."
+      },
+      {
+        "id": "P08E-F16",
+        "severity": "transport_boundary_contradiction",
+        "title": "Direct Library HTTP and Telegram coupling remain service-layer boundary violations for P09",
+        "detail": "library_client_http uses httpx directly and catalog_sync_alerts imports the Telegram adapter. These are transport concerns, not persistence ownership, and remain deferred to P09."
+      },
+      {
+        "id": "P08E-F17",
+        "severity": "fake_source_semantics",
+        "title": "The fake Library client is synthetic and time-varying, not replay-stable source evidence",
+        "detail": "FakeLibraryCatalogClient assigns datetime.now(timezone.utc) to returned DTOs on every fetch and ignores since. Combined with the P08-D default fake sync behavior, it must remain sandbox/test evidence rather than canonical Library provenance."
+      },
+      {
+        "id": "P08E-F18",
+        "severity": "scaffold_residue",
+        "title": "catalog/tests.py and catalog/views.py are empty Django scaffolds",
+        "detail": "Both contain only the default generated comment and have no current functional behavior."
+      },
+      {
+        "id": "P08E-F19",
+        "severity": "authority_boundary_confirmed",
+        "title": "Service-layer persistence does not prove cross-module authority leakage",
+        "detail": "The three mutating services write Calculator-local job/sync/imposition evidence or local Library projections. No service in P08-E establishes CRM, Operational Registry, Accounting, Warehouse or Prepress canonical ownership."
+      },
+      {
+        "id": "P08E-F20",
+        "severity": "bounded_mutation_surface",
+        "title": "Direct ORM mutation is concentrated in three service files",
+        "detail": "calculation_processor.py, catalog_sync.py and imposition_service.py are the only P08-E files with direct ORM mutation signals. Other business services are read/projection/contract/config/transport helpers or scaffolding."
+      }
+    ],
+    "P08-F": [
+      {
+        "id": "P08F-F01",
+        "severity": "current_bridge_confirmed",
+        "title": "Django bootstrap is the dominant current FastAPI persistence bridge",
+        "detail": "The packet found 17 explicit imports of django_bootstrap: 11 application router/service consumers and 6 focused unit-test consumers. This aligns with P08-E, where current business reads/writes use Django ORM."
+      },
+      {
+        "id": "P08F-F02",
+        "severity": "bootstrap_guard_confirmed",
+        "title": "Django initialization is centralized and idempotently guarded",
+        "detail": "setup_django returns when either its local _BOOTSTRAPPED flag or django.apps.ready is true. It inserts apps/admin into sys.path once, setdefaults DJANGO_SETTINGS_MODULE=calc_admin.settings, then calls django.setup()."
+      },
+      {
+        "id": "P08F-F03",
+        "severity": "bootstrap_environment_caveat",
+        "title": "A pre-existing DJANGO_SETTINGS_MODULE wins over the bridge default",
+        "detail": "The bridge uses os.environ.setdefault rather than assigning calc_admin.settings unconditionally. This is useful for embedding/tests, but the bridge itself does not prove that a preconfigured process points at the intended Django project."
+      },
+      {
+        "id": "P08F-F04",
+        "severity": "legacy_runtime_dependency",
+        "title": "The SQLAlchemy engine generation is not fully dead",
+        "detail": "engine.py has a direct current consumer in app/routers/materials.py. The route opens the engine and executes SELECT 1 FROM materials LIMIT 1 before always returning an empty list. P04 already established that this legacy materials router remains mounted."
+      },
+      {
+        "id": "P08F-F05",
+        "severity": "parallel_persistence_contradiction",
+        "title": "The mounted /materials skeleton bypasses the current Django catalog persistence path",
+        "detail": "Unlike current catalog/quote/configurator routes that call setup_django and use catalog models/services, /materials uses the SQLAlchemy engine directly, performs only a table-existence probe, and returns no catalog rows."
+      },
+      {
+        "id": "P08F-F06",
+        "severity": "schema_overlap_contradiction",
+        "title": "SQLAlchemy Material and Django Material claim the same table with incompatible schemas",
+        "detail": "The SQLAlchemy model declares __tablename__='materials' with code/name/price_per_unit plus timestamps. Current Django Material also uses db_table='materials' but defines name_uk/i18n, category/form-factor/physical attributes, active/metadata and SyncMetadataMixin provenance. These are not two harmless models of the same current contract."
+      },
+      {
+        "id": "P08F-F07",
+        "severity": "legacy_model_unwired",
+        "title": "The SQLAlchemy Material model itself has no bounded current consumer",
+        "detail": "The current /materials route intentionally does not import or serialize the SQLAlchemy model. Its only bounded relationship in P08-F is to the SQLAlchemy Base it inherits from."
+      },
+      {
+        "id": "P08F-F08",
+        "severity": "parallel_transaction_stack_unwired",
+        "title": "SQLAlchemy session helpers define a second transaction model but are not currently wired",
+        "detail": "session.py provides SessionLocal, db_session commit/rollback/close and FastAPI get_db, but the bounded reference scan found no consumer. Current business transactions therefore remain on Django ORM despite this dormant parallel stack."
+      },
+      {
+        "id": "P08F-F09",
+        "severity": "import_side_effect",
+        "title": "Importing session.py eagerly constructs the SQLAlchemy Engine object",
+        "detail": "SessionLocal is created at module scope with bind=get_engine(). Engine creation is lazy relative to the broader application only while session.py is not imported; importing session.py creates the Engine/pool object, although it does not connect to the DB yet."
+      },
+      {
+        "id": "P08F-F10",
+        "severity": "configuration_split",
+        "title": "Django and SQLAlchemy persistence are configured through separate settings paths",
+        "detail": "SQLAlchemy reads app_config.postgres_dsn via settings.app_settings, while the Django bridge activates calc_admin.settings. P08-F does not prove these two configuration systems resolve to the same database in every environment."
+      },
+      {
+        "id": "P08F-F11",
+        "severity": "diagnostic_surface",
+        "title": "db_ping is read-only but tied to the legacy SQLAlchemy stack",
+        "detail": "db_ping calls ping_db(dsn=postgres_dsn), whose only SQL is SELECT 1. No bounded invocation reference was found, so supported operator status must be reconciled with Makefile/docs in P10."
+      },
+      {
+        "id": "P08F-F12",
+        "severity": "credential_exposure_risk",
+        "title": "db_ping prints the full configured DSN on success",
+        "detail": "The success path uses print(f'DB OK -> {dsn}'). A PostgreSQL DSN can contain username/password/host/database, so this diagnostic can expose connection credentials in terminal or captured logs."
+      },
+      {
+        "id": "P08F-F13",
+        "severity": "structural_scaffold",
+        "title": "cache and storage adapters are empty package scaffolds",
+        "detail": "Both __init__.py files are zero bytes and have no bounded reference hits. Their structural future belongs to P11; P08-F does not treat their mere existence as implemented cache/storage capability."
+      },
+      {
+        "id": "P08F-F14",
+        "severity": "migration_dependency_deferred",
+        "title": "Retirement of SQLAlchemy Base/Material/session must wait for P08-G",
+        "detail": "Runtime evidence makes them legacy or dormant candidates, but P08-G still has to reconstruct the Alembic/operator lineage and determine whether migration tooling imports or semantically depends on that SQLAlchemy generation."
+      },
+      {
+        "id": "P08F-F15",
+        "severity": "authority_boundary_confirmed",
+        "title": "No new business authority is established by either persistence generation",
+        "detail": "Django and SQLAlchemy are implementation substrates. Library catalog authority, Calculator pricing/calculation ownership, and other module authorities remain unchanged."
+      }
+    ],
+    "P08-G": [
+      {
+        "id": "P08G-F01",
+        "severity": "legacy_lineage_confirmed",
+        "title": "Alembic is a complete historical six-revision graph with one branch and one merge",
+        "detail": "The graph is 0001 -> 0003, then branches to 0002 -> 0004 and 0005, and rejoins at no-op merge 0006. There are no dangling revision dependencies."
+      },
+      {
+        "id": "P08G-F02",
+        "severity": "current_migration_authority_confirmed",
+        "title": "Current operator migration entrypoint is Django, not Alembic",
+        "detail": "Makefile exposes admin-migrate -> apps/admin/manage.py migrate and has no Alembic target. P08-C already established the current linear ten-step Django migration lineage."
+      },
+      {
+        "id": "P08G-F03",
+        "severity": "documentation_drift",
+        "title": "Database migration documentation still presents Alembic as current",
+        "detail": "docs/README links 'Міграції (Alembic)', docs/db/migrations.md defines Alembic policy, while docs/db/README simultaneously says Alembic is only planned. This disagrees with the current Django admin-migrate operator surface."
+      },
+      {
+        "id": "P08G-F04",
+        "severity": "documentation_contract_drift",
+        "title": "The Alembic policy's idempotency claim does not match tracked revisions",
+        "detail": "The policy says each migration should use idempotent SQL in upgrade/downgrade, but revisions use ordinary create_table/drop_table, add/drop column and constraint operations that are not generally idempotent on repeated execution."
+      },
+      {
+        "id": "P08G-F05",
+        "severity": "schema_generation_superseded",
+        "title": "Alembic 0001 is the exact old materials schema generation identified in P08-F",
+        "detail": "0001 creates materials with code, name and price_per_unit plus timestamps. Current Django Material uses the same table name with name_uk/i18n, category/form-factor/physical fields, metadata and sync provenance. No bridge migration between the two generations is present."
+      },
+      {
+        "id": "P08G-F06",
+        "severity": "dual_migration_state_risk",
+        "title": "Alembic and Django lineages are independent schema histories over overlapping table names",
+        "detail": "Alembic owns its six historical revisions while Django owns its ten current migrations. Applying both as fresh schema authorities to one empty DB would collide on overlapping tables such as materials; P08-G did not inspect any live alembic_version/django_migrations state."
+      },
+      {
+        "id": "P08G-F07",
+        "severity": "autogenerate_metadata_gap",
+        "title": "Alembic env does not register mapped model modules into Base.metadata",
+        "detail": "env.py imports Base and sets target_metadata=Base.metadata, but does not import the SQLAlchemy Material model or any mapped model module. base.py itself defines only Base/TimestampMixin, so env.py does not establish complete model metadata for reliable autogenerate."
+      },
+      {
+        "id": "P08G-F08",
+        "severity": "historical_authority_conflict",
+        "title": "The Alembic seed branch encoded an obsolete Calculator-local catalog source",
+        "detail": "0005 inserts product kinds, localized names, sizes, finishing choices, print-color mappings and materials directly. Those rows are historical evidence only; they cannot be treated as current Library canonical catalog authority."
+      },
+      {
+        "id": "P08G-F09",
+        "severity": "merge_comment_drift",
+        "title": "The merge revision comment disagrees with executable parent metadata",
+        "detail": "0006 comment says the observed heads were 0002 and 0005, while down_revision correctly merges 0004 and 0005. Executable graph is coherent; the comment is stale."
+      },
+      {
+        "id": "P08G-F10",
+        "severity": "legacy_config_residue",
+        "title": "alembic.ini contains a credential-shaped local SQLAlchemy URL that env.py overrides",
+        "detail": "The INI embeds a local PostgreSQL URL, while both online/offline env paths take settings.postgres_dsn. It is therefore stale configuration residue rather than the effective DSN source for this env implementation."
+      },
+      {
+        "id": "P08G-F11",
+        "severity": "builder_signal_correction",
+        "title": "db_dump_select was a false positive in the builder's DB-mutation count",
+        "detail": "Static lexical signals counted the dump utility among DB-mutation-capable files, but semantic review confirms it performs SELECT/count/pg_dump/pg_restore inspection only. It mutates filesystem/container dump artifacts, not database rows or schema."
+      },
+      {
+        "id": "P08G-F12",
+        "severity": "supported_operator_surface",
+        "title": "Selective dump and restore are real Makefile-supported operator functions",
+        "detail": "Makefile exposes db-dump-select, db-dump-select-debug and db-restore, so these utilities are not retirement candidates merely because Alembic is superseded."
+      },
+      {
+        "id": "P08G-F13",
+        "severity": "restore_safety_confirmed",
+        "title": "Every destructive restore mode is behind an interactive default-no confirmation",
+        "detail": "Full DROP SCHEMA, selective pre-data+TRUNCATE, schema-only and data-only paths all require explicit confirmation with default_yes=False; full restore also warns separately when current DB tables are absent from the dump."
+      },
+      {
+        "id": "P08G-F14",
+        "severity": "restore_compatibility_gap",
+        "title": "Restore tooling does not validate schema-generation compatibility",
+        "detail": "db_restore inspects TOC/table names and row counts but has no Django migration/Alembic generation marker check before destructive restore. An operator can therefore explicitly confirm restoring a structurally old dump into the current environment."
+      },
+      {
+        "id": "P08G-F15",
+        "severity": "environment_guard_gap",
+        "title": "Restore safety is interactive but not environment-identity aware",
+        "detail": "The tool uses config/.env and Docker Compose and does not require an explicit environment/database identity confirmation. A correctly configured production-like target could still be modified after the operator confirmations."
+      },
+      {
+        "id": "P08G-F16",
+        "severity": "credential_handling_confirmed",
+        "title": "Dump/restore subprocess commands reference container environment variables rather than embedding DB passwords",
+        "detail": "The utilities pass the env-file path to Docker Compose and execute psql/pg_dump/pg_restore with shell environment variables inside the container. No plaintext password argument is constructed by these Python utilities."
+      },
+      {
+        "id": "P08G-F17",
+        "severity": "retirement_dependency_resolved",
+        "title": "Alembic no longer blocks retirement candidacy of SQLAlchemy Base/Material/session",
+        "detail": "Base is used by the superseded Alembic env; SQLAlchemy Material is not imported by Alembic env and has no bounded current runtime consumer; session is also unreferenced. They remain retirement candidates, subject to P10 operator/docs reconciliation rather than immediate deletion."
+      },
+      {
+        "id": "P08G-F18",
+        "severity": "retirement_dependency_remaining",
+        "title": "SQLAlchemy engine cannot yet be retired",
+        "detail": "P08-F proved the mounted legacy /materials route still imports engine.py, and db_ping also depends on it. Those consumers must be reconciled before engine removal."
+      },
+      {
+        "id": "P08G-F19",
+        "severity": "authority_boundary_confirmed",
+        "title": "Alembic and DB operator tooling do not establish business authority",
+        "detail": "They are schema/history/backup capabilities. Current Library catalog authority and Calculator calculation/pricing ownership remain unchanged."
+      }
+    ]
+  },
+  "persistence_architecture": {
+    "current_primary_orm": "Django ORM",
+    "current_managed_migration_lineage": "Django migrations 0001..0010",
+    "fastapi_current_bridge": "calculator_engine.adapters.django_bootstrap.setup_django",
+    "current_direct_mutating_service_file_count": 3,
+    "local_evidence_models": [
+      "CalculationJob",
+      "CatalogSyncRun/CatalogSyncIssue",
+      "ImpositionJob"
+    ],
+    "library_projection_examples": [
+      "MaterialCategory",
+      "Material",
+      "OperationType",
+      "ProductType",
+      "ProductTemplate",
+      "UiBrand"
+    ],
+    "hybrid_overlay_examples": [
+      "ProductTemplate local imposition fields",
+      "UiBrand -> local UiSkin",
+      "UiBrandProductTemplateVisibility",
+      "ProductTemplateOperation",
+      "MaterialOperationCapability"
+    ],
+    "legacy_sqlalchemy_generation": {
+      "business_transaction_stack_live": false,
+      "material_model_live_consumer": false,
+      "engine_residual_runtime_dependency": true,
+      "engine_consumers": [
+        "mounted legacy /materials skeleton",
+        "db_ping diagnostic"
+      ]
+    },
+    "legacy_alembic_generation": {
+      "current_schema_authority": false,
+      "revision_count": 6,
+      "root": "20251109_0001",
+      "branch_point": "20251111_0003",
+      "merge_point": "20251111_0006",
+      "leaf": "20251111_0006"
+    }
+  },
+  "known_persistence_risks": [
+    "CalculationJob failed-state save is rolled back by atomic exception propagation.",
+    "Calculation idempotency is not row-lock/concurrency proven.",
+    "Catalog sync executes entity functions twice and can produce misleading counters/duplicate issue evidence.",
+    "Catalog sync can leave partial committed projections with a STARTED run on top-level failure.",
+    "Seed/demo commands can overwrite Library-projected fields under stale Library provenance.",
+    "Pricing demo overwrites current pricing policy without history/safety guard.",
+    "Default fake catalog sync persists synthetic rows as Library-sourced.",
+    "Imposition persists terminal mock results without full material/layout-policy validation.",
+    "Material-consumption projection identity/timestamps regenerate on each build.",
+    "Legacy /materials uses SQLAlchemy raw table probing and always returns an empty list.",
+    "db_ping can print the full DSN.",
+    "DB restore lacks schema-generation and explicit target-environment identity guards."
+  ],
+  "retirement_status": {
+    "sqlalchemy_base": "CANDIDATE_RETIREMENT",
+    "sqlalchemy_material": "CANDIDATE_RETIREMENT",
+    "sqlalchemy_session": "CANDIDATE_RETIREMENT",
+    "sqlalchemy_engine": "NOT_YET_RETIREMENT_CANDIDATE",
+    "alembic_config_env": "SUPERSEDED",
+    "alembic_revisions": "HISTORICAL_CONTEXT",
+    "empty_django_tests_py": "CANDIDATE_RETIREMENT",
+    "empty_django_views_py": "CANDIDATE_RETIREMENT",
+    "retirement_execution_authorized": false
+  },
+  "boundary_handoffs": {
+    "P09": [
+      {
+        "topic": "direct_library_http_transport",
+        "reason": "Calculator contains a direct Library HTTP adapter and management-command path; Integration Gateway owns transport/routing and the direct path must be reconciled there."
+      },
+      {
+        "topic": "direct_telegram_alert_transport",
+        "reason": "Catalog sync alerts directly import/send through Calculator Telegram adapter; transport ownership belongs in P09."
+      },
+      {
+        "topic": "fake_library_source_provenance",
+        "reason": "Default fake sync data is persisted with Library provenance. P09 must distinguish test/sandbox sources from approved integration evidence."
+      }
+    ],
+    "P10": [
+      {
+        "topic": "operator_surface_and_makefile_reconciliation",
+        "reason": "Decide which seed/demo/sync/db_ping/legacy DB functions are supported operator capabilities and keep Makefile/docs aligned."
+      },
+      {
+        "topic": "legacy_retirement_and_documentation",
+        "reason": "Finalize retirement of SQLAlchemy Base/Material/Session, empty Django scaffolds and stale Alembic documentation after operator/governance review."
+      },
+      {
+        "topic": "admin_mutability_policy",
+        "reason": "Library projections remain editable in Django admin and generic auto-registration creates implicit operator policy."
+      }
+    ],
+    "P11": [
+      {
+        "topic": "split_persistence_configuration",
+        "reason": "Django settings and SQLAlchemy app_settings paths are separate; P08 did not prove identical DB targets across all environments."
+      },
+      {
+        "topic": "legacy_dependencies",
+        "reason": "Alembic/SQLAlchemy packages may remain installed despite superseded runtime/schema roles; dependency substrate belongs in P11."
+      },
+      {
+        "topic": "empty_cache_storage_scaffolds",
+        "reason": "cache/storage adapter packages are empty structural markers, not implemented capabilities."
+      }
+    ]
+  },
+  "implementation_backlog_not_authorized": [
+    "Preserve durable CalculationJob failure evidence without weakening successful transaction atomicity.",
+    "Make calculation idempotency concurrency semantics explicit/row-safe.",
+    "Repair catalog sync double execution, truthful counters, duplicate issue behavior, partial incremental handling and FAILED transition.",
+    "Prevent seed/demo commands from overwriting Library projections/current pricing without explicit safe-context guards.",
+    "Separate fake/sandbox sync provenance from real Library-origin evidence.",
+    "Enforce approved material/template constraint semantics and optional-operation behavior.",
+    "Replace hard-wired mock imposition before treating results as live Prepress execution evidence.",
+    "Stabilize exact provenance/reference versions (existing P06 bounded gap).",
+    "Add pricing history/version/effective/tier/segment structures only when authorized by the pricing roadmap.",
+    "Move /materials off the legacy SQLAlchemy probe path or retire the route after dependency review.",
+    "Redact db_ping DSN output if retained.",
+    "Add restore schema-generation and environment/database identity preflight.",
+    "Reconcile stale ConfiguratorDraft model choices with runtime lifecycle."
+  ],
+  "reuse_extend_adapt_replace_new": {
+    "REUSE": [
+      "Current Django ORM model/migration substrate as the primary persistence generation.",
+      "CalculationJob/CatalogSyncRun/ImpositionJob as Calculator-local durable evidence models, subject to identified service fixes.",
+      "Django FastAPI bootstrap bridge and current catalog/pricing/report service contracts.",
+      "Selective DB dump and interactive restore as operator capabilities."
+    ],
+    "EXTEND": [
+      "Provenance precision, persistence safety tests, transaction/idempotency tests and restore preflight.",
+      "Operator documentation that clearly separates current Django migrations from historical Alembic lineage.",
+      "Projection-boundary enforcement where approved as a mandatory service invariant."
+    ],
+    "ADAPT": [
+      "Admin mutability of Library projections, seed/demo command safety, CalculationJob failure durability, catalog sync orchestration and imposition semantics.",
+      "Legacy /materials endpoint and DB diagnostic behavior so current runtime uses one intended persistence contract.",
+      "Configuration/documentation around Django versus SQLAlchemy persistence substrate."
+    ],
+    "REPLACE": [
+      "Historical Alembic migration authority with current Django migration authority in docs/operator guidance.",
+      "Direct Library HTTP and Telegram transport with approved Integration Gateway paths after P09.",
+      "Legacy SQLAlchemy Material/Session/Base after P10 confirms retirement dependencies are clear."
+    ],
+    "NEW": [
+      "None authorized by P08 synthesis.",
+      "P08 is analysis/reconciliation only; implementation must start from separately approved bounded work."
+    ]
+  },
+  "analysis_only": true,
+  "tests_executed": false,
+  "application_import_performed": false,
+  "django_setup_performed": false,
+  "db_access_performed": false,
+  "sql_execution_performed": false,
+  "external_call_performed": false,
+  "canonical_mutation_performed": false,
+  "next": "P09 semantic packet build/review"
+}

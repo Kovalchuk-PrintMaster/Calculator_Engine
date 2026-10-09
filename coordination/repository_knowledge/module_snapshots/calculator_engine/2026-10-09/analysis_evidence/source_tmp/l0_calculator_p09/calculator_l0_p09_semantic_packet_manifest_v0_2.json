@@ -1,0 +1,1006 @@
+{
+  "schema_version": "calculator_l0_p09_semantic_packet_manifest_v0_2",
+  "generated_at": "2026-10-08T19:19:12.805591+00:00",
+  "script_id": "forprint_calculator_l0_p09_semantic_packet_builder_v0_2",
+  "packet": {
+    "id": "P09",
+    "name": "external_integration_adapters_and_boundary_evidence",
+    "status": "PACKET_READY_FOR_SEMANTIC_REVIEW",
+    "purpose": "External adapters/alerts and direct-coupling evidence against current ownership boundaries."
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean": true
+  },
+  "prerequisites": {
+    "p01_to_p07": "SEMANTIC_REVIEW_COMPLETE",
+    "p08": "SEMANTIC_SYNTHESIS_COMPLETE",
+    "block2_packet_map": "v0.4"
+  },
+  "primary_file_count": 10,
+  "primary_source_file_count": 6,
+  "primary_test_file_count": 4,
+  "supporting_file_count": 4,
+  "primary_files": [
+    "apps/admin/catalog/services/library_client.py",
+    "apps/admin/catalog/services/library_client_fake.py",
+    "apps/admin/catalog/services/library_client_http.py",
+    "apps/admin/catalog/services/library_settings.py",
+    "apps/admin/catalog/services/projection_boundaries.py",
+    "apps/api/backend/calculator_engine/adapters/alerts/telegram.py",
+    "support/tests/unit/test_library_http_client.py",
+    "support/tests/unit/test_library_settings.py",
+    "support/tests/unit/test_projection_boundaries.py",
+    "support/tests/unit/test_telegram_alerts.py"
+  ],
+  "primary_records": [
+    {
+      "path": "apps/admin/catalog/services/library_client.py",
+      "sha256": "85b407869a6b12bb160e959e6d49a61a2f43c842de3ea4a8aae04b1ff7ab6e87",
+      "size_bytes": 2569,
+      "is_test": false,
+      "functions": [],
+      "classes": [
+        "LibraryCatalogClient",
+        "LibraryMaterialCategoryDTO",
+        "LibraryMaterialDTO",
+        "LibraryOperationTypeDTO",
+        "LibraryProductTemplateDTO",
+        "LibraryProductTypeDTO",
+        "LibraryUiBrandDTO"
+      ],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "dataclasses",
+          "name": "dataclass",
+          "asname": null
+        },
+        {
+          "module": "datetime",
+          "name": "datetime",
+          "asname": null
+        },
+        {
+          "module": "typing",
+          "name": "Protocol",
+          "asname": null
+        }
+      ],
+      "integration_signals": {},
+      "http_signals": {},
+      "telegram_signals": {}
+    },
+    {
+      "path": "apps/admin/catalog/services/library_client_fake.py",
+      "sha256": "41458f50359b0d23c755f2b7656738f24f93ddea2fec56e8f9214c3da9ce0443",
+      "size_bytes": 6092,
+      "is_test": false,
+      "functions": [],
+      "classes": [
+        "FakeLibraryCatalogClient"
+      ],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "datetime",
+          "name": "datetime",
+          "asname": null
+        },
+        {
+          "module": "datetime",
+          "name": "timezone",
+          "asname": null
+        },
+        {
+          "module": "library_client",
+          "name": "LibraryCatalogClient",
+          "asname": null
+        },
+        {
+          "module": "library_client",
+          "name": "LibraryMaterialCategoryDTO",
+          "asname": null
+        },
+        {
+          "module": "library_client",
+          "name": "LibraryMaterialDTO",
+          "asname": null
+        },
+        {
+          "module": "library_client",
+          "name": "LibraryOperationTypeDTO",
+          "asname": null
+        },
+        {
+          "module": "library_client",
+          "name": "LibraryProductTemplateDTO",
+          "asname": null
+        },
+        {
+          "module": "library_client",
+          "name": "LibraryProductTypeDTO",
+          "asname": null
+        },
+        {
+          "module": "library_client",
+          "name": "LibraryUiBrandDTO",
+          "asname": null
+        }
+      ],
+      "integration_signals": {
+        "library_fake": 1
+      },
+      "http_signals": {},
+      "telegram_signals": {}
+    },
+    {
+      "path": "apps/admin/catalog/services/library_client_http.py",
+      "sha256": "7d35cde8b77654c9ec68a1f991ce312f29d007ff7171de2040741b6d38c25990",
+      "size_bytes": 6940,
+      "is_test": false,
+      "functions": [
+        "_iso_or_none"
+      ],
+      "classes": [
+        "LibraryHttpClient",
+        "LibraryHttpClientError"
+      ],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "datetime",
+          "name": "datetime",
+          "asname": null
+        },
+        {
+          "module": "typing",
+          "name": "Any",
+          "asname": null
+        },
+        {
+          "module": "httpx",
+          "name": null,
+          "asname": null
+        },
+        {
+          "module": "library_client",
+          "name": "LibraryMaterialCategoryDTO",
+          "asname": null
+        },
+        {
+          "module": "library_client",
+          "name": "LibraryMaterialDTO",
+          "asname": null
+        },
+        {
+          "module": "library_client",
+          "name": "LibraryOperationTypeDTO",
+          "asname": null
+        },
+        {
+          "module": "library_client",
+          "name": "LibraryProductTemplateDTO",
+          "asname": null
+        },
+        {
+          "module": "library_client",
+          "name": "LibraryProductTypeDTO",
+          "asname": null
+        },
+        {
+          "module": "library_client",
+          "name": "LibraryUiBrandDTO",
+          "asname": null
+        },
+        {
+          "module": "library_settings",
+          "name": "get_library_settings",
+          "asname": null
+        }
+      ],
+      "integration_signals": {
+        "library_http": 2,
+        "external_request": 1
+      },
+      "http_signals": {
+        "httpx_client": 1,
+        "client_get": 27,
+        "raise_for_status": 1,
+        "timeout": 1,
+        "headers": 4,
+        "auth": 1
+      },
+      "telegram_signals": {}
+    },
+    {
+      "path": "apps/admin/catalog/services/library_settings.py",
+      "sha256": "5a4f9ebc21f5c35253f06f3404bd3b71655cc4f7c677020069a2236aab93759a",
+      "size_bytes": 805,
+      "is_test": false,
+      "functions": [
+        "_as_bool",
+        "get_library_settings"
+      ],
+      "classes": [
+        "LibrarySettings"
+      ],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "os",
+          "name": null,
+          "asname": null
+        },
+        {
+          "module": "dataclasses",
+          "name": "dataclass",
+          "asname": null
+        }
+      ],
+      "integration_signals": {},
+      "http_signals": {},
+      "telegram_signals": {}
+    },
+    {
+      "path": "apps/admin/catalog/services/projection_boundaries.py",
+      "sha256": "a76915db4809510d50c27e7880e01e0914e8f575798a41466b021b051c280546",
+      "size_bytes": 3458,
+      "is_test": false,
+      "functions": [
+        "_normalize",
+        "assert_projection_usage",
+        "build_projection_boundary_descriptor"
+      ],
+      "classes": [
+        "ProjectionBoundaryDescriptor",
+        "ProjectionBoundaryError"
+      ],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "dataclasses",
+          "name": "dataclass",
+          "asname": null
+        },
+        {
+          "module": "typing",
+          "name": "Literal",
+          "asname": null
+        }
+      ],
+      "integration_signals": {},
+      "http_signals": {},
+      "telegram_signals": {}
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/alerts/telegram.py",
+      "sha256": "a5d13dd4ce9b76f39f0fbc4b5f4ca87917eaa233d9da50db1e5dadda3124ce05",
+      "size_bytes": 2455,
+      "is_test": false,
+      "functions": [
+        "_truncate",
+        "build_intake_alert_message",
+        "send_telegram_alert"
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "html",
+          "name": null,
+          "asname": null
+        },
+        {
+          "module": "logging",
+          "name": null,
+          "asname": null
+        },
+        {
+          "module": "os",
+          "name": null,
+          "asname": null
+        },
+        {
+          "module": "typing",
+          "name": "Any",
+          "asname": null
+        },
+        {
+          "module": "urllib",
+          "name": "parse",
+          "asname": null
+        },
+        {
+          "module": "urllib",
+          "name": "request",
+          "asname": null
+        }
+      ],
+      "integration_signals": {
+        "telegram": 3
+      },
+      "http_signals": {},
+      "telegram_signals": {
+        "telegram_endpoint": 1,
+        "bot_token": 4,
+        "chat_id": 5,
+        "timeout": 1,
+        "exception_handling": 1
+      }
+    },
+    {
+      "path": "support/tests/unit/test_library_http_client.py",
+      "sha256": "32a4a8525a92ba3867308685bd3318762779e7a7c0fac62c5025caa13a124ef4",
+      "size_bytes": 352,
+      "is_test": true,
+      "functions": [
+        "test_library_http_client_requires_base_url"
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "pytest",
+          "name": null,
+          "asname": null
+        },
+        {
+          "module": "catalog.services.library_client_http",
+          "name": "LibraryHttpClient",
+          "asname": null
+        },
+        {
+          "module": "catalog.services.library_client_http",
+          "name": "LibraryHttpClientError",
+          "asname": null
+        }
+      ],
+      "integration_signals": {
+        "library_http": 2
+      },
+      "http_signals": {},
+      "telegram_signals": {}
+    },
+    {
+      "path": "support/tests/unit/test_library_settings.py",
+      "sha256": "f1ed746e54988d4ec68f8ea34511c485c144cbd960d46e0a4fd8f4ab03b61e18",
+      "size_bytes": 613,
+      "is_test": true,
+      "functions": [
+        "test_get_library_settings_defaults"
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "catalog.services.library_settings",
+          "name": "get_library_settings",
+          "asname": null
+        }
+      ],
+      "integration_signals": {},
+      "http_signals": {},
+      "telegram_signals": {}
+    },
+    {
+      "path": "support/tests/unit/test_projection_boundaries.py",
+      "sha256": "605430f1aff76672a733960571835ecb70ba8437036eb93ddee4dca506be0153",
+      "size_bytes": 2299,
+      "is_test": true,
+      "functions": [
+        "test_library_material_allows_calculation_input_usage",
+        "test_library_material_is_projection_only",
+        "test_library_material_rejects_canonical_truth_usage",
+        "test_local_product_template_is_still_non_canonical_projection",
+        "test_ui_brand_rejects_global_registry_usage"
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "calculator_engine.adapters.django_bootstrap",
+          "name": "setup_django",
+          "asname": null
+        },
+        {
+          "module": "catalog.services",
+          "name": "ProjectionBoundaryError",
+          "asname": null
+        },
+        {
+          "module": "catalog.services",
+          "name": "assert_projection_usage",
+          "asname": null
+        },
+        {
+          "module": "catalog.services",
+          "name": "build_projection_boundary_descriptor",
+          "asname": null
+        }
+      ],
+      "integration_signals": {},
+      "http_signals": {},
+      "telegram_signals": {}
+    },
+    {
+      "path": "support/tests/unit/test_telegram_alerts.py",
+      "sha256": "b8c921316f1c701c24b0002b493478ed55ffae744e21f4eedc44b08b96e85f54",
+      "size_bytes": 915,
+      "is_test": true,
+      "functions": [
+        "test_build_intake_alert_message_contains_key_fields"
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "calculator_engine.adapters.alerts.telegram",
+          "name": "build_intake_alert_message",
+          "asname": null
+        }
+      ],
+      "integration_signals": {
+        "telegram": 1
+      },
+      "http_signals": {},
+      "telegram_signals": {}
+    }
+  ],
+  "supporting_files": [
+    "apps/admin/catalog/services/catalog_sync.py",
+    "apps/admin/catalog/services/catalog_sync_alerts.py",
+    "apps/admin/catalog/management/commands/sync_catalog_from_library.py",
+    "apps/api/backend/calculator_engine/app/services/calculation_output_package.py"
+  ],
+  "supporting_records": [
+    {
+      "path": "apps/admin/catalog/services/catalog_sync.py",
+      "sha256": "f56d252f28ce2dea90c48289402d10500adf016e92632353e9752fd4bc3988a4",
+      "size_bytes": 13297,
+      "is_test": false,
+      "functions": [
+        "_merge_name_uk",
+        "run_catalog_sync",
+        "sync_material_categories",
+        "sync_materials",
+        "sync_operation_types",
+        "sync_product_templates",
+        "sync_product_types",
+        "sync_ui_brands"
+      ],
+      "classes": [
+        "CatalogSyncStats"
+      ],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "dataclasses",
+          "name": "dataclass",
+          "asname": null
+        },
+        {
+          "module": "pdb",
+          "name": "run",
+          "asname": null
+        },
+        {
+          "module": "django.utils",
+          "name": "timezone",
+          "asname": null
+        },
+        {
+          "module": "datetime",
+          "name": "datetime",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "CatalogSyncIssue",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "CatalogSyncRun",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "Material",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "MaterialCategory",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "OperationType",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "ProductTemplate",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "ProductType",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "UiBrand",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "UiSkin",
+          "asname": null
+        },
+        {
+          "module": "catalog.models_catalog.model_sync_metadata",
+          "name": "SyncSourceSystem",
+          "asname": null
+        }
+      ],
+      "integration_signals": {},
+      "http_signals": {},
+      "telegram_signals": {}
+    },
+    {
+      "path": "apps/admin/catalog/services/catalog_sync_alerts.py",
+      "sha256": "8283e6692cd5357b8b81ee0847b1e7bbd1fd14b7ee1687e9c7072a9fd34e299a",
+      "size_bytes": 1291,
+      "is_test": false,
+      "functions": [
+        "build_catalog_sync_alert_message",
+        "notify_catalog_sync_issues"
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "typing",
+          "name": "Any",
+          "asname": null
+        },
+        {
+          "module": "calculator_engine.adapters.alerts.telegram",
+          "name": "send_telegram_alert",
+          "asname": null
+        }
+      ],
+      "integration_signals": {
+        "telegram": 2
+      },
+      "http_signals": {},
+      "telegram_signals": {}
+    },
+    {
+      "path": "apps/admin/catalog/management/commands/sync_catalog_from_library.py",
+      "sha256": "e9b2586af2ec16a9121d2b2d323eb1fd2b5078e7c99a3fb97cbb4b53a5b70598",
+      "size_bytes": 1916,
+      "is_test": false,
+      "functions": [],
+      "classes": [
+        "Command"
+      ],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "datetime",
+          "name": "datetime",
+          "asname": null
+        },
+        {
+          "module": "django.core.management.base",
+          "name": "BaseCommand",
+          "asname": null
+        },
+        {
+          "module": "catalog.services.catalog_sync",
+          "name": "run_catalog_sync",
+          "asname": null
+        },
+        {
+          "module": "catalog.services.catalog_sync_alerts",
+          "name": "notify_catalog_sync_issues",
+          "asname": null
+        },
+        {
+          "module": "catalog.services.library_client_fake",
+          "name": "FakeLibraryCatalogClient",
+          "asname": null
+        },
+        {
+          "module": "catalog.services.library_client_http",
+          "name": "LibraryHttpClient",
+          "asname": null
+        }
+      ],
+      "integration_signals": {
+        "library_http": 2,
+        "library_fake": 2
+      },
+      "http_signals": {},
+      "telegram_signals": {}
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/calculation_output_package.py",
+      "sha256": "94dff0d6d795e3a45bd53a4a5ee87687f42b48f01a74661ec7002399e2a2cfd1",
+      "size_bytes": 17941,
+      "is_test": false,
+      "functions": [
+        "_as_dict",
+        "_as_list",
+        "_build_submit_payload_like_from_job",
+        "_find_material_line",
+        "_route_codes_from_human_report",
+        "_summary_lines_from_human_report",
+        "build_accounting_line_drafts_from_submit_payload",
+        "build_calculation_output_package_for_job",
+        "build_calculation_output_package_from_submit_payload",
+        "build_default_validation_warnings_from_submit_payload",
+        "build_material_consumption_estimate_from_submit_payload",
+        "build_operation_sequence_from_submit_payload",
+        "build_order_draft_from_submit_payload",
+        "build_prepress_requirement_drafts_from_submit_payload",
+        "build_price_breakdown_from_submit_payload",
+        "build_production_method_plan_from_submit_payload",
+        "build_quote_draft_from_submit_payload",
+        "build_source_context_from_submit_payload",
+        "calculation_output_package_to_dict",
+        "merge_validation_warnings",
+        "price_breakdown_to_quote_draft_dict"
+      ],
+      "classes": [
+        "CalculationOutputPackageError",
+        "CalculationOutputPackageNotFoundError"
+      ],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "json",
+          "name": null,
+          "asname": null
+        },
+        {
+          "module": "datetime",
+          "name": "datetime",
+          "asname": null
+        },
+        {
+          "module": "datetime",
+          "name": "timezone",
+          "asname": null
+        },
+        {
+          "module": "typing",
+          "name": "Any",
+          "asname": null
+        },
+        {
+          "module": "uuid",
+          "name": "uuid4",
+          "asname": null
+        },
+        {
+          "module": "uuid",
+          "name": "UUID",
+          "asname": null
+        },
+        {
+          "module": "calculator_engine.adapters.django_bootstrap",
+          "name": "setup_django",
+          "asname": null
+        },
+        {
+          "module": "decimal",
+          "name": "Decimal",
+          "asname": null
+        },
+        {
+          "module": "calculator_engine.app.schemas.calculation_output_package",
+          "name": "AccountingLineDraftSchema",
+          "asname": null
+        },
+        {
+          "module": "calculator_engine.app.schemas.calculation_output_package",
+          "name": "CalculationOutputPackageSchema",
+          "asname": null
+        },
+        {
+          "module": "calculator_engine.app.schemas.calculation_output_package",
+          "name": "ManualCustomOperationDraftSchema",
+          "asname": null
+        },
+        {
+          "module": "calculator_engine.app.schemas.calculation_output_package",
+          "name": "OperationSequenceSchema",
+          "asname": null
+        },
+        {
+          "module": "calculator_engine.app.schemas.calculation_output_package",
+          "name": "OrderDraftSchema",
+          "asname": null
+        },
+        {
+          "module": "calculator_engine.app.schemas.calculation_output_package",
+          "name": "PrepressRequirementDraftSchema",
+          "asname": null
+        },
+        {
+          "module": "calculator_engine.app.schemas.calculation_output_package",
+          "name": "PriceBreakdownSchema",
+          "asname": null
+        },
+        {
+          "module": "calculator_engine.app.schemas.calculation_output_package",
+          "name": "ProductionMethodPlanSchema",
+          "asname": null
+        },
+        {
+          "module": "calculator_engine.app.schemas.calculation_output_package",
+          "name": "QuoteDraftSchema",
+          "asname": null
+        },
+        {
+          "module": "calculator_engine.app.schemas.calculation_output_package",
+          "name": "SourceContextSchema",
+          "asname": null
+        },
+        {
+          "module": "calculator_engine.app.schemas.calculation_output_package",
+          "name": "ValidationWarningSchema",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "CalculationJob",
+          "asname": null
+        }
+      ],
+      "integration_signals": {},
+      "http_signals": {},
+      "telegram_signals": {}
+    }
+  ],
+  "symbol_callsites": {
+    "LibraryHttpClient": [
+      "apps/admin/catalog/management/commands/sync_catalog_from_library.py:10:from catalog.services.library_client_http import LibraryHttpClient",
+      "apps/admin/catalog/management/commands/sync_catalog_from_library.py:45:            client = LibraryHttpClient()",
+      "apps/admin/catalog/services/library_client_http.py:19:class LibraryHttpClientError(RuntimeError):",
+      "apps/admin/catalog/services/library_client_http.py:27:class LibraryHttpClient:",
+      "apps/admin/catalog/services/library_client_http.py:31:            raise LibraryHttpClientError(\"CALC_LIBRARY_BASE_URL is not configured.\")",
+      "apps/admin/catalog/services/library_client_http.py:56:            raise LibraryHttpClientError(f\"Library request failed: {path} | {exc}\") from exc",
+      "apps/admin/catalog/services/library_client_http.py:59:            raise LibraryHttpClientError(",
+      "support/tests/unit/test_library_http_client.py:5:from catalog.services.library_client_http import LibraryHttpClient, LibraryHttpClientError",
+      "support/tests/unit/test_library_http_client.py:11:    with pytest.raises(LibraryHttpClientError):",
+      "support/tests/unit/test_library_http_client.py:12:        LibraryHttpClient()"
+    ],
+    "FakeLibraryCatalogClient": [
+      "apps/admin/catalog/management/commands/sync_catalog_from_library.py:9:from catalog.services.library_client_fake import FakeLibraryCatalogClient",
+      "apps/admin/catalog/management/commands/sync_catalog_from_library.py:43:            client = FakeLibraryCatalogClient()",
+      "apps/admin/catalog/services/library_client_fake.py:16:class FakeLibraryCatalogClient(LibraryCatalogClient):",
+      "support/tests/unit/test_catalog_sync.py:25:from catalog.services.library_client_fake import FakeLibraryCatalogClient",
+      "support/tests/unit/test_catalog_sync.py:29:class FixedFakeLibraryCatalogClient(FakeLibraryCatalogClient):",
+      "support/tests/unit/test_catalog_sync.py:34:class BrokenLibraryCatalogClient(FixedFakeLibraryCatalogClient):",
+      "support/tests/unit/test_catalog_sync.py:50:class BrokenTemplateLibraryCatalogClient(FixedFakeLibraryCatalogClient):",
+      "support/tests/unit/test_catalog_sync_api.py:11:from catalog.services.library_client_fake import FakeLibraryCatalogClient",
+      "support/tests/unit/test_catalog_sync_api.py:17:    run = run_catalog_sync(client=FakeLibraryCatalogClient(), sync_mode=\"full\")"
+    ],
+    "send_telegram_alert": [
+      "apps/admin/catalog/services/catalog_sync_alerts.py:35:    from calculator_engine.adapters.alerts.telegram import send_telegram_alert",
+      "apps/admin/catalog/services/catalog_sync_alerts.py:38:    return send_telegram_alert(message)",
+      "apps/api/backend/calculator_engine/adapters/alerts/telegram.py:43:def send_telegram_alert(message: str) -> bool:",
+      "apps/api/backend/calculator_engine/app/services/intake_alerts.py:8:    send_telegram_alert,",
+      "apps/api/backend/calculator_engine/app/services/intake_alerts.py:24:    return send_telegram_alert(message)",
+      "support/tests/unit/test_catalog_sync_alerts.py:56:        \"calculator_engine.adapters.alerts.telegram.send_telegram_alert\",",
+      "support/tests/unit/test_catalog_sync_alerts.py:89:        \"calculator_engine.adapters.alerts.telegram.send_telegram_alert\","
+    ],
+    "notify_catalog_sync_issues": [
+      "apps/admin/catalog/management/commands/sync_catalog_from_library.py:8:from catalog.services.catalog_sync_alerts import notify_catalog_sync_issues",
+      "apps/admin/catalog/management/commands/sync_catalog_from_library.py:50:        notify_catalog_sync_issues(run)",
+      "apps/admin/catalog/services/catalog_sync_alerts.py:29:def notify_catalog_sync_issues(run: Any) -> bool:",
+      "support/tests/unit/test_catalog_sync_alerts.py:10:    notify_catalog_sync_issues,",
+      "support/tests/unit/test_catalog_sync_alerts.py:41:def test_notify_catalog_sync_issues_skips_when_no_errors(monkeypatch) -> None:",
+      "support/tests/unit/test_catalog_sync_alerts.py:60:    sent = notify_catalog_sync_issues(run)",
+      "support/tests/unit/test_catalog_sync_alerts.py:66:def test_notify_catalog_sync_issues_sends_when_errors_exist(monkeypatch) -> None:",
+      "support/tests/unit/test_catalog_sync_alerts.py:93:    sent = notify_catalog_sync_issues(run)"
+    ],
+    "assert_projection_usage": [
+      "apps/admin/catalog/services/__init__.py:37:    assert_projection_usage,",
+      "apps/admin/catalog/services/projection_boundaries.py:109:def assert_projection_usage(",
+      "apps/api/backend/calculator_engine/app/services/material_consumption_projection.py:33:        assert_projection_usage,",
+      "apps/api/backend/calculator_engine/app/services/material_consumption_projection.py:75:    assert_projection_usage(",
+      "apps/api/backend/calculator_engine/app/services/material_consumption_projection.py:81:    assert_projection_usage(",
+      "apps/api/backend/calculator_engine/app/services/material_consumption_projection.py:121:        assert_projection_usage,",
+      "apps/api/backend/calculator_engine/app/services/material_consumption_projection.py:150:    assert_projection_usage(",
+      "support/tests/unit/test_projection_boundaries.py:9:    assert_projection_usage,",
+      "support/tests/unit/test_projection_boundaries.py:27:    descriptor = assert_projection_usage(",
+      "support/tests/unit/test_projection_boundaries.py:40:        assert_projection_usage(",
+      "support/tests/unit/test_projection_boundaries.py:55:        assert_projection_usage("
+    ]
+  },
+  "integration_inventory": {
+    "integration_gateway": {
+      "hit_count": 0,
+      "file_count": 0,
+      "files": {},
+      "hits": []
+    },
+    "library_http": {
+      "hit_count": 4,
+      "file_count": 2,
+      "files": {
+        "apps/admin/catalog/management/commands/sync_catalog_from_library.py": 2,
+        "apps/admin/catalog/services/library_client_http.py": 2
+      },
+      "hits": [
+        "apps/admin/catalog/management/commands/sync_catalog_from_library.py:10:from catalog.services.library_client_http import LibraryHttpClient",
+        "apps/admin/catalog/management/commands/sync_catalog_from_library.py:45:            client = LibraryHttpClient()",
+        "apps/admin/catalog/services/library_client_http.py:27:class LibraryHttpClient:",
+        "apps/admin/catalog/services/library_client_http.py:47:            with httpx.Client("
+      ]
+    },
+    "library_fake": {
+      "hit_count": 3,
+      "file_count": 2,
+      "files": {
+        "apps/admin/catalog/management/commands/sync_catalog_from_library.py": 2,
+        "apps/admin/catalog/services/library_client_fake.py": 1
+      },
+      "hits": [
+        "apps/admin/catalog/management/commands/sync_catalog_from_library.py:9:from catalog.services.library_client_fake import FakeLibraryCatalogClient",
+        "apps/admin/catalog/management/commands/sync_catalog_from_library.py:43:            client = FakeLibraryCatalogClient()",
+        "apps/admin/catalog/services/library_client_fake.py:16:class FakeLibraryCatalogClient(LibraryCatalogClient):"
+      ]
+    },
+    "telegram": {
+      "hit_count": 7,
+      "file_count": 3,
+      "files": {
+        "apps/admin/catalog/services/catalog_sync_alerts.py": 2,
+        "apps/api/backend/calculator_engine/adapters/alerts/telegram.py": 3,
+        "apps/api/backend/calculator_engine/app/services/intake_alerts.py": 2
+      },
+      "hits": [
+        "apps/admin/catalog/services/catalog_sync_alerts.py:7:    \"\"\"Build short Telegram alert for failed/partial catalog sync.\"\"\"",
+        "apps/admin/catalog/services/catalog_sync_alerts.py:35:    from calculator_engine.adapters.alerts.telegram import send_telegram_alert",
+        "apps/api/backend/calculator_engine/adapters/alerts/telegram.py:44:    \"\"\"Send best-effort Telegram alert. Returns False if disabled or failed.\"\"\"",
+        "apps/api/backend/calculator_engine/adapters/alerts/telegram.py:51:    url = f\"https://api.telegram.org/bot{bot_token}/sendMessage\"",
+        "apps/api/backend/calculator_engine/adapters/alerts/telegram.py:73:        logger.exception(\"Failed to send Telegram alert.\")",
+        "apps/api/backend/calculator_engine/app/services/intake_alerts.py:6:from calculator_engine.adapters.alerts.telegram import (",
+        "apps/api/backend/calculator_engine/app/services/intake_alerts.py:18:    \"\"\"Send best-effort intake alert to Telegram.\"\"\""
+      ]
+    },
+    "accounting": {
+      "hit_count": 0,
+      "file_count": 0,
+      "files": {},
+      "hits": []
+    },
+    "warehouse": {
+      "hit_count": 0,
+      "file_count": 0,
+      "files": {},
+      "hits": []
+    },
+    "prepress": {
+      "hit_count": 0,
+      "file_count": 0,
+      "files": {},
+      "hits": []
+    },
+    "crm": {
+      "hit_count": 0,
+      "file_count": 0,
+      "files": {},
+      "hits": []
+    },
+    "external_request": {
+      "hit_count": 1,
+      "file_count": 1,
+      "files": {
+        "apps/admin/catalog/services/library_client_http.py": 1
+      },
+      "hits": [
+        "apps/admin/catalog/services/library_client_http.py:47:            with httpx.Client("
+      ]
+    }
+  },
+  "semantic_questions": [
+    "Which P09 files are provider-neutral contracts, fake/sandbox providers, direct external transports, configuration helpers, ownership guards, or tests?",
+    "Is Library catalog transport routed through Integration Gateway or performed directly from Calculator?",
+    "Is Telegram alert transport routed through Integration Gateway or performed directly from Calculator?",
+    "Which direct transport paths are actually wired into current/manual execution, and which are merely available adapters?",
+    "Does the Library HTTP adapter require explicit configuration and fail closed when configuration is absent?",
+    "What timeout, retry, authentication/header, error-mapping and response-validation semantics exist for Library HTTP?",
+    "Does Library HTTP transport carry correlation/request/idempotency metadata across module boundaries?",
+    "Does the fake Library provider clearly identify itself as synthetic, or can downstream persistence mislabel it as Library-origin?",
+    "Does the management sync command default to fake or real transport, and what does that mean for provenance?",
+    "What happens when Telegram configuration is absent, malformed, rate-limited or returns non-2xx?",
+    "Can Telegram transport failure affect catalog-sync success/failure semantics?",
+    "Do alert payloads leak internal URLs, credentials, request payloads or sensitive business data?",
+    "Does projection_boundaries.py correctly separate allowed Calculator projection use from forbidden external-authority claims?",
+    "Is projection-boundary enforcement actually wired into core service paths, or only available as a helper?",
+    "Are there any direct current Calculator transports to Accounting, Warehouse, Prepress or CRM?",
+    "Are accounting/prepress/warehouse references in output packages transport calls or only downstream draft/projection contracts?",
+    "Does Calculator implement any Integration Gateway client/adapter today?",
+    "Which current direct couplings are CONTRADICTS versus CURRENT_USEFUL evidence pending migration?",
+    "What should be REUSE / EXTEND / ADAPT / REPLACE / NEW after boundary reconciliation?"
+  ],
+  "cross_packet_notes": {
+    "P04": "Library projection/sync semantics are already established: Library is canonical catalog authority, Calculator rows are projections, direct HTTP transport and Telegram alerts were deferred to P09.",
+    "P06": "Accounting/Prepress/Warehouse-facing artifacts are draft/projection outputs unless P09 finds real transports; provenance_reference_versions remains a bounded unimplemented gap.",
+    "P07": "Current FastAPI runtime composition is known; P09 focuses on external boundary transport rather than API request context.",
+    "P08": "P08 confirmed direct Library HTTP and Telegram coupling, fake-source provenance risk, and no authority widening from persistence."
+  },
+  "boundary_rule": "Calculator owns calculation/pricing semantics; Library owns canonical catalog semantics; Integration Gateway owns inter-module transport/routing/delivery/correlation; CRM/Accounting/Warehouse/Prepress/Operational Registry retain their own canonical authority.",
+  "tests_executed": false,
+  "application_import_performed": false,
+  "external_call_performed": false,
+  "db_access_performed": false,
+  "canonical_mutation_performed": false
+}

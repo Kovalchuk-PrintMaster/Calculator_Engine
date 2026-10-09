@@ -1,0 +1,863 @@
+{
+  "schema_version": "calculator_l0_p10_d_semantic_packet_manifest_v0_1",
+  "generated_at": "2026-10-08T20:36:07.523578+00:00",
+  "script_id": "forprint_calculator_l0_p10_d_semantic_packet_builder_v0_1",
+  "parent_packet": {
+    "id": "P10",
+    "name": "governance_coordination_and_legacy_state"
+  },
+  "packet": {
+    "id": "P10-D",
+    "name": "current_architecture_boundaries_lifecycle_and_result_contract_docs",
+    "status": "PACKET_READY_FOR_SEMANTIC_REVIEW",
+    "purpose": "Current architecture/boundary/lifecycle/result documentation that overlaps prior semantic packets and must be reconciled against proven implementation."
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean": true
+  },
+  "primary_file_count": 11,
+  "test_file_count": 0,
+  "primary_files": [
+    "docs/architecture/03-logging.md",
+    "docs/architecture/calculation_output_package.md",
+    "docs/architecture/calculation_scenario_coverage.md",
+    "docs/architecture/calculator_application_flow.md",
+    "docs/architecture/configurator_submit_consistency.md",
+    "docs/configurator_draft_lifecycle.md",
+    "docs/modules/pricing.md",
+    "docs/project_config/Calculator_Engine_Boundaries.md",
+    "docs/project_config/Calculator_Result_Projections.md",
+    "docs/project_config/check_list.md",
+    "docs/project_config/work_flow.md"
+  ],
+  "source_records": [
+    {
+      "path": "docs/architecture/03-logging.md",
+      "sha256": "9d9df091da5e652f3b35c6801375eff6d5873b7bfb7f954f561bc9943b4f93ca",
+      "size_bytes": 9422,
+      "line_count": 202,
+      "headings": [
+        "# 03. Логування в Calculator Engine",
+        "## 1) Огляд стека логування",
+        "### Компоненти",
+        "## 2) Де ініціалізується логування",
+        "### 2.1. Точка входу застосунку",
+        "### 2.2. Чому один «setup» для всього проєкту",
+        "## 3) `request_id` та кореляція подій",
+        "### 3.1. Як це працює",
+        "### 3.2. Навіщо це",
+        "### 3.3. Мінімальний приклад",
+        "# імітуємо, ніби ми в контексті одного запиту",
+        "## 4) Де лежать журнали і як їх читати",
+        "### Читання логів",
+        "## 5) Використання в тестах (pytest + caplog)",
+        "### Приклади асерцій",
+        "## 6) Як підняти сервіс та подивитись логи",
+        "## 7) Розширення (roadmap)",
+        "## 8) Короткий чекліст для внесення змін"
+      ],
+      "date_tokens": [
+        "2025-10-09"
+      ],
+      "status_tokens": [],
+      "path_tokens": [
+        "ELK/OpenSearch/GCP",
+        "app/settings/paths.py",
+        "docs/ops/01-logging.md",
+        "logs/app.csv",
+        "logs/autentification",
+        "logs/data_base",
+        "src/calculator_engine/app/main.py",
+        "src/calculator_engine/app/middleware.py",
+        "src/calculator_engine/infra/logging/request_id.py",
+        "src/calculator_engine/infra/logging/setup.py"
+      ],
+      "code_symbols": [
+        "DEBUG",
+        "INFO",
+        "LogRecord",
+        "Makefile",
+        "PlainFormatter",
+        "REQUEST_ID_VAR",
+        "REQUEST_ID_VAR.set(...)",
+        "RequestIdFilter",
+        "TimedRotatingFileHandler",
+        "X-Request-ID",
+        "app.csv",
+        "app/settings/paths.py",
+        "caplog",
+        "docs/ops/01-logging.md",
+        "httpx",
+        "logging",
+        "logs-tail",
+        "logs/",
+        "logs/app.csv",
+        "logs/autentification/",
+        "logs/data_base/",
+        "pytest",
+        "record.request_id",
+        "request_id",
+        "setup_logging",
+        "setup_middleware(app)",
+        "src/calculator_engine/app/main.py",
+        "src/calculator_engine/app/middleware.py",
+        "src/calculator_engine/infra/logging/request_id.py",
+        "src/calculator_engine/infra/logging/setup.py",
+        "stop"
+      ],
+      "term_groups": {
+        "runtime": {
+          "django": 3,
+          "middleware": 8,
+          "request_id": 29,
+          "request-id": 3,
+          "health": 2
+        },
+        "pricing": {
+          "price": 10
+        },
+        "configurator_lifecycle": {},
+        "output_projection": {},
+        "ownership": {},
+        "integration": {
+          "http": 4
+        },
+        "persistence": {
+          "django": 3
+        },
+        "observability": {
+          "logging": 27,
+          "logger": 12,
+          "request id": 1,
+          "request_id": 29,
+          "health": 2
+        }
+      }
+    },
+    {
+      "path": "docs/architecture/calculation_output_package.md",
+      "sha256": "454aa7492f1078f4c404afd253a81b7357482a9ed212473857ce2d63f16f7b60",
+      "size_bytes": 3472,
+      "line_count": 131,
+      "headings": [
+        "# Calculation Output Package",
+        "## Purpose",
+        "## What Calculator owns here",
+        "## What Calculator does not own",
+        "## Quote draft vs order draft",
+        "### Quote draft",
+        "### Order draft",
+        "## Local catalog projections",
+        "## How future modules may consume the package",
+        "## Saved calculation job access",
+        "## Validation warnings and manual custom operations",
+        "## Contract stability"
+      ],
+      "date_tokens": [],
+      "status_tokens": [
+        "draft",
+        "ready"
+      ],
+      "path_tokens": [
+        "commercial/calculator-facing",
+        "product/material",
+        "product/material/quantity",
+        "product/service/material/operation",
+        "subtotal/total"
+      ],
+      "code_symbols": [],
+      "term_groups": {
+        "runtime": {
+          "endpoint": 1
+        },
+        "pricing": {
+          "price": 3,
+          "breakdown": 2
+        },
+        "configurator_lifecycle": {
+          "draft": 19
+        },
+        "output_projection": {
+          "output package": 8,
+          "projection": 3,
+          "report": 3,
+          "accounting": 4,
+          "prepress": 4,
+          "draft": 19,
+          "snapshot": 2
+        },
+        "ownership": {
+          "library": 1,
+          "crm": 1,
+          "gateway": 1,
+          "warehouse": 1,
+          "accounting": 4,
+          "prepress": 4,
+          "canonical": 6,
+          "ownership": 5
+        },
+        "integration": {
+          "gateway": 1,
+          "routing": 1
+        },
+        "persistence": {
+          "db": 1
+        },
+        "observability": {}
+      }
+    },
+    {
+      "path": "docs/architecture/calculation_scenario_coverage.md",
+      "sha256": "f25bdf9032325c54957ea9301c5b6f8509348c02fc8ae05c7e99ba72d86711fa",
+      "size_bytes": 1006,
+      "line_count": 45,
+      "headings": [
+        "# Calculation Scenario Coverage",
+        "## Purpose",
+        "## Current rule",
+        "## Scenario matrix policy",
+        "## Boundary"
+      ],
+      "date_tokens": [],
+      "status_tokens": [],
+      "path_tokens": [
+        "preview/submit/report",
+        "submit/report"
+      ],
+      "code_symbols": [],
+      "term_groups": {
+        "runtime": {},
+        "pricing": {
+          "pricing": 1
+        },
+        "configurator_lifecycle": {
+          "preview": 2,
+          "submit": 2
+        },
+        "output_projection": {
+          "report": 2
+        },
+        "ownership": {
+          "library": 1,
+          "crm": 1,
+          "warehouse": 1,
+          "canonical": 2
+        },
+        "integration": {},
+        "persistence": {},
+        "observability": {}
+      }
+    },
+    {
+      "path": "docs/architecture/calculator_application_flow.md",
+      "sha256": "45211c755dfe7bb490e7cae7e9cdcc8e422c57fbd93c1fc145f34cba9d17d56f",
+      "size_bytes": 870,
+      "line_count": 45,
+      "headings": [
+        "# Calculator Application Flow",
+        "## Purpose",
+        "## Flow stages",
+        "## Ownership",
+        "## Temporary local catalog rule"
+      ],
+      "date_tokens": [],
+      "status_tokens": [
+        "draft"
+      ],
+      "path_tokens": [
+        "projection/cache/sandbox",
+        "routing/security"
+      ],
+      "code_symbols": [],
+      "term_groups": {
+        "runtime": {},
+        "pricing": {},
+        "configurator_lifecycle": {
+          "draft": 6,
+          "preview": 2,
+          "submit": 2
+        },
+        "output_projection": {
+          "projection": 2,
+          "report": 1,
+          "accounting": 1,
+          "draft": 6
+        },
+        "ownership": {
+          "crm": 1,
+          "gateway": 1,
+          "warehouse": 1,
+          "accounting": 1,
+          "canonical": 2,
+          "ownership": 1
+        },
+        "integration": {
+          "gateway": 1,
+          "routing": 1
+        },
+        "persistence": {
+          "db": 1
+        },
+        "observability": {}
+      }
+    },
+    {
+      "path": "docs/architecture/configurator_submit_consistency.md",
+      "sha256": "50481c310b5c1fccc865451be8b0cd350cbe5b5d9eecdf1dea737664d293cd63",
+      "size_bytes": 766,
+      "line_count": 37,
+      "headings": [
+        "# Configurator Submit Consistency",
+        "## Purpose",
+        "## Required consistency",
+        "## Saved report consistency",
+        "## Boundary"
+      ],
+      "date_tokens": [],
+      "status_tokens": [
+        "draft",
+        "ready"
+      ],
+      "path_tokens": [
+        "material/code/route"
+      ],
+      "code_symbols": [],
+      "term_groups": {
+        "runtime": {},
+        "pricing": {},
+        "configurator_lifecycle": {
+          "draft": 1,
+          "preview": 2,
+          "submit": 4
+        },
+        "output_projection": {
+          "report": 4,
+          "accounting": 1,
+          "draft": 1
+        },
+        "ownership": {
+          "crm": 1,
+          "gateway": 1,
+          "warehouse": 1,
+          "accounting": 1,
+          "authority": 1,
+          "ownership": 2
+        },
+        "integration": {
+          "gateway": 1,
+          "external": 1
+        },
+        "persistence": {},
+        "observability": {}
+      }
+    },
+    {
+      "path": "docs/configurator_draft_lifecycle.md",
+      "sha256": "de7fbe28123153dc8a95172813984415e807cec25a60636b3eb57e9866497aa6",
+      "size_bytes": 815,
+      "line_count": 37,
+      "headings": [
+        "# Configurator Draft Lifecycle",
+        "## Lifecycle states",
+        "## Meanings",
+        "### draft",
+        "### configuration_in_progress",
+        "### quote_ready",
+        "### submitted",
+        "### archived",
+        "## Boundary"
+      ],
+      "date_tokens": [],
+      "status_tokens": [
+        "active",
+        "archived",
+        "configuration_in_progress",
+        "draft",
+        "quote_ready",
+        "ready",
+        "submitted"
+      ],
+      "path_tokens": [
+        "closed/inactive",
+        "quote/configurator"
+      ],
+      "code_symbols": [],
+      "term_groups": {
+        "runtime": {},
+        "pricing": {},
+        "configurator_lifecycle": {
+          "draft": 8,
+          "configuration_in_progress": 2,
+          "quote_ready": 2,
+          "submitted": 3,
+          "archived": 2,
+          "preview": 1,
+          "submit": 4
+        },
+        "output_projection": {
+          "draft": 8
+        },
+        "ownership": {
+          "canonical": 2
+        },
+        "integration": {},
+        "persistence": {},
+        "observability": {}
+      }
+    },
+    {
+      "path": "docs/modules/pricing.md",
+      "sha256": "857cd2e07504820a27f3d91879ee6cd54bd356887eafd1265fc2678bb5568534",
+      "size_bytes": 683,
+      "line_count": 17,
+      "headings": [
+        "# Движок ціноутворення",
+        "## Конвеєр",
+        "## Поточний MVP",
+        "## Тести"
+      ],
+      "date_tokens": [],
+      "status_tokens": [],
+      "path_tokens": [
+        "b2c/b2b/partner",
+        "fixed/percent/per_unit"
+      ],
+      "code_symbols": [
+        "b2b",
+        "b2c",
+        "breakdown",
+        "partner"
+      ],
+      "term_groups": {
+        "runtime": {},
+        "pricing": {
+          "tier": 1,
+          "breakdown": 1
+        },
+        "configurator_lifecycle": {},
+        "output_projection": {},
+        "ownership": {},
+        "integration": {},
+        "persistence": {},
+        "observability": {}
+      }
+    },
+    {
+      "path": "docs/project_config/Calculator_Engine_Boundaries.md",
+      "sha256": "3be099c6b0442bc768e89cdd553df0b650343932fa4080ba35ca2c65d90bef88",
+      "size_bytes": 3409,
+      "line_count": 180,
+      "headings": [
+        "# Calculator Engine Boundaries",
+        "## Ownership",
+        "## Calculation result projections",
+        "## Calculator result projections",
+        "## Non-canonical local catalog structures",
+        "## Customer and order context",
+        "## Technical handoff helpers",
+        "## Material consumption estimate",
+        "## Imposition boundary",
+        "## External intake boundary",
+        "## Projection safeguard policy"
+      ],
+      "date_tokens": [],
+      "status_tokens": [
+        "approved",
+        "draft"
+      ],
+      "path_tokens": [
+        "brand/channel",
+        "bridge/reference",
+        "layout/imposition",
+        "product/material/catalog"
+      ],
+      "code_symbols": [],
+      "term_groups": {
+        "runtime": {
+          "meta": 1
+        },
+        "pricing": {
+          "pricing": 1,
+          "price": 3,
+          "breakdown": 3
+        },
+        "configurator_lifecycle": {
+          "draft": 2
+        },
+        "output_projection": {
+          "projection": 10,
+          "report": 5,
+          "accounting": 1,
+          "prepress": 3,
+          "draft": 2,
+          "snapshot": 14
+        },
+        "ownership": {
+          "library": 3,
+          "crm": 2,
+          "gateway": 2,
+          "warehouse": 1,
+          "accounting": 1,
+          "prepress": 3,
+          "authority": 1,
+          "canonical": 5,
+          "ownership": 3
+        },
+        "integration": {
+          "gateway": 2,
+          "external": 6
+        },
+        "persistence": {},
+        "observability": {}
+      }
+    },
+    {
+      "path": "docs/project_config/Calculator_Result_Projections.md",
+      "sha256": "01b3b70f301e600ffa2e261ae65fbc51179c1d102a52659f8c68337e53675f47",
+      "size_bytes": 2073,
+      "line_count": 99,
+      "headings": [
+        "# Calculator Result Projections",
+        "## Purpose",
+        "## Calculator-owned result projections",
+        "## Meaning",
+        "## Downstream consumption",
+        "## Snapshot rule",
+        "## Explicit price breakdown",
+        "## Human and external reports",
+        "## Direct external intake boundary"
+      ],
+      "date_tokens": [],
+      "status_tokens": [
+        "approved"
+      ],
+      "path_tokens": [
+        "payment/invoice",
+        "reporting/reference"
+      ],
+      "code_symbols": [],
+      "term_groups": {
+        "runtime": {
+          "endpoint": 1
+        },
+        "pricing": {
+          "price": 4,
+          "breakdown": 4
+        },
+        "configurator_lifecycle": {},
+        "output_projection": {
+          "projection": 7,
+          "report": 8,
+          "accounting": 2,
+          "snapshot": 8
+        },
+        "ownership": {
+          "crm": 2,
+          "gateway": 2,
+          "warehouse": 3,
+          "accounting": 2,
+          "authority": 1,
+          "ownership": 1
+        },
+        "integration": {
+          "telegram": 1,
+          "gateway": 2,
+          "external": 5
+        },
+        "persistence": {
+          "calculationjob": 1
+        },
+        "observability": {}
+      }
+    },
+    {
+      "path": "docs/project_config/check_list.md",
+      "sha256": "d7f493adb4cd25714cd50b7a39ff0bea0497c8795fa094274f3a44f0aaaf6137",
+      "size_bytes": 1613,
+      "line_count": 28,
+      "headings": [],
+      "date_tokens": [],
+      "status_tokens": [],
+      "path_tokens": [
+        "Makefile/pytest",
+        "app/main.py",
+        "logs/autentification",
+        "logs/data_base",
+        "ping/info",
+        "price/quote",
+        "ruff/black",
+        "settings/paths.py"
+      ],
+      "code_symbols": [],
+      "term_groups": {
+        "runtime": {
+          "fastapi": 1,
+          "router": 1,
+          "middleware": 1,
+          "request-id": 2,
+          "health": 1,
+          "meta": 1
+        },
+        "pricing": {
+          "price": 1
+        },
+        "configurator_lifecycle": {},
+        "output_projection": {},
+        "ownership": {},
+        "integration": {},
+        "persistence": {},
+        "observability": {
+          "logging": 1,
+          "health": 1
+        }
+      }
+    },
+    {
+      "path": "docs/project_config/work_flow.md",
+      "sha256": "62f187768712a9aac60f03696e69ccc50a71a7fde2fa1b2780f277ad24090184",
+      "size_bytes": 16315,
+      "line_count": 583,
+      "headings": [],
+      "date_tokens": [],
+      "status_tokens": [
+        "active"
+      ],
+      "path_tokens": [
+        "API/UI",
+        "film/paper",
+        "projection/cache",
+        "roll/sheet"
+      ],
+      "code_symbols": [],
+      "term_groups": {
+        "runtime": {
+          "django": 1,
+          "router": 1
+        },
+        "pricing": {
+          "pricing": 11,
+          "price": 3
+        },
+        "configurator_lifecycle": {
+          "preview": 1
+        },
+        "output_projection": {
+          "projection": 4
+        },
+        "ownership": {},
+        "integration": {},
+        "persistence": {
+          "django": 1
+        },
+        "observability": {}
+      }
+    }
+  ],
+  "aggregate_evidence": {
+    "date_tokens": [
+      "2025-10-09"
+    ],
+    "status_tokens": [
+      "active",
+      "approved",
+      "archived",
+      "configuration_in_progress",
+      "draft",
+      "quote_ready",
+      "ready",
+      "submitted"
+    ],
+    "code_symbols": [
+      "DEBUG",
+      "INFO",
+      "LogRecord",
+      "Makefile",
+      "PlainFormatter",
+      "REQUEST_ID_VAR",
+      "REQUEST_ID_VAR.set(...)",
+      "RequestIdFilter",
+      "TimedRotatingFileHandler",
+      "X-Request-ID",
+      "app.csv",
+      "app/settings/paths.py",
+      "b2b",
+      "b2c",
+      "breakdown",
+      "caplog",
+      "docs/ops/01-logging.md",
+      "httpx",
+      "logging",
+      "logs-tail",
+      "logs/",
+      "logs/app.csv",
+      "logs/autentification/",
+      "logs/data_base/",
+      "partner",
+      "pytest",
+      "record.request_id",
+      "request_id",
+      "setup_logging",
+      "setup_middleware(app)",
+      "src/calculator_engine/app/main.py",
+      "src/calculator_engine/app/middleware.py",
+      "src/calculator_engine/infra/logging/request_id.py",
+      "src/calculator_engine/infra/logging/setup.py",
+      "stop"
+    ],
+    "path_tokens": [
+      "API/UI",
+      "ELK/OpenSearch/GCP",
+      "Makefile/pytest",
+      "app/main.py",
+      "app/settings/paths.py",
+      "b2c/b2b/partner",
+      "brand/channel",
+      "bridge/reference",
+      "closed/inactive",
+      "commercial/calculator-facing",
+      "docs/ops/01-logging.md",
+      "film/paper",
+      "fixed/percent/per_unit",
+      "layout/imposition",
+      "logs/app.csv",
+      "logs/autentification",
+      "logs/data_base",
+      "material/code/route",
+      "payment/invoice",
+      "ping/info",
+      "preview/submit/report",
+      "price/quote",
+      "product/material",
+      "product/material/catalog",
+      "product/material/quantity",
+      "product/service/material/operation",
+      "projection/cache",
+      "projection/cache/sandbox",
+      "quote/configurator",
+      "reporting/reference",
+      "roll/sheet",
+      "routing/security",
+      "ruff/black",
+      "settings/paths.py",
+      "src/calculator_engine/app/main.py",
+      "src/calculator_engine/app/middleware.py",
+      "src/calculator_engine/infra/logging/request_id.py",
+      "src/calculator_engine/infra/logging/setup.py",
+      "submit/report",
+      "subtotal/total"
+    ],
+    "term_groups": {
+      "runtime": {
+        "django": 4,
+        "middleware": 9,
+        "request_id": 29,
+        "request-id": 5,
+        "health": 3,
+        "endpoint": 2,
+        "meta": 2,
+        "fastapi": 1,
+        "router": 2
+      },
+      "pricing": {
+        "price": 24,
+        "breakdown": 10,
+        "pricing": 13,
+        "tier": 1
+      },
+      "configurator_lifecycle": {
+        "draft": 36,
+        "preview": 8,
+        "submit": 12,
+        "configuration_in_progress": 2,
+        "quote_ready": 2,
+        "submitted": 3,
+        "archived": 2
+      },
+      "output_projection": {
+        "output package": 8,
+        "projection": 26,
+        "report": 23,
+        "accounting": 9,
+        "prepress": 7,
+        "draft": 36,
+        "snapshot": 24
+      },
+      "ownership": {
+        "library": 5,
+        "crm": 8,
+        "gateway": 7,
+        "warehouse": 8,
+        "accounting": 9,
+        "prepress": 7,
+        "canonical": 17,
+        "ownership": 12,
+        "authority": 3
+      },
+      "integration": {
+        "http": 4,
+        "gateway": 7,
+        "routing": 2,
+        "external": 12,
+        "telegram": 1
+      },
+      "persistence": {
+        "django": 4,
+        "db": 2,
+        "calculationjob": 1
+      },
+      "observability": {
+        "logging": 28,
+        "logger": 12,
+        "request id": 1,
+        "request_id": 29,
+        "health": 3
+      }
+    }
+  },
+  "semantic_questions": [
+    "Which documents still describe the current runtime architecture proven by P01–P09, and which describe older intended/future architecture?",
+    "Does 03-logging.md match P07 evidence that setup_logging() is not wired at application startup and that request-id handling is duplicated?",
+    "Does calculation_output_package.md distinguish downstream-safe draft/projection artifacts from downstream canonical truth?",
+    "Does calculation_output_package.md acknowledge that package IDs/timestamps are regenerated and output packages are not immutable persisted artifacts?",
+    "Does calculation_output_package.md represent Accounting/Prepress outputs as drafts/suggestions rather than direct authoritative writes?",
+    "Does calculation_scenario_coverage.md align with the actual supported pricing/configurator/material/imposition/output scenarios found in P01–P06?",
+    "Does calculator_application_flow.md still match the normalize -> context -> CalculationRequest -> CalculationJob -> pricing -> projections/output flow proven in P02/P06?",
+    "Does configurator_submit_consistency.md reflect the runtime lifecycle draft -> configuration_in_progress -> quote_ready -> submitted and the model-choice mismatch from P03?",
+    "Does configurator_draft_lifecycle.md incorrectly present archived or other transitions as implemented when runtime behavior is narrower?",
+    "Does docs/modules/pricing.md describe the live Django MaterialPrice/OperationPrice pricing path or the legacy /price/quote placeholder path?",
+    "Do Calculator_Engine_Boundaries.md and Calculator_Result_Projections.md preserve Library/CRM/Gateway/Accounting/Warehouse/Prepress ownership boundaries?",
+    "Do boundary/result-projection docs explicitly keep Calculator outputs noncanonical where required?",
+    "Do docs claim Integration Gateway mediation even though P09 proves no Gateway adapter is present and direct Library HTTP/Telegram transport exists?",
+    "Do docs claim catalog/persistence authority that conflicts with P04/P08 projection boundaries?",
+    "Does check_list.md still represent an executable/current checklist or an older project-era planning document?",
+    "Does work_flow.md represent current operator/development flow or a historical intended workflow?",
+    "Which documents should be CURRENT_CANONICAL, CURRENT_USEFUL, HISTORICAL_CONTEXT, SUPERSEDED, CONTRADICTS or UNCERTAIN_NEEDS_RECONCILIATION?",
+    "What should be REUSE / EXTEND / ADAPT / REPLACE / NEW for current architecture documentation after L0 reconciliation?"
+  ],
+  "cross_packet_context": {
+    "P01": "Current pricing is Django MaterialPrice/OperationPrice + build_price_quote; legacy /price/quote placeholder remains mounted; no tiers/segment modifiers implemented.",
+    "P02": "Current quote flow is normalize -> context -> request -> idempotency/job -> pricing -> reports -> result.",
+    "P03": "Runtime configurator lifecycle is draft -> configuration_in_progress -> quote_ready -> submitted; archived is recognized terminal but no transition; model choices are stale.",
+    "P04": "Library owns canonical catalog semantics; Calculator catalog data are projections. Direct Library HTTP exists only in explicit/manual path and conflicts with Gateway ownership.",
+    "P05": "Material consumption is an estimate; imposition is mock-only; mock completion is not production/Prepress truth.",
+    "P06": "Output package is downstream-safe draft/projection, not downstream canonical truth; IDs/timestamps regenerate; exact provenance versions are a bounded gap.",
+    "P07": "FastAPI runtime has 11 routers; setup_logging is not startup-wired; request-id implementation is duplicated; health/meta are shallow.",
+    "P08": "Current persistence generation is Django ORM/migrations. SQLAlchemy/Alembic are residual legacy substrate.",
+    "P09": "No Integration Gateway adapter exists; direct Telegram transport is current and direct Library HTTP exists in manual sync path.",
+    "P10-A": "Current status docs are stale June control projections; September bounded directive is latest applicable control.",
+    "P10-C": "Governance/operator surface is mixed-generation; manifest is invalid YAML; received-only sync does not satisfy formal active/archived prompt workflow."
+  },
+  "tests_executed": false,
+  "make_target_executed": false,
+  "script_executed": false,
+  "coordination_command_executed": false,
+  "blueprint_sync_executed": false,
+  "application_import_performed": false,
+  "external_call_performed": false,
+  "db_access_performed": false,
+  "canonical_mutation_performed": false
+}

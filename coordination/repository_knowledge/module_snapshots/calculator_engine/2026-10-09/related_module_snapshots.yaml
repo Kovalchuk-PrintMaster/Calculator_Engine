@@ -1,0 +1,23 @@
+schema_version: forprint_related_module_snapshots_v0_1
+module_id: calculator_engine
+snapshot_date: 2026-10-09
+authority: dependency_discovery_metadata_only
+rules:
+  relationship_does_not_transfer_authority: true
+  blueprint_registry_resolves_available_snapshots: true
+  module_local_snapshot_does_not_assert_remote_snapshot_freshness: true
+related_modules:
+  - module_id: forprint_library
+    relationship: canonical_catalog_semantics_owner_and_calculator_reference_provider
+  - module_id: forprint_crm
+    relationship: customer_identity_and_approved_customer_or_segment_context_owner
+  - module_id: forprint_contract_registry
+    relationship: versioned_inter_module_contract_form_and_compatibility_lifecycle_owner
+  - module_id: forprint_integration_gateway
+    relationship: transport_validation_routing_delivery_correlation_and_transport_idempotency_owner
+  - module_id: forprint_accounting_registry_service
+    relationship: consumer_of_calculator_accounting_drafts_without_authority_transfer
+  - module_id: forprint_warehouse_service
+    relationship: warehouse_stock_truth_owner_and_consumer_of_material_projection_context
+  - module_id: forprint_prepress_hub
+    relationship: prepress_and_imposition_truth_owner_and_consumer_of_calculator_drafts

@@ -1,0 +1,586 @@
+{
+  "schema_version": "calculator_l0_p10_c_semantic_packet_manifest_v0_1",
+  "generated_at": "2026-10-08T20:23:46.410582+00:00",
+  "script_id": "forprint_calculator_l0_p10_c_semantic_packet_builder_v0_1",
+  "parent_packet": {
+    "id": "P10",
+    "name": "governance_coordination_and_legacy_state"
+  },
+  "packet": {
+    "id": "P10-C",
+    "name": "operator_manifest_blueprint_sync_and_governance_tests",
+    "status": "PACKET_READY_FOR_SEMANTIC_REVIEW",
+    "purpose": "Makefile/operator map, module manifest, root README, Blueprint sync/check scripts and governance/boundary regression tests."
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean": true
+  },
+  "primary_file_count": 8,
+  "test_file_count": 3,
+  "primary_files": [
+    "Makefile",
+    "README.md",
+    "forprint_module_manifest.yaml",
+    "scripts/check_blueprint_instructions.py",
+    "scripts/sync_blueprint_directives.py",
+    "support/tests/unit/test_blueprint_coordination.py",
+    "support/tests/unit/test_blueprint_sync_directives.py",
+    "support/tests/unit/test_boundary_docs.py"
+  ],
+  "source_records": [
+    {
+      "path": "Makefile",
+      "sha256": "e9fbc04864840b34e2da31da040150cfb8785533e1dd5a2ab254c522b6c86ccc",
+      "size_bytes": 11694,
+      "line_count": 314,
+      "term_groups": {
+        "blueprint": {
+          "blueprint": 15,
+          "blueprint-pull": 3,
+          "blueprint-check": 5,
+          "blueprint-sync": 3,
+          "sync-directives": 3,
+          "coordination": 7
+        },
+        "prompt_state": {
+          "active": 1
+        },
+        "operator": {
+          "make": 25,
+          "target": 2,
+          "check": 34,
+          "test": 23,
+          "run": 10,
+          "admin": 18,
+          "migrate": 5,
+          "db": 31,
+          "sync": 4
+        },
+        "boundary": {},
+        "legacy": {
+          "django": 5
+        }
+      },
+      "make_target_count": 40,
+      "make_targets": [
+        "admin-migrate",
+        "admin-run",
+        "admin-superuser",
+        "api-smoke",
+        "blueprint-check",
+        "blueprint-pull",
+        "blueprint-sync-directives",
+        "check",
+        "check-env",
+        "check-report",
+        "coordination-check",
+        "coordination-fix",
+        "db-dump-select",
+        "db-dump-select-debug",
+        "db-restore",
+        "db-shell",
+        "deps",
+        "down",
+        "down-reset",
+        "ensure-backup-dir",
+        "ensure-env",
+        "env-load",
+        "governance-check",
+        "help",
+        "install-editable",
+        "logs",
+        "module-policy-check",
+        "ps",
+        "status-report",
+        "telegram-check",
+        "telegram-send-test",
+        "test",
+        "test-one",
+        "test-v",
+        "tree",
+        "tree-app",
+        "up",
+        "uvicorn",
+        "uvicorn-reload",
+        "venv"
+      ],
+      "blueprint_related_targets": [
+        "blueprint-check",
+        "blueprint-pull",
+        "blueprint-sync-directives",
+        "coordination-check",
+        "coordination-fix",
+        "governance-check"
+      ],
+      "check_related_targets": [
+        "blueprint-check",
+        "check",
+        "check-env",
+        "check-report",
+        "coordination-check",
+        "governance-check",
+        "module-policy-check",
+        "telegram-check",
+        "telegram-send-test",
+        "test",
+        "test-one",
+        "test-v"
+      ],
+      "db_admin_related_targets": [
+        "admin-migrate",
+        "admin-run",
+        "admin-superuser",
+        "db-dump-select",
+        "db-dump-select-debug",
+        "db-restore",
+        "db-shell"
+      ],
+      "target_blocks": {
+        "blueprint-check": "blueprint-check:\n\t$(PY) scripts/check_blueprint_instructions.py\n",
+        "blueprint-pull": "blueprint-pull:\n\tgit -C /srv/software_development/forprint-project/forprint_system_blueprint pull --ff-only\n",
+        "blueprint-sync-directives": "blueprint-sync-directives:\n\t$(PY) scripts/sync_blueprint_directives.py\n\n",
+        "coordination-check": "coordination-check: blueprint-check\n",
+        "coordination-fix": "coordination-fix: ## Safe coordination fixer placeholder\n\t@echo \"DEFERRED: automatic Calculator coordination fix is not implemented yet.\"\n",
+        "governance-check": "governance-check: ## Run Calculator governance readiness checks\n\t@echo \"== Calculator Engine governance check ==\"\n\t$(MAKE) blueprint-pull\n\t$(MAKE) blueprint-check\n\t$(MAKE) blueprint-sync-directives\n\t$(MAKE) module-policy-check\n\t$(MAKE) coordination-check\n\t$(MAKE) status-report"
+      }
+    },
+    {
+      "path": "README.md",
+      "sha256": "cb7d86593ff9f4baad9360c6a839060e757858b6adab0031d35a4aaf80acc54f",
+      "size_bytes": 5598,
+      "line_count": 223,
+      "term_groups": {
+        "blueprint": {},
+        "prompt_state": {},
+        "operator": {
+          "make": 29,
+          "check": 2,
+          "test": 16,
+          "run": 9,
+          "admin": 14,
+          "migrate": 2,
+          "db": 11,
+          "seed": 6
+        },
+        "boundary": {},
+        "legacy": {
+          "legacy": 2,
+          "alembic": 1,
+          "django": 5
+        }
+      },
+      "headings": [
+        "# Calculator Engine",
+        "## 1. Поточна структура проєкту"
+      ]
+    },
+    {
+      "path": "forprint_module_manifest.yaml",
+      "sha256": "f26bfb523168f5f033e6cd695d454b55be149f154f23137ee03ded6d678d2398",
+      "size_bytes": 1593,
+      "line_count": 62,
+      "term_groups": {
+        "blueprint": {
+          "blueprint": 5,
+          "blueprint-pull": 1,
+          "blueprint-check": 1,
+          "blueprint-sync": 1,
+          "sync-directives": 1,
+          "coordination": 3
+        },
+        "prompt_state": {
+          "active": 1
+        },
+        "operator": {
+          "make": 1,
+          "target": 1,
+          "check": 6,
+          "run": 2,
+          "sync": 1
+        },
+        "boundary": {
+          "library": 1,
+          "crm": 1,
+          "accounting": 3,
+          "warehouse": 3,
+          "ownership": 3
+        },
+        "legacy": {}
+      },
+      "yaml_like_top_keys": [
+        "module_id",
+        "module_name",
+        "module_type",
+        "status",
+        "repository",
+        "local_path",
+        "owner_role",
+        "responsibilities",
+        "does_not_own",
+        "allowed_integrations",
+        "forbidden_integrations",
+        "boundary",
+        "coordination"
+      ]
+    },
+    {
+      "path": "scripts/check_blueprint_instructions.py",
+      "sha256": "0d280cb258cb918592e55c6332e9504b5d50ec56427d692073a22524c750e0a7",
+      "size_bytes": 1730,
+      "line_count": 62,
+      "term_groups": {
+        "blueprint": {
+          "blueprint": 13,
+          "coordination": 5
+        },
+        "prompt_state": {},
+        "operator": {
+          "check": 3
+        },
+        "boundary": {},
+        "legacy": {}
+      },
+      "python_inventory": {
+        "functions": [
+          "main"
+        ],
+        "classes": [],
+        "imports": [
+          "__future__",
+          "pathlib",
+          "sys",
+          "yaml"
+        ],
+        "has_main_guard": true
+      },
+      "test_functions": []
+    },
+    {
+      "path": "scripts/sync_blueprint_directives.py",
+      "sha256": "9d941e5a571844e209fa08024b301f0ed15282191b86d88688b45d7012ab469f",
+      "size_bytes": 6734,
+      "line_count": 226,
+      "term_groups": {
+        "blueprint": {
+          "blueprint": 21,
+          "coordination": 3
+        },
+        "prompt_state": {
+          "received": 6,
+          "active": 13,
+          "prompt": 27
+        },
+        "operator": {
+          "target": 4,
+          "sync": 2
+        },
+        "boundary": {},
+        "legacy": {}
+      },
+      "python_inventory": {
+        "functions": [
+          "_build_prompt_entry",
+          "_calculator_root",
+          "_directive_file",
+          "_directive_id",
+          "_extract_directives",
+          "_is_active",
+          "_load_yaml",
+          "_today",
+          "_write_yaml",
+          "main"
+        ],
+        "classes": [],
+        "imports": [
+          "__future__",
+          "datetime",
+          "os",
+          "pathlib",
+          "shutil",
+          "yaml"
+        ],
+        "has_main_guard": true
+      },
+      "test_functions": []
+    },
+    {
+      "path": "support/tests/unit/test_blueprint_coordination.py",
+      "sha256": "5b4e1b2669760ac65ba9fc5812b32bec1d658b02d91598fc27e580fb16af4778",
+      "size_bytes": 1827,
+      "line_count": 51,
+      "term_groups": {
+        "blueprint": {
+          "blueprint": 15,
+          "blueprint-pull": 2,
+          "blueprint-check": 1,
+          "blueprint-sync": 1,
+          "sync-directives": 1,
+          "coordination": 7
+        },
+        "prompt_state": {
+          "current_status": 1
+        },
+        "operator": {
+          "make": 2,
+          "target": 1,
+          "check": 8,
+          "test": 5,
+          "sync": 1
+        },
+        "boundary": {},
+        "legacy": {}
+      },
+      "python_inventory": {
+        "functions": [
+          "test_blueprint_self_check_script_exists",
+          "test_blueprint_source_yaml_exists_and_has_required_keys",
+          "test_coordination_report_index_mentions_blueprint_pull_self_check",
+          "test_coordination_status_mentions_blueprint_pull_and_check",
+          "test_makefile_contains_blueprint_targets"
+        ],
+        "classes": [],
+        "imports": [
+          "__future__",
+          "pathlib",
+          "yaml"
+        ],
+        "has_main_guard": false
+      },
+      "test_functions": [
+        "test_blueprint_self_check_script_exists",
+        "test_blueprint_source_yaml_exists_and_has_required_keys",
+        "test_coordination_report_index_mentions_blueprint_pull_self_check",
+        "test_coordination_status_mentions_blueprint_pull_and_check",
+        "test_makefile_contains_blueprint_targets"
+      ]
+    },
+    {
+      "path": "support/tests/unit/test_blueprint_sync_directives.py",
+      "sha256": "f4932b627ea9dbe92c4db207cefc868081b9c003eefe088bfe8d543671404a34",
+      "size_bytes": 4906,
+      "line_count": 147,
+      "term_groups": {
+        "blueprint": {
+          "blueprint": 16,
+          "blueprint-sync": 1,
+          "sync-directives": 1,
+          "coordination": 18
+        },
+        "prompt_state": {
+          "received": 2,
+          "active": 4,
+          "archived": 1,
+          "prompt": 20
+        },
+        "operator": {
+          "make": 2,
+          "target": 1,
+          "check": 4,
+          "test": 4,
+          "sync": 6
+        },
+        "boundary": {},
+        "legacy": {}
+      },
+      "python_inventory": {
+        "functions": [
+          "_load_module",
+          "test_blueprint_sync_script_exists",
+          "test_makefile_contains_blueprint_sync_directives_target",
+          "test_sync_blueprint_directives_imports_only_missing_active_directives"
+        ],
+        "classes": [],
+        "imports": [
+          "__future__",
+          "importlib.util",
+          "pathlib",
+          "yaml"
+        ],
+        "has_main_guard": false
+      },
+      "test_functions": [
+        "test_blueprint_sync_script_exists",
+        "test_makefile_contains_blueprint_sync_directives_target",
+        "test_sync_blueprint_directives_imports_only_missing_active_directives"
+      ]
+    },
+    {
+      "path": "support/tests/unit/test_boundary_docs.py",
+      "sha256": "eaab3f823bc9f252abed7b68da60441d00047a84333c9d661ede21f4378db755",
+      "size_bytes": 1485,
+      "line_count": 40,
+      "term_groups": {
+        "blueprint": {},
+        "prompt_state": {},
+        "operator": {
+          "test": 2
+        },
+        "boundary": {
+          "library": 1,
+          "gateway": 1,
+          "warehouse": 1
+        },
+        "legacy": {}
+      },
+      "python_inventory": {
+        "functions": [
+          "test_calculation_scenario_coverage_doc_exists_and_has_required_markers",
+          "test_calculator_engine_boundaries_doc_contains_required_markers"
+        ],
+        "classes": [],
+        "imports": [
+          "__future__",
+          "pathlib"
+        ],
+        "has_main_guard": false
+      },
+      "test_functions": [
+        "test_calculation_scenario_coverage_doc_exists_and_has_required_markers",
+        "test_calculator_engine_boundaries_doc_contains_required_markers"
+      ]
+    }
+  ],
+  "operator_inventory": {
+    "make_target_count": 40,
+    "blueprint_related_targets": [
+      "blueprint-check",
+      "blueprint-pull",
+      "blueprint-sync-directives",
+      "coordination-check",
+      "coordination-fix",
+      "governance-check"
+    ],
+    "check_related_targets": [
+      "blueprint-check",
+      "check",
+      "check-env",
+      "check-report",
+      "coordination-check",
+      "governance-check",
+      "module-policy-check",
+      "telegram-check",
+      "telegram-send-test",
+      "test",
+      "test-one",
+      "test-v"
+    ],
+    "db_admin_related_targets": [
+      "admin-migrate",
+      "admin-run",
+      "admin-superuser",
+      "db-dump-select",
+      "db-dump-select-debug",
+      "db-restore",
+      "db-shell"
+    ]
+  },
+  "script_inventory": {
+    "scripts/check_blueprint_instructions.py": {
+      "functions": [
+        "main"
+      ],
+      "classes": [],
+      "imports": [
+        "__future__",
+        "pathlib",
+        "sys",
+        "yaml"
+      ],
+      "has_main_guard": true
+    },
+    "scripts/sync_blueprint_directives.py": {
+      "functions": [
+        "_build_prompt_entry",
+        "_calculator_root",
+        "_directive_file",
+        "_directive_id",
+        "_extract_directives",
+        "_is_active",
+        "_load_yaml",
+        "_today",
+        "_write_yaml",
+        "main"
+      ],
+      "classes": [],
+      "imports": [
+        "__future__",
+        "datetime",
+        "os",
+        "pathlib",
+        "shutil",
+        "yaml"
+      ],
+      "has_main_guard": true
+    }
+  },
+  "test_inventory": {
+    "test_function_count": 10,
+    "test_functions": [
+      "test_blueprint_self_check_script_exists",
+      "test_blueprint_source_yaml_exists_and_has_required_keys",
+      "test_blueprint_sync_script_exists",
+      "test_calculation_scenario_coverage_doc_exists_and_has_required_markers",
+      "test_calculator_engine_boundaries_doc_contains_required_markers",
+      "test_coordination_report_index_mentions_blueprint_pull_self_check",
+      "test_coordination_status_mentions_blueprint_pull_and_check",
+      "test_makefile_contains_blueprint_sync_directives_target",
+      "test_makefile_contains_blueprint_targets",
+      "test_sync_blueprint_directives_imports_only_missing_active_directives"
+    ],
+    "by_file": {
+      "support/tests/unit/test_blueprint_coordination.py": [
+        "test_blueprint_self_check_script_exists",
+        "test_blueprint_source_yaml_exists_and_has_required_keys",
+        "test_coordination_report_index_mentions_blueprint_pull_self_check",
+        "test_coordination_status_mentions_blueprint_pull_and_check",
+        "test_makefile_contains_blueprint_targets"
+      ],
+      "support/tests/unit/test_blueprint_sync_directives.py": [
+        "test_blueprint_sync_script_exists",
+        "test_makefile_contains_blueprint_sync_directives_target",
+        "test_sync_blueprint_directives_imports_only_missing_active_directives"
+      ],
+      "support/tests/unit/test_boundary_docs.py": [
+        "test_calculation_scenario_coverage_doc_exists_and_has_required_markers",
+        "test_calculator_engine_boundaries_doc_contains_required_markers"
+      ]
+    }
+  },
+  "semantic_questions": [
+    "Does Makefile still accurately represent the supported operator surface, or does it expose stale/legacy targets?",
+    "Which Makefile targets are specifically related to Blueprint pull/check/sync, governance, validation, admin, DB and runtime operations?",
+    "Do Makefile targets call the same scripts/files represented in the current repository structure?",
+    "Does README.md describe the current execution/persistence/integration architecture proven by P01–P10-B, or an older architecture era?",
+    "Is forprint_module_manifest.yaml syntactically and semantically aligned with the current module identity, responsibilities and boundaries?",
+    "Does the manifest claim dependencies/integrations/authorities that conflict with P04/P08/P09 findings?",
+    "What exactly does check_blueprint_instructions.py validate, and is it read-only?",
+    "What exactly does sync_blueprint_directives.py mutate, and does it implement the received/active/archived workflow now required by the September directive?",
+    "Does sync_blueprint_directives.py update prompts/index.yaml and current_status automatically, or only copy/import directive material?",
+    "Do the Blueprint coordination tests cover the current prompt-state contract from P10-A, including exactly one active prompt?",
+    "Do governance tests enforce module boundary documentation against current ownership boundaries?",
+    "Are tests aligned to current behavior, or do they preserve a June-era flat prompt/report model?",
+    "Are there operator/governance commands documented in README but absent from Makefile, or Make targets absent from README?",
+    "Do scripts or tests assume current_status.md/yaml are current even though P10-A proved them stale?",
+    "Which files should be CURRENT_CANONICAL, CURRENT_USEFUL, HISTORICAL_CONTEXT, SUPERSEDED, CONTRADICTS or UNCERTAIN_NEEDS_RECONCILIATION?",
+    "What should be REUSE / EXTEND / ADAPT / REPLACE / NEW for operator/governance control surfaces?"
+  ],
+  "cross_packet_context": {
+    "P10-A": "Latest applicable directive is September bounded resume; formal prompt intake is not satisfied; current_status projections are stale June state.",
+    "P10-B": "June reports are historical evidence; reports/index is useful but body/index finalization and source-lineage gaps exist.",
+    "P08": "Current persistence generation is Django; SQLAlchemy/Alembic are residual/legacy; DB dump/restore remain supported operator capabilities.",
+    "P09": "No Integration Gateway adapter exists; direct Library HTTP and direct Telegram transport currently contradict Gateway ownership."
+  },
+  "tests_executed": false,
+  "make_target_executed": false,
+  "script_executed": false,
+  "coordination_command_executed": false,
+  "blueprint_sync_executed": false,
+  "application_import_performed": false,
+  "external_call_performed": false,
+  "db_access_performed": false,
+  "canonical_mutation_performed": false
+}

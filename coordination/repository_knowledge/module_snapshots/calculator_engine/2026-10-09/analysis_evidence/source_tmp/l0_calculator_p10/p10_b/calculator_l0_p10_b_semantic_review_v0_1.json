@@ -1,0 +1,213 @@
+{
+  "schema_version": "calculator_l0_p10_b_semantic_review_v0_1",
+  "generated_at": "2026-10-08T20:16:00.735687+00:00",
+  "script_id": "forprint_calculator_l0_p10_b_semantic_review_closeout_v0_1",
+  "parent_packet": {
+    "id": "P10",
+    "name": "governance_coordination_and_legacy_state"
+  },
+  "packet": {
+    "id": "P10-B",
+    "name": "coordination_completion_report_lineage",
+    "status": "SEMANTIC_REVIEW_COMPLETE"
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean_before": true
+  },
+  "semantic_conclusions": {
+    "completion_report_count": 5,
+    "report_index_entry_count": 5,
+    "all_completion_reports_indexed": true,
+    "reports_are_current_control_truth": false,
+    "reports_role": "point_in_time_historical_completion_evidence",
+    "body_index_commit_metadata_mismatch_count": 3,
+    "body_index_push_metadata_mismatch_count": 3,
+    "body_index_fully_consistent_report_count": 2,
+    "report_source_reference_tracked_count": 3,
+    "report_source_reference_orphan_count": 2,
+    "orphan_source_ids": [
+      "2026-06-02__calculator_engine__functional-development__calculation-output-package-foundation",
+      "2026-06-03__calculator_engine__directive__blueprint-active-directive-sync-import-v1"
+    ],
+    "directive_sync_bootstrap_checks_complete_in_own_report": false,
+    "later_final_pause_report_proves_blueprint_sync_ok": true,
+    "june_no_integration_claims_currently_authoritative": false,
+    "june_no_integration_claims_valid_as_step_local_history": true,
+    "september_completion_report_present": false,
+    "september_completion_report_expected_now": false,
+    "absence_of_september_report_consistent_with_formal_intake_gap": true,
+    "final_pause_report_originates_stale_june_status_era": true,
+    "implementation_authorized_by_p10_b_review": false
+  },
+  "body_index_reconciliation": [
+    {
+      "report_id": "2026-06-02__calculator_engine__report__phase-a-progress",
+      "responds_to": "2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening",
+      "body_commit": "2bec354",
+      "index_commit": "2bec354",
+      "body_push": "pushed",
+      "index_pushed": "true",
+      "commit_metadata_matches": true,
+      "push_metadata_matches": true,
+      "source_prompt_or_directive_tracked": true
+    },
+    {
+      "report_id": "2026-06-02__calculator_engine__report__blueprint-pull-self-check",
+      "responds_to": "2026-06-02__calculator_engine__directive__coordination-pull-and-calculator-focus-v1",
+      "body_commit": "pending",
+      "index_commit": "d5cfd2a",
+      "body_push": "pending",
+      "index_pushed": "true",
+      "commit_metadata_matches": false,
+      "push_metadata_matches": false,
+      "source_prompt_or_directive_tracked": true
+    },
+    {
+      "report_id": "2026-06-02__calculator_engine__report__sync-checkpoint-before-catalog-alignment",
+      "responds_to": "2026-06-02__calculator_engine__functional-development__calculation-output-package-foundation",
+      "body_commit": "29cf3e0",
+      "index_commit": "29cf3e0",
+      "body_push": "pushed",
+      "index_pushed": "true",
+      "commit_metadata_matches": true,
+      "push_metadata_matches": true,
+      "source_prompt_or_directive_tracked": false
+    },
+    {
+      "report_id": "2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap",
+      "responds_to": "2026-06-03__calculator_engine__directive__blueprint-active-directive-sync-import-v1",
+      "body_commit": "pending",
+      "index_commit": "eba5384",
+      "body_push": "pending",
+      "index_pushed": "true",
+      "commit_metadata_matches": false,
+      "push_metadata_matches": false,
+      "source_prompt_or_directive_tracked": false
+    },
+    {
+      "report_id": "2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause",
+      "responds_to": "2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1",
+      "body_commit": "pending",
+      "index_commit": "eba5384",
+      "body_push": "pending",
+      "index_pushed": "true",
+      "commit_metadata_matches": false,
+      "push_metadata_matches": false,
+      "source_prompt_or_directive_tracked": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "P10B-F01",
+      "title": "All five June completion reports are indexed",
+      "detail": "reports/index.yaml has exactly five entries, and every P10-B completion report is registered by report_id and report_file."
+    },
+    {
+      "id": "P10B-F02",
+      "title": "Completion reports are historical evidence, not current control truth",
+      "detail": "Their scope is June 2–3 checkpoints. P10-A proved the September bounded directive is the latest applicable control instruction and the June pause is not the sole current control truth."
+    },
+    {
+      "id": "P10B-F03",
+      "title": "Three report bodies were not backfilled after final commit/push",
+      "detail": "blueprint-pull-self-check, directive-sync-bootstrap and final-pause bodies retain commit_hash=pending and push_status=pending, while reports/index.yaml records final commit IDs and pushed=true."
+    },
+    {
+      "id": "P10B-F04",
+      "title": "Two completion reports reference source prompts/directives absent from the tracked prompt archive/index",
+      "detail": "calculation-output-package-foundation and blueprint-active-directive-sync-import-v1 appear as responds_to IDs only in their report/index lineage, not in the current five-entry prompt index."
+    },
+    {
+      "id": "P10B-F05",
+      "title": "Directive-sync bootstrap completion semantics are internally weak",
+      "detail": "Its report body leaves blueprint pull/check/sync and make check pending; the report index nevertheless labels the report completed and pushed. The later final-pause report proves blueprint pull/check/sync succeeded, but the bootstrap report itself remains only partially finalized."
+    },
+    {
+      "id": "P10B-F06",
+      "title": "June no-integration claims must remain point-in-time",
+      "detail": "The sync-checkpoint and pause-era reports say no real integrations were added during those steps. This is not a contradiction when treated historically; P09 later proves current direct Telegram transport and a manual direct Library HTTP path."
+    },
+    {
+      "id": "P10B-F07",
+      "title": "No September completion report is expected yet",
+      "detail": "Neither reports/index.yaml nor the completion directory in P10-B contains a September bounded-gap completion report. P10-A proved formal approved-prompt intake is not satisfied, so absence of a completion report is consistent with the current execution gate."
+    },
+    {
+      "id": "P10B-F08",
+      "title": "The final June pause report is the origin of the stale status era",
+      "detail": "It explicitly moved the module into controlled temporary pause and recommended staying paused. P10-A showed current_status.md/yaml still project this June era despite the later bounded September directive."
+    }
+  ],
+  "primary_classifications": [
+    {
+      "path": "coordination/reports/completion/2026-06-02__calculator_engine__report__blueprint-pull-self-check.md",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "blueprint_pull_self_check_point_in_time_evidence",
+      "rationale": "Valid June bootstrap evidence. Its body was not backfilled with final commit/push metadata; reports/index.yaml later records d5cfd2a and pushed=true."
+    },
+    {
+      "path": "coordination/reports/completion/2026-06-02__calculator_engine__report__phase-a-progress__responds-to-2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "phase_a_progress_point_in_time_evidence",
+      "rationale": "Consistent June Phase-A progress checkpoint with matching report/index commit and push metadata. Later packets supersede it as current system description."
+    },
+    {
+      "path": "coordination/reports/completion/2026-06-02__calculator_engine__report__sync-checkpoint-before-catalog-alignment.md",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "pre_catalog_alignment_point_in_time_evidence",
+      "rationale": "Consistent June output-package/catalog-alignment checkpoint. Its referenced source prompt is no longer represented in the tracked prompt archive/index."
+    },
+    {
+      "path": "coordination/reports/completion/2026-06-03__calculator_engine__report__blueprint-active-directive-sync-bootstrap.md",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "directive_sync_bootstrap_lineage_with_missing_source_and_pending_checks",
+      "rationale": "Report/index prove the bootstrap was registered, but the report body leaves commit/push and all operational checks pending while the index marks the report completed/pushed; its source directive is absent from the tracked prompt archive/index."
+    },
+    {
+      "path": "coordination/reports/completion/2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause.md",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "june_pause_checkpoint_point_in_time_evidence",
+      "rationale": "Reliable evidence for the June pause state and successful 108-test/check checkpoint. Its recommended pause is no longer the sole current control instruction after the September bounded directive."
+    },
+    {
+      "path": "coordination/reports/index.yaml",
+      "classification": "CURRENT_USEFUL",
+      "role": "historical_completion_report_registry",
+      "rationale": "Registers all five report files and useful final commit/push/check metadata. It is not current execution truth and has lineage/finalization consistency gaps that should be reconciled."
+    }
+  ],
+  "reuse_extend_adapt_replace_new": {
+    "REUSE": [
+      "One completion report per bounded checkpoint with explicit report_id and responds_to identity.",
+      "reports/index.yaml as a compact registry of report file, source prompt/directive, final commit, pushed state and checks.",
+      "Boundary-confirmation sections as point-in-time governance evidence."
+    ],
+    "EXTEND": [
+      "Registry validation that every responds_to_prompt_id resolves to a retained prompt/directive artifact or an explicit external/historical reference record.",
+      "Completion validation that status=completed has a defined policy for required versus deferred checks.",
+      "Cross-checks between report body and report index for commit/push/check finalization metadata."
+    ],
+    "ADAPT": [
+      "Treat old completion reports as immutable point-in-time evidence instead of current module status.",
+      "Make reports/index.yaml explicitly historical/registry-oriented and separate it from current execution-control projections."
+    ],
+    "REPLACE": [
+      "Implicit two-place finalization where report bodies remain pending while only the index receives final commit/push metadata, with one explicit reproducible finalization convention."
+    ],
+    "NEW": [
+      "None authorized during P10-B semantic review.",
+      "Do not synthesize a September completion report before formal prompt intake and actual bounded implementation/completion evidence exist."
+    ]
+  },
+  "tests_executed": false,
+  "coordination_command_executed": false,
+  "blueprint_sync_executed": false,
+  "external_call_performed": false,
+  "db_access_performed": false,
+  "canonical_mutation_performed": false,
+  "next": "P10-C semantic packet build/review"
+}

@@ -1,0 +1,241 @@
+{
+  "schema_version": "calculator_l0_p10_a_semantic_review_v0_3",
+  "generated_at": "2026-10-08T20:01:38.996402+00:00",
+  "script_id": "forprint_calculator_l0_p10_a_semantic_review_closeout_v0_3",
+  "parent_packet": {
+    "id": "P10",
+    "name": "governance_coordination_and_legacy_state"
+  },
+  "packet": {
+    "id": "P10-A",
+    "name": "coordination_directives_status_and_current_control_state",
+    "status": "SEMANTIC_REVIEW_COMPLETE"
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean_before": true
+  },
+  "semantic_conclusions": {
+    "latest_applicable_directive": "2026-09-23__calculator_engine__directive__historical-candidate-gap-completion-v0-1",
+    "latest_directive_status": "ACTIVE_BOUNDED_SCOPE",
+    "june_pause_current_as_sole_control_truth": false,
+    "june_pause_default_guard_outside_bounded_scope": true,
+    "approved_prompt_id": "calculator_engine_historical_candidate_gap_completion_v0_1",
+    "approved_prompt_execution_state_in_directive": "ready_for_module_pull",
+    "directive_substitutes_for_formal_prompt_intake": false,
+    "formal_prompt_intake_satisfied_in_tracked_state": false,
+    "prompt_index_entry_count": 5,
+    "prompt_index_status_counts": {
+      "received": 5
+    },
+    "tracked_active_prompt_file_count": 0,
+    "tracked_archived_prompt_file_count": 0,
+    "approved_prompt_present_in_prompt_index": false,
+    "authorized_runtime_gap_count": 2,
+    "authorized_runtime_gaps": [
+      "filtered_bulk_policy_update",
+      "provenance_reference_versions"
+    ],
+    "authorized_focused_test_gap_count": 7,
+    "unrelated_implementation_authorized": false,
+    "current_status_md_yaml_mutually_pause_aligned": true,
+    "current_status_surfaces_current": false,
+    "current_status_last_control_era": "2026-06-03_pause_checkpoint",
+    "current_status_mentions_september_directive": false,
+    "current_status_mentions_bounded_gaps": false,
+    "current_status_no_real_integrations_claim_currently_reliable": false,
+    "blueprint_source_commit_pinned": false,
+    "blueprint_source_branch": "main",
+    "blueprint_self_check_mode": "manual_first",
+    "next_questions_resume_condition_still_open": false,
+    "next_questions_overall_fully_current": false,
+    "ownership_boundaries_preserved": true,
+    "implementation_start_authorized_by_p10_a_review": false
+  },
+  "control_truth_hierarchy": [
+    {
+      "rank": 1,
+      "surface": "2026-09-23__calculator_engine__directive__historical-candidate-gap-completion-v0-1",
+      "role": "latest applicable bounded scope directive"
+    },
+    {
+      "rank": 2,
+      "surface": "formal local prompt intake state",
+      "role": "mandatory execution gate; currently not satisfied in tracked state"
+    },
+    {
+      "rank": 3,
+      "surface": "coordination/status/current_status.yaml + current_status.md",
+      "role": "intended live status projections, but stale June state and therefore not current truth"
+    },
+    {
+      "rank": 4,
+      "surface": "coordination/blueprint_source.yaml",
+      "role": "Blueprint connection configuration, not module execution status"
+    },
+    {
+      "rank": 5,
+      "surface": "June directives",
+      "role": "historical/superseded control lineage and residual boundary context"
+    }
+  ],
+  "findings": [
+    {
+      "id": "P10A-F01",
+      "severity": "control_truth_hierarchy",
+      "title": "Latest applicable directive is September, not the June pause",
+      "detail": "The September directive declares itself active and explicitly narrows/supersedes the earlier temporary pause only for approved bounded work. Outside that bounded scope, the prior pause remains the default guard."
+    },
+    {
+      "id": "P10A-F02",
+      "severity": "formal_intake_gate",
+      "title": "September directive is scope authorization, not implementation start",
+      "detail": "It requires Blueprint pull/check/sync, synchronization of the approved prompt into received/active/archived state, and exactly one active prompt. It explicitly says the directive itself is not a substitute for formal prompt intake."
+    },
+    {
+      "id": "P10A-F03",
+      "severity": "prompt_state_drift",
+      "title": "Tracked prompt state does not satisfy the September activation workflow",
+      "detail": "prompts/index.yaml has five entries and all are status=received. The approved prompt ID is absent from the index, and no tracked files exist under coordination/prompts/active or coordination/prompts/archived."
+    },
+    {
+      "id": "P10A-F04",
+      "severity": "status_drift",
+      "title": "Both current-status projections are internally aligned to June but stale against current control state",
+      "detail": "Markdown and YAML both describe a controlled full pause and June checkpoint. The YAML last_prompt_id is the June pause directive and updated_at is 2026-06-03; neither status surface mentions the September directive or its two bounded gaps."
+    },
+    {
+      "id": "P10A-F05",
+      "severity": "bounded_scope_confirmed",
+      "title": "Exactly two implementation gaps are authorized by the September directive",
+      "detail": "The scope is filtered_bulk_policy_update and provenance_reference_versions, plus seven focused test gaps. No unrelated Calculator development is authorized."
+    },
+    {
+      "id": "P10A-F06",
+      "severity": "ownership_boundary_confirmed",
+      "title": "Coordination directives preserve the ecosystem ownership model",
+      "detail": "June Phase A and September directive both keep canonical catalog, CRM/customer identity, Gateway transport/routing and downstream module authority outside Calculator."
+    },
+    {
+      "id": "P10A-F07",
+      "severity": "status_claim_contradiction",
+      "title": "The June current-status claim of no real integrations is no longer reliable",
+      "detail": "P09 proves direct Telegram transport has current intake/catalog-sync consumers and Library HTTP is available through a manual management command. The status files predate that reconciled evidence."
+    },
+    {
+      "id": "P10A-F08",
+      "severity": "source_pin_gap",
+      "title": "Blueprint source config is branch-based, not commit-pinned",
+      "detail": "blueprint_source.yaml identifies repo URL, local path, branch main and manual-first self-check mode, but no exact Blueprint commit/revision."
+    },
+    {
+      "id": "P10A-F09",
+      "severity": "mixed_question_state",
+      "title": "next_questions_for_blueprint is partly resolved and partly still relevant",
+      "detail": "The exact resume condition is answered by the September bounded directive. Cleaner Library/Gateway direction and output-package standardization remain open based on P06/P09 evidence; central validator/fixer finalization is not resolved by P10-A."
+    }
+  ],
+  "primary_classifications": [
+    {
+      "path": "coordination/README.md",
+      "classification": "CURRENT_CANONICAL",
+      "role": "coordination_surface_placement_contract",
+      "rationale": "Correctly defines coordination/ as the live project-control surface and keeps architecture docs under docs/."
+    },
+    {
+      "path": "coordination/blueprint_source.yaml",
+      "classification": "CURRENT_USEFUL",
+      "role": "blueprint_source_connection_config",
+      "rationale": "Current source/branch/path configuration for Blueprint pull/self-check. It is not a module-status record and does not pin an exact Blueprint commit/version."
+    },
+    {
+      "path": "coordination/prompts/index.yaml",
+      "classification": "CONTRADICTS",
+      "role": "stale_flat_received_only_prompt_index",
+      "rationale": "Contains all five directives only as received. The latest September directive requires received/active/archived state, exactly one active prompt, and formal synchronization of the approved prompt before implementation."
+    },
+    {
+      "path": "coordination/prompts/received/2026-06-02__calculator_engine__apply-module-coordination-standard.md",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "coordination_bootstrap_directive",
+      "rationale": "Historical bootstrap instruction that established the coordination directory contract."
+    },
+    {
+      "path": "coordination/prompts/received/2026-06-02__calculator_engine__directive__coordination-pull-and-calculator-focus-v1.md",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "blueprint_pull_self_check_bootstrap_directive",
+      "rationale": "Historical instruction that established Calculator as the first pull/self-check reference module."
+    },
+    {
+      "path": "coordination/prompts/received/2026-06-02__calculator_engine__phase-a-calculator-ux-application-flow-hardening.md",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "phase_a_scope_directive",
+      "rationale": "Historical Phase-A functional scope whose ownership boundaries remain useful but whose active phase has ended."
+    },
+    {
+      "path": "coordination/prompts/received/2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1.md",
+      "classification": "SUPERSEDED",
+      "role": "prior_full_pause_directive",
+      "rationale": "The September directive explicitly narrows and supersedes the earlier temporary pause for the approved bounded gap work. The older pause remains useful historical/default-boundary context only."
+    },
+    {
+      "path": "coordination/prompts/received/2026-09-23__calculator_engine__directive__historical-candidate-gap-completion-v0-1.md",
+      "classification": "CURRENT_CANONICAL",
+      "role": "latest_applicable_bounded_resume_directive",
+      "rationale": "Latest applicable module directive. It authorizes only two named runtime gaps plus seven focused test gaps, but explicitly does not substitute for formal prompt intake."
+    },
+    {
+      "path": "coordination/status/current_status.md",
+      "classification": "CONTRADICTS",
+      "role": "stale_human_current_status_projection",
+      "rationale": "Still describes the June full-pause checkpoint as current, omits the September bounded resume directive/gaps, and says no real integrations exist despite P09 proving current direct Telegram transport and a manual direct Library HTTP path."
+    },
+    {
+      "path": "coordination/status/current_status.yaml",
+      "classification": "CONTRADICTS",
+      "role": "stale_machine_current_status_projection",
+      "rationale": "Machine-readable status is dated 2026-06-03, points to the June pause as last prompt, records an obsolete commit, and does not represent the September bounded directive/formal-intake gate."
+    },
+    {
+      "path": "coordination/status/next_questions_for_blueprint.md",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "partially_stale_open_question_list",
+      "rationale": "The resume-condition question was answered by the September bounded directive, while Library/Gateway/output-package standardization questions remain materially unresolved."
+    }
+  ],
+  "reuse_extend_adapt_replace_new": {
+    "REUSE": [
+      "coordination/ as the live module-control surface.",
+      "blueprint_source.yaml repository/branch/manual-first connection model.",
+      "September directive's narrow scope guard and explicit formal prompt-intake gate.",
+      "June ownership boundaries as historical architecture constraints where still consistent with P01–P09."
+    ],
+    "EXTEND": [
+      "Prompt-state model to explicitly track received/active/archived and exactly one current active prompt.",
+      "Current status to include latest directive, exact active prompt/intake state, current HEAD and bounded implementation gaps.",
+      "Blueprint source evidence with a synchronized revision/commit when the established coordination standard requires reproducibility."
+    ],
+    "ADAPT": [
+      "current_status.md/yaml from June full-pause state to the reconciled current control state.",
+      "next_questions_for_blueprint.md by closing answered resume questions and retaining only unresolved cross-module questions.",
+      "prompts/index.yaml from flat received-only archive semantics to the established prompt-state workflow."
+    ],
+    "REPLACE": [
+      "June pause as the sole current control statement with the September bounded-resume-plus-default-pause hierarchy."
+    ],
+    "NEW": [
+      "None authorized during P10-A semantic review.",
+      "Do not activate or implement the approved gap prompt from this audit; formal prompt synchronization remains a separate operator action."
+    ]
+  },
+  "tests_executed": false,
+  "coordination_command_executed": false,
+  "blueprint_sync_executed": false,
+  "external_call_performed": false,
+  "db_access_performed": false,
+  "canonical_mutation_performed": false,
+  "next": "P10-B semantic packet build/review"
+}

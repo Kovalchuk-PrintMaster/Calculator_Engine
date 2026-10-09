@@ -1,0 +1,1942 @@
+{
+  "schema_version": "calculator_l0_p08_e_semantic_packet_manifest_v0_1",
+  "generated_at": "2026-10-08T15:37:29.736004+00:00",
+  "script_id": "forprint_calculator_l0_p08_e_semantic_packet_builder_v0_1",
+  "parent_packet": {
+    "id": "P08",
+    "name": "django_admin_persistence_and_database_substrate"
+  },
+  "packet": {
+    "id": "P08-E",
+    "name": "django_service_persistence_consumers_and_local_helpers",
+    "status": "PACKET_READY_FOR_SEMANTIC_REVIEW",
+    "purpose": "Django-side services/views/tests/utils that consume local persistence. Many are cross-packet business evidence and must not gain P08 ownership."
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean": true
+  },
+  "prerequisites": {
+    "p01_to_p07": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_internal_segmentation": "INTERNAL_SEGMENTATION_COMPLETE",
+    "p08_a": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_b": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_c": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_d": "SEMANTIC_REVIEW_COMPLETE"
+  },
+  "primary_file_count": 26,
+  "supporting_dependency_count": 15,
+  "supporting_test_count": 12,
+  "direct_local_dependency_count": 3,
+  "primary_files": [
+    "apps/admin/catalog/services/__init__.py",
+    "apps/admin/catalog/services/availability.py",
+    "apps/admin/catalog/services/brand_projection.py",
+    "apps/admin/catalog/services/brand_runtime.py",
+    "apps/admin/catalog/services/calculation_contracts.py",
+    "apps/admin/catalog/services/calculation_processor.py",
+    "apps/admin/catalog/services/catalog_sync.py",
+    "apps/admin/catalog/services/catalog_sync_alerts.py",
+    "apps/admin/catalog/services/imposition_contracts.py",
+    "apps/admin/catalog/services/imposition_provider_mock.py",
+    "apps/admin/catalog/services/imposition_service.py",
+    "apps/admin/catalog/services/library_client.py",
+    "apps/admin/catalog/services/library_client_fake.py",
+    "apps/admin/catalog/services/library_client_http.py",
+    "apps/admin/catalog/services/library_settings.py",
+    "apps/admin/catalog/services/material_consumption.py",
+    "apps/admin/catalog/services/material_consumption_contracts.py",
+    "apps/admin/catalog/services/pricing.py",
+    "apps/admin/catalog/services/projection.py",
+    "apps/admin/catalog/services/projection_boundaries.py",
+    "apps/admin/catalog/services/report_projection.py",
+    "apps/admin/catalog/services/route_builder.py",
+    "apps/admin/catalog/tests.py",
+    "apps/admin/catalog/utils/__init__.py",
+    "apps/admin/catalog/utils/i18n.py",
+    "apps/admin/catalog/views.py"
+  ],
+  "service_records": [
+    {
+      "path": "apps/admin/catalog/services/__init__.py",
+      "sha256": "d085b2bb16a5a8242e260b879f9b2716e55d05dbd133be287a0b02b9620920dc",
+      "size_bytes": 2297,
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "module": "availability",
+          "name": "AvailableOperation",
+          "asname": null
+        },
+        {
+          "module": "availability",
+          "name": "get_available_operations",
+          "asname": null
+        },
+        {
+          "module": "pricing",
+          "name": "PricingDataError",
+          "asname": null
+        },
+        {
+          "module": "pricing",
+          "name": "QuoteLine",
+          "asname": null
+        },
+        {
+          "module": "pricing",
+          "name": "QuoteResult",
+          "asname": null
+        },
+        {
+          "module": "pricing",
+          "name": "build_price_quote",
+          "asname": null
+        },
+        {
+          "module": "projection",
+          "name": "MaterialOption",
+          "asname": null
+        },
+        {
+          "module": "projection",
+          "name": "ProductConfigurationPreview",
+          "asname": null
+        },
+        {
+          "module": "projection",
+          "name": "build_product_configuration_preview",
+          "asname": null
+        },
+        {
+          "module": "projection",
+          "name": "get_material_options_for_template",
+          "asname": null
+        },
+        {
+          "module": "route_builder",
+          "name": "RouteStep",
+          "asname": null
+        },
+        {
+          "module": "route_builder",
+          "name": "RouteValidationError",
+          "asname": null
+        },
+        {
+          "module": "route_builder",
+          "name": "build_route",
+          "asname": null
+        },
+        {
+          "module": "route_builder",
+          "name": "validate_selected_operation_codes",
+          "asname": null
+        },
+        {
+          "module": "brand_projection",
+          "name": "BrandCatalogProjection",
+          "asname": null
+        },
+        {
+          "module": "brand_projection",
+          "name": "BrandTemplateOption",
+          "asname": null
+        },
+        {
+          "module": "brand_projection",
+          "name": "build_brand_catalog_projection",
+          "asname": null
+        },
+        {
+          "module": "calculation_contracts",
+          "name": "CalculationRequest",
+          "asname": null
+        },
+        {
+          "module": "calculation_contracts",
+          "name": "CalculationResult",
+          "asname": null
+        },
+        {
+          "module": "calculation_processor",
+          "name": "CalculationProcessingError",
+          "asname": null
+        },
+        {
+          "module": "calculation_processor",
+          "name": "create_calculation_job",
+          "asname": null
+        },
+        {
+          "module": "calculation_processor",
+          "name": "finalize_calculation_job",
+          "asname": null
+        },
+        {
+          "module": "calculation_processor",
+          "name": "process_calculation_request",
+          "asname": null
+        },
+        {
+          "module": "calculation_processor",
+          "name": "run_calculation_request",
+          "asname": null
+        },
+        {
+          "module": "report_projection",
+          "name": "build_external_quote_response",
+          "asname": null
+        },
+        {
+          "module": "report_projection",
+          "name": "build_human_quote_report",
+          "asname": null
+        },
+        {
+          "module": "brand_runtime",
+          "name": "BrandRuntimeDefaults",
+          "asname": null
+        },
+        {
+          "module": "brand_runtime",
+          "name": "resolve_brand_runtime_defaults",
+          "asname": null
+        },
+        {
+          "module": "calculation_processor",
+          "name": "CalculationIdempotencyConflictError",
+          "asname": null
+        },
+        {
+          "module": "catalog_sync",
+          "name": "run_catalog_sync",
+          "asname": null
+        },
+        {
+          "module": "imposition_service",
+          "name": "build_imposition_job",
+          "asname": null
+        },
+        {
+          "module": "material_consumption",
+          "name": "build_material_consumption_estimate",
+          "asname": null
+        },
+        {
+          "module": "material_consumption",
+          "name": "material_consumption_estimate_to_dict",
+          "asname": null
+        },
+        {
+          "module": "projection_boundaries",
+          "name": "ProjectionBoundaryError",
+          "asname": null
+        },
+        {
+          "module": "projection_boundaries",
+          "name": "assert_projection_usage",
+          "asname": null
+        },
+        {
+          "module": "projection_boundaries",
+          "name": "build_projection_boundary_descriptor",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [],
+      "imported_current_models": [],
+      "orm_signals": {},
+      "orm_read_signal_count": 0,
+      "orm_mutation_signal_count": 0,
+      "boundary_signals": {},
+      "guard_signals": {},
+      "contains_transaction_atomic": false,
+      "contains_select_for_update": false
+    },
+    {
+      "path": "apps/admin/catalog/services/availability.py",
+      "sha256": "c156306fe511dacde1bfb9e9c44ea4ab062a688bc218ee1e128a4f19d5d2b1b6",
+      "size_bytes": 2918,
+      "functions": [
+        "get_available_operations",
+        "is_material_allowed_for_template"
+      ],
+      "classes": [
+        "AvailableOperation"
+      ],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "dataclasses",
+          "name": "dataclass",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "Material",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "MaterialOperationCapability",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "OperationType",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "ProductTemplate",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "ProductTemplateOperation",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [
+        "apps/admin/catalog/models.py"
+      ],
+      "imported_current_models": [
+        "Material",
+        "MaterialOperationCapability",
+        "OperationType",
+        "ProductTemplate",
+        "ProductTemplateOperation"
+      ],
+      "orm_signals": {},
+      "orm_read_signal_count": 0,
+      "orm_mutation_signal_count": 0,
+      "boundary_signals": {},
+      "guard_signals": {},
+      "contains_transaction_atomic": false,
+      "contains_select_for_update": false
+    },
+    {
+      "path": "apps/admin/catalog/services/brand_projection.py",
+      "sha256": "2109729abba7efbae7cf9942a13ef5e3082dfeb7ee4d225b466264923829977c",
+      "size_bytes": 2000,
+      "functions": [
+        "build_brand_catalog_projection"
+      ],
+      "classes": [
+        "BrandCatalogProjection",
+        "BrandTemplateOption"
+      ],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "dataclasses",
+          "name": "dataclass",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "UiBrand",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [
+        "apps/admin/catalog/models.py"
+      ],
+      "imported_current_models": [
+        "UiBrand"
+      ],
+      "orm_signals": {},
+      "orm_read_signal_count": 0,
+      "orm_mutation_signal_count": 0,
+      "boundary_signals": {},
+      "guard_signals": {},
+      "contains_transaction_atomic": false,
+      "contains_select_for_update": false
+    },
+    {
+      "path": "apps/admin/catalog/services/brand_runtime.py",
+      "sha256": "0b3581aa9171ece3fb754b7a5c78205a2caa634c2c30d1c7486ab4490bb2993e",
+      "size_bytes": 1638,
+      "functions": [
+        "resolve_brand_runtime_defaults"
+      ],
+      "classes": [
+        "BrandRuntimeDefaults"
+      ],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "dataclasses",
+          "name": "dataclass",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "UiBrand",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [
+        "apps/admin/catalog/models.py"
+      ],
+      "imported_current_models": [
+        "UiBrand"
+      ],
+      "orm_signals": {
+        "objects_filter": 1,
+        "objects_first": 1
+      },
+      "orm_read_signal_count": 2,
+      "orm_mutation_signal_count": 0,
+      "boundary_signals": {},
+      "guard_signals": {},
+      "contains_transaction_atomic": false,
+      "contains_select_for_update": false
+    },
+    {
+      "path": "apps/admin/catalog/services/calculation_contracts.py",
+      "sha256": "a17ce61be77ea1e8b583b03c61095eccf81a76e3041dd7c819007e85a194d08c",
+      "size_bytes": 1673,
+      "functions": [],
+      "classes": [
+        "CalculationRequest",
+        "CalculationResult"
+      ],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "dataclasses",
+          "name": "dataclass",
+          "asname": null
+        },
+        {
+          "module": "dataclasses",
+          "name": "field",
+          "asname": null
+        },
+        {
+          "module": "decimal",
+          "name": "Decimal",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [],
+      "imported_current_models": [],
+      "orm_signals": {},
+      "orm_read_signal_count": 0,
+      "orm_mutation_signal_count": 0,
+      "boundary_signals": {},
+      "guard_signals": {
+        "idempotency_key": 3
+      },
+      "contains_transaction_atomic": false,
+      "contains_select_for_update": false
+    },
+    {
+      "path": "apps/admin/catalog/services/calculation_processor.py",
+      "sha256": "23937824dbb687db2c75db2b8eac6356eeaf7a9eb42a846b6310fb03f0cce08a",
+      "size_bytes": 7281,
+      "functions": [
+        "build_calculation_result_from_job",
+        "create_calculation_job",
+        "fail_calculation_job",
+        "finalize_calculation_job",
+        "get_reused_calculation_job",
+        "process_calculation_request",
+        "run_calculation_request"
+      ],
+      "classes": [
+        "CalculationIdempotencyConflictError",
+        "CalculationProcessingError"
+      ],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "decimal",
+          "name": "Decimal",
+          "asname": null
+        },
+        {
+          "module": "django.db",
+          "name": "transaction",
+          "asname": null
+        },
+        {
+          "module": "django.utils",
+          "name": "timezone",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "CalculationJob",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "Material",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "ProductTemplate",
+          "asname": null
+        },
+        {
+          "module": "catalog.services.calculation_contracts",
+          "name": "CalculationRequest",
+          "asname": null
+        },
+        {
+          "module": "catalog.services.calculation_contracts",
+          "name": "CalculationResult",
+          "asname": null
+        },
+        {
+          "module": "catalog.services.pricing",
+          "name": "PricingDataError",
+          "asname": null
+        },
+        {
+          "module": "catalog.services.pricing",
+          "name": "build_price_quote",
+          "asname": null
+        },
+        {
+          "module": "catalog.services.report_projection",
+          "name": "build_external_quote_response",
+          "asname": null
+        },
+        {
+          "module": "catalog.services.report_projection",
+          "name": "build_human_quote_report",
+          "asname": null
+        },
+        {
+          "module": "catalog.services.route_builder",
+          "name": "RouteValidationError",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [
+        "apps/admin/catalog/models.py",
+        "apps/admin/catalog/services/calculation_contracts.py",
+        "apps/admin/catalog/services/pricing.py",
+        "apps/admin/catalog/services/report_projection.py",
+        "apps/admin/catalog/services/route_builder.py"
+      ],
+      "imported_current_models": [
+        "CalculationJob",
+        "Material",
+        "ProductTemplate"
+      ],
+      "orm_signals": {
+        "objects_get": 2,
+        "objects_filter": 1,
+        "objects_first": 1,
+        "objects_create": 1,
+        "model_save": 2,
+        "transaction_atomic": 1
+      },
+      "orm_read_signal_count": 4,
+      "orm_mutation_signal_count": 3,
+      "boundary_signals": {},
+      "guard_signals": {
+        "idempotency_key": 5,
+        "transaction.atomic": 1,
+        "status =": 4,
+        "status=": 1
+      },
+      "contains_transaction_atomic": true,
+      "contains_select_for_update": false
+    },
+    {
+      "path": "apps/admin/catalog/services/catalog_sync.py",
+      "sha256": "f56d252f28ce2dea90c48289402d10500adf016e92632353e9752fd4bc3988a4",
+      "size_bytes": 13297,
+      "functions": [
+        "_merge_name_uk",
+        "run_catalog_sync",
+        "sync_material_categories",
+        "sync_materials",
+        "sync_operation_types",
+        "sync_product_templates",
+        "sync_product_types",
+        "sync_ui_brands"
+      ],
+      "classes": [
+        "CatalogSyncStats"
+      ],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "dataclasses",
+          "name": "dataclass",
+          "asname": null
+        },
+        {
+          "module": "pdb",
+          "name": "run",
+          "asname": null
+        },
+        {
+          "module": "django.utils",
+          "name": "timezone",
+          "asname": null
+        },
+        {
+          "module": "datetime",
+          "name": "datetime",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "CatalogSyncIssue",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "CatalogSyncRun",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "Material",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "MaterialCategory",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "OperationType",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "ProductTemplate",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "ProductType",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "UiBrand",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "UiSkin",
+          "asname": null
+        },
+        {
+          "module": "catalog.models_catalog.model_sync_metadata",
+          "name": "SyncSourceSystem",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [
+        "apps/admin/catalog/models.py",
+        "apps/admin/catalog/models_catalog/model_sync_metadata.py"
+      ],
+      "imported_current_models": [
+        "CatalogSyncIssue",
+        "CatalogSyncRun",
+        "Material",
+        "MaterialCategory",
+        "OperationType",
+        "ProductTemplate",
+        "ProductType",
+        "UiBrand",
+        "UiSkin"
+      ],
+      "orm_signals": {
+        "objects_get": 3,
+        "objects_filter": 6,
+        "objects_first": 6,
+        "objects_create": 13,
+        "model_save": 7
+      },
+      "orm_read_signal_count": 15,
+      "orm_mutation_signal_count": 20,
+      "boundary_signals": {},
+      "guard_signals": {
+        "status =": 1,
+        "status=": 1,
+        "source_system": 7,
+        "external_id": 24,
+        "source_updated_at": 6
+      },
+      "contains_transaction_atomic": false,
+      "contains_select_for_update": false
+    },
+    {
+      "path": "apps/admin/catalog/services/catalog_sync_alerts.py",
+      "sha256": "8283e6692cd5357b8b81ee0847b1e7bbd1fd14b7ee1687e9c7072a9fd34e299a",
+      "size_bytes": 1291,
+      "functions": [
+        "build_catalog_sync_alert_message",
+        "notify_catalog_sync_issues"
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "typing",
+          "name": "Any",
+          "asname": null
+        },
+        {
+          "module": "calculator_engine.adapters.alerts.telegram",
+          "name": "send_telegram_alert",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [
+        "apps/api/backend/calculator_engine/adapters/alerts/telegram.py"
+      ],
+      "imported_current_models": [],
+      "orm_signals": {},
+      "orm_read_signal_count": 0,
+      "orm_mutation_signal_count": 0,
+      "boundary_signals": {
+        "send_telegram_alert": 2,
+        "notify_catalog_sync_issues": 1,
+        "telegram": 3
+      },
+      "guard_signals": {
+        "status=": 1,
+        "source_system": 1,
+        "external_id": 2
+      },
+      "contains_transaction_atomic": false,
+      "contains_select_for_update": false
+    },
+    {
+      "path": "apps/admin/catalog/services/imposition_contracts.py",
+      "sha256": "4f9277057943c6182302801f0c950b544359467b1a34bc82d27ddb17d1ab51ab",
+      "size_bytes": 869,
+      "functions": [],
+      "classes": [
+        "ImpositionProvider",
+        "ImpositionRequest",
+        "ImpositionResult"
+      ],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "dataclasses",
+          "name": "dataclass",
+          "asname": null
+        },
+        {
+          "module": "typing",
+          "name": "Literal",
+          "asname": null
+        },
+        {
+          "module": "typing",
+          "name": "Protocol",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [],
+      "imported_current_models": [],
+      "orm_signals": {},
+      "orm_read_signal_count": 0,
+      "orm_mutation_signal_count": 0,
+      "boundary_signals": {},
+      "guard_signals": {},
+      "contains_transaction_atomic": false,
+      "contains_select_for_update": false
+    },
+    {
+      "path": "apps/admin/catalog/services/imposition_provider_mock.py",
+      "sha256": "b99d00f9a544add4c79cc44fbf7ca53a6eea979e0b577870ebdfb45875ca4865",
+      "size_bytes": 1927,
+      "functions": [],
+      "classes": [
+        "MockImpositionProvider"
+      ],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "imposition_contracts",
+          "name": "ImpositionRequest",
+          "asname": null
+        },
+        {
+          "module": "imposition_contracts",
+          "name": "ImpositionResult",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [],
+      "imported_current_models": [],
+      "orm_signals": {},
+      "orm_read_signal_count": 0,
+      "orm_mutation_signal_count": 0,
+      "boundary_signals": {
+        "MockImpositionProvider": 1
+      },
+      "guard_signals": {
+        "status=": 4
+      },
+      "contains_transaction_atomic": false,
+      "contains_select_for_update": false
+    },
+    {
+      "path": "apps/admin/catalog/services/imposition_service.py",
+      "sha256": "c0fd1e3ff16c1dc8ca8c37159efe927710903b1196a93c0516467b05dbca597a",
+      "size_bytes": 2042,
+      "functions": [
+        "build_imposition_job"
+      ],
+      "classes": [
+        "ImpositionServiceError"
+      ],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "django.utils",
+          "name": "timezone",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "ImpositionJob",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "ProductTemplate",
+          "asname": null
+        },
+        {
+          "module": "imposition_contracts",
+          "name": "ImpositionRequest",
+          "asname": null
+        },
+        {
+          "module": "imposition_provider_mock",
+          "name": "MockImpositionProvider",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [
+        "apps/admin/catalog/models.py"
+      ],
+      "imported_current_models": [
+        "ImpositionJob",
+        "ProductTemplate"
+      ],
+      "orm_signals": {
+        "objects_filter": 1,
+        "objects_first": 1,
+        "objects_create": 1
+      },
+      "orm_read_signal_count": 2,
+      "orm_mutation_signal_count": 1,
+      "boundary_signals": {
+        "MockImpositionProvider": 2
+      },
+      "guard_signals": {
+        "status=": 1
+      },
+      "contains_transaction_atomic": false,
+      "contains_select_for_update": false
+    },
+    {
+      "path": "apps/admin/catalog/services/library_client.py",
+      "sha256": "85b407869a6b12bb160e959e6d49a61a2f43c842de3ea4a8aae04b1ff7ab6e87",
+      "size_bytes": 2569,
+      "functions": [],
+      "classes": [
+        "LibraryCatalogClient",
+        "LibraryMaterialCategoryDTO",
+        "LibraryMaterialDTO",
+        "LibraryOperationTypeDTO",
+        "LibraryProductTemplateDTO",
+        "LibraryProductTypeDTO",
+        "LibraryUiBrandDTO"
+      ],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "dataclasses",
+          "name": "dataclass",
+          "asname": null
+        },
+        {
+          "module": "datetime",
+          "name": "datetime",
+          "asname": null
+        },
+        {
+          "module": "typing",
+          "name": "Protocol",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [],
+      "imported_current_models": [],
+      "orm_signals": {},
+      "orm_read_signal_count": 0,
+      "orm_mutation_signal_count": 0,
+      "boundary_signals": {},
+      "guard_signals": {
+        "external_id": 6
+      },
+      "contains_transaction_atomic": false,
+      "contains_select_for_update": false
+    },
+    {
+      "path": "apps/admin/catalog/services/library_client_fake.py",
+      "sha256": "41458f50359b0d23c755f2b7656738f24f93ddea2fec56e8f9214c3da9ce0443",
+      "size_bytes": 6092,
+      "functions": [],
+      "classes": [
+        "FakeLibraryCatalogClient"
+      ],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "datetime",
+          "name": "datetime",
+          "asname": null
+        },
+        {
+          "module": "datetime",
+          "name": "timezone",
+          "asname": null
+        },
+        {
+          "module": "library_client",
+          "name": "LibraryCatalogClient",
+          "asname": null
+        },
+        {
+          "module": "library_client",
+          "name": "LibraryMaterialCategoryDTO",
+          "asname": null
+        },
+        {
+          "module": "library_client",
+          "name": "LibraryMaterialDTO",
+          "asname": null
+        },
+        {
+          "module": "library_client",
+          "name": "LibraryOperationTypeDTO",
+          "asname": null
+        },
+        {
+          "module": "library_client",
+          "name": "LibraryProductTemplateDTO",
+          "asname": null
+        },
+        {
+          "module": "library_client",
+          "name": "LibraryProductTypeDTO",
+          "asname": null
+        },
+        {
+          "module": "library_client",
+          "name": "LibraryUiBrandDTO",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [],
+      "imported_current_models": [],
+      "orm_signals": {},
+      "orm_read_signal_count": 0,
+      "orm_mutation_signal_count": 0,
+      "boundary_signals": {
+        "FakeLibraryCatalogClient": 1
+      },
+      "guard_signals": {
+        "external_id": 9
+      },
+      "contains_transaction_atomic": false,
+      "contains_select_for_update": false
+    },
+    {
+      "path": "apps/admin/catalog/services/library_client_http.py",
+      "sha256": "7d35cde8b77654c9ec68a1f991ce312f29d007ff7171de2040741b6d38c25990",
+      "size_bytes": 6940,
+      "functions": [
+        "_iso_or_none"
+      ],
+      "classes": [
+        "LibraryHttpClient",
+        "LibraryHttpClientError"
+      ],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "datetime",
+          "name": "datetime",
+          "asname": null
+        },
+        {
+          "module": "typing",
+          "name": "Any",
+          "asname": null
+        },
+        {
+          "module": "httpx",
+          "name": null,
+          "asname": null
+        },
+        {
+          "module": "library_client",
+          "name": "LibraryMaterialCategoryDTO",
+          "asname": null
+        },
+        {
+          "module": "library_client",
+          "name": "LibraryMaterialDTO",
+          "asname": null
+        },
+        {
+          "module": "library_client",
+          "name": "LibraryOperationTypeDTO",
+          "asname": null
+        },
+        {
+          "module": "library_client",
+          "name": "LibraryProductTemplateDTO",
+          "asname": null
+        },
+        {
+          "module": "library_client",
+          "name": "LibraryProductTypeDTO",
+          "asname": null
+        },
+        {
+          "module": "library_client",
+          "name": "LibraryUiBrandDTO",
+          "asname": null
+        },
+        {
+          "module": "library_settings",
+          "name": "get_library_settings",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [],
+      "imported_current_models": [],
+      "orm_signals": {},
+      "orm_read_signal_count": 0,
+      "orm_mutation_signal_count": 0,
+      "boundary_signals": {
+        "LibraryHttpClient": 5,
+        "httpx.": 1
+      },
+      "guard_signals": {
+        "external_id": 12
+      },
+      "contains_transaction_atomic": false,
+      "contains_select_for_update": false
+    },
+    {
+      "path": "apps/admin/catalog/services/library_settings.py",
+      "sha256": "5a4f9ebc21f5c35253f06f3404bd3b71655cc4f7c677020069a2236aab93759a",
+      "size_bytes": 805,
+      "functions": [
+        "_as_bool",
+        "get_library_settings"
+      ],
+      "classes": [
+        "LibrarySettings"
+      ],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "os",
+          "name": null,
+          "asname": null
+        },
+        {
+          "module": "dataclasses",
+          "name": "dataclass",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [],
+      "imported_current_models": [],
+      "orm_signals": {},
+      "orm_read_signal_count": 0,
+      "orm_mutation_signal_count": 0,
+      "boundary_signals": {},
+      "guard_signals": {},
+      "contains_transaction_atomic": false,
+      "contains_select_for_update": false
+    },
+    {
+      "path": "apps/admin/catalog/services/material_consumption.py",
+      "sha256": "4ecfd6daf023dc6110660f2d2746a4a72954195f78f07482eadf2296c1f25005",
+      "size_bytes": 2088,
+      "functions": [
+        "_utc_now_iso",
+        "build_material_consumption_estimate",
+        "material_consumption_estimate_to_dict"
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "dataclasses",
+          "name": "asdict",
+          "asname": null
+        },
+        {
+          "module": "datetime",
+          "name": "datetime",
+          "asname": null
+        },
+        {
+          "module": "datetime",
+          "name": "timezone",
+          "asname": null
+        },
+        {
+          "module": "decimal",
+          "name": "Decimal",
+          "asname": null
+        },
+        {
+          "module": "uuid",
+          "name": "uuid4",
+          "asname": null
+        },
+        {
+          "module": "material_consumption_contracts",
+          "name": "MaterialConsumptionEstimate",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [],
+      "imported_current_models": [],
+      "orm_signals": {},
+      "orm_read_signal_count": 0,
+      "orm_mutation_signal_count": 0,
+      "boundary_signals": {},
+      "guard_signals": {},
+      "contains_transaction_atomic": false,
+      "contains_select_for_update": false
+    },
+    {
+      "path": "apps/admin/catalog/services/material_consumption_contracts.py",
+      "sha256": "9965177e1f7f5c051882f2f8451e05b2a2eb228aface1ac0593d0885b8f94c49",
+      "size_bytes": 842,
+      "functions": [],
+      "classes": [
+        "MaterialConsumptionEstimate"
+      ],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "dataclasses",
+          "name": "dataclass",
+          "asname": null
+        },
+        {
+          "module": "dataclasses",
+          "name": "field",
+          "asname": null
+        },
+        {
+          "module": "decimal",
+          "name": "Decimal",
+          "asname": null
+        },
+        {
+          "module": "typing",
+          "name": "Literal",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [],
+      "imported_current_models": [],
+      "orm_signals": {},
+      "orm_read_signal_count": 0,
+      "orm_mutation_signal_count": 0,
+      "boundary_signals": {},
+      "guard_signals": {},
+      "contains_transaction_atomic": false,
+      "contains_select_for_update": false
+    },
+    {
+      "path": "apps/admin/catalog/services/pricing.py",
+      "sha256": "84f5845f33ebb58b1631eb423f24320d58d4eb33543e4cd76dc03c82265212f1",
+      "size_bytes": 4505,
+      "functions": [
+        "_apply_waste",
+        "_round_money",
+        "build_price_quote"
+      ],
+      "classes": [
+        "PricingDataError",
+        "QuoteLine",
+        "QuoteResult"
+      ],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "dataclasses",
+          "name": "dataclass",
+          "asname": null
+        },
+        {
+          "module": "decimal",
+          "name": "Decimal",
+          "asname": null
+        },
+        {
+          "module": "decimal",
+          "name": "ROUND_UP",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "Material",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "MaterialPrice",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "OperationPrice",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "ProductTemplate",
+          "asname": null
+        },
+        {
+          "module": "route_builder",
+          "name": "RouteStep",
+          "asname": null
+        },
+        {
+          "module": "route_builder",
+          "name": "build_route",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [
+        "apps/admin/catalog/models.py"
+      ],
+      "imported_current_models": [
+        "Material",
+        "MaterialPrice",
+        "OperationPrice",
+        "ProductTemplate"
+      ],
+      "orm_signals": {
+        "objects_get": 2
+      },
+      "orm_read_signal_count": 2,
+      "orm_mutation_signal_count": 0,
+      "boundary_signals": {},
+      "guard_signals": {},
+      "contains_transaction_atomic": false,
+      "contains_select_for_update": false
+    },
+    {
+      "path": "apps/admin/catalog/services/projection.py",
+      "sha256": "9d99f36aa3956abbec148d6a68fc4d3d1d01d974cb2f1f41602d6c681a5d270f",
+      "size_bytes": 3216,
+      "functions": [
+        "build_product_configuration_preview",
+        "get_material_options_for_template"
+      ],
+      "classes": [
+        "MaterialOption",
+        "ProductConfigurationPreview"
+      ],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "dataclasses",
+          "name": "dataclass",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "Material",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "ProductTemplate",
+          "asname": null
+        },
+        {
+          "module": "availability",
+          "name": "get_available_operations",
+          "asname": null
+        },
+        {
+          "module": "route_builder",
+          "name": "build_route",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [
+        "apps/admin/catalog/models.py"
+      ],
+      "imported_current_models": [
+        "Material",
+        "ProductTemplate"
+      ],
+      "orm_signals": {},
+      "orm_read_signal_count": 0,
+      "orm_mutation_signal_count": 0,
+      "boundary_signals": {},
+      "guard_signals": {},
+      "contains_transaction_atomic": false,
+      "contains_select_for_update": false
+    },
+    {
+      "path": "apps/admin/catalog/services/projection_boundaries.py",
+      "sha256": "a76915db4809510d50c27e7880e01e0914e8f575798a41466b021b051c280546",
+      "size_bytes": 3458,
+      "functions": [
+        "_normalize",
+        "assert_projection_usage",
+        "build_projection_boundary_descriptor"
+      ],
+      "classes": [
+        "ProjectionBoundaryDescriptor",
+        "ProjectionBoundaryError"
+      ],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "dataclasses",
+          "name": "dataclass",
+          "asname": null
+        },
+        {
+          "module": "typing",
+          "name": "Literal",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [],
+      "imported_current_models": [],
+      "orm_signals": {},
+      "orm_read_signal_count": 0,
+      "orm_mutation_signal_count": 0,
+      "boundary_signals": {},
+      "guard_signals": {
+        "source_system": 11
+      },
+      "contains_transaction_atomic": false,
+      "contains_select_for_update": false
+    },
+    {
+      "path": "apps/admin/catalog/services/report_projection.py",
+      "sha256": "66e33a3e1ec5ec9af03e1d05505e93d724b533292c33044261e03300bb656f60",
+      "size_bytes": 2757,
+      "functions": [
+        "_serialize_quote_line",
+        "_serialize_route_step",
+        "build_external_quote_response",
+        "build_human_quote_report"
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "catalog.services.calculation_contracts",
+          "name": "CalculationRequest",
+          "asname": null
+        },
+        {
+          "module": "catalog.services.pricing",
+          "name": "QuoteResult",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [
+        "apps/admin/catalog/services/calculation_contracts.py",
+        "apps/admin/catalog/services/pricing.py"
+      ],
+      "imported_current_models": [],
+      "orm_signals": {},
+      "orm_read_signal_count": 0,
+      "orm_mutation_signal_count": 0,
+      "boundary_signals": {},
+      "guard_signals": {},
+      "contains_transaction_atomic": false,
+      "contains_select_for_update": false
+    },
+    {
+      "path": "apps/admin/catalog/services/route_builder.py",
+      "sha256": "e117075401626f8c4b68ffd98fc5c114ef25ae489a58ea4468aeafcb022eabf6",
+      "size_bytes": 2888,
+      "functions": [
+        "build_route",
+        "validate_selected_operation_codes"
+      ],
+      "classes": [
+        "RouteStep",
+        "RouteValidationError"
+      ],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        },
+        {
+          "module": "dataclasses",
+          "name": "dataclass",
+          "asname": null
+        },
+        {
+          "module": "typing",
+          "name": "Iterable",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "Material",
+          "asname": null
+        },
+        {
+          "module": "catalog.models",
+          "name": "ProductTemplate",
+          "asname": null
+        },
+        {
+          "module": "availability",
+          "name": "get_available_operations",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [
+        "apps/admin/catalog/models.py"
+      ],
+      "imported_current_models": [
+        "Material",
+        "ProductTemplate"
+      ],
+      "orm_signals": {},
+      "orm_read_signal_count": 0,
+      "orm_mutation_signal_count": 0,
+      "boundary_signals": {},
+      "guard_signals": {},
+      "contains_transaction_atomic": false,
+      "contains_select_for_update": false
+    },
+    {
+      "path": "apps/admin/catalog/tests.py",
+      "sha256": "a960ef03d661542435acf6e4a0589fcbba3f7c38ab5cc51d60cc45d76ab75883",
+      "size_bytes": 26,
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "direct_local_imports": [],
+      "imported_current_models": [],
+      "orm_signals": {},
+      "orm_read_signal_count": 0,
+      "orm_mutation_signal_count": 0,
+      "boundary_signals": {},
+      "guard_signals": {},
+      "contains_transaction_atomic": false,
+      "contains_select_for_update": false
+    },
+    {
+      "path": "apps/admin/catalog/utils/__init__.py",
+      "sha256": "ab51e1fc2d6eb688ccc53f3cf2650992d6ead8f640f5c635a69456a2822a948e",
+      "size_bytes": 98,
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "module": "i18n",
+          "name": "get_i18n_value",
+          "asname": null
+        },
+        {
+          "module": "i18n",
+          "name": "make_i18n_value",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [],
+      "imported_current_models": [],
+      "orm_signals": {},
+      "orm_read_signal_count": 0,
+      "orm_mutation_signal_count": 0,
+      "boundary_signals": {},
+      "guard_signals": {},
+      "contains_transaction_atomic": false,
+      "contains_select_for_update": false
+    },
+    {
+      "path": "apps/admin/catalog/utils/i18n.py",
+      "sha256": "f44756ba125a3863554ebf22fae2bcf99f224e0fd7af8fa4db5da5dd52f3ff0f",
+      "size_bytes": 890,
+      "functions": [
+        "get_i18n_value",
+        "make_i18n_value"
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "module": "__future__",
+          "name": "annotations",
+          "asname": null
+        }
+      ],
+      "direct_local_imports": [],
+      "imported_current_models": [],
+      "orm_signals": {},
+      "orm_read_signal_count": 0,
+      "orm_mutation_signal_count": 0,
+      "boundary_signals": {},
+      "guard_signals": {},
+      "contains_transaction_atomic": false,
+      "contains_select_for_update": false
+    },
+    {
+      "path": "apps/admin/catalog/views.py",
+      "sha256": "178d895e09ea16a2b47da8d77aeb72249c703accd1c682cc3642217dce19eca2",
+      "size_bytes": 26,
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "direct_local_imports": [],
+      "imported_current_models": [],
+      "orm_signals": {},
+      "orm_read_signal_count": 0,
+      "orm_mutation_signal_count": 0,
+      "boundary_signals": {},
+      "guard_signals": {},
+      "contains_transaction_atomic": false,
+      "contains_select_for_update": false
+    }
+  ],
+  "supporting_dependencies": [
+    "apps/admin/catalog/models.py",
+    "apps/admin/catalog/models_catalog/model_sync_metadata.py",
+    "apps/api/backend/calculator_engine/adapters/alerts/telegram.py",
+    "support/tests/unit/test_boundary_docs.py",
+    "support/tests/unit/test_catalog_sync.py",
+    "support/tests/unit/test_catalog_sync_alerts.py",
+    "support/tests/unit/test_catalog_sync_api.py",
+    "support/tests/unit/test_imposition_service.py",
+    "support/tests/unit/test_library_http_client.py",
+    "support/tests/unit/test_library_settings.py",
+    "support/tests/unit/test_logging_basic.py",
+    "support/tests/unit/test_material_consumption.py",
+    "support/tests/unit/test_meta_router.py",
+    "support/tests/unit/test_projection_boundaries.py",
+    "support/tests/unit/test_request_id_middleware.py"
+  ],
+  "support_records": [
+    {
+      "path": "apps/admin/catalog/models.py",
+      "sha256": "166e5fb1c595ea98834dc2dcbc19eadffb22aa07f31125f1e712e6280a13991a",
+      "size_bytes": 1324,
+      "role": "SUPPORTING_DIRECT_IMPORT"
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_sync_metadata.py",
+      "sha256": "06a2b3f4020d3143316a1264b5fcd4da28e4228b96fd3fc165d845ca45e7a87e",
+      "size_bytes": 586,
+      "role": "SUPPORTING_DIRECT_IMPORT"
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/adapters/alerts/telegram.py",
+      "sha256": "a5d13dd4ce9b76f39f0fbc4b5f4ca87917eaa233d9da50db1e5dadda3124ce05",
+      "size_bytes": 2455,
+      "role": "SUPPORTING_DIRECT_IMPORT"
+    },
+    {
+      "path": "support/tests/unit/test_boundary_docs.py",
+      "sha256": "eaab3f823bc9f252abed7b68da60441d00047a84333c9d661ede21f4378db755",
+      "size_bytes": 1485,
+      "role": "SUPPORTING_TEST"
+    },
+    {
+      "path": "support/tests/unit/test_catalog_sync.py",
+      "sha256": "b5d51b1e35ed36a03eef073819ea855371da0fe4081d36fdee80ef36a8ac707c",
+      "size_bytes": 2576,
+      "role": "SUPPORTING_TEST"
+    },
+    {
+      "path": "support/tests/unit/test_catalog_sync_alerts.py",
+      "sha256": "8637745ce43ece20d5fd1ae456abd77bdeb429b12c51e13c06b5f05ec694899e",
+      "size_bytes": 2523,
+      "role": "SUPPORTING_TEST"
+    },
+    {
+      "path": "support/tests/unit/test_catalog_sync_api.py",
+      "sha256": "40e1b6105e7d1ccc9540f20bfd921417757053a36e714992a92903aeedc74c72",
+      "size_bytes": 932,
+      "role": "SUPPORTING_TEST"
+    },
+    {
+      "path": "support/tests/unit/test_imposition_service.py",
+      "sha256": "12a140473bde5e8d8b6a29c5ce6d7c5cde06f2c381394396e978e55b909a45b8",
+      "size_bytes": 1022,
+      "role": "SUPPORTING_TEST"
+    },
+    {
+      "path": "support/tests/unit/test_library_http_client.py",
+      "sha256": "32a4a8525a92ba3867308685bd3318762779e7a7c0fac62c5025caa13a124ef4",
+      "size_bytes": 352,
+      "role": "SUPPORTING_TEST"
+    },
+    {
+      "path": "support/tests/unit/test_library_settings.py",
+      "sha256": "f1ed746e54988d4ec68f8ea34511c485c144cbd960d46e0a4fd8f4ab03b61e18",
+      "size_bytes": 613,
+      "role": "SUPPORTING_TEST"
+    },
+    {
+      "path": "support/tests/unit/test_logging_basic.py",
+      "sha256": "817228b7a6810d7ec76f85196b2a2a59184981799d16484494a060438ebcbb5f",
+      "size_bytes": 417,
+      "role": "SUPPORTING_TEST"
+    },
+    {
+      "path": "support/tests/unit/test_material_consumption.py",
+      "sha256": "5047478655d2ee060611dd46c50049caac7cb62e482061d1ce7476835e680004",
+      "size_bytes": 4197,
+      "role": "SUPPORTING_TEST"
+    },
+    {
+      "path": "support/tests/unit/test_meta_router.py",
+      "sha256": "a0680d35f2be29b4814e9a4210588cb622065ba47578770f1aec7d79c2cdc105",
+      "size_bytes": 828,
+      "role": "SUPPORTING_TEST"
+    },
+    {
+      "path": "support/tests/unit/test_projection_boundaries.py",
+      "sha256": "605430f1aff76672a733960571835ecb70ba8437036eb93ddee4dca506be0153",
+      "size_bytes": 2299,
+      "role": "SUPPORTING_TEST"
+    },
+    {
+      "path": "support/tests/unit/test_request_id_middleware.py",
+      "sha256": "29362c27add149717b984b1d1bbc21f61b96fbe68228c6001ea96352adcf89e5",
+      "size_bytes": 732,
+      "role": "SUPPORTING_TEST"
+    }
+  ],
+  "test_hit_map": {
+    "apps/admin/catalog/services/__init__.py": [],
+    "apps/admin/catalog/services/availability.py": [],
+    "apps/admin/catalog/services/brand_projection.py": [],
+    "apps/admin/catalog/services/brand_runtime.py": [],
+    "apps/admin/catalog/services/calculation_contracts.py": [
+      "support/tests/unit/test_material_consumption.py"
+    ],
+    "apps/admin/catalog/services/calculation_processor.py": [
+      "support/tests/unit/test_material_consumption.py"
+    ],
+    "apps/admin/catalog/services/catalog_sync.py": [
+      "support/tests/unit/test_catalog_sync.py",
+      "support/tests/unit/test_catalog_sync_api.py"
+    ],
+    "apps/admin/catalog/services/catalog_sync_alerts.py": [
+      "support/tests/unit/test_catalog_sync_alerts.py"
+    ],
+    "apps/admin/catalog/services/imposition_contracts.py": [],
+    "apps/admin/catalog/services/imposition_provider_mock.py": [],
+    "apps/admin/catalog/services/imposition_service.py": [
+      "support/tests/unit/test_imposition_service.py"
+    ],
+    "apps/admin/catalog/services/library_client.py": [
+      "support/tests/unit/test_catalog_sync.py"
+    ],
+    "apps/admin/catalog/services/library_client_fake.py": [
+      "support/tests/unit/test_catalog_sync.py",
+      "support/tests/unit/test_catalog_sync_api.py"
+    ],
+    "apps/admin/catalog/services/library_client_http.py": [
+      "support/tests/unit/test_library_http_client.py"
+    ],
+    "apps/admin/catalog/services/library_settings.py": [
+      "support/tests/unit/test_library_settings.py"
+    ],
+    "apps/admin/catalog/services/material_consumption.py": [
+      "support/tests/unit/test_material_consumption.py"
+    ],
+    "apps/admin/catalog/services/material_consumption_contracts.py": [],
+    "apps/admin/catalog/services/pricing.py": [],
+    "apps/admin/catalog/services/projection.py": [
+      "support/tests/unit/test_boundary_docs.py"
+    ],
+    "apps/admin/catalog/services/projection_boundaries.py": [
+      "support/tests/unit/test_projection_boundaries.py"
+    ],
+    "apps/admin/catalog/services/report_projection.py": [],
+    "apps/admin/catalog/services/route_builder.py": [],
+    "apps/admin/catalog/tests.py": [
+      "support/tests/unit/test_logging_basic.py",
+      "support/tests/unit/test_meta_router.py",
+      "support/tests/unit/test_request_id_middleware.py"
+    ],
+    "apps/admin/catalog/utils/__init__.py": [],
+    "apps/admin/catalog/utils/i18n.py": [],
+    "apps/admin/catalog/views.py": []
+  },
+  "persistence_surface_summary": {
+    "mutating_file_count": 3,
+    "mutating_files": [
+      "apps/admin/catalog/services/calculation_processor.py",
+      "apps/admin/catalog/services/catalog_sync.py",
+      "apps/admin/catalog/services/imposition_service.py"
+    ],
+    "read_only_orm_file_count": 2,
+    "read_only_orm_files": [
+      "apps/admin/catalog/services/brand_runtime.py",
+      "apps/admin/catalog/services/pricing.py"
+    ],
+    "pure_or_no_direct_orm_file_count": 21,
+    "pure_or_no_direct_orm_files": [
+      "apps/admin/catalog/services/__init__.py",
+      "apps/admin/catalog/services/availability.py",
+      "apps/admin/catalog/services/brand_projection.py",
+      "apps/admin/catalog/services/calculation_contracts.py",
+      "apps/admin/catalog/services/catalog_sync_alerts.py",
+      "apps/admin/catalog/services/imposition_contracts.py",
+      "apps/admin/catalog/services/imposition_provider_mock.py",
+      "apps/admin/catalog/services/library_client.py",
+      "apps/admin/catalog/services/library_client_fake.py",
+      "apps/admin/catalog/services/library_client_http.py",
+      "apps/admin/catalog/services/library_settings.py",
+      "apps/admin/catalog/services/material_consumption.py",
+      "apps/admin/catalog/services/material_consumption_contracts.py",
+      "apps/admin/catalog/services/projection.py",
+      "apps/admin/catalog/services/projection_boundaries.py",
+      "apps/admin/catalog/services/report_projection.py",
+      "apps/admin/catalog/services/route_builder.py",
+      "apps/admin/catalog/tests.py",
+      "apps/admin/catalog/utils/__init__.py",
+      "apps/admin/catalog/utils/i18n.py",
+      "apps/admin/catalog/views.py"
+    ],
+    "transaction_file_count": 1,
+    "transaction_files": [
+      "apps/admin/catalog/services/calculation_processor.py"
+    ],
+    "row_lock_file_count": 0,
+    "row_lock_files": [],
+    "transport_adjacent_file_count": 5,
+    "transport_adjacent_files": [
+      "apps/admin/catalog/services/catalog_sync_alerts.py",
+      "apps/admin/catalog/services/imposition_provider_mock.py",
+      "apps/admin/catalog/services/imposition_service.py",
+      "apps/admin/catalog/services/library_client_fake.py",
+      "apps/admin/catalog/services/library_client_http.py"
+    ],
+    "aggregate_orm_signals": {
+      "model_save": 9,
+      "objects_create": 15,
+      "objects_filter": 9,
+      "objects_first": 9,
+      "objects_get": 7,
+      "transaction_atomic": 1
+    },
+    "model_consumer_map": {
+      "CalculationJob": [
+        "apps/admin/catalog/services/calculation_processor.py"
+      ],
+      "CatalogSyncIssue": [
+        "apps/admin/catalog/services/catalog_sync.py"
+      ],
+      "CatalogSyncRun": [
+        "apps/admin/catalog/services/catalog_sync.py"
+      ],
+      "ImpositionJob": [
+        "apps/admin/catalog/services/imposition_service.py"
+      ],
+      "Material": [
+        "apps/admin/catalog/services/availability.py",
+        "apps/admin/catalog/services/calculation_processor.py",
+        "apps/admin/catalog/services/catalog_sync.py",
+        "apps/admin/catalog/services/pricing.py",
+        "apps/admin/catalog/services/projection.py",
+        "apps/admin/catalog/services/route_builder.py"
+      ],
+      "MaterialCategory": [
+        "apps/admin/catalog/services/catalog_sync.py"
+      ],
+      "MaterialOperationCapability": [
+        "apps/admin/catalog/services/availability.py"
+      ],
+      "MaterialPrice": [
+        "apps/admin/catalog/services/pricing.py"
+      ],
+      "OperationPrice": [
+        "apps/admin/catalog/services/pricing.py"
+      ],
+      "OperationType": [
+        "apps/admin/catalog/services/availability.py",
+        "apps/admin/catalog/services/catalog_sync.py"
+      ],
+      "ProductTemplate": [
+        "apps/admin/catalog/services/availability.py",
+        "apps/admin/catalog/services/calculation_processor.py",
+        "apps/admin/catalog/services/catalog_sync.py",
+        "apps/admin/catalog/services/imposition_service.py",
+        "apps/admin/catalog/services/pricing.py",
+        "apps/admin/catalog/services/projection.py",
+        "apps/admin/catalog/services/route_builder.py"
+      ],
+      "ProductTemplateOperation": [
+        "apps/admin/catalog/services/availability.py"
+      ],
+      "ProductType": [
+        "apps/admin/catalog/services/catalog_sync.py"
+      ],
+      "UiBrand": [
+        "apps/admin/catalog/services/brand_projection.py",
+        "apps/admin/catalog/services/brand_runtime.py",
+        "apps/admin/catalog/services/catalog_sync.py"
+      ],
+      "UiSkin": [
+        "apps/admin/catalog/services/catalog_sync.py"
+      ]
+    }
+  },
+  "semantic_questions": [
+    "Which service/helper files are persistence read-only, persistence-mutating, pure contracts/projections, or transport-adjacent?",
+    "Which current Django models does each service read and/or write?",
+    "Where do P01 pricing, P02 CalculationJob, P03 ConfiguratorDraft, P04 catalog sync, P05 material/imposition and P06 report/output flows touch persistence?",
+    "Which persistence invariants are enforced by model constraints versus service code only?",
+    "Which mutating service paths use transaction.atomic, row locks, idempotency keys, get_or_create/update_or_create or explicit terminal-state guards?",
+    "Are there service paths that mutate durable audit/result evidence after completion?",
+    "Are local Library projections consistently treated as projections rather than canonical catalog truth?",
+    "Where can services overwrite Library-origin projection fields or provenance?",
+    "Does service-layer write ordering allow partial local state when an exception occurs?",
+    "Which synchronous operations create multiple related rows without one transaction boundary?",
+    "Which service files duplicate persistence construction already identified across P05/P06?",
+    "Which functions create IDs/timestamps/projection artifacts on reads instead of persisting stable artifacts?",
+    "Do any services directly instantiate transport clients or alert adapters that belong to P09?",
+    "Are fake/mock providers reachable from current service paths and, if so, how is their evidence persisted?",
+    "Which service/helper files have no bounded current test consumer or runtime consumer and may be historical residue?",
+    "Are there duplicate helpers, compatibility wrappers or shadowed service generations?",
+    "What should be REUSE / EXTEND / ADAPT / REPLACE / NEW after service-layer persistence reconciliation?"
+  ],
+  "cross_packet_notes": {
+    "P01": "Pricing service persistence remains Calculator-owned; P08-E reviews storage/read-write mechanics rather than pricing policy authority.",
+    "P02": "CalculationJob persistence consumers must preserve durable snapshot/idempotency semantics.",
+    "P03": "ConfiguratorDraft lifecycle services remain primary P03 evidence; P08-E reviews their persistence mechanics only where present.",
+    "P04": "Catalog sync/projection consumers remain noncanonical Library projections and known sync defects are not repaired here.",
+    "P05": "Material consumption/imposition helpers remain calculation-derived/local evidence, not Warehouse/Prepress truth.",
+    "P06": "Report/output helpers may reconstruct/regenerate projections; exact provenance/reference-version gap remains unimplemented.",
+    "P08_A": "Admin mutability is separate from service-layer persistence semantics.",
+    "P08_B": "Current model ownership/projection/snapshot distinctions are the persistence baseline for this packet.",
+    "P08_C": "Schema lineage is historical evidence; P08-E does not run migrations.",
+    "P08_D": "Management-command mutation surfaces are explicit operator paths and not executed here.",
+    "P09": "Direct HTTP/Telegram/Library client coupling is collected as evidence but transport authority is reconciled in P09."
+  },
+  "semantic_rule": "A service reading or writing local persistence does not widen canonical domain authority. DATA, CAPABILITY and AUTHORITY remain separate.",
+  "service_execution_performed": false,
+  "db_access_performed": false,
+  "external_call_performed": false,
+  "canonical_mutation_performed": false
+}

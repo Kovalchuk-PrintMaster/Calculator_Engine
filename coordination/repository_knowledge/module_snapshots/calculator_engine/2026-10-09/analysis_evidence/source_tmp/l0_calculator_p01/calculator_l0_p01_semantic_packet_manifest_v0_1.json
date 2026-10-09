@@ -1,0 +1,419 @@
+{
+  "schema_version": "calculator_l0_p01_semantic_packet_v0_1",
+  "generated_at": "2026-09-28T12:34:11.564789+00:00",
+  "packet_id": "P01",
+  "packet_slug": "pricing_policy_and_rule_semantics",
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "functional_baseline_head": "cef99d0297996f5947b3aeb509412b1b7c0ff7c0",
+    "canonical_worktree_clean": true
+  },
+  "known_bounded_gap": {
+    "id": "filtered_bulk_policy_update",
+    "implementation_during_l0": false,
+    "status": "KNOWN_NOT_IMPLEMENTED_FROM_SEPTEMBER_RECONCILIATION"
+  },
+  "classification_vocabulary": [
+    "CURRENT_CANONICAL",
+    "CURRENT_USEFUL",
+    "HISTORICAL_CONTEXT",
+    "SUPERSEDED",
+    "CONTRADICTS",
+    "DUPLICATE",
+    "UNCERTAIN_NEEDS_RECONCILIATION",
+    "CANDIDATE_RETIREMENT"
+  ],
+  "file_count": 13,
+  "files": [
+    {
+      "path": "apps/admin/catalog/admin/admin_pricing.py",
+      "sha256": "ac07990b055bba4a607acd63977022d374a4147b88f5d6048f97772e2912f867",
+      "size_bytes": 921,
+      "line_count": 28,
+      "python_symbols": {
+        "classes": [
+          "MaterialPriceAdmin",
+          "OperationPriceAdmin"
+        ],
+        "functions": [],
+        "async_functions": [],
+        "imports": [
+          "django.contrib",
+          "models"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "cbddf17a2cbc0582737d17d28ad8de0b9e6321ed",
+          "date": "2026-05-14T16:35:35+03:00",
+          "subject": "feat: add multilingual catalog preview and quote api foundation"
+        }
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py",
+      "sha256": "52aeab9937d7f0483b1a6740d9121cfe5acc2a3615d74edb0601908504044901",
+      "size_bytes": 2979,
+      "line_count": 81,
+      "python_symbols": {
+        "classes": [
+          "Command",
+          "OperationPriceSeed"
+        ],
+        "functions": [
+          "handle"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "catalog.models",
+          "dataclasses",
+          "decimal",
+          "django.core.management.base",
+          "django.db"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "cbddf17a2cbc0582737d17d28ad8de0b9e6321ed",
+          "date": "2026-05-14T16:35:35+03:00",
+          "subject": "feat: add multilingual catalog preview and quote api foundation"
+        }
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0002_materialprice_operationprice.py",
+      "sha256": "584c82987608be09b19a0e09cb294da9d93ae82e180529db28084d9eec8a4101",
+      "size_bytes": 3750,
+      "line_count": 104,
+      "python_symbols": {
+        "classes": [
+          "Migration"
+        ],
+        "functions": [],
+        "async_functions": [],
+        "imports": [
+          "decimal",
+          "django.db",
+          "django.db.models.deletion"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "cbddf17a2cbc0582737d17d28ad8de0b9e6321ed",
+          "date": "2026-05-14T16:35:35+03:00",
+          "subject": "feat: add multilingual catalog preview and quote api foundation"
+        }
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_pricing.py",
+      "sha256": "37551314066cacb02850d69113d6bdf479a3e02af10b4843ca11328ae9495e3f",
+      "size_bytes": 2170,
+      "line_count": 77,
+      "python_symbols": {
+        "classes": [
+          "MaterialPrice",
+          "Meta",
+          "OperationPrice",
+          "PriceUnit"
+        ],
+        "functions": [
+          "__str__"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "decimal",
+          "django.db"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "cbddf17a2cbc0582737d17d28ad8de0b9e6321ed",
+          "date": "2026-05-14T16:35:35+03:00",
+          "subject": "feat: add multilingual catalog preview and quote api foundation"
+        }
+      ]
+    },
+    {
+      "path": "apps/admin/catalog/services/pricing.py",
+      "sha256": "84f5845f33ebb58b1631eb423f24320d58d4eb33543e4cd76dc03c82265212f1",
+      "size_bytes": 4505,
+      "line_count": 151,
+      "python_symbols": {
+        "classes": [
+          "PricingDataError",
+          "QuoteLine",
+          "QuoteResult"
+        ],
+        "functions": [
+          "_apply_waste",
+          "_round_money",
+          "build_price_quote"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "catalog.models",
+          "dataclasses",
+          "decimal",
+          "route_builder"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "cbddf17a2cbc0582737d17d28ad8de0b9e6321ed",
+          "date": "2026-05-14T16:35:35+03:00",
+          "subject": "feat: add multilingual catalog preview and quote api foundation"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/price.py",
+      "sha256": "fa8d60858e2a0ea32cfd02757c5f6d7a900c401b75e97f7b7303ed6205198759",
+      "size_bytes": 2937,
+      "line_count": 97,
+      "python_symbols": {
+        "classes": [
+          "QuoteRequest",
+          "QuoteResponse"
+        ],
+        "functions": [
+          "post_quote"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "calculator_engine.domain.pricing.core",
+          "calculator_engine.shared.constants",
+          "fastapi",
+          "pydantic",
+          "typing"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "39be349d390fdb850bd7c18bf1de869491fe96bb",
+          "date": "2026-05-09T12:47:11+03:00",
+          "subject": "chore: stabilize project structure and api backend layout"
+        },
+        {
+          "commit": "840534ba1c95ba1b07f91b2649ba10b37bcfc3f3",
+          "date": "2025-12-01T09:57:46+00:00",
+          "subject": "Rename app-level infra -> django_infra; keep root infra for ops"
+        },
+        {
+          "commit": "b753fddfafc8a75e57d55429fa5bf81449b6da32",
+          "date": "2025-10-10T16:32:52+00:00",
+          "subject": "chore: bootstrap project (src-layout, configs, tests, CI)"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/domain/pricing/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "line_count": 0,
+      "python_symbols": {
+        "classes": [],
+        "functions": [],
+        "async_functions": [],
+        "imports": [],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "840534ba1c95ba1b07f91b2649ba10b37bcfc3f3",
+          "date": "2025-12-01T09:57:46+00:00",
+          "subject": "Rename app-level infra -> django_infra; keep root infra for ops"
+        },
+        {
+          "commit": "b753fddfafc8a75e57d55429fa5bf81449b6da32",
+          "date": "2025-10-10T16:32:52+00:00",
+          "subject": "chore: bootstrap project (src-layout, configs, tests, CI)"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/domain/pricing/core.py",
+      "sha256": "51c81c9a5f5ff6476fbad02f721bd084690c85d76cbb40369bb0b2e1158bb29e",
+      "size_bytes": 2044,
+      "line_count": 77,
+      "python_symbols": {
+        "classes": [
+          "QuoteInput",
+          "QuoteOutput"
+        ],
+        "functions": [
+          "compute_quote"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "collections.abc",
+          "dataclasses",
+          "typing"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "840534ba1c95ba1b07f91b2649ba10b37bcfc3f3",
+          "date": "2025-12-01T09:57:46+00:00",
+          "subject": "Rename app-level infra -> django_infra; keep root infra for ops"
+        },
+        {
+          "commit": "b753fddfafc8a75e57d55429fa5bf81449b6da32",
+          "date": "2025-10-10T16:32:52+00:00",
+          "subject": "chore: bootstrap project (src-layout, configs, tests, CI)"
+        }
+      ]
+    },
+    {
+      "path": "docs/modules/pricing.md",
+      "sha256": "857cd2e07504820a27f3d91879ee6cd54bd356887eafd1265fc2678bb5568534",
+      "size_bytes": 683,
+      "line_count": 17,
+      "python_symbols": {
+        "classes": [],
+        "functions": [],
+        "async_functions": [],
+        "imports": [],
+        "parse_status": "NOT_PYTHON"
+      },
+      "history": [
+        {
+          "commit": "b69cd94f4604ba9fa0eee18f38ccc8e94d080f01",
+          "date": "2025-10-11T11:24:18+00:00",
+          "subject": "docs(ua): створено розділ з документацію на укр, для всього проекту"
+        }
+      ]
+    },
+    {
+      "path": "support/fixtures/calculator/price_breakdown_example.json",
+      "sha256": "a1afabe75c5664ac8d4495b6328e657f27b2adc4cdec3b8c7dfc3ac38bec6490",
+      "size_bytes": 2403,
+      "line_count": 98,
+      "python_symbols": {
+        "classes": [],
+        "functions": [],
+        "async_functions": [],
+        "imports": [],
+        "parse_status": "NOT_PYTHON"
+      },
+      "history": [
+        {
+          "commit": "a6c97df410d298e309ba8e6239e821838185e76e",
+          "date": "2026-05-29T17:36:30+03:00",
+          "subject": "Harden Calculator material consumption and projection boundaries"
+        }
+      ]
+    },
+    {
+      "path": "support/fixtures/calculator/scenario_matrix_phase_a.json",
+      "sha256": "27db6a344cc9808e53901f9174d30bd84106385000f179f06445d6fa8329d287",
+      "size_bytes": 1927,
+      "line_count": 56,
+      "python_symbols": {
+        "classes": [],
+        "functions": [],
+        "async_functions": [],
+        "imports": [],
+        "parse_status": "NOT_PYTHON"
+      },
+      "history": [
+        {
+          "commit": "2bec354ea00a3d3fb651506e94fae8e06b348619",
+          "date": "2026-06-02T15:52:03+03:00",
+          "subject": "Expand local catalog calculation scenario coverage"
+        }
+      ]
+    },
+    {
+      "path": "support/tests/unit/test_calculation_scenario_matrix.py",
+      "sha256": "e365a6840c91c4ba6e85cf5521093f5006ef0396877f262afe80dd0b6eacf671",
+      "size_bytes": 4066,
+      "line_count": 121,
+      "python_symbols": {
+        "classes": [],
+        "functions": [
+          "_create_ready_draft",
+          "_load_scenarios",
+          "test_calculation_scenario_matrix_phase_a",
+          "test_scenario_matrix_fixture_is_valid_json"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "calculator_engine.app.main",
+          "decimal",
+          "fastapi.testclient",
+          "json",
+          "pathlib"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "2bec354ea00a3d3fb651506e94fae8e06b348619",
+          "date": "2026-06-02T15:52:03+03:00",
+          "subject": "Expand local catalog calculation scenario coverage"
+        }
+      ]
+    },
+    {
+      "path": "support/tests/unit/test_price_quote.py",
+      "sha256": "7dc30c5e79057632996a052a5d58cc118d1e656ca6f2d8c7aeec796e4248f9ce",
+      "size_bytes": 6707,
+      "line_count": 196,
+      "python_symbols": {
+        "classes": [],
+        "functions": [
+          "test_external_intake_quote_explicit_values_override_brand_defaults",
+          "test_external_intake_quote_rejects_bad_material",
+          "test_external_intake_quote_rejects_idempotency_conflict",
+          "test_external_intake_quote_rejects_invalid_quantity_format",
+          "test_external_intake_quote_rejects_unknown_brand",
+          "test_external_intake_quote_reuses_existing_job_by_idempotency_key",
+          "test_external_intake_quote_uses_brand_defaults"
+        ],
+        "async_functions": [],
+        "imports": [
+          "__future__",
+          "calculator_engine.app.main",
+          "fastapi.testclient",
+          "uuid"
+        ],
+        "parse_status": "PASS"
+      },
+      "history": [
+        {
+          "commit": "361e4659f552b724f227ab5d6e2558fd4e5aa44c",
+          "date": "2026-05-20T16:23:42+03:00",
+          "subject": "feat: add configurator draft context and submit flow"
+        },
+        {
+          "commit": "39be349d390fdb850bd7c18bf1de869491fe96bb",
+          "date": "2026-05-09T12:47:11+03:00",
+          "subject": "chore: stabilize project structure and api backend layout"
+        },
+        {
+          "commit": "b753fddfafc8a75e57d55429fa5bf81449b6da32",
+          "date": "2025-10-10T16:32:52+00:00",
+          "subject": "chore: bootstrap project (src-layout, configs, tests, CI)"
+        }
+      ]
+    }
+  ],
+  "canonical_mutation_performed": false,
+  "next": "manual_semantic_classification"
+}

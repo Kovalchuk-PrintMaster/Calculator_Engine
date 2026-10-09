@@ -1,0 +1,14 @@
+schema_version: forprint_module_unresolved_decisions_v0_1
+module_id: calculator_engine
+snapshot_date: 2026-10-09
+status: requires_blueprint_review
+implementation_authority_created: false
+decisions:
+  - id: CALC-L0-BP-01
+    question: How should Calculator formal prompt intake be repaired/aligned so the approved prompt is synchronized into received/active/archived state with exactly one active prompt before implementation?
+  - id: CALC-L0-BP-02
+    question: Should the previously approved September bounded gap completion proceed as the first Calculator implementation work front after formal intake is repaired?
+  - id: CALC-L0-BP-03
+    question: How should the broader L0-discovered cleanup be partitioned into separately governed follow-up work fronts without widening Calculator ownership?
+  - id: CALC-L0-BP-04
+    question: "Which documentation/governance/runtime cleanup items should be retired, reconciled, or deferred after the bounded September gaps are complete?"

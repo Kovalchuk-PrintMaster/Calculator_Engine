@@ -1,0 +1,282 @@
+{
+  "schema_version": "calculator_l0_p08_c_semantic_review_v0_2",
+  "generated_at": "2026-10-08T15:19:17.231564+00:00",
+  "script_id": "forprint_calculator_l0_p08_c_semantic_review_closeout_v0_2",
+  "parent_packet": {
+    "id": "P08",
+    "name": "django_admin_persistence_and_database_substrate"
+  },
+  "packet": {
+    "id": "P08-C",
+    "name": "django_migration_lineage_and_schema_history",
+    "status": "SEMANTIC_REVIEW_COMPLETE"
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean_before": true
+  },
+  "prerequisites": {
+    "p01_to_p07": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_internal_segmentation": "INTERNAL_SEGMENTATION_COMPLETE",
+    "p08_a": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_b": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_c_packet": "PACKET_READY_FOR_SEMANTIC_REVIEW"
+  },
+  "lineage": {
+    "migration_module_count": 10,
+    "package_marker_count": 1,
+    "root": "0001_initial",
+    "leaf": "0010_alter_configuratordraft_status",
+    "linear_chain": true,
+    "branch_point_count": 0,
+    "merge_point_count": 0,
+    "external_dependency_count": 0,
+    "data_migration_count": 1,
+    "run_sql_count": 0,
+    "destructive_or_rename_migration_count": 0,
+    "operation_totals": {
+      "CreateModel": 21,
+      "AddField": 31,
+      "AddIndex": 7,
+      "AddConstraint": 3,
+      "RunPython": 1,
+      "AlterField": 1
+    },
+    "db_state_inspected": false,
+    "migrations_executed": false
+  },
+  "semantic_conclusions": {
+    "legacy_dictionary_models_retired_by_migration": false,
+    "legacy_dictionary_retirement_safe_proven": false,
+    "pricing_version_history_ever_added": false,
+    "i18n_migration_additive": true,
+    "i18n_backfill_reverse_is_noop": true,
+    "ui_skin_visibility_are_local_pre_sync_generation": true,
+    "calculation_job_schema_stable_since_introduction": true,
+    "configurator_status_mismatch_originates_in_schema_lineage": true,
+    "0010_fixed_configurator_runtime_statuses": false,
+    "pre_0008_rows_historical_library_origin_reconstructed": false,
+    "exact_source_reference_versions_ever_added": false,
+    "product_template_hybrid_overlay_origin": "0009",
+    "mirrored_or_unmanaged_schema_generation_present": false,
+    "size_uniqueness_redundant": true,
+    "production_db_application_state_proven": false
+  },
+  "findings": [
+    {
+      "id": "P08C-F01",
+      "severity": "lineage_confirmed",
+      "title": "The tracked Django migration lineage is one linear chain",
+      "detail": "0001_initial -> ... -> 0010_alter_configuratordraft_status has one root, one leaf, zero branches, zero merge points and no external migration dependencies."
+    },
+    {
+      "id": "P08C-F02",
+      "severity": "non_destructive_history",
+      "title": "No tracked migration deletes or renames a model/field",
+      "detail": "The chain contains CreateModel/AddField/AddIndex/AddConstraint/AlterField and one RunPython only. No DeleteModel, RemoveField, RenameModel, RenameField or RunSQL appears."
+    },
+    {
+      "id": "P08C-F03",
+      "severity": "foundation_lineage",
+      "title": "FinishingKind, ProductKindName, MaterialAlias and Size all originate in 0001 and were never schema-retired",
+      "detail": "These P08-B candidate-retirement/uncertain models are not proven obsolete by migration history. They survived unchanged structurally from the initial schema and still have current model definitions."
+    },
+    {
+      "id": "P08C-F04",
+      "severity": "retirement_boundary",
+      "title": "Migration lineage alone does not authorize retirement of the old dictionary models",
+      "detail": "P08-B found no bounded runtime consumers for FinishingKind/ProductKindName/MaterialAlias and no bounded runtime consumer for Size beyond operator/admin usage, but P08-C finds no migration-level deprecation marker or replacement transition. Retirement therefore remains a P10/current-dependency decision, not a P08-C conclusion."
+    },
+    {
+      "id": "P08C-F05",
+      "severity": "pricing_generation_confirmed",
+      "title": "The current-state-only pricing model has existed unchanged since 0002",
+      "detail": "0002 introduced MaterialPrice/OperationPrice with OneToOne subjects. No later migration adds effective dates, policy versions, tiers or segments, confirming that pricing history was never added to this lineage."
+    },
+    {
+      "id": "P08C-F06",
+      "severity": "i18n_lineage_confirmed",
+      "title": "Internationalization was added alongside, not instead of, legacy Ukrainian fields",
+      "detail": "0003 adds JSON i18n fields; 0004 backfills only empty i18n values from name_uk/description into the 'uk' key. The original fields remain present and current models still use them as fallback values."
+    },
+    {
+      "id": "P08C-F07",
+      "severity": "one_way_data_migration",
+      "title": "0004 is the only data migration and its reverse is a no-op",
+      "detail": "RunPython(backfill_i18n_fields, RunPython.noop) makes the backfill intentionally non-reversing. It does not destroy the legacy fields; it duplicates their values into i18n JSON where those dictionaries are empty."
+    },
+    {
+      "id": "P08C-F08",
+      "severity": "ui_generation_confirmed",
+      "title": "UI skin/brand/visibility predates Library sync provenance",
+      "detail": "0005 creates UiSkin, UiBrand and UiBrandProductTemplateVisibility. Only in 0008 does UiBrand receive Library/local sync metadata; UiSkin and visibility remain local, explaining the hybrid UiBrand ownership found in P08-B."
+    },
+    {
+      "id": "P08C-F09",
+      "severity": "snapshot_lineage_confirmed",
+      "title": "CalculationJob entered the schema in durable snapshot form in 0006",
+      "detail": "0006 already contains public_id, lifecycle status, idempotency key, external/customer refs, normalized/raw request snapshots, reports, totals and timestamps. There is no subsequent CalculationJob schema migration in this chain."
+    },
+    {
+      "id": "P08C-F10",
+      "severity": "lifecycle_history_confirmed",
+      "title": "ConfiguratorDraft status mismatch is historically baked into persistence",
+      "detail": "0007 introduced draft/quoted/submitted. 0010 only expands max_length 16->32 and retains exactly the same choices. It never added configuration_in_progress, quote_ready or archived."
+    },
+    {
+      "id": "P08C-F11",
+      "severity": "provenance_origin_gap",
+      "title": "0008 begins projection provenance without reconstructing prior origin",
+      "detail": "external_id defaults blank, source_system defaults local and source_updated_at is nullable on six existing models. There is no RunPython to classify pre-existing rows, so the migration itself cannot establish historical Library origin."
+    },
+    {
+      "id": "P08C-F12",
+      "severity": "provenance_version_gap",
+      "title": "No migration ever adds exact Library source/reference versions",
+      "detail": "The migration chain adds external_id/source_system/source_updated_at only. No source revision, source hash, source version or reference-version field appears, matching the confirmed P06/P08-B gap."
+    },
+    {
+      "id": "P08C-F13",
+      "severity": "hybrid_template_lineage_confirmed",
+      "title": "ProductTemplate becomes explicitly hybrid in 0009",
+      "detail": "0009 adds allowed_layout_modes_json, layout_profile and requires_imposition to the pre-existing catalog projection. Existing rows receive local defaults, and no Library-source provenance is attached to those fields."
+    },
+    {
+      "id": "P08C-F14",
+      "severity": "imposition_lineage_confirmed",
+      "title": "ImpositionJob and template imposition fields were introduced together",
+      "detail": "0009 creates ImpositionJob and adds the three ProductTemplate layout/imposition fields in one schema generation, supporting the P05 interpretation that these are Calculator-local imposition semantics."
+    },
+    {
+      "id": "P08C-F15",
+      "severity": "managed_schema_confirmed",
+      "title": "Migration history contains no mirrored/unmanaged-table transition",
+      "detail": "P08-B found all 21 concrete current models managed=True, and P08-C contains no SeparateDatabaseAndState/RunSQL/unmanaged transition that would support the stale P08-A 'mirrored tables' settings comment."
+    },
+    {
+      "id": "P08C-F16",
+      "severity": "constraint_residue",
+      "title": "Size code uniqueness is redundantly represented from the initial schema",
+      "detail": "0001 creates Size.code with unique=True and also adds uq_sizes_code over the same field. The current Size model retains both the field uniqueness and explicit UniqueConstraint semantics."
+    },
+    {
+      "id": "P08C-F17",
+      "severity": "db_state_boundary",
+      "title": "Tracked migration lineage does not prove which migrations are applied in any live database",
+      "detail": "P08-C intentionally does not inspect django_migrations or connect to a database. This closeout establishes source/schema lineage only, not deployment DB state."
+    }
+  ],
+  "primary_classifications": [
+    {
+      "path": "apps/admin/catalog/migrations/__init__.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "django_migration_package_marker",
+      "rationale": "Structural package marker for the current Django migration lineage."
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0001_initial.py",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "initial_catalog_schema_generation",
+      "rationale": "Initial foundation schema: 11 catalog models, current overlays and several still-present dictionary models. It is lineage evidence, not present-day domain authority."
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0002_materialprice_operationprice.py",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "initial_current_state_pricing_generation",
+      "rationale": "Introduced the one-row-per-material/operation pricing generation still used today; no later pricing history/version migration exists."
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0003_material_name_i18n_materialcategory_description_i18n_and_more.py",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "additive_i18n_schema_generation",
+      "rationale": "Added i18n JSON fields without removing the original Ukrainian name/description fields."
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0004_backfill_i18n_fields.py",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "one_way_ukrainian_i18n_backfill",
+      "rationale": "Only data migration in the chain. Copies legacy Ukrainian values into {'uk': ...} when i18n JSON is empty; reverse operation is RunPython.noop."
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0005_uiskin_uibrand_uibrandproducttemplatevisibility.py",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "local_ui_brand_overlay_generation",
+      "rationale": "Introduced UiSkin, UiBrand and brand/template visibility before Library sync metadata existed."
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0006_calculationjob.py",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "calculation_job_snapshot_generation",
+      "rationale": "Introduced CalculationJob in essentially its current durable snapshot form; no later CalculationJob schema migration appears."
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0007_configuratordraft.py",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "initial_configurator_draft_generation",
+      "rationale": "Introduced draft/quoted/submitted persistence choices that later diverged from runtime lifecycle semantics."
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0008_catalogsyncrun_material_external_id_and_more.py",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "library_projection_sync_metadata_generation",
+      "rationale": "Introduced CatalogSyncRun/Issue and coarse source metadata on six projection models; existing rows defaulted to local/blank/no timestamp and no source-version identity was added."
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0009_impositionjob_and_more.py",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "imposition_and_local_template_layout_generation",
+      "rationale": "Introduced ImpositionJob and Calculator-local ProductTemplate layout/imposition fields, explaining the current hybrid ProductTemplate row semantics."
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0010_alter_configuratordraft_status.py",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "configurator_status_width_only_hardening",
+      "rationale": "Expanded status max_length from 16 to 32 but deliberately retained the stale draft/quoted/submitted choices; it did not align persistence to runtime lifecycle."
+    }
+  ],
+  "reuse_extend_adapt_replace_new": {
+    "REUSE": [
+      "The single linear Django migration chain as the current schema-lineage record.",
+      "0003/0004 additive i18n approach and legacy-field fallback semantics as historical compatibility evidence.",
+      "0006 CalculationJob lineage for the current durable snapshot model.",
+      "0008 sync-run/issue and projection-origin metadata lineage as the origin of current Library projection persistence.",
+      "0009 imposition/layout lineage as evidence for Calculator-local ProductTemplate overlays."
+    ],
+    "EXTEND": [
+      "Migration-level source/reference-version fields only after the P06 provenance contract is formally designed.",
+      "Future pricing policy migrations only after version/effective-period/tier/segment semantics are approved.",
+      "Migration regression checks when lifecycle/schema repairs are authorized.",
+      "Explicit retirement migrations only after current dependency/governance review proves candidate models are safe to remove."
+    ],
+    "ADAPT": [
+      "ConfiguratorDraft persistence through a future migration that matches the approved runtime lifecycle.",
+      "Projection provenance through a future migration if field-level/historical source ownership must become reconstructable.",
+      "The stale MIGRATION_MODULES/mirrored-table narrative to match the actual managed Django lineage.",
+      "Redundant Size uniqueness only during an explicitly scoped schema-cleanup migration, if worthwhile."
+    ],
+    "REPLACE": [
+      "No historical migration file should be rewritten in place.",
+      "Legacy dictionary models may be removed only through new forward migrations after dependency-safe retirement approval."
+    ],
+    "NEW": [
+      "None authorized during L0 P08-C review.",
+      "No migration execution, schema mutation, data rewrite, retirement migration or production DB action is authorized here."
+    ]
+  },
+  "cross_packet_reconciliation": {
+    "P01": "Pricing remained the original current-state-only one-to-one generation from 0002 onward.",
+    "P02": "CalculationJob durable snapshot shape was introduced in 0006 and not subsequently schema-evolved.",
+    "P03": "ConfiguratorDraft stale status vocabulary originates in 0007 and is retained unchanged semantically by 0010.",
+    "P04": "Library projection provenance starts in 0008 with coarse prospective metadata and no historical backfill.",
+    "P05": "ImpositionJob and ProductTemplate local layout/imposition overlays arrive together in 0009.",
+    "P06": "No migration adds exact source/reference-version provenance, confirming the bounded provenance gap.",
+    "P08_A": "The stale mirrored-table settings comment is unsupported by tracked migration history.",
+    "P08_B": "Current model-state findings are explained by the linear schema generations reconstructed here.",
+    "P10": "Candidate model retirement remains deferred to current dependency/governance review."
+  },
+  "canonical_mutation_performed": false,
+  "next": "P08-D semantic packet build/review"
+}

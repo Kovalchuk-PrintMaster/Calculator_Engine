@@ -1,0 +1,1797 @@
+{
+  "schema_version": "calculator_l0_p10_e_semantic_packet_manifest_v0_1",
+  "generated_at": "2026-10-08T20:50:55.392635+00:00",
+  "script_id": "forprint_calculator_l0_p10_e_semantic_packet_builder_v0_1",
+  "parent_packet": {
+    "id": "P10",
+    "name": "governance_coordination_and_legacy_state"
+  },
+  "packet": {
+    "id": "P10-E",
+    "name": "legacy_structural_db_ops_reference_and_architecture_era_docs",
+    "status": "PACKET_READY_FOR_SEMANTIC_REVIEW",
+    "purpose": "Legacy/structural architecture, DB/operator/reference/style/module docs. Classify current-useful versus stale historical architecture eras."
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean": true
+  },
+  "primary_file_count": 26,
+  "test_file_count": 0,
+  "primary_files": [
+    "docs/README.md",
+    "docs/architecture/01-HandBook.md",
+    "docs/architecture/02-architecture.md",
+    "docs/architecture/04-db.md",
+    "docs/architecture/data-model.md",
+    "docs/architecture/decisions/ADR-0001-structure.md",
+    "docs/architecture/overview.md",
+    "docs/architecture/project_tree.md",
+    "docs/db/README.md",
+    "docs/db/backups.md",
+    "docs/db/indexing.md",
+    "docs/db/migrations.md",
+    "docs/db/schema.md",
+    "docs/db/schema/tables.md",
+    "docs/modules/admin.md",
+    "docs/modules/api.md",
+    "docs/modules/rules.md",
+    "docs/ops/ci.md",
+    "docs/ops/runbooks/local-dev.md",
+    "docs/project_config/project_structure.txt",
+    "docs/project_config/project_target",
+    "docs/project_config/script_structure.txt",
+    "docs/reference/constants.md",
+    "docs/reference/settings.md",
+    "docs/style/api_backend_conventions.md",
+    "docs/style/test.txt"
+  ],
+  "source_records": [
+    {
+      "path": "docs/README.md",
+      "sha256": "aad5d91abd3677042590d4c6120874fd8af701b1c1af862cbb74505738ccdd1f",
+      "size_bytes": 1987,
+      "line_count": 30,
+      "headings": [
+        "# Документація проєкту — Calculator Engine",
+        "## Карта розділів"
+      ],
+      "date_tokens": [],
+      "path_tokens": [
+        "WSL/VS",
+        "architecture/data-model.md",
+        "architecture/decisions/ADR-0001-structure.md",
+        "architecture/overview.md",
+        "db/backups.md",
+        "db/indexing.md",
+        "db/migrations.md",
+        "db/schema.md",
+        "dry-run/apply/rollback",
+        "modules/admin.md",
+        "modules/api.md",
+        "modules/pricing.md",
+        "modules/rules.md",
+        "ops/ci.md",
+        "ops/runbooks/local-dev.md",
+        "reference/constants.md",
+        "reference/settings.md"
+      ],
+      "repo_path_presence": {
+        "WSL/VS": false,
+        "architecture/data-model.md": false,
+        "architecture/decisions/ADR-0001-structure.md": false,
+        "architecture/overview.md": false,
+        "db/backups.md": false,
+        "db/indexing.md": false,
+        "db/migrations.md": false,
+        "db/schema.md": false,
+        "dry-run/apply/rollback": false,
+        "modules/admin.md": false,
+        "modules/api.md": false,
+        "modules/pricing.md": false,
+        "modules/rules.md": false,
+        "ops/ci.md": false,
+        "ops/runbooks/local-dev.md": false,
+        "reference/constants.md": false,
+        "reference/settings.md": false
+      },
+      "repo_path_present_count": 0,
+      "repo_path_missing_count": 17,
+      "command_like_lines": [],
+      "term_groups": {
+        "frameworks": {
+          "alembic": 1
+        },
+        "persistence": {
+          "db": 4,
+          "migration": 1,
+          "migrations": 1,
+          "schema": 1,
+          "index": 1
+        },
+        "operator": {
+          "admin": 1,
+          "backup": 1,
+          "runbook": 1,
+          "ci": 4
+        },
+        "structure": {},
+        "ownership": {},
+        "legacy": {},
+        "api": {
+          "api": 2
+        }
+      }
+    },
+    {
+      "path": "docs/architecture/01-HandBook.md",
+      "sha256": "a406bc62d737b4fefd79c2089257a3443ea85cb7b1cddfc039814cf195a91ef4",
+      "size_bytes": 13098,
+      "line_count": 228,
+      "headings": [
+        "# 01 — HandBook (Посібник команди Calculator Engine)",
+        "## Зміст",
+        "## Принципи команди",
+        "## Словник термінів",
+        "## Архітектурні орієнтири",
+        "## Структура репозиторію",
+        "## Правила для файлів/скриптів (шаблон шапки)",
+        "# Далі — сам код з детальними коментарями до констант і функцій",
+        "## Код-стайл і статичний аналіз",
+        "## Гілки, комміти, PR, релізи",
+        "## Тестування й покриття",
+        "## Логування та спостережуваність",
+        "## Налаштування середовищ",
+        "## Секрети та безпека",
+        "## База даних і міграції",
+        "## API та контракти",
+        "## Операційні процедури",
+        "## Onboarding чекліст",
+        "## ADR — журнал технічних рішень",
+        "# Рішення: <назва>",
+        "## Контекст",
+        "## Рішення",
+        "## Статус",
+        "## План розвитку документації",
+        "### Де шукати що"
+      ],
+      "date_tokens": [],
+      "path_tokens": [
+        ".github/workflows/ci.yml",
+        ".venv_calculator/bin/activate",
+        "CI/CD",
+        "DB/Redis",
+        "DB/cache/IO",
+        "FastAPI/SQLAlchemy",
+        "app/main.py",
+        "config/.env",
+        "config/base.toml",
+        "config/dev.toml",
+        "config/prod.toml",
+        "docs/architecture/00-index.md",
+        "docs/architecture/02-architecture.md",
+        "docs/architecture/03-logging.md",
+        "docs/architecture/04-db.md",
+        "docs/architecture/adr",
+        "docs/notes/session-log.md",
+        "home/printmaster/calculator_engine/logs/",
+        "infra/db/docker-compose.yml",
+        "input/output",
+        "logs/app.csv",
+        "logs/autentification",
+        "logs/data_base",
+        "price/quote",
+        "requirements/app.txt",
+        "requirements/dev.txt",
+        "router/middleware",
+        "shared/config",
+        "src/calculator_engine"
+      ],
+      "repo_path_presence": {
+        ".github/workflows/ci.yml": true,
+        ".venv_calculator/bin/activate": true,
+        "CI/CD": false,
+        "DB/Redis": false,
+        "DB/cache/IO": false,
+        "FastAPI/SQLAlchemy": false,
+        "app/main.py": false,
+        "config/.env": false,
+        "config/base.toml": false,
+        "config/dev.toml": false,
+        "config/prod.toml": false,
+        "docs/architecture/00-index.md": false,
+        "docs/architecture/02-architecture.md": true,
+        "docs/architecture/03-logging.md": true,
+        "docs/architecture/04-db.md": true,
+        "docs/architecture/adr": false,
+        "docs/notes/session-log.md": false,
+        "home/printmaster/calculator_engine/logs/": false,
+        "infra/db/docker-compose.yml": false,
+        "input/output": false,
+        "logs/app.csv": true,
+        "logs/autentification": true,
+        "logs/data_base": true,
+        "price/quote": false,
+        "requirements/app.txt": true,
+        "requirements/dev.txt": true,
+        "router/middleware": false,
+        "shared/config": false,
+        "src/calculator_engine": false
+      },
+      "repo_path_present_count": 10,
+      "repo_path_missing_count": 19,
+      "command_like_lines": [],
+      "term_groups": {
+        "frameworks": {
+          "fastapi": 4,
+          "sqlalchemy": 2,
+          "alembic": 1,
+          "pydantic": 2,
+          "uvicorn": 1,
+          "pytest": 6
+        },
+        "persistence": {
+          "db": 12,
+          "postgres": 2,
+          "orm": 2,
+          "index": 2
+        },
+        "operator": {
+          "make ": 13,
+          "makefile": 2,
+          "ci": 7,
+          "docker": 2,
+          "venv": 3
+        },
+        "structure": {
+          "src/": 1,
+          "calculator_engine": 2,
+          "infra/": 2,
+          "requirements/": 3,
+          "docs/": 12
+        },
+        "ownership": {},
+        "legacy": {
+          "stub": 2
+        },
+        "api": {
+          "/health": 1,
+          "/meta": 2,
+          "/price/quote": 2,
+          "router": 2,
+          "api": 7
+        }
+      }
+    },
+    {
+      "path": "docs/architecture/02-architecture.md",
+      "sha256": "572fd9fb5739e61997b71e69ab6c45b223a6a0f05c25d7aadaeb69553211676d",
+      "size_bytes": 10213,
+      "line_count": 151,
+      "headings": [
+        "# 02. Архітектура проєкту «Calculator Engine»",
+        "## 1) Мета документа",
+        "## 2) Принципи проєктування",
+        "## 3) Огляд шарів та модулів",
+        "### 3.1) Шар `app`",
+        "### 3.2) Шар `domain`",
+        "### 3.3) Шар `infra`",
+        "### 3.4) Системні шари `config` і `shared`",
+        "## 4) Потік обробки HTTP‑запиту (high‑level)",
+        "## 5) Контракти та моделі (DTO)",
+        "## 6) Обробка помилок",
+        "## 7) Логування та request_id",
+        "## 8) Конфігурація та середовища",
+        "## 9) Тестування",
+        "## 10) CI/CD (коротко)",
+        "## 11) Безпека та відповідність",
+        "## 12) Дорожня карта (high‑level)"
+      ],
+      "date_tokens": [],
+      "path_tokens": [
+        ".venv/pip",
+        "01-handbook/README.md",
+        "400/404/409/422/500",
+        "CI/CD",
+        "CI/ops",
+        "FastAPI/SQLAlchemy",
+        "FastAPI/SQLAlchemy/Redis",
+        "HTTP/ASGI",
+        "Plain/Csv",
+        "Router/Endpoint",
+        "Uvicorn/ASGI",
+        "Uvicorn/Reverse",
+        "app/main.py",
+        "config/base.toml",
+        "doctor/status",
+        "engine/session/migrations",
+        "infra/logging/setup.py",
+        "logs/app.csv",
+        "meta/info",
+        "meta/ping",
+        "middleware/routers",
+        "price/quote",
+        "pricing/core.py",
+        "src/calculator_engine",
+        "staging/production"
+      ],
+      "repo_path_presence": {
+        ".venv/pip": false,
+        "01-handbook/README.md": false,
+        "400/404/409/422/500": false,
+        "CI/CD": false,
+        "CI/ops": false,
+        "FastAPI/SQLAlchemy": false,
+        "FastAPI/SQLAlchemy/Redis": false,
+        "HTTP/ASGI": false,
+        "Plain/Csv": false,
+        "Router/Endpoint": false,
+        "Uvicorn/ASGI": false,
+        "Uvicorn/Reverse": false,
+        "app/main.py": false,
+        "config/base.toml": false,
+        "doctor/status": false,
+        "engine/session/migrations": false,
+        "infra/logging/setup.py": false,
+        "logs/app.csv": true,
+        "meta/info": false,
+        "meta/ping": false,
+        "middleware/routers": false,
+        "price/quote": false,
+        "pricing/core.py": false,
+        "src/calculator_engine": false,
+        "staging/production": false
+      },
+      "repo_path_present_count": 1,
+      "repo_path_missing_count": 24,
+      "command_like_lines": [],
+      "term_groups": {
+        "frameworks": {
+          "fastapi": 6,
+          "sqlalchemy": 4,
+          "alembic": 1,
+          "pydantic": 4,
+          "uvicorn": 3,
+          "pytest": 5
+        },
+        "persistence": {
+          "db": 5,
+          "postgres": 2,
+          "orm": 5,
+          "migration": 1,
+          "migrations": 1,
+          "table": 1
+        },
+        "operator": {
+          "make ": 4,
+          "ci": 5,
+          "docker": 1,
+          "venv": 1
+        },
+        "structure": {
+          "src/": 1,
+          "calculator_engine": 1,
+          "infra/": 2
+        },
+        "ownership": {},
+        "legacy": {},
+        "api": {
+          "/health": 2,
+          "/meta": 3,
+          "/price/quote": 1,
+          "router": 4,
+          "endpoint": 1,
+          "api": 9
+        }
+      }
+    },
+    {
+      "path": "docs/architecture/04-db.md",
+      "sha256": "1c2d4838abcd730dd210476ede74231413250772bd7595d4050d8b9ce3e0afdd",
+      "size_bytes": 10786,
+      "line_count": 224,
+      "headings": [
+        "# 04. База даних і сховище даних",
+        "## 1) Мета документа",
+        "## 2) Поточний стан (MVP)",
+        "## 3) Цільова архітектура доступу до даних",
+        "### 3.1 Синхронний старт (простий шлях)",
+        "### 3.2 Перехід на async (за потреби масштабування)",
+        "### 3.3 Транзакції й шаблон доступу",
+        "## 4) Цільова схема (чернетка)",
+        "### 4.1 Типи та конвенції",
+        "### 4.2 Приклад DDL (чернетка)",
+        "## 5) Міграції (Alembic)",
+        "## 6) Локальна БД (docker-compose, dev)",
+        "## 7) Логування БД",
+        "## 8) Резервні копії (S3, опційно)",
+        "## 9) Безпека",
+        "## 10) Тестування даних",
+        "## 11) TODO / Подальші кроки"
+      ],
+      "date_tokens": [],
+      "path_tokens": [
+        "../handbook/README.md",
+        "Core/ORM",
+        "PostgreSQL/Redis/S3",
+        "RESTRICT/SET",
+        "deploy/compose",
+        "deploy/compose/docker-compose.yml",
+        "domain/pricing",
+        "infra/db",
+        "infra/db/base.py",
+        "infra/db/engine.py",
+        "infra/db/session.py",
+        "logs/app.csv",
+        "logs/data_base",
+        "price/quote",
+        "products/materials/pricing_rules/quotes/quote_items",
+        "requirements/dev.txt",
+        "settings/app_settings.py",
+        "settings/paths.py",
+        "valid_from/to",
+        "var/lib/postgresql/data"
+      ],
+      "repo_path_presence": {
+        "../handbook/README.md": false,
+        "Core/ORM": false,
+        "PostgreSQL/Redis/S3": false,
+        "RESTRICT/SET": false,
+        "deploy/compose": false,
+        "deploy/compose/docker-compose.yml": false,
+        "domain/pricing": false,
+        "infra/db": true,
+        "infra/db/base.py": false,
+        "infra/db/engine.py": false,
+        "infra/db/session.py": false,
+        "logs/app.csv": true,
+        "logs/data_base": true,
+        "price/quote": false,
+        "products/materials/pricing_rules/quotes/quote_items": false,
+        "requirements/dev.txt": true,
+        "settings/app_settings.py": true,
+        "settings/paths.py": true,
+        "valid_from/to": false,
+        "var/lib/postgresql/data": false
+      },
+      "repo_path_present_count": 6,
+      "repo_path_missing_count": 14,
+      "command_like_lines": [],
+      "term_groups": {
+        "frameworks": {
+          "fastapi": 2,
+          "sqlalchemy": 3,
+          "alembic": 7
+        },
+        "persistence": {
+          "db": 11,
+          "postgresql": 2,
+          "postgres": 13,
+          "orm": 5,
+          "migration": 1,
+          "migrations": 1,
+          "table": 7,
+          "index": 3
+        },
+        "operator": {
+          "make ": 2,
+          "migrate": 2,
+          "dump": 1,
+          "backup": 1,
+          "ci": 9,
+          "docker": 5
+        },
+        "structure": {
+          "calculator_engine": 1,
+          "infra/": 5,
+          "settings/": 2,
+          "requirements/": 1
+        },
+        "ownership": {},
+        "legacy": {},
+        "api": {
+          "/price/quote": 1,
+          "/materials": 1,
+          "endpoint": 1,
+          "api": 3
+        }
+      }
+    },
+    {
+      "path": "docs/architecture/data-model.md",
+      "sha256": "a663178e9f8139d86b3640d07caa5194c3fae988e9ee348064c8cd5a531ad0f3",
+      "size_bytes": 1567,
+      "line_count": 23,
+      "headings": [
+        "# Модель даних (огляд)",
+        "## Сутності (високий рівень)",
+        "## Поради по індексації",
+        "## Підхід до JSONB"
+      ],
+      "date_tokens": [],
+      "path_tokens": [],
+      "repo_path_presence": {},
+      "repo_path_present_count": 0,
+      "repo_path_missing_count": 0,
+      "command_like_lines": [],
+      "term_groups": {
+        "frameworks": {},
+        "persistence": {
+          "table": 1,
+          "index": 1
+        },
+        "operator": {
+          "ci": 5
+        },
+        "structure": {},
+        "ownership": {},
+        "legacy": {
+          "old": 1
+        },
+        "api": {}
+      }
+    },
+    {
+      "path": "docs/architecture/decisions/ADR-0001-structure.md",
+      "sha256": "4b00325331bba80cd0b322ef15a156aa97aecfe3f275a51ed27afdf92322b6d4",
+      "size_bytes": 1220,
+      "line_count": 22,
+      "headings": [
+        "# ADR-0001 — Структура репозиторію та правила",
+        "## Контекст",
+        "## Рішення",
+        "## Наслідки"
+      ],
+      "date_tokens": [
+        "2025-10-11"
+      ],
+      "path_tokens": [],
+      "repo_path_presence": {},
+      "repo_path_present_count": 0,
+      "repo_path_missing_count": 0,
+      "command_like_lines": [],
+      "term_groups": {
+        "frameworks": {},
+        "persistence": {},
+        "operator": {},
+        "structure": {
+          "src/": 1,
+          "calculator_engine": 1,
+          "infra/": 1
+        },
+        "ownership": {},
+        "legacy": {},
+        "api": {
+          "api": 1
+        }
+      }
+    },
+    {
+      "path": "docs/architecture/overview.md",
+      "sha256": "0a72178caa130e8297d1cc147c384b19d779fe76ec057fb7f638583564a646c0",
+      "size_bytes": 1531,
+      "line_count": 19,
+      "headings": [
+        "# Огляд архітектури",
+        "## Рівні",
+        "## Основні потоки",
+        "## Принципи"
+      ],
+      "date_tokens": [],
+      "path_tokens": [
+        "Bot/WebApp",
+        "DIFF/rollback",
+        "HTMX/Jinja2",
+        "Next.js/React",
+        "email/SMS",
+        "price/quote",
+        "tiers/options/audience"
+      ],
+      "repo_path_presence": {
+        "Bot/WebApp": false,
+        "DIFF/rollback": false,
+        "HTMX/Jinja2": false,
+        "Next.js/React": false,
+        "email/SMS": false,
+        "price/quote": false,
+        "tiers/options/audience": false
+      },
+      "repo_path_present_count": 0,
+      "repo_path_missing_count": 7,
+      "command_like_lines": [],
+      "term_groups": {
+        "frameworks": {
+          "fastapi": 1
+        },
+        "persistence": {
+          "postgresql": 1,
+          "postgres": 2
+        },
+        "operator": {
+          "ci": 2
+        },
+        "structure": {
+          "infra/": 1
+        },
+        "ownership": {},
+        "legacy": {},
+        "api": {
+          "/price/quote": 1,
+          "api": 4
+        }
+      }
+    },
+    {
+      "path": "docs/architecture/project_tree.md",
+      "sha256": "316bbd6ed0bdf417598c913ef481c5202a66f4b381965b15f37d1c899b09e77f",
+      "size_bytes": 2335,
+      "line_count": 66,
+      "headings": [
+        "# Project tree",
+        "## Top level"
+      ],
+      "date_tokens": [],
+      "path_tokens": [
+        "config/.env",
+        "env/config",
+        "runtime/shared",
+        "state/postgres",
+        "state/redis"
+      ],
+      "repo_path_presence": {
+        "config/.env": false,
+        "env/config": false,
+        "runtime/shared": false,
+        "state/postgres": false,
+        "state/redis": false
+      },
+      "repo_path_present_count": 0,
+      "repo_path_missing_count": 5,
+      "command_like_lines": [],
+      "term_groups": {
+        "frameworks": {
+          "django": 1,
+          "alembic": 1
+        },
+        "persistence": {
+          "db": 7,
+          "postgres": 3
+        },
+        "operator": {
+          "makefile": 1,
+          "admin": 2,
+          "dump": 1,
+          "restore": 1,
+          "backup": 2,
+          "docker": 2
+        },
+        "structure": {
+          "calculator_engine": 1,
+          "infra/": 1,
+          "support/": 2,
+          "settings/": 1,
+          "requirements/": 2,
+          "docs/": 1
+        },
+        "ownership": {
+          "canonical": 1
+        },
+        "legacy": {
+          "legacy": 1
+        },
+        "api": {
+          "api": 2
+        }
+      }
+    },
+    {
+      "path": "docs/db/README.md",
+      "sha256": "8a7696fde5df88f16839b62f8d6a1644df138dca9f4dd963d049771905b4db9d",
+      "size_bytes": 874,
+      "line_count": 18,
+      "headings": [
+        "# Документація по базі даних",
+        "## Призначення",
+        "## Актуальний DSN",
+        "## Міграції",
+        "## Схема",
+        "## Перевірка доступності БД"
+      ],
+      "date_tokens": [],
+      "path_tokens": [
+        "db/migrations",
+        "docs/db/migrations.md",
+        "docs/db/schema",
+        "docs/db/schema/tables.md",
+        "settings/app_settings.py"
+      ],
+      "repo_path_presence": {
+        "db/migrations": false,
+        "docs/db/migrations.md": true,
+        "docs/db/schema": true,
+        "docs/db/schema/tables.md": true,
+        "settings/app_settings.py": true
+      },
+      "repo_path_present_count": 4,
+      "repo_path_missing_count": 1,
+      "command_like_lines": [],
+      "term_groups": {
+        "frameworks": {
+          "alembic": 1
+        },
+        "persistence": {
+          "db": 5,
+          "postgres": 1,
+          "migration": 2,
+          "migrations": 2,
+          "schema": 2,
+          "table": 1
+        },
+        "operator": {
+          "make ": 1
+        },
+        "structure": {
+          "settings/": 1,
+          "docs/": 3
+        },
+        "ownership": {},
+        "legacy": {},
+        "api": {}
+      }
+    },
+    {
+      "path": "docs/db/backups.md",
+      "sha256": "98a099fa69a99a7d322ac4fba4d644a503fa046c618bbef3a31aa5ee743a7d7c",
+      "size_bytes": 660,
+      "line_count": 12,
+      "headings": [
+        "# Бекапи та відновлення",
+        "## Політика бекапів",
+        "## WAL-архівація (пізніше)",
+        "## Тести відновлення"
+      ],
+      "date_tokens": [],
+      "path_tokens": [
+        "stage/ok"
+      ],
+      "repo_path_presence": {
+        "stage/ok": false
+      },
+      "repo_path_present_count": 0,
+      "repo_path_missing_count": 1,
+      "command_like_lines": [],
+      "term_groups": {
+        "frameworks": {},
+        "persistence": {},
+        "operator": {
+          "dump": 1,
+          "backup": 1
+        },
+        "structure": {},
+        "ownership": {},
+        "legacy": {},
+        "api": {
+          "api": 1
+        }
+      }
+    },
+    {
+      "path": "docs/db/indexing.md",
+      "sha256": "c9be429f311bae13ff123bf62b39011b791b20da2f85d22b2206fe0c0bf0c385",
+      "size_bytes": 856,
+      "line_count": 17,
+      "headings": [
+        "# Індекси та продуктивність",
+        "## Загальні правила",
+        "## JSONB",
+        "## Аналіз",
+        "## В’юхи"
+      ],
+      "date_tokens": [],
+      "path_tokens": [],
+      "repo_path_presence": {},
+      "repo_path_present_count": 0,
+      "repo_path_missing_count": 0,
+      "command_like_lines": [],
+      "term_groups": {
+        "frameworks": {},
+        "persistence": {
+          "index": 1
+        },
+        "operator": {},
+        "structure": {},
+        "ownership": {},
+        "legacy": {},
+        "api": {}
+      }
+    },
+    {
+      "path": "docs/db/migrations.md",
+      "sha256": "8881ca9c9d07e65abfb7b6385ff0dca1a4ab43139551cbcc792b563f50a6e2e3",
+      "size_bytes": 997,
+      "line_count": 17,
+      "headings": [
+        "# Міграції (Alembic)",
+        "## Політика міграцій",
+        "## Приклад життєвого циклу",
+        "## Налаштування Alembic"
+      ],
+      "date_tokens": [],
+      "path_tokens": [
+        "ADR/Issue",
+        "local/stage/prod"
+      ],
+      "repo_path_presence": {
+        "ADR/Issue": false,
+        "local/stage/prod": false
+      },
+      "repo_path_present_count": 0,
+      "repo_path_missing_count": 2,
+      "command_like_lines": [],
+      "term_groups": {
+        "frameworks": {
+          "alembic": 4
+        },
+        "persistence": {},
+        "operator": {},
+        "structure": {},
+        "ownership": {},
+        "legacy": {},
+        "api": {}
+      }
+    },
+    {
+      "path": "docs/db/schema.md",
+      "sha256": "233e28792d04693949b17b5cb4ec355eebf6e75ff7fb9c57455151cd11d8f231",
+      "size_bytes": 1433,
+      "line_count": 25,
+      "headings": [
+        "# База даних: схема та конвенції",
+        "## Рівні моделі",
+        "## Іменування",
+        "## JSONB стратегія",
+        "## Версіонування/майбутні ціни",
+        "## Матеріалізовані в’юхи"
+      ],
+      "date_tokens": [],
+      "path_tokens": [],
+      "repo_path_presence": {},
+      "repo_path_present_count": 0,
+      "repo_path_missing_count": 0,
+      "command_like_lines": [],
+      "term_groups": {
+        "frameworks": {},
+        "persistence": {},
+        "operator": {
+          "ci": 3
+        },
+        "structure": {},
+        "ownership": {},
+        "legacy": {},
+        "api": {}
+      }
+    },
+    {
+      "path": "docs/db/schema/tables.md",
+      "sha256": "b285ee0b98b0856e17c0ce29b94768d3443c4c8bf5b3d3634ee971d87d6b25c9",
+      "size_bytes": 839,
+      "line_count": 14,
+      "headings": [
+        "# Таблиці (чернетка)"
+      ],
+      "date_tokens": [],
+      "path_tokens": [],
+      "repo_path_presence": {},
+      "repo_path_present_count": 0,
+      "repo_path_missing_count": 0,
+      "command_like_lines": [],
+      "term_groups": {
+        "frameworks": {},
+        "persistence": {},
+        "operator": {
+          "ci": 1
+        },
+        "structure": {},
+        "ownership": {},
+        "legacy": {},
+        "api": {}
+      }
+    },
+    {
+      "path": "docs/modules/admin.md",
+      "sha256": "31dd4766c7e35db01c9188c383de044dd7a3eb98fbaa0ba6bf8059dd9f812658",
+      "size_bytes": 520,
+      "line_count": 19,
+      "headings": [],
+      "date_tokens": [],
+      "path_tokens": [
+        "HTMX/Jinja2",
+        "products/variants/tiers/options"
+      ],
+      "repo_path_presence": {
+        "HTMX/Jinja2": false,
+        "products/variants/tiers/options": false
+      },
+      "repo_path_present_count": 0,
+      "repo_path_missing_count": 2,
+      "command_like_lines": [],
+      "term_groups": {
+        "frameworks": {},
+        "persistence": {},
+        "operator": {
+          "admin": 1
+        },
+        "structure": {},
+        "ownership": {},
+        "legacy": {},
+        "api": {}
+      }
+    },
+    {
+      "path": "docs/modules/api.md",
+      "sha256": "465763e8d83fdb8ad3d1d176d5fa8e5afcd93fd766041d1e457d947c740f9b8c",
+      "size_bytes": 606,
+      "line_count": 13,
+      "headings": [
+        "# API (v1)",
+        "## Роутери",
+        "## Помилки"
+      ],
+      "date_tokens": [],
+      "path_tokens": [
+        "meta/info",
+        "meta/ping",
+        "price/quote"
+      ],
+      "repo_path_presence": {
+        "meta/info": false,
+        "meta/ping": false,
+        "price/quote": false
+      },
+      "repo_path_present_count": 0,
+      "repo_path_missing_count": 3,
+      "command_like_lines": [],
+      "term_groups": {
+        "frameworks": {},
+        "persistence": {},
+        "operator": {},
+        "structure": {},
+        "ownership": {},
+        "legacy": {},
+        "api": {
+          "/health": 1,
+          "/meta": 3,
+          "/price/quote": 1,
+          "api": 1
+        }
+      }
+    },
+    {
+      "path": "docs/modules/rules.md",
+      "sha256": "d116dbe5c9488f0201b45db75e9893d4e42a773861774b3a05f415501e9beebe",
+      "size_bytes": 369,
+      "line_count": 11,
+      "headings": [
+        "# Правила/політики (масові зміни)",
+        "## Життєвий цикл",
+        "## Формат політики (JSON)"
+      ],
+      "date_tokens": [],
+      "path_tokens": [],
+      "repo_path_presence": {},
+      "repo_path_present_count": 0,
+      "repo_path_missing_count": 0,
+      "command_like_lines": [],
+      "term_groups": {
+        "frameworks": {},
+        "persistence": {},
+        "operator": {},
+        "structure": {},
+        "ownership": {},
+        "legacy": {
+          "target": 1
+        },
+        "api": {}
+      }
+    },
+    {
+      "path": "docs/ops/ci.md",
+      "sha256": "7a8f99ab6f03edef816d230c5f0d1823f89c0d61d4afcc50ecbed533e38884e8",
+      "size_bytes": 383,
+      "line_count": 17,
+      "headings": [],
+      "date_tokens": [],
+      "path_tokens": [
+        "requirements/dev.txt"
+      ],
+      "repo_path_presence": {
+        "requirements/dev.txt": true
+      },
+      "repo_path_present_count": 1,
+      "repo_path_missing_count": 0,
+      "command_like_lines": [],
+      "term_groups": {
+        "frameworks": {
+          "pytest": 1
+        },
+        "persistence": {},
+        "operator": {
+          "ci": 1
+        },
+        "structure": {
+          "requirements/": 1
+        },
+        "ownership": {},
+        "legacy": {},
+        "api": {}
+      }
+    },
+    {
+      "path": "docs/ops/runbooks/local-dev.md",
+      "sha256": "0d1e9dfb8a1b1cf57b38cc8f9300b2abcdf4621fa463527be82062066addfc19",
+      "size_bytes": 415,
+      "line_count": 17,
+      "headings": [
+        "# http://localhost:8000/docs"
+      ],
+      "date_tokens": [],
+      "path_tokens": [
+        ".venv_calculator/bin/activate",
+        "8000/docs",
+        "requirements/dev.txt"
+      ],
+      "repo_path_presence": {
+        ".venv_calculator/bin/activate": true,
+        "8000/docs": false,
+        "requirements/dev.txt": true
+      },
+      "repo_path_present_count": 2,
+      "repo_path_missing_count": 1,
+      "command_like_lines": [
+        "pytest -q",
+        "python3 -m venv .venv_calculator",
+        "uvicorn calculator_engine.app.main:app --reload --port 8000"
+      ],
+      "term_groups": {
+        "frameworks": {
+          "uvicorn": 1,
+          "pytest": 2
+        },
+        "persistence": {},
+        "operator": {
+          "venv": 3
+        },
+        "structure": {
+          "calculator_engine": 1,
+          "requirements/": 1
+        },
+        "ownership": {},
+        "legacy": {},
+        "api": {
+          "api": 1
+        }
+      }
+    },
+    {
+      "path": "docs/project_config/project_structure.txt",
+      "sha256": "5112119392c445b6b325cc007524ebb8f3ba1ea3635566d3ec25322293a624d4",
+      "size_bytes": 38155,
+      "line_count": 919,
+      "headings": [],
+      "date_tokens": [],
+      "path_tokens": [
+        "A/B",
+        "Analytics/Monitoring",
+        "B2B/B2C",
+        "CRM/ERP",
+        "Celery/RQ",
+        "ClamAV/Cloud",
+        "DigitalOcean/Wasabi",
+        "EXPLAIN/ANALYZE",
+        "Email/SMS",
+        "Grafana/Loki",
+        "HTMX/Jinja2",
+        "Hetzner/Render",
+        "JWT/OAuth2",
+        "LiqPay/Fondy",
+        "NB/ECB",
+        "Next.js/WebApp",
+        "OpenAPI/Swagger",
+        "PDF/CSV",
+        "PostHog/events",
+        "RQ/Celery",
+        "Render/Fly/Hetzner",
+        "Rules/Constraints",
+        "S3/CDN",
+        "SERIALIZABLE/REPEATABLE",
+        "SVG/Canvas",
+        "Zustand/Redux",
+        "admin/policies",
+        "analytics/events",
+        "analytics/reports",
+        "api/v1/",
+        "api/v1/catalog",
+        "api/v1/config",
+        "api/v1/orders",
+        "api/v1/price/quote",
+        "auth/login",
+        "auth/me",
+        "b2b/b2c/partner",
+        "catalog/products",
+        "config/resolve",
+        "config/save",
+        "dry-run/DIFF/rollback",
+        "dry-run/apply/rollback",
+        "effective_from/to",
+        "fixed/percent/per_unit",
+        "forbid/auto-fix",
+        "if/then",
+        "jobs/sec",
+        "latency/cache",
+        "media/upload",
+        "old/new",
+        "orders/upload",
+        "payments/callback",
+        "price/bulk",
+        "price/preview",
+        "price/quote",
+        "prod/stage",
+        "push/redirect",
+        "rq-dashboard/Flower",
+        "rules_version/policy_run_at",
+        "success/fail",
+        "tax/rounding",
+        "tiers/options/audience",
+        "variants/products",
+        "version/label"
+      ],
+      "repo_path_presence": {
+        "A/B": false,
+        "Analytics/Monitoring": false,
+        "B2B/B2C": false,
+        "CRM/ERP": false,
+        "Celery/RQ": false,
+        "ClamAV/Cloud": false,
+        "DigitalOcean/Wasabi": false,
+        "EXPLAIN/ANALYZE": false,
+        "Email/SMS": false,
+        "Grafana/Loki": false,
+        "HTMX/Jinja2": false,
+        "Hetzner/Render": false,
+        "JWT/OAuth2": false,
+        "LiqPay/Fondy": false,
+        "NB/ECB": false,
+        "Next.js/WebApp": false,
+        "OpenAPI/Swagger": false,
+        "PDF/CSV": false,
+        "PostHog/events": false,
+        "RQ/Celery": false,
+        "Render/Fly/Hetzner": false,
+        "Rules/Constraints": false,
+        "S3/CDN": false,
+        "SERIALIZABLE/REPEATABLE": false,
+        "SVG/Canvas": false,
+        "Zustand/Redux": false,
+        "admin/policies": false,
+        "analytics/events": false,
+        "analytics/reports": false,
+        "api/v1/": false,
+        "api/v1/catalog": false,
+        "api/v1/config": false,
+        "api/v1/orders": false,
+        "api/v1/price/quote": false,
+        "auth/login": false,
+        "auth/me": false,
+        "b2b/b2c/partner": false,
+        "catalog/products": false,
+        "config/resolve": false,
+        "config/save": false,
+        "dry-run/DIFF/rollback": false,
+        "dry-run/apply/rollback": false,
+        "effective_from/to": false,
+        "fixed/percent/per_unit": false,
+        "forbid/auto-fix": false,
+        "if/then": false,
+        "jobs/sec": false,
+        "latency/cache": false,
+        "media/upload": false,
+        "old/new": false,
+        "orders/upload": false,
+        "payments/callback": false,
+        "price/bulk": false,
+        "price/preview": false,
+        "price/quote": false,
+        "prod/stage": false,
+        "push/redirect": false,
+        "rq-dashboard/Flower": false,
+        "rules_version/policy_run_at": false,
+        "success/fail": false,
+        "tax/rounding": false,
+        "tiers/options/audience": false,
+        "variants/products": false,
+        "version/label": false
+      },
+      "repo_path_present_count": 0,
+      "repo_path_missing_count": 64,
+      "command_like_lines": [],
+      "term_groups": {
+        "frameworks": {
+          "fastapi": 18,
+          "sqlalchemy": 4,
+          "alembic": 4,
+          "pydantic": 3,
+          "uvicorn": 1
+        },
+        "persistence": {
+          "db": 16,
+          "postgresql": 4,
+          "postgres": 14,
+          "orm": 1,
+          "schema": 1,
+          "table": 1,
+          "index": 1
+        },
+        "operator": {
+          "admin": 26,
+          "ci": 43,
+          "docker": 1
+        },
+        "structure": {},
+        "ownership": {
+          "crm": 2,
+          "gateway": 3
+        },
+        "legacy": {
+          "old": 3,
+          "target": 1
+        },
+        "api": {
+          "/price/quote": 16,
+          "router": 1,
+          "endpoint": 2,
+          "api": 77
+        }
+      }
+    },
+    {
+      "path": "docs/project_config/project_target",
+      "sha256": "c4d6c14ca9176c0f8f1c91e44085f106fa91dab40a484db4fe76d000d7f51986",
+      "size_bytes": 2445,
+      "line_count": 21,
+      "headings": [],
+      "date_tokens": [],
+      "path_tokens": [],
+      "repo_path_presence": {},
+      "repo_path_present_count": 0,
+      "repo_path_missing_count": 0,
+      "command_like_lines": [],
+      "term_groups": {
+        "frameworks": {
+          "sqlalchemy": 1
+        },
+        "persistence": {
+          "postgresql": 2,
+          "postgres": 2,
+          "sqlite": 1,
+          "orm": 1
+        },
+        "operator": {},
+        "structure": {},
+        "ownership": {},
+        "legacy": {},
+        "api": {}
+      }
+    },
+    {
+      "path": "docs/project_config/script_structure.txt",
+      "sha256": "8b00834b1ac2b15f1ed2601b654fd555a5cd11c4131649774b73579222e1ed0a",
+      "size_bytes": 3908,
+      "line_count": 43,
+      "headings": [],
+      "date_tokens": [],
+      "path_tokens": [
+        "home/printmaster/calculator_engine/logs",
+        "home/printmaster/calculator_engine/logs/autentification",
+        "home/printmaster/calculator_engine/logs/data_base"
+      ],
+      "repo_path_presence": {
+        "home/printmaster/calculator_engine/logs": false,
+        "home/printmaster/calculator_engine/logs/autentification": false,
+        "home/printmaster/calculator_engine/logs/data_base": false
+      },
+      "repo_path_present_count": 0,
+      "repo_path_missing_count": 3,
+      "command_like_lines": [],
+      "term_groups": {
+        "frameworks": {},
+        "persistence": {},
+        "operator": {},
+        "structure": {
+          "calculator_engine": 3
+        },
+        "ownership": {},
+        "legacy": {},
+        "api": {}
+      }
+    },
+    {
+      "path": "docs/reference/constants.md",
+      "sha256": "56d722f1d0754e5be62beccd73385f06d34776df3d3d6a8424737754c7ad92bc",
+      "size_bytes": 364,
+      "line_count": 8,
+      "headings": [],
+      "date_tokens": [],
+      "path_tokens": [],
+      "repo_path_presence": {},
+      "repo_path_present_count": 0,
+      "repo_path_missing_count": 0,
+      "command_like_lines": [],
+      "term_groups": {
+        "frameworks": {},
+        "persistence": {},
+        "operator": {},
+        "structure": {},
+        "ownership": {},
+        "legacy": {},
+        "api": {
+          "api": 1
+        }
+      }
+    },
+    {
+      "path": "docs/reference/settings.md",
+      "sha256": "62e9aa1fee20206288441328abac9dd8010784b6cbe87532a73d47b63482d794",
+      "size_bytes": 498,
+      "line_count": 23,
+      "headings": [],
+      "date_tokens": [],
+      "path_tokens": [
+        "config/base.toml"
+      ],
+      "repo_path_presence": {
+        "config/base.toml": false
+      },
+      "repo_path_present_count": 0,
+      "repo_path_missing_count": 1,
+      "command_like_lines": [],
+      "term_groups": {
+        "frameworks": {
+          "sqlalchemy": 1
+        },
+        "persistence": {
+          "postgres": 1
+        },
+        "operator": {
+          "backup": 1
+        },
+        "structure": {},
+        "ownership": {},
+        "legacy": {},
+        "api": {
+          "endpoint": 1
+        }
+      }
+    },
+    {
+      "path": "docs/style/api_backend_conventions.md",
+      "sha256": "8e980993230549362507d1d8a063233b995739eeebe2ee5184c2d7078f9c87de",
+      "size_bytes": 5948,
+      "line_count": 195,
+      "headings": [
+        "# API backend conventions",
+        "## Призначення",
+        "## 2. Додай короткий блок у",
+        "## Поточні правила для API backend",
+        "## 3. І ще корисна дрібниця"
+      ],
+      "date_tokens": [],
+      "path_tokens": [
+        "DB/logging/infrastructure",
+        "FastAPI/HTTP",
+        "app/docs",
+        "app/docs/architecture/project_tree.md",
+        "app/docs/modules/api.md",
+        "app/routers/doctor.py",
+        "apps/admin/manage.py",
+        "apps/api/backend/calculator_engine",
+        "cache/storage",
+        "constants/context/adapters",
+        "dataclass/value",
+        "domain/doctor/checks.py",
+        "engine/session/models",
+        "request/response",
+        "service/repository",
+        "settings/paths",
+        "shared/config.py",
+        "shared/paths.py"
+      ],
+      "repo_path_presence": {
+        "DB/logging/infrastructure": false,
+        "FastAPI/HTTP": false,
+        "app/docs": false,
+        "app/docs/architecture/project_tree.md": false,
+        "app/docs/modules/api.md": false,
+        "app/routers/doctor.py": false,
+        "apps/admin/manage.py": true,
+        "apps/api/backend/calculator_engine": true,
+        "cache/storage": false,
+        "constants/context/adapters": false,
+        "dataclass/value": false,
+        "domain/doctor/checks.py": false,
+        "engine/session/models": false,
+        "request/response": false,
+        "service/repository": false,
+        "settings/paths": false,
+        "shared/config.py": false,
+        "shared/paths.py": false
+      },
+      "repo_path_present_count": 2,
+      "repo_path_missing_count": 16,
+      "command_like_lines": [
+        "make test",
+        "python apps/admin/manage.py check"
+      ],
+      "term_groups": {
+        "frameworks": {
+          "fastapi": 7,
+          "django": 2,
+          "sqlalchemy": 1,
+          "pydantic": 4
+        },
+        "persistence": {
+          "db": 4,
+          "schema": 3
+        },
+        "operator": {
+          "make ": 1,
+          "admin": 1,
+          "ci": 2,
+          "docker": 1
+        },
+        "structure": {
+          "apps/admin": 1,
+          "apps/api": 4,
+          "calculator_engine": 15,
+          "settings/": 2,
+          "docs/": 2
+        },
+        "ownership": {},
+        "legacy": {
+          "skeleton": 1
+        },
+        "api": {
+          "router": 14,
+          "endpoint": 2,
+          "api": 18
+        }
+      }
+    },
+    {
+      "path": "docs/style/test.txt",
+      "sha256": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22",
+      "size_bytes": 3,
+      "line_count": 1,
+      "headings": [],
+      "date_tokens": [],
+      "path_tokens": [],
+      "repo_path_presence": {},
+      "repo_path_present_count": 0,
+      "repo_path_missing_count": 0,
+      "command_like_lines": [],
+      "term_groups": {
+        "frameworks": {},
+        "persistence": {},
+        "operator": {},
+        "structure": {},
+        "ownership": {},
+        "legacy": {},
+        "api": {}
+      }
+    }
+  ],
+  "aggregate_evidence": {
+    "date_tokens": [
+      "2025-10-11"
+    ],
+    "path_tokens": [
+      "../handbook/README.md",
+      ".github/workflows/ci.yml",
+      ".venv/pip",
+      ".venv_calculator/bin/activate",
+      "01-handbook/README.md",
+      "400/404/409/422/500",
+      "8000/docs",
+      "A/B",
+      "ADR/Issue",
+      "Analytics/Monitoring",
+      "B2B/B2C",
+      "Bot/WebApp",
+      "CI/CD",
+      "CI/ops",
+      "CRM/ERP",
+      "Celery/RQ",
+      "ClamAV/Cloud",
+      "Core/ORM",
+      "DB/Redis",
+      "DB/cache/IO",
+      "DB/logging/infrastructure",
+      "DIFF/rollback",
+      "DigitalOcean/Wasabi",
+      "EXPLAIN/ANALYZE",
+      "Email/SMS",
+      "FastAPI/HTTP",
+      "FastAPI/SQLAlchemy",
+      "FastAPI/SQLAlchemy/Redis",
+      "Grafana/Loki",
+      "HTMX/Jinja2",
+      "HTTP/ASGI",
+      "Hetzner/Render",
+      "JWT/OAuth2",
+      "LiqPay/Fondy",
+      "NB/ECB",
+      "Next.js/React",
+      "Next.js/WebApp",
+      "OpenAPI/Swagger",
+      "PDF/CSV",
+      "Plain/Csv",
+      "PostHog/events",
+      "PostgreSQL/Redis/S3",
+      "RESTRICT/SET",
+      "RQ/Celery",
+      "Render/Fly/Hetzner",
+      "Router/Endpoint",
+      "Rules/Constraints",
+      "S3/CDN",
+      "SERIALIZABLE/REPEATABLE",
+      "SVG/Canvas",
+      "Uvicorn/ASGI",
+      "Uvicorn/Reverse",
+      "WSL/VS",
+      "Zustand/Redux",
+      "admin/policies",
+      "analytics/events",
+      "analytics/reports",
+      "api/v1/",
+      "api/v1/catalog",
+      "api/v1/config",
+      "api/v1/orders",
+      "api/v1/price/quote",
+      "app/docs",
+      "app/docs/architecture/project_tree.md",
+      "app/docs/modules/api.md",
+      "app/main.py",
+      "app/routers/doctor.py",
+      "apps/admin/manage.py",
+      "apps/api/backend/calculator_engine",
+      "architecture/data-model.md",
+      "architecture/decisions/ADR-0001-structure.md",
+      "architecture/overview.md",
+      "auth/login",
+      "auth/me",
+      "b2b/b2c/partner",
+      "cache/storage",
+      "catalog/products",
+      "config/.env",
+      "config/base.toml",
+      "config/dev.toml",
+      "config/prod.toml",
+      "config/resolve",
+      "config/save",
+      "constants/context/adapters",
+      "dataclass/value",
+      "db/backups.md",
+      "db/indexing.md",
+      "db/migrations",
+      "db/migrations.md",
+      "db/schema.md",
+      "deploy/compose",
+      "deploy/compose/docker-compose.yml",
+      "docs/architecture/00-index.md",
+      "docs/architecture/02-architecture.md",
+      "docs/architecture/03-logging.md",
+      "docs/architecture/04-db.md",
+      "docs/architecture/adr",
+      "docs/db/migrations.md",
+      "docs/db/schema",
+      "docs/db/schema/tables.md",
+      "docs/notes/session-log.md",
+      "doctor/status",
+      "domain/doctor/checks.py",
+      "domain/pricing",
+      "dry-run/DIFF/rollback",
+      "dry-run/apply/rollback",
+      "effective_from/to",
+      "email/SMS",
+      "engine/session/migrations",
+      "engine/session/models",
+      "env/config",
+      "fixed/percent/per_unit",
+      "forbid/auto-fix",
+      "home/printmaster/calculator_engine/logs",
+      "home/printmaster/calculator_engine/logs/",
+      "home/printmaster/calculator_engine/logs/autentification",
+      "home/printmaster/calculator_engine/logs/data_base",
+      "if/then",
+      "infra/db",
+      "infra/db/base.py",
+      "infra/db/docker-compose.yml",
+      "infra/db/engine.py",
+      "infra/db/session.py",
+      "infra/logging/setup.py",
+      "input/output",
+      "jobs/sec",
+      "latency/cache",
+      "local/stage/prod",
+      "logs/app.csv",
+      "logs/autentification",
+      "logs/data_base",
+      "media/upload",
+      "meta/info",
+      "meta/ping",
+      "middleware/routers",
+      "modules/admin.md",
+      "modules/api.md",
+      "modules/pricing.md",
+      "modules/rules.md",
+      "old/new",
+      "ops/ci.md",
+      "ops/runbooks/local-dev.md",
+      "orders/upload",
+      "payments/callback",
+      "price/bulk",
+      "price/preview",
+      "price/quote",
+      "pricing/core.py",
+      "prod/stage",
+      "products/materials/pricing_rules/quotes/quote_items",
+      "products/variants/tiers/options",
+      "push/redirect",
+      "reference/constants.md",
+      "reference/settings.md",
+      "request/response",
+      "requirements/app.txt",
+      "requirements/dev.txt",
+      "router/middleware",
+      "rq-dashboard/Flower",
+      "rules_version/policy_run_at",
+      "runtime/shared",
+      "service/repository",
+      "settings/app_settings.py",
+      "settings/paths",
+      "settings/paths.py",
+      "shared/config",
+      "shared/config.py",
+      "shared/paths.py",
+      "src/calculator_engine",
+      "stage/ok",
+      "staging/production",
+      "state/postgres",
+      "state/redis",
+      "success/fail",
+      "tax/rounding",
+      "tiers/options/audience",
+      "valid_from/to",
+      "var/lib/postgresql/data",
+      "variants/products",
+      "version/label"
+    ],
+    "command_like_lines": [
+      "make test",
+      "pytest -q",
+      "python apps/admin/manage.py check",
+      "python3 -m venv .venv_calculator",
+      "uvicorn calculator_engine.app.main:app --reload --port 8000"
+    ],
+    "repo_path_present_reference_count": 26,
+    "repo_path_missing_reference_count": 180,
+    "term_groups": {
+      "frameworks": {
+        "alembic": 20,
+        "fastapi": 38,
+        "sqlalchemy": 16,
+        "pydantic": 13,
+        "uvicorn": 6,
+        "pytest": 14,
+        "django": 3
+      },
+      "persistence": {
+        "db": 64,
+        "migration": 5,
+        "migrations": 5,
+        "schema": 7,
+        "index": 9,
+        "postgres": 40,
+        "orm": 14,
+        "table": 11,
+        "postgresql": 9,
+        "sqlite": 1
+      },
+      "operator": {
+        "admin": 31,
+        "backup": 6,
+        "runbook": 1,
+        "ci": 82,
+        "make ": 21,
+        "makefile": 3,
+        "docker": 12,
+        "venv": 7,
+        "migrate": 2,
+        "dump": 3,
+        "restore": 1
+      },
+      "structure": {
+        "src/": 3,
+        "calculator_engine": 25,
+        "infra/": 12,
+        "requirements/": 8,
+        "docs/": 18,
+        "settings/": 6,
+        "support/": 2,
+        "apps/admin": 1,
+        "apps/api": 4
+      },
+      "ownership": {
+        "canonical": 1,
+        "crm": 2,
+        "gateway": 3
+      },
+      "legacy": {
+        "stub": 2,
+        "old": 4,
+        "legacy": 1,
+        "target": 2,
+        "skeleton": 1
+      },
+      "api": {
+        "api": 127,
+        "/health": 4,
+        "/meta": 8,
+        "/price/quote": 22,
+        "router": 21,
+        "endpoint": 7,
+        "/materials": 1
+      }
+    }
+  },
+  "semantic_questions": [
+    "Which files describe the current Django/FastAPI repository and which belong to earlier src-layout/SQLAlchemy/Alembic architecture generations?",
+    "Do docs/architecture/01-HandBook.md, 02-architecture.md, overview.md and project_tree.md agree on the current project structure?",
+    "Do any structural docs point to paths that no longer exist or omit the current apps/admin + apps/api/backend split?",
+    "Does ADR-0001-structure.md remain an applicable architecture decision or only historical rationale?",
+    "Do DB docs treat Alembic as current migration authority even though P08 proved Django migrations are current?",
+    "Do docs/db/migrations.md and docs/db/README.md contradict each other about Alembic currentness?",
+    "Do schema/table docs describe the old SQLAlchemy materials schema or the current Django catalog schema?",
+    "Do backup/restore docs match the currently supported db_dump_select/db_restore operator tooling and its safety limitations from P08?",
+    "Do indexing docs describe real current indexes or aspirational/manual recommendations?",
+    "Do admin/API/rules module docs match current mounted surfaces and ownership boundaries?",
+    "Do docs/modules/api.md still describe only the early /health /meta /price/quote skeleton, or the current 11-router application?",
+    "Do docs/modules/rules.md and reference/constants/settings docs describe current runtime semantics or old scaffolding?",
+    "Does docs/ops/ci.md match the actual CI surface, or should final dependency/build truth be deferred to P11?",
+    "Does local-dev runbook use current venv, Django/FastAPI commands and supported Make targets?",
+    "Do project_structure.txt, script_structure.txt and project_target describe current structure or an obsolete target tree?",
+    "Do style/convention docs remain useful independent of architecture drift?",
+    "Which DB/operator docs should be retained as current operator documentation versus historical migration-era context?",
+    "Which files should be CURRENT_CANONICAL, CURRENT_USEFUL, HISTORICAL_CONTEXT, SUPERSEDED, CONTRADICTS, UNCERTAIN_NEEDS_RECONCILIATION or CANDIDATE_RETIREMENT?",
+    "What should be REUSE / EXTEND / ADAPT / REPLACE / NEW for the legacy/structural documentation layer?"
+  ],
+  "cross_packet_context": {
+    "P07": "Current FastAPI runtime has 11 routers; legacy price/material routes remain mounted; logging docs are stale.",
+    "P08": "Current persistence generation is Django ORM + Django migrations; SQLAlchemy/Alembic are residual legacy substrate. db_dump_select/db_restore remain supported operator tooling, with restore safety limitations.",
+    "P09": "Direct Telegram and manual direct Library HTTP transport exist; no Integration Gateway adapter is present.",
+    "P10-C": "Makefile is mixed-generation; module manifest is invalid YAML; governance sync is received-only.",
+    "P10-D": "Current docs are mixed-generation: canonical boundary/result-policy docs coexist with stale logging/pricing and superseded local-catalog architecture.",
+    "P11": "Runtime configuration, dependency manifests, Docker and CI substrate are reviewed separately in P11; P10-E should not preempt that packet."
+  },
+  "tests_executed": false,
+  "make_target_executed": false,
+  "script_executed": false,
+  "coordination_command_executed": false,
+  "blueprint_sync_executed": false,
+  "application_import_performed": false,
+  "external_call_performed": false,
+  "db_access_performed": false,
+  "canonical_mutation_performed": false
+}

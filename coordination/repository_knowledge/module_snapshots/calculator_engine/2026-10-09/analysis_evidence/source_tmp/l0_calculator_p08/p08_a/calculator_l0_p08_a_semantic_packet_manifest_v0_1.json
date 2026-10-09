@@ -1,0 +1,1306 @@
+{
+  "schema_version": "calculator_l0_p08_a_semantic_packet_manifest_v0_1",
+  "generated_at": "2026-10-08T11:55:27.870167+00:00",
+  "script_id": "forprint_calculator_l0_p08_a_semantic_packet_builder_v0_1",
+  "parent_packet": {
+    "id": "P08",
+    "name": "django_admin_persistence_and_database_substrate"
+  },
+  "packet": {
+    "id": "P08-A",
+    "name": "django_project_shell_and_admin_operator_surface",
+    "status": "PACKET_READY_FOR_SEMANTIC_REVIEW",
+    "purpose": "Django project bootstrap, settings/URLs/ASGI/WSGI, admin registration and operator-facing admin shell."
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean": true
+  },
+  "prerequisites": {
+    "p01_to_p07": "SEMANTIC_REVIEW_COMPLETE",
+    "p08_internal_segmentation": "INTERNAL_SEGMENTATION_COMPLETE"
+  },
+  "primary_file_count": 21,
+  "supporting_dependency_count": 34,
+  "primary_files": [
+    "apps/admin/__init__.py",
+    "apps/admin/calc_admin/__init__.py",
+    "apps/admin/calc_admin/asgi.py",
+    "apps/admin/calc_admin/settings.py",
+    "apps/admin/calc_admin/urls.py",
+    "apps/admin/calc_admin/wsgi.py",
+    "apps/admin/catalog/__init__.py",
+    "apps/admin/catalog/admin.py",
+    "apps/admin/catalog/admin/__init__.py",
+    "apps/admin/catalog/admin/admin_calculation_jobs.py",
+    "apps/admin/catalog/admin/admin_capabilities.py",
+    "apps/admin/catalog/admin/admin_material_categories.py",
+    "apps/admin/catalog/admin/admin_materials.py",
+    "apps/admin/catalog/admin/admin_operation_types.py",
+    "apps/admin/catalog/admin/admin_pricing.py",
+    "apps/admin/catalog/admin/admin_product_templates.py",
+    "apps/admin/catalog/admin/admin_product_types.py",
+    "apps/admin/catalog/admin/admin_sizes.py",
+    "apps/admin/catalog/admin/admin_ui.py",
+    "apps/admin/catalog/apps.py",
+    "apps/admin/manage.py"
+  ],
+  "supporting_dependencies": [
+    "apps/admin/catalog/management/commands/diag_admin.py",
+    "apps/admin/catalog/management/commands/seed_catalog_foundation.py",
+    "apps/admin/catalog/management/commands/seed_catalog_i18n_demo.py",
+    "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py",
+    "apps/admin/catalog/management/commands/seed_ui_demo.py",
+    "apps/admin/catalog/management/commands/sync_catalog_from_library.py",
+    "apps/admin/catalog/migrations/0001_initial.py",
+    "apps/admin/catalog/migrations/0002_materialprice_operationprice.py",
+    "apps/admin/catalog/migrations/0003_material_name_i18n_materialcategory_description_i18n_and_more.py",
+    "apps/admin/catalog/migrations/0004_backfill_i18n_fields.py",
+    "apps/admin/catalog/migrations/0005_uiskin_uibrand_uibrandproducttemplatevisibility.py",
+    "apps/admin/catalog/migrations/0006_calculationjob.py",
+    "apps/admin/catalog/migrations/0007_configuratordraft.py",
+    "apps/admin/catalog/migrations/0008_catalogsyncrun_material_external_id_and_more.py",
+    "apps/admin/catalog/migrations/0009_impositionjob_and_more.py",
+    "apps/admin/catalog/migrations/0010_alter_configuratordraft_status.py",
+    "apps/admin/catalog/models.py",
+    "apps/admin/catalog/models_catalog/__init__.py",
+    "apps/admin/catalog/models_catalog/model_calculation_jobs.py",
+    "apps/admin/catalog/models_catalog/model_catalog_sync.py",
+    "apps/admin/catalog/models_catalog/model_configurator_draft.py",
+    "apps/admin/catalog/models_catalog/model_finishing_kind.py",
+    "apps/admin/catalog/models_catalog/model_material_aliases.py",
+    "apps/admin/catalog/models_catalog/model_material_categories.py",
+    "apps/admin/catalog/models_catalog/model_material_operation_capabilities.py",
+    "apps/admin/catalog/models_catalog/model_materials.py",
+    "apps/admin/catalog/models_catalog/model_operation_types.py",
+    "apps/admin/catalog/models_catalog/model_pricing.py",
+    "apps/admin/catalog/models_catalog/model_product_template_operations.py",
+    "apps/admin/catalog/models_catalog/model_product_templates.py",
+    "apps/admin/catalog/models_catalog/model_product_types.py",
+    "apps/admin/catalog/models_catalog/model_sizes.py",
+    "apps/admin/catalog/models_catalog/model_ui_brand_product_template_visibility.py",
+    "apps/admin/catalog/models_catalog/model_ui_brands.py"
+  ],
+  "support_symbol_hits": {
+    "admin.site.register": [
+      "apps/admin/catalog/admin/__init__.py",
+      "apps/admin/catalog/admin/admin_sizes.py",
+      "apps/admin/catalog/apps.py"
+    ],
+    "@admin.register": [
+      "apps/admin/catalog/admin/__init__.py",
+      "apps/admin/catalog/admin/admin_calculation_jobs.py",
+      "apps/admin/catalog/admin/admin_capabilities.py",
+      "apps/admin/catalog/admin/admin_material_categories.py",
+      "apps/admin/catalog/admin/admin_materials.py",
+      "apps/admin/catalog/admin/admin_operation_types.py",
+      "apps/admin/catalog/admin/admin_pricing.py",
+      "apps/admin/catalog/admin/admin_product_templates.py",
+      "apps/admin/catalog/admin/admin_product_types.py",
+      "apps/admin/catalog/admin/admin_ui.py"
+    ],
+    "INSTALLED_APPS": [
+      "apps/admin/calc_admin/settings.py"
+    ],
+    "DATABASES": [
+      "apps/admin/calc_admin/settings.py"
+    ],
+    "ROOT_URLCONF": [
+      "apps/admin/calc_admin/settings.py"
+    ],
+    "WSGI_APPLICATION": [
+      "apps/admin/calc_admin/settings.py"
+    ],
+    "ASGI_APPLICATION": [],
+    "catalog": [
+      "apps/admin/calc_admin/settings.py",
+      "apps/admin/catalog/admin/__init__.py",
+      "apps/admin/catalog/admin/admin_sizes.py",
+      "apps/admin/catalog/apps.py",
+      "apps/admin/catalog/management/commands/diag_admin.py",
+      "apps/admin/catalog/management/commands/seed_catalog_foundation.py",
+      "apps/admin/catalog/management/commands/seed_catalog_i18n_demo.py",
+      "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py",
+      "apps/admin/catalog/management/commands/seed_ui_demo.py",
+      "apps/admin/catalog/management/commands/sync_catalog_from_library.py",
+      "apps/admin/catalog/migrations/0001_initial.py",
+      "apps/admin/catalog/migrations/0002_materialprice_operationprice.py",
+      "apps/admin/catalog/migrations/0003_material_name_i18n_materialcategory_description_i18n_and_more.py",
+      "apps/admin/catalog/migrations/0004_backfill_i18n_fields.py",
+      "apps/admin/catalog/migrations/0005_uiskin_uibrand_uibrandproducttemplatevisibility.py",
+      "apps/admin/catalog/migrations/0006_calculationjob.py",
+      "apps/admin/catalog/migrations/0007_configuratordraft.py",
+      "apps/admin/catalog/migrations/0008_catalogsyncrun_material_external_id_and_more.py",
+      "apps/admin/catalog/migrations/0009_impositionjob_and_more.py",
+      "apps/admin/catalog/migrations/0010_alter_configuratordraft_status.py",
+      "apps/admin/catalog/models.py",
+      "apps/admin/catalog/models_catalog/__init__.py",
+      "apps/admin/catalog/models_catalog/model_catalog_sync.py",
+      "apps/admin/catalog/models_catalog/model_finishing_kind.py",
+      "apps/admin/catalog/models_catalog/model_material_aliases.py",
+      "apps/admin/catalog/models_catalog/model_material_categories.py",
+      "apps/admin/catalog/models_catalog/model_material_operation_capabilities.py",
+      "apps/admin/catalog/models_catalog/model_materials.py",
+      "apps/admin/catalog/models_catalog/model_operation_types.py",
+      "apps/admin/catalog/models_catalog/model_pricing.py",
+      "apps/admin/catalog/models_catalog/model_product_template_operations.py",
+      "apps/admin/catalog/models_catalog/model_product_templates.py",
+      "apps/admin/catalog/models_catalog/model_product_types.py",
+      "apps/admin/catalog/models_catalog/model_sizes.py",
+      "apps/admin/catalog/models_catalog/model_ui_brand_product_template_visibility.py",
+      "apps/admin/catalog/models_catalog/model_ui_brands.py",
+      "apps/admin/catalog/services/__init__.py",
+      "apps/admin/catalog/services/availability.py",
+      "apps/admin/catalog/services/brand_projection.py",
+      "apps/admin/catalog/services/brand_runtime.py",
+      "apps/admin/catalog/services/calculation_processor.py",
+      "apps/admin/catalog/services/catalog_sync.py",
+      "apps/admin/catalog/services/catalog_sync_alerts.py",
+      "apps/admin/catalog/services/imposition_service.py",
+      "apps/admin/catalog/services/library_client_http.py",
+      "apps/admin/catalog/services/pricing.py",
+      "apps/admin/catalog/services/projection.py",
+      "apps/admin/catalog/services/projection_boundaries.py",
+      "apps/admin/catalog/services/report_projection.py",
+      "apps/admin/catalog/services/route_builder.py"
+    ],
+    "CalculationJob": [
+      "apps/admin/catalog/admin/admin_calculation_jobs.py",
+      "apps/admin/catalog/migrations/0006_calculationjob.py",
+      "apps/admin/catalog/models_catalog/model_calculation_jobs.py",
+      "apps/admin/catalog/services/calculation_processor.py"
+    ],
+    "ConfiguratorDraft": [
+      "apps/admin/catalog/migrations/0007_configuratordraft.py",
+      "apps/admin/catalog/models_catalog/__init__.py",
+      "apps/admin/catalog/models_catalog/model_configurator_draft.py"
+    ],
+    "Material": [
+      "apps/admin/catalog/admin/admin_capabilities.py",
+      "apps/admin/catalog/admin/admin_material_categories.py",
+      "apps/admin/catalog/admin/admin_materials.py",
+      "apps/admin/catalog/admin/admin_pricing.py",
+      "apps/admin/catalog/management/commands/seed_catalog_foundation.py",
+      "apps/admin/catalog/management/commands/seed_catalog_i18n_demo.py",
+      "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py",
+      "apps/admin/catalog/migrations/0001_initial.py",
+      "apps/admin/catalog/migrations/0002_materialprice_operationprice.py",
+      "apps/admin/catalog/migrations/0004_backfill_i18n_fields.py",
+      "apps/admin/catalog/models_catalog/model_material_aliases.py",
+      "apps/admin/catalog/models_catalog/model_material_categories.py",
+      "apps/admin/catalog/models_catalog/model_material_operation_capabilities.py",
+      "apps/admin/catalog/models_catalog/model_materials.py",
+      "apps/admin/catalog/models_catalog/model_pricing.py",
+      "apps/admin/catalog/services/__init__.py",
+      "apps/admin/catalog/services/availability.py",
+      "apps/admin/catalog/services/calculation_processor.py",
+      "apps/admin/catalog/services/catalog_sync.py",
+      "apps/admin/catalog/services/library_client.py",
+      "apps/admin/catalog/services/library_client_fake.py",
+      "apps/admin/catalog/services/library_client_http.py",
+      "apps/admin/catalog/services/material_consumption.py",
+      "apps/admin/catalog/services/material_consumption_contracts.py",
+      "apps/admin/catalog/services/pricing.py",
+      "apps/admin/catalog/services/projection.py",
+      "apps/admin/catalog/services/route_builder.py"
+    ],
+    "ProductTemplate": [
+      "apps/admin/catalog/admin/admin_capabilities.py",
+      "apps/admin/catalog/admin/admin_product_templates.py",
+      "apps/admin/catalog/admin/admin_ui.py",
+      "apps/admin/catalog/management/commands/seed_catalog_foundation.py",
+      "apps/admin/catalog/management/commands/seed_catalog_i18n_demo.py",
+      "apps/admin/catalog/management/commands/seed_ui_demo.py",
+      "apps/admin/catalog/migrations/0001_initial.py",
+      "apps/admin/catalog/migrations/0004_backfill_i18n_fields.py",
+      "apps/admin/catalog/migrations/0005_uiskin_uibrand_uibrandproducttemplatevisibility.py",
+      "apps/admin/catalog/models_catalog/model_product_template_operations.py",
+      "apps/admin/catalog/models_catalog/model_product_templates.py",
+      "apps/admin/catalog/models_catalog/model_ui_brand_product_template_visibility.py",
+      "apps/admin/catalog/services/availability.py",
+      "apps/admin/catalog/services/calculation_processor.py",
+      "apps/admin/catalog/services/catalog_sync.py",
+      "apps/admin/catalog/services/imposition_service.py",
+      "apps/admin/catalog/services/library_client.py",
+      "apps/admin/catalog/services/library_client_fake.py",
+      "apps/admin/catalog/services/library_client_http.py",
+      "apps/admin/catalog/services/pricing.py",
+      "apps/admin/catalog/services/projection.py",
+      "apps/admin/catalog/services/route_builder.py"
+    ]
+  },
+  "django_check_deploy": {
+    "return_code": 0,
+    "output": "System check identified some issues:\n\nWARNINGS:\n?: (security.W004) You have not set a value for the SECURE_HSTS_SECONDS setting. If your entire site is served only over SSL, you may want to consider setting a value and enabling HTTP Strict Transport Security. Be sure to read the documentation first; enabling HSTS carelessly can cause serious, irreversible problems.\n?: (security.W008) Your SECURE_SSL_REDIRECT setting is not set to True. Unless your site should be available over both SSL and non-SSL connections, you may want to either set this setting True or configure a load balancer or reverse-proxy server to redirect all connections to HTTPS.\n?: (security.W009) Your SECRET_KEY has less than 50 characters, less than 5 unique characters, or it's prefixed with 'django-insecure-' indicating that it was generated automatically by Django. Please generate a long and random value, otherwise many of Django's security-critical features will be vulnerable to attack.\n?: (security.W012) SESSION_COOKIE_SECURE is not set to True. Using a secure-only session cookie makes it more difficult for network traffic sniffers to hijack user sessions.\n?: (security.W016) You have 'django.middleware.csrf.CsrfViewMiddleware' in your MIDDLEWARE, but you have not set CSRF_COOKIE_SECURE to True. Using a secure-only CSRF cookie makes it more difficult for network traffic sniffers to steal the CSRF token.\n?: (security.W018) You should not have DEBUG set to True in deployment.\n\nSystem check identified 6 issues (0 silenced).",
+    "interpretation": "Evidence only. A non-zero --deploy result may indicate deploy-hardening warnings/settings gaps; it is not automatically a P08-A semantic failure."
+  },
+  "semantic_questions": [
+    "What exact role does the Django project shell play in Calculator runtime versus operator/admin tooling?",
+    "Is Django admin a management UI over Calculator-local persistence, or does any admin surface claim canonical cross-module authority?",
+    "Which models are registered in admin and which operator actions/edits are exposed?",
+    "Do admin surfaces modify Calculator-local projections/snapshots only, or can they mutate data that should be owned by Library/CRM/Accounting/Warehouse/Prepress?",
+    "Are any admin registrations duplicated, shadowed, stale, or dependent on compatibility imports?",
+    "What DB/backend configuration is selected by settings.py and is it clearly Calculator-local persistence substrate?",
+    "Are there environment-dependent fallbacks/defaults that can silently switch persistence mode?",
+    "Do urls.py/asgi.py/wsgi.py expose only Django admin/operator surfaces, or are there extra runtime endpoints?",
+    "Does Django project startup activate external sync, seed, background work, or live integrations implicitly?",
+    "Are admin-side behaviors protected from being mistaken for public API/runtime authority?",
+    "What current code is REUSE / EXTEND / ADAPT / REPLACE / NEW after semantic reconciliation?"
+  ],
+  "cross_packet_notes": {
+    "P01_P06": "Admin surfaces may expose current Calculator-local business models, but admin presence does not transfer canonical ownership.",
+    "P04": "Library-origin catalog rows remain Calculator-local projections even if editable in Django admin.",
+    "P08_B": "Model field/constraint semantics are primary P08-B evidence; P08-A reviews only how operator/admin surfaces expose them.",
+    "P08_D": "Seed/sync/operator commands are reviewed separately in P08-D.",
+    "P09": "Any external sync/transport reference is evidence only and remains P09 authority-boundary work.",
+    "P11": "General dependency/build/runtime configuration remains P11 unless needed to explain Django shell behavior."
+  },
+  "canonical_mutation_performed": false,
+  "files": [
+    {
+      "path": "apps/admin/__init__.py",
+      "role": "PRIMARY",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "python_shape": {
+        "functions": [],
+        "classes": [],
+        "imports": []
+      }
+    },
+    {
+      "path": "apps/admin/calc_admin/__init__.py",
+      "role": "PRIMARY",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "python_shape": {
+        "functions": [],
+        "classes": [],
+        "imports": []
+      }
+    },
+    {
+      "path": "apps/admin/calc_admin/asgi.py",
+      "role": "PRIMARY",
+      "sha256": "38f4e8ad6c9411924862d74db7e463aa3eeffd841724277a59277bcb7e694306",
+      "size_bytes": 397,
+      "python_shape": {
+        "functions": [],
+        "classes": [],
+        "imports": [
+          "django.core.asgi.get_asgi_application",
+          "os"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/calc_admin/settings.py",
+      "role": "PRIMARY",
+      "sha256": "5c00cc8c3593ed9faf1031dd3477b2f7cb3defc90fd4df6c15d7251c6f971de0",
+      "size_bytes": 2858,
+      "python_shape": {
+        "functions": [],
+        "classes": [],
+        "imports": [
+          "dotenv.load_dotenv",
+          "os",
+          "pathlib.Path"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/calc_admin/urls.py",
+      "role": "PRIMARY",
+      "sha256": "e4c3a1ae2debb7d9401137f54aff98c16cb0d6fb1494268387ad088660d6a48f",
+      "size_bytes": 767,
+      "python_shape": {
+        "functions": [],
+        "classes": [],
+        "imports": [
+          "django.contrib.admin",
+          "django.urls.path"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/calc_admin/wsgi.py",
+      "role": "PRIMARY",
+      "sha256": "ee664decc42ef809c24ef02e29b85bc292bf96bac2251bf3d13c840cf814d4e3",
+      "size_bytes": 397,
+      "python_shape": {
+        "functions": [],
+        "classes": [],
+        "imports": [
+          "django.core.wsgi.get_wsgi_application",
+          "os"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/__init__.py",
+      "role": "PRIMARY",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "python_shape": {
+        "functions": [],
+        "classes": [],
+        "imports": []
+      }
+    },
+    {
+      "path": "apps/admin/catalog/admin.py",
+      "role": "PRIMARY",
+      "sha256": "8500afe9a10a6107ceb0dd7961c75ec4157fa742853d99bbfdfa585df37fe652",
+      "size_bytes": 72,
+      "python_shape": {
+        "functions": [],
+        "classes": [],
+        "imports": [
+          "admin.*"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/admin/__init__.py",
+      "role": "PRIMARY",
+      "sha256": "3a19711c39dca7a8e03be8cf3514c9ce332e7d0589cb7ffec924b89d81ac1f9e",
+      "size_bytes": 966,
+      "python_shape": {
+        "functions": [],
+        "classes": [],
+        "imports": [
+          "__future__.annotations",
+          "admin_calculation_jobs.*",
+          "admin_capabilities.*",
+          "admin_material_categories.*",
+          "admin_materials.*",
+          "admin_operation_types.*",
+          "admin_pricing.*",
+          "admin_product_templates.*",
+          "admin_product_types.*",
+          "admin_ui.*",
+          "importlib",
+          "pkgutil"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_calculation_jobs.py",
+      "role": "PRIMARY",
+      "sha256": "b47a23a930c35a1a5944bc55cfc27844fc44c5ab645548ba43c562351d0e0c70",
+      "size_bytes": 1018,
+      "python_shape": {
+        "functions": [],
+        "classes": [
+          "CalculationJobAdmin"
+        ],
+        "imports": [
+          "django.contrib.admin",
+          "models.CalculationJob"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_capabilities.py",
+      "role": "PRIMARY",
+      "sha256": "01cbfa6d05704cbe99bf99fe6bfa3ecb9665c679e673fb83fe950cc58a240788",
+      "size_bytes": 1339,
+      "python_shape": {
+        "functions": [],
+        "classes": [
+          "MaterialOperationCapabilityAdmin",
+          "ProductTemplateOperationAdmin"
+        ],
+        "imports": [
+          "django.contrib.admin",
+          "models.MaterialOperationCapability",
+          "models.ProductTemplateOperation"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_material_categories.py",
+      "role": "PRIMARY",
+      "sha256": "b3583cb5be5f872fe04e2bed2c88061b1a881257f192d2846c60894fe497d95d",
+      "size_bytes": 363,
+      "python_shape": {
+        "functions": [],
+        "classes": [
+          "MaterialCategoryAdmin"
+        ],
+        "imports": [
+          "django.contrib.admin",
+          "models.MaterialCategory"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_materials.py",
+      "role": "PRIMARY",
+      "sha256": "32e7a66dc2bc9d773f2f7aae4126fc025a91d837a24a11b339462e8938483508",
+      "size_bytes": 904,
+      "python_shape": {
+        "functions": [],
+        "classes": [
+          "MaterialAdmin",
+          "MaterialOperationCapabilityInline"
+        ],
+        "imports": [
+          "django.contrib.admin",
+          "models.Material",
+          "models.MaterialOperationCapability"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_operation_types.py",
+      "role": "PRIMARY",
+      "sha256": "89e912dbd1230afd020097e843d84270ad4dd544cb219421e9538998c1582be0",
+      "size_bytes": 490,
+      "python_shape": {
+        "functions": [],
+        "classes": [
+          "OperationTypeAdmin"
+        ],
+        "imports": [
+          "django.contrib.admin",
+          "models.OperationType"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_pricing.py",
+      "role": "PRIMARY",
+      "sha256": "ac07990b055bba4a607acd63977022d374a4147b88f5d6048f97772e2912f867",
+      "size_bytes": 921,
+      "python_shape": {
+        "functions": [],
+        "classes": [
+          "MaterialPriceAdmin",
+          "OperationPriceAdmin"
+        ],
+        "imports": [
+          "django.contrib.admin",
+          "models.MaterialPrice",
+          "models.OperationPrice"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_product_templates.py",
+      "role": "PRIMARY",
+      "sha256": "b1c5440a5bdb9c8977c3f8a265aea808252e750dd5e1da602ff27f032ed12d4d",
+      "size_bytes": 936,
+      "python_shape": {
+        "functions": [],
+        "classes": [
+          "ProductTemplateAdmin",
+          "ProductTemplateOperationInline"
+        ],
+        "imports": [
+          "django.contrib.admin",
+          "models.ProductTemplate",
+          "models.ProductTemplateOperation"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_product_types.py",
+      "role": "PRIMARY",
+      "sha256": "aab75d5367cbf22665cac93f17db9ea6ab0e122b1156d33ebef62cf2aa2f8842",
+      "size_bytes": 319,
+      "python_shape": {
+        "functions": [],
+        "classes": [
+          "ProductTypeAdmin"
+        ],
+        "imports": [
+          "django.contrib.admin",
+          "models.ProductType"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_sizes.py",
+      "role": "PRIMARY",
+      "sha256": "9d63af4736584bbcad9ab28c9e3b39b7d3cc403ba6a6944c2e4fa56b0687d406",
+      "size_bytes": 1650,
+      "python_shape": {
+        "functions": [
+          "before_import_row",
+          "dehydrate_kind_code"
+        ],
+        "classes": [
+          "Meta",
+          "SizeAdmin",
+          "SizeResource"
+        ],
+        "imports": [
+          "django.contrib.admin",
+          "import_export.admin.ImportExportModelAdmin",
+          "import_export.fields",
+          "import_export.resources",
+          "models.ProductKind",
+          "models.Size"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/admin/admin_ui.py",
+      "role": "PRIMARY",
+      "sha256": "6883995a3b92da5ff9cc691d60bbb0fb03fedebc2eeda6e095ddad55f92056cf",
+      "size_bytes": 1823,
+      "python_shape": {
+        "functions": [],
+        "classes": [
+          "UiBrandAdmin",
+          "UiBrandProductTemplateVisibilityAdmin",
+          "UiBrandProductTemplateVisibilityInline",
+          "UiSkinAdmin"
+        ],
+        "imports": [
+          "django.contrib.admin",
+          "models.UiBrand",
+          "models.UiBrandProductTemplateVisibility",
+          "models.UiSkin"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/apps.py",
+      "role": "PRIMARY",
+      "sha256": "1303b95542213d54521b400febca08f0b0f94aaa4e6b9afcf3412b9f0db51de7",
+      "size_bytes": 2344,
+      "python_shape": {
+        "functions": [
+          "ready"
+        ],
+        "classes": [
+          "CatalogConfig"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "admin",
+          "django.apps.AppConfig",
+          "django.apps.apps",
+          "django.contrib.admin",
+          "django.contrib.admin.ModelAdmin",
+          "import_export.admin.ImportExportModelAdmin",
+          "import_export.resources.modelresource_factory",
+          "models"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/manage.py",
+      "role": "PRIMARY",
+      "sha256": "e4cc9a46b95d79142af3f68fc6061a6ab75dc08bdc265bf99abe840c6f386d07",
+      "size_bytes": 518,
+      "python_shape": {
+        "functions": [],
+        "classes": [],
+        "imports": [
+          "django.core.management.execute_from_command_line",
+          "os",
+          "pathlib.Path",
+          "sys"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/management/commands/diag_admin.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "32c45b664e4bc998e4ad73ce8db9b7758c4565abf61c74c50b0485b68832b372",
+      "size_bytes": 1205,
+      "python_shape": {
+        "functions": [
+          "handle"
+        ],
+        "classes": [
+          "Command"
+        ],
+        "imports": [
+          "catalog",
+          "catalog.admin",
+          "catalog.models",
+          "django.apps.apps",
+          "django.contrib.admin",
+          "django.core.management.base.BaseCommand"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/management/commands/seed_catalog_foundation.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "ca9587e025657d288da589036af5ce8a3a7e1276e31c8331fbf8cba4717ae6ff",
+      "size_bytes": 15617,
+      "python_shape": {
+        "functions": [
+          "_seed_categories",
+          "_seed_operations",
+          "_seed_product_templates",
+          "_seed_product_types",
+          "handle"
+        ],
+        "classes": [
+          "CategorySeed",
+          "Command",
+          "OperationSeed",
+          "ProductTemplateSeed",
+          "ProductTypeSeed",
+          "TemplateOperationSeed"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "catalog.models.MaterialCategory",
+          "catalog.models.OperationType",
+          "catalog.models.ProductTemplate",
+          "catalog.models.ProductTemplateOperation",
+          "catalog.models.ProductType",
+          "catalog.utils.make_i18n_value",
+          "dataclasses.dataclass",
+          "django.core.management.base.BaseCommand",
+          "django.db.transaction"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/management/commands/seed_catalog_i18n_demo.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "5c9822af6a859eb1687efcacbe2ac0a90dc8d1b3f98a98fca7f97446d7c46a62",
+      "size_bytes": 12489,
+      "python_shape": {
+        "functions": [
+          "_apply",
+          "handle"
+        ],
+        "classes": [
+          "Command"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "catalog.models.Material",
+          "catalog.models.MaterialCategory",
+          "catalog.models.OperationType",
+          "catalog.models.ProductTemplate",
+          "catalog.models.ProductType",
+          "django.core.management.base.BaseCommand",
+          "django.db.transaction"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/management/commands/seed_catalog_pricing_demo.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "52aeab9937d7f0483b1a6740d9121cfe5acc2a3615d74edb0601908504044901",
+      "size_bytes": 2979,
+      "python_shape": {
+        "functions": [
+          "handle"
+        ],
+        "classes": [
+          "Command",
+          "OperationPriceSeed"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "catalog.models.Material",
+          "catalog.models.MaterialPrice",
+          "catalog.models.OperationPrice",
+          "catalog.models.OperationType",
+          "dataclasses.dataclass",
+          "decimal.Decimal",
+          "django.core.management.base.BaseCommand",
+          "django.db.transaction"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/management/commands/seed_ui_demo.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "f07ac600b5c1326c969ea768fdceef40be12e97de75dade3e4a53d91669d6693",
+      "size_bytes": 3908,
+      "python_shape": {
+        "functions": [
+          "_seed_brands",
+          "_seed_skins",
+          "_seed_visibilities",
+          "handle"
+        ],
+        "classes": [
+          "Command"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "catalog.models.ProductTemplate",
+          "catalog.models.UiBrand",
+          "catalog.models.UiBrandProductTemplateVisibility",
+          "catalog.models.UiSkin",
+          "django.core.management.base.BaseCommand",
+          "django.db.transaction"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/management/commands/sync_catalog_from_library.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "e9b2586af2ec16a9121d2b2d323eb1fd2b5078e7c99a3fb97cbb4b53a5b70598",
+      "size_bytes": 1916,
+      "python_shape": {
+        "functions": [
+          "add_arguments",
+          "handle"
+        ],
+        "classes": [
+          "Command"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "catalog.services.catalog_sync.run_catalog_sync",
+          "catalog.services.catalog_sync_alerts.notify_catalog_sync_issues",
+          "catalog.services.library_client_fake.FakeLibraryCatalogClient",
+          "catalog.services.library_client_http.LibraryHttpClient",
+          "datetime.datetime",
+          "django.core.management.base.BaseCommand"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0001_initial.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "1e482ab1cd4ea8453799be7c6caca0b53c002bb7dc948767836710924be3d7d9",
+      "size_bytes": 17991,
+      "python_shape": {
+        "functions": [],
+        "classes": [
+          "Migration"
+        ],
+        "imports": [
+          "django.db.migrations",
+          "django.db.models",
+          "django.db.models.deletion"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0002_materialprice_operationprice.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "584c82987608be09b19a0e09cb294da9d93ae82e180529db28084d9eec8a4101",
+      "size_bytes": 3750,
+      "python_shape": {
+        "functions": [],
+        "classes": [
+          "Migration"
+        ],
+        "imports": [
+          "decimal.Decimal",
+          "django.db.migrations",
+          "django.db.models",
+          "django.db.models.deletion"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0003_material_name_i18n_materialcategory_description_i18n_and_more.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "8e305f36a6e4746b365ec544e169888050825b49e2da128f594b39abecd7d1b8",
+      "size_bytes": 1821,
+      "python_shape": {
+        "functions": [],
+        "classes": [
+          "Migration"
+        ],
+        "imports": [
+          "django.db.migrations",
+          "django.db.models"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0004_backfill_i18n_fields.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "14e666e8e07b29d77f23c56dfcf46fa6c128cb7e6af66979f732c8bfe40da500",
+      "size_bytes": 2010,
+      "python_shape": {
+        "functions": [
+          "backfill_i18n_fields"
+        ],
+        "classes": [
+          "Migration"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "django.db.migrations"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0005_uiskin_uibrand_uibrandproducttemplatevisibility.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "9a68ce9ee34b4dd23159e3f7993879306d4947989c40a12abb66f66e1a27bd31",
+      "size_bytes": 5075,
+      "python_shape": {
+        "functions": [],
+        "classes": [
+          "Migration"
+        ],
+        "imports": [
+          "django.db.migrations",
+          "django.db.models",
+          "django.db.models.deletion"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0006_calculationjob.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "1ab3d06eaa44afa678d54746dffcb9e2c25a9a2b74fba66ac1105c73188a30ef",
+      "size_bytes": 4760,
+      "python_shape": {
+        "functions": [],
+        "classes": [
+          "Migration"
+        ],
+        "imports": [
+          "django.db.migrations",
+          "django.db.models",
+          "uuid"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0007_configuratordraft.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "66453bbd0c93533ec243f9a12d571ff4ad29d1aa797b04607ecf2e80ae58acde",
+      "size_bytes": 2327,
+      "python_shape": {
+        "functions": [],
+        "classes": [
+          "Migration"
+        ],
+        "imports": [
+          "django.db.migrations",
+          "django.db.models",
+          "uuid"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0008_catalogsyncrun_material_external_id_and_more.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "c36b204c7bf75b7b1b63d72bf97530ec5a05b796cc5632e796bca9a80154dde2",
+      "size_bytes": 7794,
+      "python_shape": {
+        "functions": [],
+        "classes": [
+          "Migration"
+        ],
+        "imports": [
+          "django.db.migrations",
+          "django.db.models",
+          "django.db.models.deletion",
+          "uuid"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0009_impositionjob_and_more.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "a88f552c740bb7b95f3aed33e14492b6d955645f2de0d43ece4248d812cca4c9",
+      "size_bytes": 3294,
+      "python_shape": {
+        "functions": [],
+        "classes": [
+          "Migration"
+        ],
+        "imports": [
+          "django.db.migrations",
+          "django.db.models",
+          "uuid"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0010_alter_configuratordraft_status.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "33509c212058b53f99fc58ae02253b80d281ddee22b346b08ec0f16e287ba777",
+      "size_bytes": 593,
+      "python_shape": {
+        "functions": [],
+        "classes": [
+          "Migration"
+        ],
+        "imports": [
+          "django.db.migrations",
+          "django.db.models"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "166e5fb1c595ea98834dc2dcbc19eadffb22aa07f31125f1e712e6280a13991a",
+      "size_bytes": 1324,
+      "python_shape": {
+        "functions": [
+          "_is_django_model"
+        ],
+        "classes": [],
+        "imports": [
+          "__future__.annotations",
+          "django.db.models",
+          "importlib",
+          "inspect",
+          "models_catalog",
+          "pkgutil"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/__init__.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "51b8d39220df40787dfb4420d1c70de9cd123605f260e6602a4c7c9406555ef1",
+      "size_bytes": 218,
+      "python_shape": {
+        "functions": [],
+        "classes": [],
+        "imports": [
+          "model_catalog_sync.CatalogSyncIssue",
+          "model_catalog_sync.CatalogSyncRun",
+          "model_configurator_draft.ConfiguratorDraft",
+          "model_imposition_job.ImpositionJob",
+          "model_sync_metadata.SyncSourceSystem"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_calculation_jobs.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "92bbd56497f2ffae45152cc721595f3f657e9bbe9a6cebc02496cf5314abfac8",
+      "size_bytes": 2928,
+      "python_shape": {
+        "functions": [
+          "__str__"
+        ],
+        "classes": [
+          "CalculationJob",
+          "CalculationSource",
+          "CalculationStatus",
+          "Meta"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "django.db.models",
+          "uuid.uuid4"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_catalog_sync.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "93a34825a5c2ba3a228f65ac56edf552441ba2ad07a9560cc06fccc9a5a35fc2",
+      "size_bytes": 2016,
+      "python_shape": {
+        "functions": [
+          "__str__"
+        ],
+        "classes": [
+          "CatalogSyncIssue",
+          "CatalogSyncRun",
+          "Meta",
+          "Status"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "django.db.models",
+          "uuid"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_configurator_draft.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "18d56dbc3593f97a80c475ceb7c2bed7b0ae643561b0422a0a3b8b18927c11d1",
+      "size_bytes": 1490,
+      "python_shape": {
+        "functions": [
+          "__str__"
+        ],
+        "classes": [
+          "ConfiguratorDraft",
+          "Meta",
+          "Status"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "django.db.models",
+          "uuid"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_finishing_kind.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "be2206f16d2ff2344cd2ceecbf355784c9fac5edca63f76a82c3667e80aea449",
+      "size_bytes": 428,
+      "python_shape": {
+        "functions": [
+          "__str__"
+        ],
+        "classes": [
+          "FinishingKind",
+          "Meta"
+        ],
+        "imports": [
+          "django.db.models"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_material_aliases.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "3ee8ee8291448dbd42c4c6db01ab93f2140d8a34e1e4b782edd559cd9f927cc7",
+      "size_bytes": 566,
+      "python_shape": {
+        "functions": [
+          "__str__"
+        ],
+        "classes": [
+          "MaterialAlias",
+          "Meta"
+        ],
+        "imports": [
+          "django.db.models"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_material_categories.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "64085adebc8870a1a6b103b39f46d27fdfd43df4a8bb4a9601d94aa028cfa906",
+      "size_bytes": 1426,
+      "python_shape": {
+        "functions": [
+          "__str__",
+          "get_description",
+          "get_name"
+        ],
+        "classes": [
+          "FormFactor",
+          "MaterialCategory",
+          "Meta"
+        ],
+        "imports": [
+          "catalog.utils.get_i18n_value",
+          "django.db.models",
+          "model_sync_metadata.SyncMetadataMixin"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_material_operation_capabilities.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "2e0c6bd1a51a7a0d13c9a6632aab95b1fe9a5eb291bf85becb547730f7211eb4",
+      "size_bytes": 1400,
+      "python_shape": {
+        "functions": [
+          "__str__"
+        ],
+        "classes": [
+          "MaterialOperationCapability",
+          "Meta"
+        ],
+        "imports": [
+          "django.db.models"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_materials.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "199fbb02603992efcd11d4259d95328c2ec1bb616ea960f19c0c158598a2875b",
+      "size_bytes": 1826,
+      "python_shape": {
+        "functions": [
+          "__str__",
+          "get_name"
+        ],
+        "classes": [
+          "Material",
+          "Meta"
+        ],
+        "imports": [
+          "catalog.utils.get_i18n_value",
+          "django.db.models",
+          "model_material_categories.FormFactor",
+          "model_sync_metadata.SyncMetadataMixin"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_operation_types.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "3ebb7c0f35ed0024bdd33135c58f5e817010636c97a42719d9eeffa12f86731e",
+      "size_bytes": 1605,
+      "python_shape": {
+        "functions": [
+          "__str__",
+          "get_description",
+          "get_name"
+        ],
+        "classes": [
+          "Meta",
+          "OperationGroup",
+          "OperationType"
+        ],
+        "imports": [
+          "catalog.utils.get_i18n_value",
+          "django.db.models",
+          "model_sync_metadata.SyncMetadataMixin"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_pricing.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "37551314066cacb02850d69113d6bdf479a3e02af10b4843ca11328ae9495e3f",
+      "size_bytes": 2170,
+      "python_shape": {
+        "functions": [
+          "__str__"
+        ],
+        "classes": [
+          "MaterialPrice",
+          "Meta",
+          "OperationPrice",
+          "PriceUnit"
+        ],
+        "imports": [
+          "__future__.annotations",
+          "decimal.Decimal",
+          "django.db.models"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_product_template_operations.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "8aa4448df880084093dd8c61419b91d0876c92354ee9487196a28118369e6958",
+      "size_bytes": 1511,
+      "python_shape": {
+        "functions": [
+          "__str__"
+        ],
+        "classes": [
+          "Meta",
+          "ProductTemplateOperation"
+        ],
+        "imports": [
+          "django.db.models"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_product_templates.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "58c2b00a837cf062caf75a30d692b9a0a2a3c2ed021b65f8520d88fc4693c0ff",
+      "size_bytes": 2163,
+      "python_shape": {
+        "functions": [
+          "__str__",
+          "get_description",
+          "get_name"
+        ],
+        "classes": [
+          "Meta",
+          "ProductTemplate"
+        ],
+        "imports": [
+          "catalog.utils.get_i18n_value",
+          "django.db.models",
+          "model_sync_metadata.SyncMetadataMixin"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_product_types.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "ef76bf2a360a4f5ed846083b72983efca882076344b9e58287ae0d09ae242993",
+      "size_bytes": 1151,
+      "python_shape": {
+        "functions": [
+          "__str__",
+          "get_description",
+          "get_name"
+        ],
+        "classes": [
+          "Meta",
+          "ProductType"
+        ],
+        "imports": [
+          "catalog.utils.get_i18n_value",
+          "django.db.models",
+          "model_sync_metadata.SyncMetadataMixin"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_sizes.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "dc0e138fb33fd605ef223da4500d4b86815e5073ffe01c943780fb3e06b3f0fe",
+      "size_bytes": 1355,
+      "python_shape": {
+        "functions": [
+          "__str__"
+        ],
+        "classes": [
+          "Meta",
+          "Size"
+        ],
+        "imports": [
+          "django.db.models"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_ui_brand_product_template_visibility.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "c51da35d56357666c095fa2fe75fb239799b350107bcd55393861b8411c75e8d",
+      "size_bytes": 1381,
+      "python_shape": {
+        "functions": [
+          "__str__"
+        ],
+        "classes": [
+          "Meta",
+          "UiBrandProductTemplateVisibility"
+        ],
+        "imports": [
+          "django.db.models"
+        ]
+      }
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_ui_brands.py",
+      "role": "SUPPORTING_DEPENDENCY",
+      "sha256": "a56ce8e23d35b78b0db4d66d4b2173993430fa7576b64f2670d49f0a7dcb3d59",
+      "size_bytes": 1067,
+      "python_shape": {
+        "functions": [
+          "__str__"
+        ],
+        "classes": [
+          "Meta",
+          "UiBrand"
+        ],
+        "imports": [
+          "django.db.models",
+          "model_sync_metadata.SyncMetadataMixin"
+        ]
+      }
+    }
+  ]
+}

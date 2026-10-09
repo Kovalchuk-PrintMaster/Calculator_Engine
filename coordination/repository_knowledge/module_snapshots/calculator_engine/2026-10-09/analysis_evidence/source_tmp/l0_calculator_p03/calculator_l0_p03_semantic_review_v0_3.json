@@ -1,0 +1,306 @@
+{
+  "schema_version": "calculator_l0_p03_semantic_review_v0_3",
+  "generated_at": "2026-09-28T15:25:50.292515+00:00",
+  "packet_id": "P03",
+  "packet_slug": "configurator_draft_context_preview_submit_lifecycle",
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "canonical_worktree_clean": true
+  },
+  "semantic_findings": {
+    "effective_runtime_lifecycle": [
+      "draft",
+      "configuration_in_progress",
+      "quote_ready",
+      "submitted"
+    ],
+    "archived_state_recognized": true,
+    "archived_transition_implemented": false,
+    "persisted_model_status_choices": [
+      "draft",
+      "quoted",
+      "submitted"
+    ],
+    "runtime_status_values": [
+      "quote_ready",
+      "submitted",
+      "archived",
+      "draft",
+      "configuration_in_progress"
+    ],
+    "runtime_only_statuses": [
+      "archived",
+      "configuration_in_progress",
+      "quote_ready"
+    ],
+    "model_only_statuses": [
+      "quoted"
+    ],
+    "model_runtime_status_contract_mismatch": true,
+    "quoted_runtime_state_used": false,
+    "draft_preview_uses_current_p01_pricing": true,
+    "draft_preview_uses_legacy_pricing_stub": false,
+    "submit_delegates_to_p02_intake": true,
+    "submit_preview_result_consistency_gate": true,
+    "submit_returns_calculation_job_and_reports": true,
+    "submit_creates_canonical_order": false,
+    "sequential_repeat_submit_guarded_by_terminal_flow_state": true,
+    "submit_is_idempotent_replay_contract": false,
+    "submit_idempotency_key_present": false,
+    "submit_transaction_atomic_present": false,
+    "submit_select_for_update_present": false,
+    "concurrent_duplicate_submit_guard": "NOT_PROVEN",
+    "terminal_draft_patch_guard_present": false,
+    "terminal_draft_mutability_gap": true,
+    "duplicate_submit_schema_definitions": {
+      "ConfiguratorDraftSubmitRequest": {
+        "count": 2,
+        "ast_equivalent": true
+      },
+      "ConfiguratorDraftSubmitContextSchema": {
+        "count": 2,
+        "ast_equivalent": true
+      },
+      "ConfiguratorDraftSubmitData": {
+        "count": 2,
+        "ast_equivalent": true
+      },
+      "ConfiguratorDraftSubmitEnvelope": {
+        "count": 2,
+        "ast_equivalent": true
+      }
+    },
+    "quote_preview_shadowing_duplicate": {
+      "definition_count": 2,
+      "first_decorated": true,
+      "second_decorated": false,
+      "first_args": [
+        "template_code",
+        "material_code",
+        "quantity",
+        "selected_operation_codes",
+        "context"
+      ],
+      "second_args": [
+        "template_code",
+        "material_code",
+        "quantity",
+        "selected_operation_codes"
+      ],
+      "second_uses_context_name": true,
+      "ast_equivalent": false
+    },
+    "focused_tests_passed": 18
+  },
+  "ownership_boundary": {
+    "calculator_owns": [
+      "configurator draft working-state lifecycle",
+      "draft readiness and step derivation",
+      "calculator quote preview consistency",
+      "calculator submit-to-calculation handoff",
+      "local submit snapshot evidence"
+    ],
+    "calculator_does_not_own": [
+      "canonical order lifecycle",
+      "canonical customer identity",
+      "canonical product/material catalog semantics",
+      "CRM workflow",
+      "Gateway transport authority",
+      "accounting truth",
+      "warehouse truth"
+    ]
+  },
+  "classification": [
+    {
+      "path": "apps/admin/catalog/migrations/0007_configuratordraft.py",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "initial_configurator_draft_schema_lineage",
+      "rationale": "Initial May-2026 schema lineage; status choices reflect the earlier draft/quoted/submitted generation."
+    },
+    {
+      "path": "apps/admin/catalog/migrations/0010_alter_configuratordraft_status.py",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "lifecycle_hardening_schema_lineage",
+      "rationale": "June lifecycle migration changed field width but retained stale draft/quoted/submitted choices."
+    },
+    {
+      "path": "apps/admin/catalog/models_catalog/model_configurator_draft.py",
+      "classification": "CONTRADICTS",
+      "role": "current_draft_persistence_with_stale_status_enum",
+      "rationale": "The persistence model is live, but its TextChoices omit configuration_in_progress, quote_ready and archived while retaining unused quoted."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/configuration_preview.py",
+      "classification": "CURRENT_USEFUL",
+      "primary_packet": "P04",
+      "role": "catalog_configuration_preview_transport",
+      "rationale": "Current standalone catalog/configuration preview surface; useful cross-evidence but not ConfiguratorDraft lifecycle authority."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/configurator_drafts.py",
+      "classification": "CONTRADICTS",
+      "role": "current_configurator_http_surface_with_duplicate_schema_residue",
+      "rationale": "Current draft HTTP API is live, but four submit response/request schema classes are defined twice in the same module."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/routers/quote_preview.py",
+      "classification": "CONTRADICTS",
+      "primary_packet": "P01/P04",
+      "role": "live_catalog_quote_preview_with_shadowing_legacy_definition",
+      "rationale": "The decorated route uses current pricing, but a second same-name undecorated function shadows the module symbol and contains stale/broken context handling."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/configurator_context.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "draft_context_and_quote_preview_semantics",
+      "rationale": "Current draft context and quote preview behavior; preview delegates to current P01 build_price_quote."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/configurator_drafts.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "draft_create_get_update_semantics",
+      "rationale": "Current draft working-state service; terminal-state patch mutability remains an explicit reconciliation gap."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/configurator_flow.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "effective_configurator_lifecycle_resolver",
+      "rationale": "Authoritative current runtime derivation of draft step/capability state."
+    },
+    {
+      "path": "apps/api/backend/calculator_engine/app/services/configurator_submit.py",
+      "classification": "CURRENT_CANONICAL",
+      "role": "draft_submit_and_consistency_gate",
+      "rationale": "Current submit path delegates into P02 intake and validates preview/result/report consistency before marking submitted."
+    },
+    {
+      "path": "docs/architecture/configurator_submit_consistency.md",
+      "classification": "CURRENT_USEFUL",
+      "role": "submit_consistency_boundary_document",
+      "rationale": "Matches current preview/submit/report consistency behavior and explicitly rejects foreign order/CRM/Gateway/accounting/warehouse ownership."
+    },
+    {
+      "path": "docs/configurator_draft_lifecycle.md",
+      "classification": "CURRENT_USEFUL",
+      "role": "runtime_lifecycle_document",
+      "rationale": "Matches runtime lifecycle states; archived is documented as optional/later and has no current transition surface."
+    },
+    {
+      "path": "support/fixtures/calculator/scenario_matrix_phase_a.json",
+      "classification": "CURRENT_USEFUL",
+      "primary_packet": "P01/P03",
+      "role": "cross_packet_configurator_calculation_fixture",
+      "rationale": "Current regression scenarios spanning pricing, preview, material estimate and submit."
+    },
+    {
+      "path": "support/tests/unit/test_calculation_scenario_matrix.py",
+      "classification": "CURRENT_USEFUL",
+      "primary_packet": "P01/P03",
+      "role": "cross_packet_end_to_end_regression",
+      "rationale": "Current scenario-level consistency evidence across draft preview, estimate and submit."
+    },
+    {
+      "path": "support/tests/unit/test_configurator_drafts_api.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "draft_create_get_patch_regression",
+      "rationale": "Current regression evidence for draft creation, brand defaults, reads, updates and validation."
+    },
+    {
+      "path": "support/tests/unit/test_configurator_drafts_context_api.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "draft_context_preview_regression",
+      "rationale": "Current context/preview readiness and incomplete-draft regression evidence."
+    },
+    {
+      "path": "support/tests/unit/test_configurator_flow_consistency.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "preview_estimate_submit_consistency_regression",
+      "rationale": "Current consistency evidence across calculator projections."
+    },
+    {
+      "path": "support/tests/unit/test_configurator_flow_lifecycle.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "effective_runtime_lifecycle_regression",
+      "rationale": "Proves draft -> configuration_in_progress -> quote_ready -> submitted transitions."
+    },
+    {
+      "path": "support/tests/unit/test_configurator_submit_consistency.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "submit_report_snapshot_consistency_regression",
+      "rationale": "Proves preview/submit/saved-report consistency and persisted submit snapshot evidence."
+    }
+  ],
+  "open_reconciliation_items": [
+    {
+      "id": "configurator_status_model_runtime_mismatch",
+      "severity": "structural_current",
+      "finding": "Model TextChoices expose draft/quoted/submitted while runtime persists configuration_in_progress and quote_ready and recognizes archived.",
+      "action_during_l0": "RECORD_ONLY"
+    },
+    {
+      "id": "terminal_draft_patch_mutability",
+      "severity": "behavior_needs_reconciliation",
+      "finding": "update_configurator_draft mutates draft fields before lifecycle resolution and has no explicit submitted/archived patch guard.",
+      "action_during_l0": "RECORD_ONLY"
+    },
+    {
+      "id": "submit_concurrency_idempotency",
+      "severity": "behavior_needs_reconciliation",
+      "finding": "Sequential re-submit is blocked by submitted lifecycle state, but submit carries no idempotency key and no explicit transaction/row lock; concurrent duplicate protection is not proven.",
+      "action_during_l0": "RECORD_ONLY"
+    },
+    {
+      "id": "configurator_router_duplicate_submit_schemas",
+      "severity": "bounded_cleanup_candidate",
+      "finding": "Four submit schema classes are duplicated identically in configurator_drafts.py.",
+      "action_during_l0": "RECORD_ONLY"
+    },
+    {
+      "id": "quote_preview_shadowing_definition",
+      "severity": "bounded_cleanup_candidate",
+      "finding": "quote_preview.py defines get_quote_preview twice; the first decorated route is live while the second undecorated symbol shadows it and references context without receiving context.",
+      "action_during_l0": "RECORD_ONLY"
+    }
+  ],
+  "reuse_extend_adapt_replace_new": {
+    "REUSE": [
+      "ConfiguratorDraft local working-state persistence",
+      "resolve_configurator_draft_flow_state runtime lifecycle semantics",
+      "build_configurator_draft_context",
+      "build_configurator_draft_quote_preview with current P01 pricing",
+      "submit preview/result consistency validator",
+      "P02 process_quote_intake handoff",
+      "current P03 regression suite"
+    ],
+    "EXTEND": [
+      "terminal-state regression coverage after lifecycle policy is reconciled",
+      "submit replay/concurrency coverage after desired semantics are explicitly decided"
+    ],
+    "ADAPT": [
+      "ConfiguratorDraft model status choices to the reconciled runtime lifecycle",
+      "draft update rules for submitted/archived terminal states",
+      "standalone catalog preview surfaces to clear primary P01/P04 ownership"
+    ],
+    "REPLACE": [
+      "duplicate submit schema declarations with one canonical declaration set",
+      "shadowing legacy get_quote_preview definition with one supported route implementation after bounded cleanup"
+    ],
+    "NEW": [
+      "No NEW implementation authorized during L0 P03 review"
+    ]
+  },
+  "cross_packet_notes": [
+    "configuration_preview.py is primarily P04 catalog projection/UI evidence",
+    "standalone quote_preview.py primarily crosses P01 pricing and P04 catalog preview",
+    "draft quote preview consumes P01 current build_price_quote",
+    "submit delegates to P02 process_quote_intake and produces CalculationJob/result reports",
+    "material-consumption endpoint behavior is primarily P05",
+    "saved report/output semantics are primarily P06"
+  ],
+  "focused_test_output": "..................                                                       [100%]\n18 passed in 3.54s",
+  "canonical_mutation_performed": false,
+  "p03_status": "SEMANTIC_REVIEW_COMPLETE",
+  "next": "P04 semantic packet build"
+}

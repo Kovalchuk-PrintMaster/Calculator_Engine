@@ -1,0 +1,200 @@
+{
+  "schema_version": "calculator_l0_p10_c_semantic_review_v0_1",
+  "generated_at": "2026-10-08T20:32:33.084115+00:00",
+  "script_id": "forprint_calculator_l0_p10_c_semantic_review_closeout_v0_1",
+  "parent_packet": {
+    "id": "P10",
+    "name": "governance_coordination_and_legacy_state"
+  },
+  "packet": {
+    "id": "P10-C",
+    "name": "operator_manifest_blueprint_sync_and_governance_tests",
+    "status": "SEMANTIC_REVIEW_COMPLETE"
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean_before": true
+  },
+  "semantic_conclusions": {
+    "make_target_count": 40,
+    "make_help_visible_target_count": 34,
+    "make_hidden_target_count": 6,
+    "make_hidden_targets": [
+      "blueprint-check",
+      "blueprint-pull",
+      "blueprint-sync-directives",
+      "coordination-check",
+      "ensure-env",
+      "tree"
+    ],
+    "blueprint_control_targets_hidden_from_help_count": 4,
+    "governance_check_non_mutating": false,
+    "governance_check_invokes_blueprint_pull": true,
+    "governance_check_invokes_directive_sync": true,
+    "governance_check_runs_module_check": false,
+    "coordination_fix_implemented": false,
+    "check_report_dedicated_runner_present_by_makefile_contract": false,
+    "status_report_dedicated_exporter_present_by_makefile_contract": false,
+    "makefile_direct_telegram_operator_transport_present": true,
+    "module_manifest_yaml_parseable": false,
+    "module_manifest_parse_error": "ScannerError: mapping values are not allowed here\n  in \"<unicode string>\", line 2, column 10:\n    module_id: calculator_engine\n             ^",
+    "blueprint_self_check_read_only": true,
+    "blueprint_self_check_structural_only": true,
+    "directive_sync_writes_received_dir": true,
+    "directive_sync_writes_prompt_index": true,
+    "directive_sync_manages_local_active_dir": false,
+    "directive_sync_manages_local_archived_dir": false,
+    "directive_sync_updates_current_status": false,
+    "directive_sync_enforces_exactly_one_active_prompt": false,
+    "directive_sync_all_or_nothing_on_missing_source": false,
+    "focused_governance_tests_passed": 10,
+    "focused_tests_prove_current_formal_prompt_contract": false,
+    "readme_useful_for_local_ops": true,
+    "readme_documents_blueprint_coordination": false,
+    "implementation_authorized_by_p10_c_review": false
+  },
+  "focused_test_output": "..........                                                               [100%]\n10 passed in 0.11s",
+  "findings": [
+    {
+      "id": "P10C-F01",
+      "title": "Makefile is broad but not a clean operator-facing functional map",
+      "detail": "It defines 40 explicit targets; 34 are visible through the help convention. Six are hidden, including blueprint-pull, blueprint-check, blueprint-sync-directives and coordination-check."
+    },
+    {
+      "id": "P10C-F02",
+      "title": "Governance check is mutating despite its name",
+      "detail": "governance-check invokes blueprint-pull and blueprint-sync-directives. The former runs git pull in the Blueprint repository and the latter writes Calculator received prompts/index state, so governance-check is not a pure readiness check."
+    },
+    {
+      "id": "P10C-F03",
+      "title": "Governance/operator placeholders are exposed as supported targets",
+      "detail": "coordination-fix explicitly reports that the automatic fixer is not implemented. check-report and status-report also contain fallback/deferred behavior rather than dedicated governed implementations."
+    },
+    {
+      "id": "P10C-F04",
+      "title": "Makefile exposes direct Telegram transport",
+      "detail": "telegram-check and telegram-send-test call api.telegram.org directly using Calculator credentials. This is operator-level evidence of the same direct-transport contradiction established in P09 against Integration Gateway ownership."
+    },
+    {
+      "id": "P10C-F05",
+      "title": "Module manifest is not valid YAML",
+      "detail": "forprint_module_manifest.yaml begins with a shell 'cat > ... <<YAML' wrapper and ends with the heredoc terminator. The embedded mapping is readable to humans but the tracked file cannot be parsed as the advertised YAML manifest."
+    },
+    {
+      "id": "P10C-F06",
+      "title": "Blueprint self-check is read-only but structural only",
+      "detail": "check_blueprint_instructions.py verifies configured Blueprint local path plus four required relative paths. It does not verify source branch/commit freshness, current directive identity, local active prompt or intake state."
+    },
+    {
+      "id": "P10C-F07",
+      "title": "Directive sync implements received-only import, not the current formal prompt workflow",
+      "detail": "sync_blueprint_directives.py copies active Blueprint directives into coordination/prompts/received and appends status=received entries. It has no active/archived local state management, no exactly-one-active enforcement and no current_status update."
+    },
+    {
+      "id": "P10C-F08",
+      "title": "Directive sync can leave partial local mutation on source failure",
+      "detail": "Available directives can be copied/appended and prompts/index.yaml is written before missing_sources is checked and return code 6 is emitted. The sync is therefore not all-or-nothing."
+    },
+    {
+      "id": "P10C-F09",
+      "title": "Existing governance tests can pass while the modern control contract is unsatisfied",
+      "detail": "The ten focused tests cover file existence, required Blueprint keys, Make target strings, received-only sync idempotency and documentation markers. They do not validate manifest YAML, help visibility, current status freshness, active/archived state, exactly one active prompt, current_status refresh or Gateway-mediated transport."
+    },
+    {
+      "id": "P10C-F10",
+      "title": "README remains useful but is governance-incomplete",
+      "detail": "The root README is a local development/admin/DB guide. It contains no Blueprint/coordination control workflow and therefore cannot serve as the complete current operator/control-plane description."
+    }
+  ],
+  "primary_classifications": [
+    {
+      "path": "Makefile",
+      "classification": "CONTRADICTS",
+      "role": "mixed_operator_map_with_current_commands_and_governance_transport_drift",
+      "rationale": "Many local operator targets remain useful, but the map exposes a deferred coordination-fix, hides four Blueprint control targets from make help, defines governance-check as a mutating pull/sync workflow, and exposes direct Telegram API targets despite Gateway transport ownership."
+    },
+    {
+      "path": "README.md",
+      "classification": "CURRENT_USEFUL",
+      "role": "local_development_and_db_operator_guide",
+      "rationale": "Still useful for local environment/admin/DB/test operation, but incomplete as the current module guide: it omits Blueprint coordination/governance and does not describe the reconciled integration/control state."
+    },
+    {
+      "path": "forprint_module_manifest.yaml",
+      "classification": "CONTRADICTS",
+      "role": "broken_machine_readable_module_manifest",
+      "rationale": "The tracked file contains shell heredoc wrapper lines around YAML, so yaml.safe_load fails. Its otherwise useful ownership/target content cannot serve as a valid machine-readable manifest."
+    },
+    {
+      "path": "scripts/check_blueprint_instructions.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "read_only_blueprint_structure_visibility_check",
+      "rationale": "Read-only and useful for required Blueprint path existence, but it does not verify branch/commit freshness, directive identity, local prompt state or formal intake completion."
+    },
+    {
+      "path": "scripts/sync_blueprint_directives.py",
+      "classification": "CONTRADICTS",
+      "role": "obsolete_received_only_prompt_sync_mutator",
+      "rationale": "Imports missing active Blueprint directives into received/ and prompts/index.yaml with local status=received, but does not implement active/archived state, exactly-one-active enforcement or current_status refresh required by the September workflow."
+    },
+    {
+      "path": "support/tests/unit/test_blueprint_coordination.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "basic_coordination_surface_regression_tests",
+      "rationale": "Useful existence/marker checks, but they do not prove freshness/currentness of status or the modern prompt-state execution gate."
+    },
+    {
+      "path": "support/tests/unit/test_blueprint_sync_directives.py",
+      "classification": "CONTRADICTS",
+      "role": "received_only_sync_contract_regression_test",
+      "rationale": "Correctly tests idempotent import into received/, but thereby codifies the older partial sync contract and does not test active/archived/current_status/exactly-one-active semantics."
+    },
+    {
+      "path": "support/tests/unit/test_boundary_docs.py",
+      "classification": "CURRENT_USEFUL",
+      "role": "boundary_document_marker_regression_tests",
+      "rationale": "Useful marker-level boundary tests, while behavioral enforcement and document freshness remain outside these tests."
+    }
+  ],
+  "reuse_extend_adapt_replace_new": {
+    "REUSE": [
+      "Current Makefile targets for local venv, tests, FastAPI, Django admin and supported DB operator tooling, subject to their packet-specific safety findings.",
+      "Read-only Blueprint structure self-check as a bounded visibility primitive.",
+      "Idempotent known-id handling and received/ import mechanics from sync_blueprint_directives.py.",
+      "Boundary-document marker tests and basic coordination-file existence checks.",
+      "README local-dev/admin/DB instructions that remain factually supported."
+    ],
+    "EXTEND": [
+      "Governance tests to validate a parseable module manifest, status freshness, received/active/archived state, exactly one active prompt and automatic prompt-index/current-status coherence.",
+      "Blueprint self-check with source revision/freshness and current directive identity evidence without turning it into a mutator.",
+      "Operator help coverage so every supported human-facing governance command appears in make help.",
+      "README with current governance/operator flow and reconciled architecture boundaries."
+    ],
+    "ADAPT": [
+      "sync_blueprint_directives.py into the established formal prompt-state workflow rather than received-only import.",
+      "governance-check into a clearly separated non-mutating check versus explicit pull/sync mutation workflow.",
+      "status-report/check-report from fallback text into real project-native reports before treating them as supported governance capabilities."
+    ],
+    "REPLACE": [
+      "The shell-wrapped forprint_module_manifest.yaml with a real YAML document.",
+      "Direct Telegram Make targets with Gateway-owned transport/operator workflow when the cross-module migration is formally authorized.",
+      "coordination-fix placeholder as an advertised operator command unless/until a real safe fixer exists."
+    ],
+    "NEW": [
+      "None authorized during P10-C semantic review.",
+      "Do not implement prompt activation, Gateway migration or manifest repair during L0 review; record them for the governed implementation phase."
+    ]
+  },
+  "tests_executed": true,
+  "make_target_executed": false,
+  "coordination_command_executed": false,
+  "blueprint_sync_executed": false,
+  "application_import_performed": false,
+  "external_call_performed": false,
+  "db_access_performed": false,
+  "canonical_mutation_performed": false,
+  "next": "P10-D semantic packet build/review"
+}

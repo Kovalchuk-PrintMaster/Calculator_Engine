@@ -1,0 +1,61 @@
+schema_version: forprint_module_knowledge_index_v0_1
+module_id: calculator_engine
+snapshot_date: 2026-10-09
+status: complete
+knowledge_base: coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/module_knowledge_base.yaml
+artifact_classification_registry: coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/artifact_classification_registry.yaml
+unresolved_decisions: coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/unresolved_decisions.yaml
+cleanup_work_package: coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/cleanup_work_package.yaml
+evidence_manifest: coordination/repository_knowledge/module_snapshots/calculator_engine/2026-10-09/evidence_manifest.json
+human_snapshot: coordination/reports/analysis/2026-10-09__calculator_engine__module_snapshot_v0_1.md
+roadmap_rebuild_input: coordination/reports/analysis/2026-10-09__calculator_engine__roadmap_rebuild_input_v0_1.yaml
+capability_records:
+  - id: L0-T01
+    area: pricing
+    sources:
+      - P01
+  - id: L0-T02
+    area: quote_execution
+    sources:
+      - P02
+  - id: L0-T03
+    area: configurator_lifecycle
+    sources:
+      - P03
+  - id: L0-T04
+    area: catalog_authority
+    sources:
+      - P04
+      - P10
+  - id: L0-T05
+    area: material_and_imposition
+    sources:
+      - P05
+  - id: L0-T06
+    area: output_contract
+    sources:
+      - P06
+      - P10
+  - id: L0-T07
+    area: runtime
+    sources:
+      - P07
+  - id: L0-T08
+    area: persistence
+    sources:
+      - P08
+      - P10
+      - P11
+  - id: L0-T09
+    area: integration
+    sources:
+      - P09
+      - P11
+  - id: L0-T10
+    area: governance
+    sources:
+      - P10
+  - id: L0-T11
+    area: build_and_config
+    sources:
+      - P11

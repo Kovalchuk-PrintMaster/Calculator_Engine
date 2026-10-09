@@ -1,0 +1,318 @@
+{
+  "schema_version": "calculator_l0_p10_e_semantic_review_v0_1",
+  "generated_at": "2026-10-08T21:02:28.820581+00:00",
+  "script_id": "forprint_calculator_l0_p10_e_semantic_review_closeout_v0_1",
+  "parent_packet": {
+    "id": "P10",
+    "name": "governance_coordination_and_legacy_state"
+  },
+  "packet": {
+    "id": "P10-E",
+    "name": "legacy_structural_db_ops_reference_and_architecture_era_docs",
+    "status": "SEMANTIC_REVIEW_COMPLETE"
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "upstream": "f09a66d3dcea1d9ceb9aa572da6a789a26682116",
+    "head_equals_upstream": true,
+    "canonical_worktree_clean_before": true
+  },
+  "semantic_conclusions": {
+    "primary_document_count": 26,
+    "classification_counts": {
+      "HISTORICAL_CONTEXT": 7,
+      "CONTRADICTS": 6,
+      "SUPERSEDED": 5,
+      "UNCERTAIN_NEEDS_RECONCILIATION": 5,
+      "CURRENT_USEFUL": 2,
+      "CANDIDATE_RETIREMENT": 1
+    },
+    "dominant_documentation_generation": "legacy_src_fastapi_sqlalchemy_alembic_htmx",
+    "p10e_contains_current_canonical_policy_document": false,
+    "accepted_adr_matches_current_repository_structure": false,
+    "accepted_adr_requires_reconciliation": true,
+    "current_persistence_migration_authority_is_django": true,
+    "alembic_current_migration_docs_valid": false,
+    "legacy_schema_respects_current_catalog_ownership": false,
+    "scheduled_s3_backup_policy_proven": false,
+    "bounded_dump_restore_operator_capability_previously_proven": true,
+    "admin_document_current": false,
+    "api_document_current_inventory": false,
+    "rules_document_matches_implemented_bulk_policy": false,
+    "local_dev_runbook_current": false,
+    "project_tree_current_useful": true,
+    "api_backend_conventions_current_useful": true,
+    "ci_truth_deferred_to_p11": true,
+    "settings_truth_deferred_to_p11": true,
+    "constants_truth_deferred_to_p11": true,
+    "missing_repo_path_reference_count_is_defect_count": false,
+    "style_test_candidate_retirement": true,
+    "implementation_authorized_by_p10_e_review": false
+  },
+  "findings": [
+    {
+      "id": "P10E-F01",
+      "title": "P10-E is predominantly legacy/historical documentation, not current policy",
+      "detail": "The dominant generation is src-layout + FastAPI + SQLAlchemy/Alembic + HTMX/Redis/S3. Current ownership/persistence/operator truth is newer and is documented more reliably in P08 and P10-D."
+    },
+    {
+      "id": "P10E-F02",
+      "title": "The accepted structure ADR no longer matches the repository",
+      "detail": "ADR-0001 remains status=accepted while mandating src-layout and PYTHONPATH=src. Current repository documentation shows app/apps/admin+api instead. This needs explicit ADR reconciliation, not an implicit rewrite."
+    },
+    {
+      "id": "P10E-F03",
+      "title": "Database migration documentation is internally stale against current Django persistence",
+      "detail": "docs/db/README.md says Alembic is planned; docs/db/migrations.md defines Alembic as the migration policy; 04-db.md centers SQLAlchemy engine/session. P08 established Django ORM + Django migrations as current."
+    },
+    {
+      "id": "P10E-F04",
+      "title": "Legacy DB/schema docs assign catalog/order authority to Calculator",
+      "detail": "data-model.md, schema.md and 04-db.md model products/variants/materials/tiers and even order/payment concepts locally. That ownership model is superseded by Library-canonical catalog and external operational authorities."
+    },
+    {
+      "id": "P10E-F05",
+      "title": "Backup policy claims exceed proven operator capability",
+      "detail": "backups.md states daily pg_dump to S3 with rotation, but P08 only established bounded db_dump_select/db_restore operator capability. The scheduled remote backup policy is unverified in this packet."
+    },
+    {
+      "id": "P10E-F06",
+      "title": "Admin and rules documents describe an older product/pricing control plane",
+      "detail": "admin.md describes HTMX/Jinja2 management of products/variants/tiers/options; rules.md describes mass tier policies. Current admin is Django, and filtered bulk policy update remains an explicit bounded gap."
+    },
+    {
+      "id": "P10E-F07",
+      "title": "API module documentation is only an early snapshot",
+      "detail": "modules/api.md documents /health, /meta and /price/quote only. P07 proved an 11-router FastAPI app; /price/quote survives as a legacy contradiction rather than the full current API."
+    },
+    {
+      "id": "P10E-F08",
+      "title": "Local development runbook still assumes the retired src-layout",
+      "detail": "It sets PYTHONPATH=src and launches calculator_engine.app.main:app. This conflicts with the current apps/api/backend package structure."
+    },
+    {
+      "id": "P10E-F09",
+      "title": "project_tree.md is the strongest structural document in P10-E",
+      "detail": "It reflects the newer app/apps/admin+api, support, settings and requirements structure. It remains CURRENT_USEFUL rather than canonical because residual infra/alembic/source references still need cleanup verification."
+    },
+    {
+      "id": "P10E-F10",
+      "title": "API backend conventions are useful but not fully implementation-neutral",
+      "detail": "The style document matches the current API package and layering conventions, but example DB adapters and the materials skeleton still carry residual legacy assumptions."
+    },
+    {
+      "id": "P10E-F11",
+      "title": "CI/settings/constants truth is deliberately deferred to P11",
+      "detail": "P10-E does not infer whether CI steps, config precedence, SQLAlchemy DSN, Redis/S3 settings or audience constants are current. Those claims require direct workflow/build/dependency/config evidence from P11."
+    },
+    {
+      "id": "P10E-F12",
+      "title": "The large missing-path count is not itself a defect count",
+      "detail": "The packet's path-token heuristic captures architecture labels, route-like strings, examples and historical target paths. Individual semantic review—not the aggregate 180 count—determines real drift."
+    },
+    {
+      "id": "P10E-F13",
+      "title": "style/test.txt has no durable semantic role",
+      "detail": "The file contains only 'ok' and is a bounded candidate for retirement during a governed cleanup, not during L0 review."
+    }
+  ],
+  "primary_classifications": [
+    {
+      "path": "docs/README.md",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "legacy_documentation_map",
+      "rationale": "Useful as a map of the older documentation generation, but it presents Alembic/pricing/admin documents that are no longer current architecture truth."
+    },
+    {
+      "path": "docs/architecture/01-HandBook.md",
+      "classification": "CONTRADICTS",
+      "role": "stale_team_handbook_presented_as_current",
+      "rationale": "Still speaks as a current handbook while prescribing src-layout, startup setup_logging(), SQLAlchemy/Alembic, old API skeleton and legacy Make/operator assumptions contradicted by later packets."
+    },
+    {
+      "path": "docs/architecture/02-architecture.md",
+      "classification": "SUPERSEDED",
+      "role": "draft_src_layout_fastapi_sqlalchemy_architecture",
+      "rationale": "Explicit 0.0.1 draft describing src/calculator_engine and SQLAlchemy-oriented infrastructure; later repository structure and Django persistence supersede it."
+    },
+    {
+      "path": "docs/architecture/04-db.md",
+      "classification": "SUPERSEDED",
+      "role": "draft_sqlalchemy_database_target_architecture",
+      "rationale": "Defines SQLAlchemy engine/session and old products/materials/pricing_rules ownership as the DB target. P08 established Django ORM/migrations as current and P10-D established Library-canonical catalog ownership."
+    },
+    {
+      "path": "docs/architecture/data-model.md",
+      "classification": "SUPERSEDED",
+      "role": "legacy_calculator_local_catalog_pricing_data_model",
+      "rationale": "Models products/variants/tiers/audience_pricing/policies as Calculator-local core data, superseded by current Library-canonical catalog and Django pricing/projection boundaries."
+    },
+    {
+      "path": "docs/architecture/decisions/ADR-0001-structure.md",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "accepted_adr_whose_src_layout_decision_no_longer_matches_repository",
+      "rationale": "The ADR is still marked accepted, but its src-layout decision and PYTHONPATH=src consequence no longer match the current repository generation. It needs an explicit superseding/reconciliation decision rather than silent reinterpretation."
+    },
+    {
+      "path": "docs/architecture/overview.md",
+      "classification": "SUPERSEDED",
+      "role": "legacy_full_stack_target_architecture",
+      "rationale": "Describes Redis/S3/HTMX, direct Telegram/payment/email flows, tier/options/audience pricing and order flow as target architecture; current ecosystem ownership and implementation have moved elsewhere."
+    },
+    {
+      "path": "docs/architecture/project_tree.md",
+      "classification": "CURRENT_USEFUL",
+      "role": "transitional_current_repository_tree",
+      "rationale": "Unlike the src-layout docs, it reflects the modern app/apps/admin+api, support, requirements and settings structure. Residual infra/alembic/source references mean it should be verified during later cleanup rather than treated as canonical."
+    },
+    {
+      "path": "docs/db/README.md",
+      "classification": "CONTRADICTS",
+      "role": "stale_db_entrypoint_with_alembic_plan",
+      "rationale": "Says Alembic is the planned migration mechanism and points DB guidance at that generation, while P08 proved current persistence/migration authority is Django."
+    },
+    {
+      "path": "docs/db/backups.md",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "unverified_scheduled_backup_policy",
+      "rationale": "States daily pg_dump-to-S3 rotation and future WAL policy, but P08 only proved bounded operator dump/restore capability. Scheduled S3 backup execution is not established by this packet."
+    },
+    {
+      "path": "docs/db/indexing.md",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "generic_indexing_guidance_for_legacy_jsonb_redis_model",
+      "rationale": "Contains generally sensible database advice, but its JSONB/Redis/materialized-view framing belongs to the older catalog/pricing model and is not evidence of current indexes."
+    },
+    {
+      "path": "docs/db/migrations.md",
+      "classification": "CONTRADICTS",
+      "role": "obsolete_alembic_migration_policy",
+      "rationale": "Explicitly defines Alembic as the migration mechanism and requires alembic.ini/alembic versions, contradicting current Django migration authority from P08."
+    },
+    {
+      "path": "docs/db/schema.md",
+      "classification": "SUPERSEDED",
+      "role": "legacy_calculator_local_catalog_order_schema",
+      "rationale": "Defines products/variants/tiers/audience_pricing/policies and future orders/payments inside the Calculator schema, superseded by current module ownership boundaries."
+    },
+    {
+      "path": "docs/db/schema/tables.md",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "early_schema_draft",
+      "rationale": "Explicitly a draft for future pricing-model implementation and lists products/orders/materials/pricing_rules before current ownership and persistence boundaries were established."
+    },
+    {
+      "path": "docs/modules/admin.md",
+      "classification": "CONTRADICTS",
+      "role": "obsolete_htmx_fastapi_admin_description",
+      "rationale": "Describes HTMX/Jinja2 administration of products/variants/tiers/options and policy runs; P08 established current admin/persistence generation as Django."
+    },
+    {
+      "path": "docs/modules/api.md",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "early_three_surface_api_snapshot",
+      "rationale": "Documents only /health, /meta and legacy /price/quote. P07 established an 11-router current FastAPI application while retaining /price/quote only as a legacy mounted path."
+    },
+    {
+      "path": "docs/modules/rules.md",
+      "classification": "CONTRADICTS",
+      "role": "unimplemented_bulk_pricing_policy_contract",
+      "rationale": "Presents dry-run/approve/apply/rollback mass tier mutation as a module contract, while the September reconciliation identified filtered_bulk_policy_update as a bounded implementation gap."
+    },
+    {
+      "path": "docs/ops/ci.md",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "ci_intent_deferred_to_p11_verification",
+      "rationale": "Lists a plausible ruff/black/mypy/pytest CI pipeline, but actual workflow/dependency/build truth belongs to P11 and is intentionally not inferred here."
+    },
+    {
+      "path": "docs/ops/runbooks/local-dev.md",
+      "classification": "CONTRADICTS",
+      "role": "obsolete_src_layout_local_dev_runbook",
+      "rationale": "Requires PYTHONPATH=src and launches calculator_engine.app.main:app from the old src-layout generation, inconsistent with the current apps/api/backend repository structure."
+    },
+    {
+      "path": "docs/project_config/project_structure.txt",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "early_architecture_brainstorm_and_target_design",
+      "rationale": "A large design exploration around Next.js, FastAPI+SQLAlchemy, Redis, HTMX, tiers, audience pricing and direct web/bot use. Valuable provenance, not current architecture truth."
+    },
+    {
+      "path": "docs/project_config/project_target",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "original_business_problem_statement",
+      "rationale": "Captures the original request for editable pricing, Telegram/web use, audience variants and admin bulk changes. It is intent provenance rather than a current technical contract."
+    },
+    {
+      "path": "docs/project_config/script_structure.txt",
+      "classification": "HISTORICAL_CONTEXT",
+      "role": "early_script_authoring_and_logging_expectations",
+      "rationale": "Preserves useful intent about documented dependencies, explicit paths, logs and doctor-like diagnostics, but hard-coded /home/printmaster paths and per-script conventions predate current repo/governance standards."
+    },
+    {
+      "path": "docs/reference/constants.md",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "small_runtime_reference_pending_p11_source_validation",
+      "rationale": "DEFAULT_CURRENCY and audience names may still be useful declarations, but P01 showed audience references do not imply implemented audience pricing modifiers. Exact runtime/config truth should be reconciled with P11."
+    },
+    {
+      "path": "docs/reference/settings.md",
+      "classification": "UNCERTAIN_NEEDS_RECONCILIATION",
+      "role": "legacy_settings_reference_pending_p11",
+      "rationale": "Describes config precedence plus SQLAlchemy DSN, Redis and S3 keys. Current settings/dependency truth is explicitly deferred to P11."
+    },
+    {
+      "path": "docs/style/api_backend_conventions.md",
+      "classification": "CURRENT_USEFUL",
+      "role": "current_api_layering_and_import_style_with_legacy_adapter_examples",
+      "rationale": "Uses the current apps/api/backend/calculator_engine package and useful app/domain/adapters/shared boundaries, while some DB adapter examples and materials-skeleton notes still reflect residual legacy implementation."
+    },
+    {
+      "path": "docs/style/test.txt",
+      "classification": "CANDIDATE_RETIREMENT",
+      "role": "no_semantic_value_placeholder_file",
+      "rationale": "Contains only 'ok' and contributes no architecture, operator, style or governance contract."
+    }
+  ],
+  "reuse_extend_adapt_replace_new": {
+    "REUSE": [
+      "docs/architecture/project_tree.md as a transitional repository map, after verification of residual infra/alembic/source entries.",
+      "docs/style/api_backend_conventions.md layering/import guidance for the current API package, excluding stale adapter examples.",
+      "General zero-downtime migration and indexing principles only as technology-neutral engineering guidance, not as evidence of current Alembic/JSONB implementation.",
+      "Original project_target and project_structure materials as provenance for product goals and historical design reasoning."
+    ],
+    "EXTEND": [
+      "A future current docs index that clearly separates current policy, current implementation, historical architecture and operator runbooks.",
+      "Current DB operator docs around proven dump/restore tooling, including restore safety guards and current Django migration flow.",
+      "project_tree.md with explicit current/legacy labels after exact path verification.",
+      "API conventions with current persistence adapter examples and explicit ownership/Gateway boundaries."
+    ],
+    "ADAPT": [
+      "ADR-0001 by explicitly marking it superseded or issuing a successor ADR for the current repository structure.",
+      "Backup docs from aspirational S3 schedule wording to evidence-based implemented capability plus separately labeled desired policy.",
+      "Reference constants/settings docs after P11 establishes actual runtime configuration and dependency truth.",
+      "CI/local-dev docs after P11 verifies canonical commands and environments."
+    ],
+    "REPLACE": [
+      "Alembic-current migration docs with Django-current migration/operator documentation.",
+      "SQLAlchemy/local-catalog schema docs with current Django persistence and Library-projection semantics.",
+      "HTMX/Jinja2 admin docs with current Django admin surfaces.",
+      "Early API module snapshot with a generated/current router-contract overview.",
+      "Legacy src-layout local-dev runbook with current repo-native Make/venv entrypoints."
+    ],
+    "NEW": [
+      "None authorized during P10-E semantic review.",
+      "Do not delete historical docs, rewrite ADRs, migrate DB tooling or repair runbooks until a governed cleanup/implementation task is explicitly authorized."
+    ]
+  },
+  "tests_executed": false,
+  "make_target_executed": false,
+  "script_executed": false,
+  "coordination_command_executed": false,
+  "blueprint_sync_executed": false,
+  "external_call_performed": false,
+  "db_access_performed": false,
+  "canonical_mutation_performed": false,
+  "next": "P10 aggregate semantic synthesis"
+}
