@@ -1,5 +1,12 @@
 # Calculator Engine Current Status
 
+## 0. 2026-11-29 - the narrow scope before the gate (Blueprint K211)
+- The pause is lifted for the narrow scope only: N1 the data in the library, N2 the price engine
+  `calculator_engine.pricing_v1` (the sheet geometry, the price assembly, the policies, the compatibility rules,
+  the answer of `calculator.engine_quote.v0_1`), tests on the 57 reference calculations (`support/fixtures/pricing_v1`).
+- Every number is synthetic (sborka rates, K73). The old pricing service and the configurator are kept (K213).
+- Tests: ok (`208 passed, 1 skipped` - the brochure case waits for its prices).
+
 ## 1. Module current status
 Calculator Engine is in a controlled temporary pause.
 

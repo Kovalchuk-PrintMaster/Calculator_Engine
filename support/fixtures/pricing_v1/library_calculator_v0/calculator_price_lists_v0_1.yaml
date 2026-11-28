@@ -1,0 +1,249 @@
+schema_version: forprint_calculator_price_lists_v0_1
+title_uk: Прайси калькулятора v0 - синтетика зі sborka
+status: synthetic_v0
+revision: r3 (2026-11-29 - LEV-0003 the derived point at 500 sheets; r2 - LEV-0002 hidden and off for digital, K254)
+mark: СИНТЕТИКА (K73) - числа зі sborka, доки немає наших (K204); не ціни для клієнтів
+authority: PROPOSAL_DATA - the calculator's start data for the engine tests (the narrow scope Work Front, stage N1); grants nothing
+prepared_on: '2026-11-28'
+prepared_by: Claude Code (forprint-ai@s01), Blueprint caretaker - the analyst's front 2 of 2026-11-28 21:05, task 5
+basis: [K179 (operation = setup + per unit + minimum), K204 (materials from the 1C batches later, works at sborka rates with our coefficient), K205 (about twice sborka), K140 (internal ids), K196 (names do not hold the system), K97 (the library owns the data)]
+sources: ../../internal_work/blueprint/assistant_reports/data_2026-11-28_reference_calculators/ (the analyst's tables of 2026-11-28; the files are never edited)
+human_view: calculator_data_v0_1.md
+id_rule: >-
+  Every position has an internal id assigned once (MAT-, PRN-, COT-, OPS-, LEV-, OFS-, WFM-); it is never renumbered or
+  reused, a new position takes the next free number, a removed one keeps its id with status outdated. The source
+  reference is a separate field; the name may change at any time (K196).
+units:
+  currency: UAH
+  sheet_sborka_digital: the sheet of sborka's digital press that holds 25 business cards 90x50 (SRA3 class); our own sheet formats come from the equipment table
+levers:
+  - {id: LEV-0001, name: synthetic_coefficient, value: 2.0, applies_to: every base_uah of this file, source: K205, note: 'about twice sborka on average; a lever of the engine, never multiplied into the numbers here; corridors by group, product and run override it (calculator_price_policies_v0_1.yaml)'}
+  - {id: LEV-0002, visible: false, enabled_for: [], note_switch: 'hidden and off for every digital product (K254); offset and some wide format may switch it on', name: term_ladder_digital, ratio_to_3d: {1d: 1.1111, 2d: 1.0556, 3d: 1.0, 3h: 1.3333}, source: 'sborka digital business cards, the median ratio to the 3-day price over materials and runs 100, 500', note: '3h express, 1d standard, 2d economy, 3d super economy'}
+  - {id: LEV-0005, name: two_sided_business_card, value: 1.25, applies_to: 'a business card printed on both sides (PRN-0002, PRN-0004) against the same card on one side', source: K235, note: 'about 25 percent more, synthetic (K73); overrides the ratio of the base numbers (sborka 4+4 / 4+0 at 100 pcs is 1.66); the engine reproducing sborka keeps it off'}
+  - id: LEV-0003
+    name: volume_steps_digital_sheets
+    note: the price of one sheet falls with the number of sheets; factor to the price of 1 sheet, sheet products (297x420 on coated 130); kopeck rounding ignored; 1000 is a sample point, the steps between 100 and 1000 are not captured
+    steps:
+      - {from_sheets: 1, factor: 1.0}
+      - {from_sheets: 5, factor: 0.9835}
+      - {from_sheets: 10, factor: 0.9671}
+      - {from_sheets: 16, factor: 0.9483}
+      - {from_sheets: 20, factor: 0.8554}
+      - {from_sheets: 50, factor: 0.8395}
+      - {from_sheets: 100, factor: 0.8146}
+      - {from_sheets: 500, factor: 0.681, derived: 'sborka_digital_sheet_formats 210x297 q1000 = 6534.00 on 500 sheets = 13.068 per sheet - the breakpoint lies between 100 and 500, taken at 500 (ПРИПУЩЕННЯ)'}
+      - {from_sheets: 1000, factor: 0.681}
+  - id: LEV-0004
+    name: volume_curve_business_cards
+    note: one sheet of business cards (25 per sheet, coated matt 350, 4+0, 3d) by the number of sheets - not monotonic in the source (interpolation between support points)
+    points:
+      - {sheets: 1, factor: 1.0}
+      - {sheets: 2, factor: 1.0002}
+      - {sheets: 3, factor: 1.0001}
+      - {sheets: 4, factor: 1.0001}
+      - {sheets: 5, factor: 0.9872}
+      - {sheets: 6, factor: 0.9872}
+      - {sheets: 8, factor: 0.9872}
+      - {sheets: 10, factor: 0.9743}
+      - {sheets: 12, factor: 0.9743}
+      - {sheets: 15, factor: 0.9093}
+      - {sheets: 16, factor: 0.8995}
+      - {sheets: 20, factor: 0.9115}
+      - {sheets: 25, factor: 0.8509}
+      - {sheets: 30, factor: 0.8273}
+      - {sheets: 40, factor: 0.842}
+      - {sheets: 50, factor: 0.8332}
+      - {sheets: 60, factor: 0.8155}
+      - {sheets: 80, factor: 0.8192}
+      - {sheets: 100, factor: 0.8126}
+      - {sheets: 150, factor: 0.7915}
+      - {sheets: 200, factor: 0.7817}
+      - {sheets: 300, factor: 0.7659}
+      - {sheets: 400, factor: 0.7665}
+      - {sheets: 600, factor: 0.694}
+      - {sheets: 1000, factor: 0.6935}
+materials:
+  note: 105 materials of sborka's digital press; base_uah = their material part of one sheet (q25 minus 16.11 for the colour print of one side); our own prices come from the 1C batches (K204, the accounting line)
+  items:
+    - {id: 'MAT-0001', name: 'Крейд МАТ 90', family: 'Крейд МАТ', density_gsm: 90, unit: 'sheet_sborka_digital', base_uah: 2.31, source: 'sborka material 21'}
+    - {id: 'MAT-0002', name: 'Крейд МАТ 115', family: 'Крейд МАТ', density_gsm: 115, unit: 'sheet_sborka_digital', base_uah: 2.84, source: 'sborka material 22'}
+    - {id: 'MAT-0003', name: 'Крейд МАТ 130', family: 'Крейд МАТ', density_gsm: 130, unit: 'sheet_sborka_digital', base_uah: 3.08, source: 'sborka material 23'}
+    - {id: 'MAT-0004', name: 'Крейд МАТ 150', family: 'Крейд МАТ', density_gsm: 150, unit: 'sheet_sborka_digital', base_uah: 3.56, source: 'sborka material 24'}
+    - {id: 'MAT-0005', name: 'Крейд МАТ 170', family: 'Крейд МАТ', density_gsm: 170, unit: 'sheet_sborka_digital', base_uah: 3.96, source: 'sborka material 25'}
+    - {id: 'MAT-0006', name: 'Крейд МАТ 200', family: 'Крейд МАТ', density_gsm: 200, unit: 'sheet_sborka_digital', base_uah: 4.62, source: 'sborka material 26'}
+    - {id: 'MAT-0007', name: 'Крейд МАТ 250', family: 'Крейд МАТ', density_gsm: 250, unit: 'sheet_sborka_digital', base_uah: 5.69, source: 'sborka material 27'}
+    - {id: 'MAT-0008', name: 'Крейд МАТ 300', family: 'Крейд МАТ', density_gsm: 300, unit: 'sheet_sborka_digital', base_uah: 6.9, source: 'sborka material 28'}
+    - {id: 'MAT-0009', name: 'Крейд МАТ 350', family: 'Крейд МАТ', density_gsm: 350, unit: 'sheet_sborka_digital', base_uah: 8.25, source: 'sborka material 29'}
+    - {id: 'MAT-0010', name: 'Офсет 80', family: 'Офсет', density_gsm: 80, unit: 'sheet_sborka_digital', base_uah: 2.05, source: 'sborka material 32'}
+    - {id: 'MAT-0011', name: 'Офсет 100', family: 'Офсет', density_gsm: 100, unit: 'sheet_sborka_digital', base_uah: 2.95, source: 'sborka material 33'}
+    - {id: 'MAT-0012', name: 'Офсет 120', family: 'Офсет', density_gsm: 120, unit: 'sheet_sborka_digital', base_uah: 3.56, source: 'sborka material 34'}
+    - {id: 'MAT-0013', name: 'Офсет 150', family: 'Офсет', density_gsm: 150, unit: 'sheet_sborka_digital', base_uah: 4.28, source: 'sborka material 35'}
+    - {id: 'MAT-0014', name: 'Офсет 170', family: 'Офсет', density_gsm: 170, unit: 'sheet_sborka_digital', base_uah: 4.72, source: 'sborka material 36'}
+    - {id: 'MAT-0015', name: 'Офсет 250', family: 'Офсет', density_gsm: 250, unit: 'sheet_sborka_digital', base_uah: 6.65, source: 'sborka material 37'}
+    - {id: 'MAT-0016', name: 'Stardream crystal 285', family: 'Stardream crystal', density_gsm: 285, unit: 'sheet_sborka_digital', base_uah: 61.62, source: 'sborka material 38'}
+    - {id: 'MAT-0017', name: 'Stardream diamond 285', family: 'Stardream diamond', density_gsm: 285, unit: 'sheet_sborka_digital', base_uah: 61.62, source: 'sborka material 39'}
+    - {id: 'MAT-0018', name: 'Stardream dolomite 285', family: 'Stardream dolomite', density_gsm: 285, unit: 'sheet_sborka_digital', base_uah: 68.1, source: 'sborka material 40'}
+    - {id: 'MAT-0019', name: 'Stardream quartz 285', family: 'Stardream quartz', density_gsm: 285, unit: 'sheet_sborka_digital', base_uah: 61.62, source: 'sborka material 41'}
+    - {id: 'MAT-0020', name: 'Stardream opal 285', family: 'Stardream opal', density_gsm: 285, unit: 'sheet_sborka_digital', base_uah: 61.62, source: 'sborka material 42'}
+    - {id: 'MAT-0021', name: 'Льон icelite 300', family: 'Льон icelite', density_gsm: 300, unit: 'sheet_sborka_digital', base_uah: 29.21, source: 'sborka material 44'}
+    - {id: 'MAT-0022', name: 'SplendorGel avorio 300', family: 'SplendorGel avorio', density_gsm: 300, unit: 'sheet_sborka_digital', base_uah: 28.39, source: 'sborka material 47'}
+    - {id: 'MAT-0023', name: 'Tintoretto gesso 300', family: 'Tintoretto gesso', density_gsm: 300, unit: 'sheet_sborka_digital', base_uah: 38.11, source: 'sborka material 50'}
+    - {id: 'MAT-0024', name: 'Tintoretto crema 300', family: 'Tintoretto crema', density_gsm: 300, unit: 'sheet_sborka_digital', base_uah: 38.11, source: 'sborka material 51'}
+    - {id: 'MAT-0025', name: 'Крейдований з просічками', family: 'Крейдований з просічками', density_gsm: null, unit: 'sheet_sborka_digital', base_uah: 9.25, source: 'sborka material 52'}
+    - {id: 'MAT-0026', name: 'Біла матова', family: 'Біла матова', density_gsm: null, unit: 'sheet_sborka_digital', base_uah: 29.21, source: 'sborka material 53'}
+    - {id: 'MAT-0027', name: 'Біла глянцева', family: 'Біла глянцева', density_gsm: null, unit: 'sheet_sborka_digital', base_uah: 29.21, source: 'sborka material 54'}
+    - {id: 'MAT-0028', name: 'Прозора глянцева', family: 'Прозора глянцева', density_gsm: null, unit: 'sheet_sborka_digital', base_uah: 29.21, source: 'sborka material 55'}
+    - {id: 'MAT-0029', name: 'Mondi DNS 100', family: 'Mondi DNS', density_gsm: 100, unit: 'sheet_sborka_digital', base_uah: 6.48, source: 'sborka material 57'}
+    - {id: 'MAT-0030', name: 'Mondi DNS 120', family: 'Mondi DNS', density_gsm: 120, unit: 'sheet_sborka_digital', base_uah: 7.31, source: 'sborka material 58'}
+    - {id: 'MAT-0031', name: 'Mondi DNS 160', family: 'Mondi DNS', density_gsm: 160, unit: 'sheet_sborka_digital', base_uah: 11.36, source: 'sborka material 59'}
+    - {id: 'MAT-0032', name: 'Mondi DNS 200', family: 'Mondi DNS', density_gsm: 200, unit: 'sheet_sborka_digital', base_uah: 15.42, source: 'sborka material 60'}
+    - {id: 'MAT-0033', name: 'Mondi DNS 250', family: 'Mondi DNS', density_gsm: 250, unit: 'sheet_sborka_digital', base_uah: 20.28, source: 'sborka material 61'}
+    - {id: 'MAT-0034', name: 'Mondi DNS 300', family: 'Mondi DNS', density_gsm: 300, unit: 'sheet_sborka_digital', base_uah: 22.7, source: 'sborka material 62'}
+    - {id: 'MAT-0035', name: 'Mondi DNS 400', family: 'Mondi DNS', density_gsm: 400, unit: 'sheet_sborka_digital', base_uah: 30.82, source: 'sborka material 63'}
+    - {id: 'MAT-0036', name: 'Кремовий зворот 250', family: 'Кремовий зворот', density_gsm: 250, unit: 'sheet_sborka_digital', base_uah: 6.48, source: 'sborka material 65'}
+    - {id: 'MAT-0037', name: 'Білий зворот 250', family: 'Білий зворот', density_gsm: 250, unit: 'sheet_sborka_digital', base_uah: 5.68, source: 'sborka material 66'}
+    - {id: 'MAT-0038', name: 'Dali candido 285', family: 'Dali candido', density_gsm: 285, unit: 'sheet_sborka_digital', base_uah: 40.53, source: 'sborka material 67'}
+    - {id: 'MAT-0039', name: 'Dali bianco 285', family: 'Dali bianco', density_gsm: 285, unit: 'sheet_sborka_digital', base_uah: 40.53, source: 'sborka material 68'}
+    - {id: 'MAT-0040', name: 'Крейдований без просічок', family: 'Крейдований без просічок', density_gsm: null, unit: 'sheet_sborka_digital', base_uah: 9.25, source: 'sborka material 69'}
+    - {id: 'MAT-0041', name: 'Калька GSK EW 100', family: 'Калька GSK EW', density_gsm: 100, unit: 'sheet_sborka_digital', base_uah: 25.94, source: 'sborka material 71'}
+    - {id: 'MAT-0042', name: 'Stardream silver 285', family: 'Stardream silver', density_gsm: 285, unit: 'sheet_sborka_digital', base_uah: 61.62, source: 'sborka material 72'}
+    - {id: 'MAT-0043', name: 'Sirio pearl platinum 300', family: 'Sirio pearl platinum', density_gsm: 300, unit: 'sheet_sborka_digital', base_uah: 61.62, source: 'sborka material 74'}
+    - {id: 'MAT-0044', name: 'Stardream opal 120', family: 'Stardream opal', density_gsm: 120, unit: 'sheet_sborka_digital', base_uah: 30.01, source: 'sborka material 77'}
+    - {id: 'MAT-0045', name: 'Stardream crystal 120', family: 'Stardream crystal', density_gsm: 120, unit: 'sheet_sborka_digital', base_uah: 30.01, source: 'sborka material 78'}
+    - {id: 'MAT-0046', name: 'Flora avorio 100', family: 'Flora avorio', density_gsm: 100, unit: 'sheet_sborka_digital', base_uah: 19.46, source: 'sborka material 79'}
+    - {id: 'MAT-0047', name: 'Льон canvas 120', family: 'Льон canvas', density_gsm: 120, unit: 'sheet_sborka_digital', base_uah: 16.23, source: 'sborka material 81'}
+    - {id: 'MAT-0048', name: 'Крейд ГЛ 90', family: 'Крейд ГЛ', density_gsm: 90, unit: 'sheet_sborka_digital', base_uah: 2.31, source: 'sborka material 83'}
+    - {id: 'MAT-0049', name: 'Крейд ГЛ 115', family: 'Крейд ГЛ', density_gsm: 115, unit: 'sheet_sborka_digital', base_uah: 2.84, source: 'sborka material 84'}
+    - {id: 'MAT-0050', name: 'Крейд ГЛ 130', family: 'Крейд ГЛ', density_gsm: 130, unit: 'sheet_sborka_digital', base_uah: 3.08, source: 'sborka material 85'}
+    - {id: 'MAT-0051', name: 'Крейд ГЛ 150', family: 'Крейд ГЛ', density_gsm: 150, unit: 'sheet_sborka_digital', base_uah: 3.56, source: 'sborka material 86'}
+    - {id: 'MAT-0052', name: 'Крейд ГЛ 170', family: 'Крейд ГЛ', density_gsm: 170, unit: 'sheet_sborka_digital', base_uah: 3.96, source: 'sborka material 87'}
+    - {id: 'MAT-0053', name: 'Крейд ГЛ 200', family: 'Крейд ГЛ', density_gsm: 200, unit: 'sheet_sborka_digital', base_uah: 4.62, source: 'sborka material 88'}
+    - {id: 'MAT-0054', name: 'Крейд ГЛ 250', family: 'Крейд ГЛ', density_gsm: 250, unit: 'sheet_sborka_digital', base_uah: 5.69, source: 'sborka material 89'}
+    - {id: 'MAT-0055', name: 'Крейд ГЛ 300', family: 'Крейд ГЛ', density_gsm: 300, unit: 'sheet_sborka_digital', base_uah: 6.9, source: 'sborka material 90'}
+    - {id: 'MAT-0056', name: 'Крейд ГЛ 350', family: 'Крейд ГЛ', density_gsm: 350, unit: 'sheet_sborka_digital', base_uah: 8.25, source: 'sborka material 91'}
+    - {id: 'MAT-0057', name: 'Flora avorio 350', family: 'Flora avorio', density_gsm: 350, unit: 'sheet_sborka_digital', base_uah: 48.65, source: 'sborka material 93'}
+    - {id: 'MAT-0058', name: 'Flora anice calla 100', family: 'Flora anice calla', density_gsm: 100, unit: 'sheet_sborka_digital', base_uah: 19.46, source: 'sborka material 94'}
+    - {id: 'MAT-0059', name: 'Plike white 330', family: 'Plike white', density_gsm: 330, unit: 'sheet_sborka_digital', base_uah: 95.67, source: 'sborka material 95'}
+    - {id: 'MAT-0060', name: 'Крейд МАТ 450', family: 'Крейд МАТ', density_gsm: 450, unit: 'sheet_sborka_digital', base_uah: 14.99, source: 'sborka material 96'}
+    - {id: 'MAT-0061', name: 'Flora anice calla 350', family: 'Flora anice calla', density_gsm: 350, unit: 'sheet_sborka_digital', base_uah: 48.65, source: 'sborka material 100'}
+    - {id: 'MAT-0062', name: 'Splendorlux metal 250', family: 'Splendorlux metal', density_gsm: 250, unit: 'sheet_sborka_digital', base_uah: 81.09, source: 'sborka material 101'}
+    - {id: 'MAT-0063', name: 'Sirio color bruno 290', family: 'Sirio color bruno', density_gsm: 290, unit: 'sheet_sborka_digital', base_uah: 51.91, source: 'sborka material 105'}
+    - {id: 'MAT-0064', name: 'Крафт 275', family: 'Крафт', density_gsm: 275, unit: 'sheet_sborka_digital', base_uah: 16.23, source: 'sborka material 119'}
+    - {id: 'MAT-0065', name: 'Крейд МАТ 80', family: 'Крейд МАТ', density_gsm: 80, unit: 'sheet_sborka_digital', base_uah: 1.97, source: 'sborka material 120'}
+    - {id: 'MAT-0066', name: 'Крейд ГЛ 80', family: 'Крейд ГЛ', density_gsm: 80, unit: 'sheet_sborka_digital', base_uah: 1.97, source: 'sborka material 121'}
+    - {id: 'MAT-0067', name: 'Офсетний з просічками', family: 'Офсетний з просічками', density_gsm: null, unit: 'sheet_sborka_digital', base_uah: 10.79, source: 'sborka material 122'}
+    - {id: 'MAT-0068', name: 'Калька GSK EW, 160', family: 'Калька GSK EW,', density_gsm: 160, unit: 'sheet_sborka_digital', base_uah: 40.53, source: 'sborka material 151'}
+    - {id: 'MAT-0069', name: 'Калька GSK EW, 200', family: 'Калька GSK EW,', density_gsm: 200, unit: 'sheet_sborka_digital', base_uah: 55.94, source: 'sborka material 152'}
+    - {id: 'MAT-0070', name: 'SplendorGel EW, 100', family: 'SplendorGel EW,', density_gsm: 100, unit: 'sheet_sborka_digital', base_uah: 10.55, source: 'sborka material 153'}
+    - {id: 'MAT-0071', name: 'SplendorGel EW, 160', family: 'SplendorGel EW,', density_gsm: 160, unit: 'sheet_sborka_digital', base_uah: 14.62, source: 'sborka material 155'}
+    - {id: 'MAT-0072', name: 'SplendorGel EW, 300', family: 'SplendorGel EW,', density_gsm: 300, unit: 'sheet_sborka_digital', base_uah: 26.76, source: 'sborka material 157'}
+    - {id: 'MAT-0073', name: 'SplendorGel EW, 340', family: 'SplendorGel EW,', density_gsm: 340, unit: 'sheet_sborka_digital', base_uah: 30.01, source: 'sborka material 158'}
+    - {id: 'MAT-0074', name: 'Munken Pure 80', family: 'Munken Pure', density_gsm: 80, unit: 'sheet_sborka_digital', base_uah: 3.23, source: 'sborka material 159'}
+    - {id: 'MAT-0075', name: 'Munken Pure 90', family: 'Munken Pure', density_gsm: 90, unit: 'sheet_sborka_digital', base_uah: 3.4, source: 'sborka material 160'}
+    - {id: 'MAT-0076', name: 'Munken Pure 130', family: 'Munken Pure', density_gsm: 130, unit: 'sheet_sborka_digital', base_uah: 5.2, source: 'sborka material 162'}
+    - {id: 'MAT-0077', name: 'Munken Pure 170', family: 'Munken Pure', density_gsm: 170, unit: 'sheet_sborka_digital', base_uah: 7.79, source: 'sborka material 164'}
+    - {id: 'MAT-0078', name: 'Munken Pure 240', family: 'Munken Pure', density_gsm: 240, unit: 'sheet_sborka_digital', base_uah: 8.94, source: 'sborka material 165'}
+    - {id: 'MAT-0079', name: 'Munken Pure 300', family: 'Munken Pure', density_gsm: 300, unit: 'sheet_sborka_digital', base_uah: 13.46, source: 'sborka material 166'}
+    - {id: 'MAT-0080', name: 'Black out без просічок', family: 'Black out без просічок', density_gsm: null, unit: 'sheet_sborka_digital', base_uah: 23.09, source: 'sborka material 167'}
+    - {id: 'MAT-0081', name: 'Білий зворот 200', family: 'Білий зворот', density_gsm: 200, unit: 'sheet_sborka_digital', base_uah: 4.88, source: 'sborka material 169'}
+    - {id: 'MAT-0082', name: 'Кремовий зворот 200', family: 'Кремовий зворот', density_gsm: 200, unit: 'sheet_sborka_digital', base_uah: 5.68, source: 'sborka material 170'}
+    - {id: 'MAT-0083', name: 'Білий зворот 300', family: 'Білий зворот', density_gsm: 300, unit: 'sheet_sborka_digital', base_uah: 7.31, source: 'sborka material 171'}
+    - {id: 'MAT-0084', name: 'Кремовий зворот 300', family: 'Кремовий зворот', density_gsm: 300, unit: 'sheet_sborka_digital', base_uah: 8.11, source: 'sborka material 172'}
+    - {id: 'MAT-0085', name: 'Прозора матова', family: 'Прозора матова', density_gsm: null, unit: 'sheet_sborka_digital', base_uah: 29.21, source: 'sborka material 174'}
+    - {id: 'MAT-0086', name: 'Synaps 135', family: 'Synaps', density_gsm: 135, unit: 'sheet_sborka_digital', base_uah: 60.24, source: 'sborka material 192'}
+    - {id: 'MAT-0087', name: 'Synaps 170', family: 'Synaps', density_gsm: 170, unit: 'sheet_sborka_digital', base_uah: 66.4, source: 'sborka material 193'}
+    - {id: 'MAT-0088', name: 'Synaps 230', family: 'Synaps', density_gsm: 230, unit: 'sheet_sborka_digital', base_uah: 84.93, source: 'sborka material 194'}
+    - {id: 'MAT-0089', name: 'Synaps 300', family: 'Synaps', density_gsm: 300, unit: 'sheet_sborka_digital', base_uah: 108.12, source: 'sborka material 195'}
+    - {id: 'MAT-0090', name: 'Flora tabacco 350', family: 'Flora tabacco', density_gsm: 350, unit: 'sheet_sborka_digital', base_uah: 48.65, source: 'sborka material 216'}
+    - {id: 'MAT-0091', name: 'Flora tabacco 100', family: 'Flora tabacco', density_gsm: 100, unit: 'sheet_sborka_digital', base_uah: 19.46, source: 'sborka material 217'}
+    - {id: 'MAT-0092', name: 'Flora noce 350', family: 'Flora noce', density_gsm: 350, unit: 'sheet_sborka_digital', base_uah: 48.65, source: 'sborka material 218'}
+    - {id: 'MAT-0093', name: 'Flora noce 100', family: 'Flora noce', density_gsm: 100, unit: 'sheet_sborka_digital', base_uah: 19.46, source: 'sborka material 219'}
+    - {id: 'MAT-0094', name: 'Arena ivory smooth 80', family: 'Arena ivory smooth', density_gsm: 80, unit: 'sheet_sborka_digital', base_uah: 5.68, source: 'sborka material 224'}
+    - {id: 'MAT-0095', name: 'Arena ivory smooth 90', family: 'Arena ivory smooth', density_gsm: 90, unit: 'sheet_sborka_digital', base_uah: 6.17, source: 'sborka material 225'}
+    - {id: 'MAT-0096', name: 'Arena ivory smooth 120', family: 'Arena ivory smooth', density_gsm: 120, unit: 'sheet_sborka_digital', base_uah: 8.11, source: 'sborka material 226'}
+    - {id: 'MAT-0097', name: 'Arena ivory smooth 140', family: 'Arena ivory smooth', density_gsm: 140, unit: 'sheet_sborka_digital', base_uah: 12.18, source: 'sborka material 227'}
+    - {id: 'MAT-0098', name: 'Arena ivory smooth 170', family: 'Arena ivory smooth', density_gsm: 170, unit: 'sheet_sborka_digital', base_uah: 14.62, source: 'sborka material 228'}
+    - {id: 'MAT-0099', name: 'Arena ivory smooth 250', family: 'Arena ivory smooth', density_gsm: 250, unit: 'sheet_sborka_digital', base_uah: 21.9, source: 'sborka material 229'}
+    - {id: 'MAT-0100', name: 'Constellation Jade Raster', family: 'Constellation Jade Raster', density_gsm: null, unit: 'sheet_sborka_digital', base_uah: 47.1, source: 'sborka material 230'}
+    - {id: 'MAT-0101', name: 'Embossed Coated Skin', family: 'Embossed Coated Skin', density_gsm: null, unit: 'sheet_sborka_digital', base_uah: 37.07, source: 'sborka material 231'}
+    - {id: 'MAT-0102', name: 'Sirio PearlIce White', family: 'Sirio PearlIce White', density_gsm: null, unit: 'sheet_sborka_digital', base_uah: 44.78, source: 'sborka material 233'}
+    - {id: 'MAT-0103', name: 'Tintoretto Angora WS', family: 'Tintoretto Angora WS', density_gsm: null, unit: 'sheet_sborka_digital', base_uah: 38.61, source: 'sborka material 234'}
+    - {id: 'MAT-0104', name: 'Waterproof White', family: 'Waterproof White', density_gsm: null, unit: 'sheet_sborka_digital', base_uah: 44.78, source: 'sborka material 236'}
+    - {id: 'MAT-0105', name: 'Woodstock Betulla', family: 'Woodstock Betulla', density_gsm: null, unit: 'sheet_sborka_digital', base_uah: 39.38, source: 'sborka material 237'}
+print:
+  note: per sheet and side combination; derived as q25 minus the material part of coated matt 350 (8.25)
+  items:
+    - {id: 'PRN-0001', name: 'full colour 4+0', what: 'colour, one side', unit: 'sheet_sborka_digital', base_uah: 16.11, source: 'sborka coatings and print, q25 minus the material part of coated matt 350'}
+    - {id: 'PRN-0002', name: 'full colour 4+4', what: 'colour, two sides', unit: 'sheet_sborka_digital', base_uah: 32.22, source: 'sborka coatings and print, q25 minus the material part of coated matt 350'}
+    - {id: 'PRN-0003', name: 'black 1+0', what: 'black, one side', unit: 'sheet_sborka_digital', base_uah: 9.51, source: 'sborka coatings and print, q25 minus the material part of coated matt 350'}
+    - {id: 'PRN-0004', name: 'black 1+1', what: 'black, two sides', unit: 'sheet_sborka_digital', base_uah: 19.01, source: 'sborka coatings and print, q25 minus the material part of coated matt 350'}
+coatings:
+  note: lamination per sheet with the print 4+0; setup + rate per sheet fitted on two points (1 and 20 sheets) - ПРИПУЩЕННЯ, a third point would confirm it
+  items:
+    - {id: 'COT-0001', name: 'gloss 1+0 25 mkm', setup_uah: 5.92, rate_uah_per_sheet: 3.46, fit: 'two points - 1 and 20 sheets, ПРИПУЩЕННЯ', source: 'sborka coating 7'}
+    - {id: 'COT-0002', name: 'gloss 1+1 25 mkm', setup_uah: 1.99, rate_uah_per_sheet: 7.39, fit: 'two points - 1 and 20 sheets, ПРИПУЩЕННЯ', source: 'sborka coating 8'}
+    - {id: 'COT-0003', name: 'matt 1+0 25 mkm', setup_uah: 5.54, rate_uah_per_sheet: 3.84, fit: 'two points - 1 and 20 sheets, ПРИПУЩЕННЯ', source: 'sborka coating 9'}
+    - {id: 'COT-0004', name: 'matt 1+1 25 mkm', setup_uah: 1.25, rate_uah_per_sheet: 8.13, fit: 'two points - 1 and 20 sheets, ПРИПУЩЕННЯ', source: 'sborka coating 10'}
+    - {id: 'COT-0005', name: 'AntiScuff 1+0 25 mkm', setup_uah: 16.87, rate_uah_per_sheet: 11.26, fit: 'two points - 1 and 20 sheets, ПРИПУЩЕННЯ', source: 'sborka coating 28'}
+    - {id: 'COT-0006', name: 'AntiScuff 1+1 25 mkm', setup_uah: 4.12, rate_uah_per_sheet: 24.01, fit: 'two points - 1 and 20 sheets, ПРИПУЩЕННЯ', source: 'sborka coating 29'}
+    - {id: 'COT-0007', name: 'Soft touch 1+0 25 mkm', setup_uah: 21.1, rate_uah_per_sheet: 16.4, fit: 'two points - 1 and 20 sheets, ПРИПУЩЕННЯ', source: 'sborka coating 30'}
+    - {id: 'COT-0008', name: 'Soft touch 1+1 25 mkm', setup_uah: 2.74, rate_uah_per_sheet: 34.76, fit: 'two points - 1 and 20 sheets, ПРИПУЩЕННЯ', source: 'sborka coating 31'}
+    - {id: 'COT-0009', name: 'thick film (75 mkm and more) id 51', setup_uah: 44.95, rate_uah_per_sheet: 32.84, fit: 'two points - 1 and 20 sheets, ПРИПУЩЕННЯ', source: 'sborka coating 51'}
+    - {id: 'COT-0010', name: 'thick film id 56', setup_uah: 48.07, rate_uah_per_sheet: 37.13, fit: 'two points - 1 and 20 sheets, ПРИПУЩЕННЯ', source: 'sborka coating 56'}
+    - {id: 'COT-0011', name: 'thick film id 61', setup_uah: 48.2, rate_uah_per_sheet: 37.32, fit: 'two points - 1 and 20 sheets, ПРИПУЩЕННЯ', source: 'sborka coating 61'}
+    - {id: 'COT-0012', name: 'thick film id 66', setup_uah: 54.81, rate_uah_per_sheet: 46.41, fit: 'two points - 1 and 20 sheets, ПРИПУЩЕННЯ', source: 'sborka coating 66'}
+    - {id: 'COT-0013', name: 'thick film id 71', setup_uah: 63.0, rate_uah_per_sheet: 57.68, fit: 'two points - 1 and 20 sheets, ПРИПУЩЕННЯ', source: 'sborka coating 71'}
+    - {id: 'COT-0014', name: 'thick film id 73', setup_uah: 58.27, rate_uah_per_sheet: 51.18, fit: 'two points - 1 and 20 sheets, ПРИПУЩЕННЯ', source: 'sborka coating 73'}
+    - {id: 'COT-0015', name: 'thick film id 75', setup_uah: 62.24, rate_uah_per_sheet: 56.63, fit: 'two points - 1 and 20 sheets, ПРИПУЩЕННЯ', source: 'sborka coating 75'}
+    - {id: 'COT-0016', name: 'thick film id 77', setup_uah: 66.22, rate_uah_per_sheet: 62.09, fit: 'two points - 1 and 20 sheets, ПРИПУЩЕННЯ', source: 'sborka coating 77'}
+    - {id: 'COT-0017', name: 'thick film id 79', setup_uah: 84.98, rate_uah_per_sheet: 87.89, fit: 'two points - 1 and 20 sheets, ПРИПУЩЕННЯ', source: 'sborka coating 79'}
+    - {id: 'COT-0018', name: 'thick film id 81', setup_uah: 85.96, rate_uah_per_sheet: 89.24, fit: 'two points - 1 and 20 sheets, ПРИПУЩЕННЯ', source: 'sborka coating 81'}
+operations:
+  note: setup + rate x quantity, a minimum where given (K179); the formulas are the analyst's fit of sborka's post_cost
+  items:
+    - {id: 'OPS-0001', name: 'rounding_corners_any_count', setup_uah: 28.57, rate_uah: 0.0556, unit: 'per piece', minimum_uah: null, note: 'ціна однакова для 1, 2, 3 чи 4 кутів', source: 'sborka operation formulas (the analyst''s fit)'}
+    - {id: 'OPS-0002', name: 'drilling_per_hole', setup_uah: 28.57, rate_uah: 0.1446, unit: 'per piece per hole', minimum_uah: null, note: '2 отвори: 35.79,57.48,173.16,317.75,1474.51; 4 отвори: 43.03,86.40,317.75,606.94,2920.45', source: 'sborka operation formulas (the analyst''s fit)'}
+    - {id: 'OPS-0003', name: 'creasing_per_line', setup_uah: 35.71, rate_uah: 0.2503, unit: 'per piece per line', minimum_uah: null, note: '2 біги: 48.22,85.76,285.98,536.24,2538.34; 3 біги: 54.49,110.79,411.11,786.50,3789.66', source: 'sborka operation formulas (the analyst''s fit)'}
+    - {id: 'OPS-0004', name: 'perforation_per_pass_cards', setup_uah: 35.71, rate_uah: 0.2503, unit: 'per piece per pass', minimum_uah: null, note: 'на А4 один прохід - 0.167 за штуку (36.05,39.05,69.08,369.40 для 2,20,200,2000 шт)', source: 'sborka operation formulas (the analyst''s fit)'}
+    - {id: 'OPS-0005', name: 'personalization', setup_uah: 0.0, rate_uah: 0.1335, unit: 'per piece, minimum 66.74', minimum_uah: 66.74, note: 'мінімальна сума 66.74 (= 500 штук)', source: 'sborka operation formulas (the analyst''s fit)'}
+    - {id: 'OPS-0006', name: 'contour_cut_simple', setup_uah: 0.0, rate_uah: 34.65, unit: 'per sheet (25 cards)', minimum_uah: null, note: 'складна форма - 51.98 за аркуш', source: 'sborka operation formulas (the analyst''s fit)'}
+    - {id: 'OPS-0007', name: 'eyelet_gold_1pc', setup_uah: 66.74, rate_uah: 0.936, unit: 'per piece', minimum_uah: null, note: null, source: 'sborka operation formulas (the analyst''s fit)'}
+    - {id: 'OPS-0008', name: 'box_for_cards', setup_uah: 0.0, rate_uah: 13.5, unit: 'per set', minimum_uah: null, note: 'пластиковий бокс на комплект', source: 'sborka operation formulas (the analyst''s fit)'}
+    - {id: 'OPS-0009', name: 'fold_1_on_cards', setup_uah: 71.43, rate_uah: 0.4448, unit: 'per piece', minimum_uah: null, note: 'на візитівці згин іде разом із бігом (2 x 35.71); на А4 з паперу 130 г: 35.71 + 0.0556 за згин за штуку', source: 'sborka operation formulas (the analyst''s fit)'}
+    - {id: 'OPS-0010', name: 'selective_varnish_digital', setup_uah: 25.0, rate_uah: 0.0, unit: 'flat in the sample', minimum_uah: null, note: 'add_cl: лице / зворот / 2 сторони; +25.00 і на 25, і на 1000 штук (перевірити на більших накладах)', source: 'sborka operation formulas (the analyst''s fit)'}
+    - {id: 'OPS-0011', name: 'plotter_cut_simple_sticker_50x50', setup_uah: 0.0, rate_uah: 0.3312, unit: 'per piece', minimum_uah: 20.58, note: 'наліпка 50x50 на плівці: 20.58, 33.12, 331.20, 1656.00 для 10, 100, 1000, 5000 шт; складна форма дорожча приблизно на 0.165 за штуку', source: 'sborka operation formulas (the analyst''s fit)'}
+offset:
+  note: the offset tariff grid by runs and terms (K214) - totals per run, the engine interpolates nothing outside the grid
+  grids:
+    - id: OFS-0001
+      product: business card 90x50, coated matt 350, no coating, 4+0 or 4+4 (one price)
+      rows:
+        - {term: '3h', q100: 207.0, q250: 401.0, q500: 820.62, q1000: 1015.89}
+        - {term: '1d', q100: 172.04, q250: 334.46, q500: 683.88, q1000: 845.0, q2500: 2372.0, q5000: 2851.0, q10000: 5601.0}
+        - {term: '2d', q100: 163.38, q250: 317.81, q500: 649.65, q1000: 803.0, q2500: 2250.0, q5000: 2712.0, q10000: 5326.0}
+        - {term: '3d', q100: 154.86, q250: 301.11, q500: 615.6, q1000: 756.0, q2500: 2130.0, q5000: 2570.0, q10000: 5042.0}
+        - {term: '5d', q100: 146.22, q250: 284.37, q500: 581.28, q1000: 720.0, q2500: 2018.0, q5000: 2418.0, q10000: 4766.0}
+    - id: OFS-0002
+      product: flyer A6 105x148, coated gloss 130, 4+4, no coating
+      rows:
+        - {term: '3h', q100: 554.0, q250: 887.0, q500: 1494.52, q1000: 1873.24}
+        - {term: '1d', q100: 463.13, q250: 736.88, q500: 1245.42, q1000: 1560.0, q2500: 2741.0, q5000: 3933.0, q10000: 6984.0}
+        - {term: '2d', q100: 440.01, q250: 699.95, q500: 1183.14, q1000: 1487.0, q2500: 2604.0, q5000: 3738.0, q10000: 6640.0}
+        - {term: '3d', q100: 416.87, q250: 663.18, q500: 1120.97, q1000: 1409.0, q2500: 2457.0, q5000: 3540.0, q10000: 6283.0}
+        - {term: '5d', q100: 393.61, q250: 626.34, q500: 1058.61, q1000: 1336.0, q2500: 2318.0, q5000: 3345.0, q10000: 5934.0}
+wide_format:
+  note: a rate per square metre for our Epson, width up to 1.60 m (K214); the sborka banner 440 laminated, 720 dpi, as the start numbers
+  items:
+    - {id: WFM-0001, name: banner 440 laminated 720 dpi, base_uah_per_m2: 195.31, term_3h_ratio: 1.3666, max_width_m: 1.60, area_steps: [{from_m2: 1.0, uah_per_m2: 195.31}, {from_m2: 2.0, uah_per_m2: 192.31}, {from_m2: 6.0, uah_per_m2: 184.63}]}
+  source_rows:
+    - {size_m: '1x1', term: '3d', area_m2: 1.0, n1_uah: 195.31, uah_per_m2: 195.31}
+    - {size_m: '1x1', term: '3h', area_m2: 1.0, n1_uah: 266.92, uah_per_m2: 266.92}
+    - {size_m: '2x1', term: '3d', area_m2: 2.0, n1_uah: 384.61, uah_per_m2: 192.31}
+    - {size_m: '3x2', term: '3d', area_m2: 6.0, n1_uah: 1107.77, uah_per_m2: 184.63}
+sheet_formats_seen:
+  note: sborka sheet products by size - the step of the sheet shows how many pieces fit one sheet (the geometry tests)
+  rows:
+    - {size_mm: '90x50', q1: 19.19, q2: 19.19, q4: 19.19, q8: 19.19, q16: 19.19, q100: 76.75, q1000: 623.81}
+    - {size_mm: '105x148', q1: 19.19, q2: 19.19, q4: 19.19, q8: 19.19, q16: 38.38, q100: 241.25, q1000: 1954.13}
+    - {size_mm: '148x210', q1: 19.19, q2: 19.19, q4: 19.19, q8: 38.38, q16: 76.75, q100: 410.4, q1000: 3739.5}
+    - {size_mm: '210x297', q1: 19.19, q2: 19.19, q4: 38.38, q8: 76.75, q16: 150.98, q100: 805.5, q1000: 6534.0}

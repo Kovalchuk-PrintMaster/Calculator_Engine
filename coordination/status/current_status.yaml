@@ -1,16 +1,16 @@
 module_id: calculator_engine
 module_name: Calculator Engine
-module_status: paused
+module_status: active_narrow_scope
 priority: p0
-current_phase: final_coordination_checkpoint_and_controlled_pause
-last_completed_step: final_coordination_checkpoint_prepared
+current_phase: narrow_scope_n2_price_engine
+last_completed_step: n2_price_engine_pricing_v1_with_57_reference_cases
 last_prompt_id: 2026-06-03__calculator_engine__directive__final-coordination-checkpoint-and-pause-v1
 last_report_id: 2026-06-03__calculator_engine__report__final-coordination-checkpoint-and-pause
 last_commit: eba5384
 branch: main
 checks:
   lint: deferred_not_configured
-  tests: ok_108_passed
+  tests: ok_208_passed_1_skipped
   check_report: deferred_pending_local_runner_definition
   blueprint_pull: ok
   blueprint_check: ok
@@ -53,8 +53,8 @@ current_capabilities:
 - report-facing output package endpoint
 - contract fixtures for output package response
 active_work:
-- controlled temporary pause
-- blueprint-aligned checkpoint handoff
+- the calculator narrow scope before the gate (Blueprint K211; the Work Front calculator_narrow_scope_v0_1, the analyst's "так" K88) - N1 data in the library (Forprint_Library main 2d987bc), N2 the price engine calculator_engine.pricing_v1
+- the old pricing service and the configurator stay as they are (K213)
 paused_or_deferred:
 - further functional expansion
 - further temporary sandbox catalog expansion
@@ -72,9 +72,9 @@ open_questions:
 - Which parts of CalculationOutputPackage should later be standardized system-wide
   versus kept module-specific?
 recommended_next_step:
-- Do not add new functionality during pause
-- Wait for Blueprint resume direction
-- Resume from aligned checkpoint only after Blueprint clarifies next active path
+- N3 the policies in the answer (layers, client fixed price - the functions exist, not yet wired into the quote)
+- N4 offset and wide format in the quote (the price functions exist)
+- N5 the console page after the console's own login (TD-009)
 risks:
 - continuing functional growth before Blueprint checkpoint closure may create avoidable
   drift
@@ -86,4 +86,4 @@ depends_on:
 - future library seed/sync direction
 - future central coordination validator/fixer
 blocks: []
-updated_at: '2026-06-03T00:00:00Z'
+updated_at: '2026-11-28T23:33:00Z'

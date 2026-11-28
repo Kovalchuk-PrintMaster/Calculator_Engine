@@ -1,0 +1,49 @@
+schema_version: forprint_calculator_compatibility_rules_v0_1
+title_uk: Правила сумісності v0 - візитки й наліпки, як дані
+status: synthetic_v0
+mark: >-
+  СИНТЕТИКА (K73): що відомо зі sborka (біговка, свердління, кути, проклейка не можна на папері 130 г; плівки 250 мкм і
+  друк білим сіріють на крейдованій 350) і з Fastprint (мітки на опціях, «дозволено / заборонено» з умовою й текстом);
+  пороги щільності й рівні заборони - ПРИПУЩЕННЯ доглядачки
+authority: PROPOSAL_DATA - the library's compatibility rules (LIB-COMPATIBILITY-RULES, K97) read by the engine (V7 - the answer names the rule, never an error)
+prepared_on: '2026-11-28'
+prepared_by: Claude Code (forprint-ai@s01), Blueprint caretaker - the analyst's front 3 of 2026-11-28 22:15, task 5
+sources:
+  - ../../internal_work/blueprint/assistant_reports/2026-11-28__analyst_reference_calculators_second_pass.md (sections 1 and 2.1 - sborka names the blocked materials in its answer; Fastprint keeps labels and allowed / forbidden rules)
+  - ../../internal_work/blueprint/assistant_reports/2026-11-28__analyst_reference_calculators_first_look.md (section 7 - unavailable buttons grey out for the chosen material)
+price_lists: calculator_price_lists_v0_1.yaml
+human_view: calculator_data_v0_1.md
+format:
+  rule: '{id, when: labels or ids of the request, then: allowed | forbidden | required, level, option, text_uk, basis}'
+  levels:
+    hard: 'never offered and never calculated - the answer lists it in blocked with the text'
+    soft: 'not offered to the client; the manager may switch it on with a warning (ПРИПУЩЕННЯ: the reading of Fastprint''s "заборонено-1" and "заборонено-2")'
+  evaluation: 'every rule whose when matches is applied; hard beats soft; required adds the option and names the rule in components'
+labels:
+  - {id: LBL-thin_paper, meaning: 'paper below 200 g/m²', applies: 'materials with density_gsm < 200', mark: ПРИПУЩЕННЯ - sborka named 130 g; the threshold is a parameter}
+  - {id: LBL-card_stock, meaning: 'paper from 250 g/m²', applies: 'materials with density_gsm >= 250'}
+  - {id: LBL-self_adhesive, meaning: 'self-adhesive film', applies: [MAT-0026, MAT-0027, MAT-0028, MAT-0085], mark: 'ПРИПУЩЕННЯ - the white and clear matt or gloss films of sborka read as self-adhesive'}
+  - {id: LBL-transparent, meaning: 'clear film', applies: [MAT-0028, MAT-0085]}
+  - {id: LBL-dark_or_coloured, meaning: 'dark or coloured stock where white ink makes sense', applies: [MAT-0063]}
+  - {id: LBL-coated, meaning: 'coated paper', applies: 'materials of the families Крейд МАТ and Крейд ГЛ'}
+  - {id: LBL-thick_film, meaning: 'lamination film of 75 mkm and more', applies: [COT-0009, COT-0010, COT-0011, COT-0012, COT-0013, COT-0014, COT-0015, COT-0016, COT-0017, COT-0018]}
+rules:
+  - {id: CMP-0001, product: [business_card, sticker], when: [LBL-thin_paper], then: forbidden, level: hard, option: OPS-0001, text_uk: 'Кути заокруглюємо на папері від 200 г — на тоншому вони мнуться. Оберіть щільніший папір або без кутів.', basis: 'sborka - corners are blocked on 130 g'}
+  - {id: CMP-0002, product: [business_card], when: [LBL-thin_paper], then: forbidden, level: hard, option: OPS-0002, text_uk: 'Свердлимо отвори в папері від 200 г — тонкий рветься.', basis: 'sborka - drilling is blocked on 130 g'}
+  - {id: CMP-0003, product: [business_card], when: [LBL-thin_paper], then: forbidden, level: soft, option: OPS-0003, text_uk: 'Тонкий папір біговки не потребує — згинаємо без неї.', basis: 'sborka - creasing is blocked on 130 g'}
+  - {id: CMP-0004, product: [business_card], when: [LBL-thin_paper], then: forbidden, level: hard, option: mounting_layers, text_uk: 'Проклейку (каширування) робимо лише з картону від 250 г.', basis: 'sborka - gluing is blocked on 130 g; the threshold 250 - ПРИПУЩЕННЯ'}
+  - {id: CMP-0005, product: [business_card], when: [LBL-coated, 'density_gsm >= 350'], then: forbidden, level: hard, option: 'COT-... with the film of 250 mkm', text_uk: 'Плівка 250 мкм на такому щільному папері не тримається — оберіть тоншу ламінацію.', basis: 'sborka - the 250 mkm films grey out for coated matt 350'}
+  - {id: CMP-0006, product: [business_card, sticker], when: ['not LBL-dark_or_coloured', 'not LBL-transparent'], then: forbidden, level: hard, option: print_white, text_uk: 'Білий друк має сенс лише на темному чи прозорому матеріалі.', basis: 'sborka - the white print greys out for coated matt 350'}
+  - {id: CMP-0007, product: [business_card], when: [LBL-card_stock, OPS-0009], then: required, level: hard, option: OPS-0003, text_uk: 'Щоб щільний папір не тріснув на згині, спершу робимо біговку.', basis: 'sborka - on a business card the fold goes with the creasing (the operation formulas, fold_1_on_cards)'}
+  - {id: CMP-0008, product: [sticker], when: ['not LBL-self_adhesive'], then: forbidden, level: hard, option: OPS-0011, text_uk: 'Плотерна порізка — лише для самоклейної плівки.', basis: 'the caretaker - the plotter cut of stickers (СИНТЕТИКА)'}
+  - {id: CMP-0009, product: [sticker], when: [LBL-self_adhesive], then: forbidden, level: hard, option: [PRN-0002, PRN-0004], text_uk: 'Наліпку друкуємо з одного боку — зворот клейкий.', basis: 'the caretaker (СИНТЕТИКА)'}
+  - {id: CMP-0010, product: [sticker], when: [LBL-transparent], then: required, level: soft, option: print_white, text_uk: 'На прозорій плівці кольори без білої підкладки бліднуть — раджу білий шар.', basis: 'the caretaker (СИНТЕТИКА); white + CMYK 5+0 exists at sborka'}
+  - {id: CMP-0011, product: [business_card], when: [LBL-thick_film], then: forbidden, level: soft, option: OPS-0003, text_uk: 'Товста ламінація й біговка разом тріскають — менеджер перевірить макет.', basis: 'the caretaker (СИНТЕТИКА)'}
+  - {id: CMP-0012, product: [business_card], when: ['quantity < 25'], then: allowed, level: soft, option: 'any', text_uk: 'Менше одного аркуша — ціна як за повний аркуш.', basis: 'sborka - 1 and 25 business cards cost the same (the per-sheet curve)'}
+tests:
+  - {id: CT-001, request: {product: business_card, material: MAT-0003, operations: [OPS-0001]}, expect: 'blocked OPS-0001 by CMP-0001'}
+  - {id: CT-002, request: {product: business_card, material: MAT-0009, operations: [OPS-0001]}, expect: allowed}
+  - {id: CT-003, request: {product: business_card, material: MAT-0009, operations: [OPS-0009]}, expect: 'OPS-0003 added by CMP-0007'}
+  - {id: CT-004, request: {product: sticker, material: MAT-0009, operations: [OPS-0011]}, expect: 'blocked OPS-0011 by CMP-0008'}
+  - {id: CT-005, request: {product: sticker, material: MAT-0028, print: PRN-0001}, expect: 'a soft advice print_white by CMP-0010'}
+  - {id: CT-006, request: {product: sticker, material: MAT-0026, print: PRN-0002}, expect: 'blocked PRN-0002 by CMP-0009'}

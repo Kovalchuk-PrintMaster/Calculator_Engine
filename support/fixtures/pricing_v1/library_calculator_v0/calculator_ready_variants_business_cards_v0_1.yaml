@@ -1,0 +1,47 @@
+schema_version: forprint_calculator_ready_variants_v0_1
+title_uk: Десять готових варіантів візиток - дані v0
+status: working_v0
+revision: r3 (2026-11-29 - the simple card is 300 g, K243; BCV-0002 the same card on two sides, so LEV-0005 compares like with like; the other variants keep 350 g - ПРИПУЩЕННЯ for laminated and special cards; r2 - the sales marks of 1C)
+mark: >-
+  Список - робочий, власник узяв його 28.11 о 19:21 (K195); назви - робочі, міняються будь-коли (K196); параметри друку
+  й покриття там, де власник їх не назвав, - ПРИПУЩЕННЯ доглядачки (позначено в полі assumption)
+authority: PROPOSAL_DATA - the library's ready variants (LIB-READY-VARIANT, CALC-SCREEN-READY-VARIANTS); no prices inside, the calculator counts every time
+prepared_on: '2026-11-28'
+prepared_by: Claude Code (forprint-ai@s01), Blueprint caretaker - the analyst's front 2 of 2026-11-28 21:05, task 9
+basis: [K184 (at most ten per section), K185 (two paths - a ready variant or the constructor), K188 (names close to how people search), K190 (statuses shown / hidden / outdated), K195, K196, K140 (internal ids)]
+source: ../../internal_work/blueprint/assistant_reports/2026-11-28__analyst_calculator_client_screen_presets_mobile_proposal_v0.md (section 3)
+price_lists: calculator_price_lists_v0_1.yaml
+human_view: calculator_data_v0_1.md
+template: >-
+  business_card_90x50 - the library's product template for a business card 90x50 (its id is given when the library
+  holds the template, LIB-PRODUCT-MODEL-ENTITIES); every variant fills its parameters
+id_rule: BCV-NNNN are assigned once and never reused; a removed variant keeps its id with status outdated
+sales_1c:
+  meaning: >-
+    Чи видно варіант у продажах 1С (рядки за всю історію і за 12 місяців, лише підсумки, K117) - звірка помічниці обліку
+    (її другий фронт, задача 6, репозиторій обліку). «Не видно» - не «не продається»: варіанти 6, 8, 9, 10 є на сайті й
+    можуть іти під загальною позицією «визиток, шт». Статус показу від цього не міняється.
+  sold: [BCV-0001, BCV-0003, BCV-0004, BCV-0005, BCV-0007]
+  not_seen: [BCV-0002, BCV-0006, BCV-0008, BCV-0009, BCV-0010]
+  outside_the_ten: 'ламінація «конвертна» (товста плівка) - 4 рядки за всю історію; кандидат у варіант 10 або окремий'
+statuses:
+  shown: on the client's screen
+  hidden: kept, not shown - "do not lose the possibility" (K190); here also every variant the price lists cannot count yet
+  outdated: no longer offered, kept for history and repeat orders
+variants:
+  - {id: BCV-0001, order: 1, name_uk: 'Проста, на роздачу', what_uk: '300 г, друк з одного боку, без покриття', material: MAT-0008, print: PRN-0001, coating: null, operations: [], default_run: 100, sales_1c: {seen: true, lines_all: 180, lines_12m: 27}, status: shown, assumption: null}
+  - {id: BCV-0002, order: 2, name_uk: 'Класична двостороння', what_uk: '300 г, друк з двох боків, без покриття', material: MAT-0008, print: PRN-0002, coating: null, operations: [], default_run: 100, sales_1c: {seen: false, note: 'сторони в назвах 1С не пишуть - усе пішло в BCV-0001'}, status: shown, assumption: null}
+  - {id: BCV-0003, order: 3, name_uk: 'Матова, не затирається', what_uk: '350 г, матова ламінація з двох боків', material: MAT-0009, print: PRN-0002, coating: COT-0004, operations: [], default_run: 100, sales_1c: {seen: true, lines_all: 18, lines_12m: 1}, status: shown, assumption: 'друк з двох боків - ПРИПУЩЕННЯ (у пропозиції не названо)'}
+  - {id: BCV-0004, order: 4, name_uk: 'Глянцева, яскрава', what_uk: '350 г крейдований глянцевий, глянцева ламінація', material: MAT-0056, print: PRN-0002, coating: COT-0002, operations: [], default_run: 100, sales_1c: {seen: true, lines_all: 2, lines_12m: 0}, status: shown, assumption: 'глянцевий папір, друк і ламінація з двох боків - ПРИПУЩЕННЯ'}
+  - {id: BCV-0005, order: 5, name_uk: 'Оксамитова на дотик', what_uk: '350 г, ламінація soft-touch, кути за бажанням', material: MAT-0009, print: PRN-0002, coating: COT-0008, operations: [], optional_operations: [OPS-0001], default_run: 100, sales_1c: {seen: true, lines_all: 16, lines_12m: 6}, status: shown, assumption: 'soft-touch з двох боків - ПРИПУЩЕННЯ'}
+  - {id: BCV-0006, order: 6, name_uk: 'Крафтова, еко', what_uk: 'крафт 275 г, друк з одного боку', material: MAT-0064, print: PRN-0001, coating: null, operations: [], default_run: 100, sales_1c: {seen: false}, status: shown, assumption: 'крафт 275 зі sborka; папір із переробленої сировини в прайсі v0 не знайдено'}
+  - {id: BCV-0007, order: 7, name_uk: 'На дизайнерському папері', what_uk: 'льон, перламутр або тонований картон', material: MAT-0021, material_choices: [MAT-0021, MAT-0043, MAT-0063], print: PRN-0001, coating: null, operations: [], default_run: 100, sales_1c: {seen: true, lines_all: 13, lines_12m: 0}, status: shown, assumption: 'льон icelite 300, Sirio pearl platinum 300, Sirio color bruno 290 - вибір доглядачки з прайсу v0'}
+  - {id: BCV-0008, order: 8, name_uk: 'Із золотом чи сріблом', what_uk: 'фольга на лицьовому боці', material: MAT-0009, print: PRN-0001, coating: COT-0004, operations: [foil_stamping], default_run: 100, sales_1c: {seen: false}, status: hidden, hidden_reason: 'ціни фольги немає в знятих таблицях - операція foil_stamping чекає прайсу', assumption: 'фольга по матовій ламінації - ПРИПУЩЕННЯ'}
+  - {id: BCV-0009, order: 9, name_uk: 'З обʼємним тисненням', what_uk: 'конгрев або сліпе тиснення', material: MAT-0009, print: PRN-0001, coating: null, operations: [embossing], default_run: 100, sales_1c: {seen: false}, status: hidden, hidden_reason: 'ціни тиснення немає в знятих таблицях - операція embossing чекає прайсу; номенклатура 1С - найближча позиція «візитка з тисненням» плюс примітка (K219)', assumption: null}
+  - {id: BCV-0010, order: 10, name_uk: 'Товста, з кольоровим зрізом', what_uk: 'каширована, 2-3 шари', material: MAT-0009, print: PRN-0002, coating: null, operations: [mounting_layers, edge_colour], default_run: 100, sales_1c: {seen: false}, status: hidden, hidden_reason: 'каширування й кольоровий зріз не зняті - операції чекають прайсу', assumption: 'кількість шарів і колір зрізу - параметри конструктора'}
+outside_the_ten: >-
+  У конструкторі чи прихованими (пропозиція аналітикині, розділ 3): фігурна й квадратна, на пластиковій основі,
+  пластикові карти (окремий розділ), з вибірковим лаком (OPS-0010), зі шрифтом Брайля.
+checks_with_the_accounting_line: >-
+  Сім різновидів візиток із 1С проти цих десяти звіряє помічниця обліку (її другий фронт, задача 6); зміни в цей файл
+  ідуть після її звірки, назви не тримають систему (K196).

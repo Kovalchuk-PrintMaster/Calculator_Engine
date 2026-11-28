@@ -1,0 +1,80 @@
+schema_version: forprint_calculator_sheet_geometry_v0_1
+title_uk: Геометрія аркуша - специфікація з прикладами v0
+status: working_v0
+revision: r2 (2026-11-29 - the house layout LAY-0001, K251)
+mark: >-
+  Правило розкладки - пропозиція доглядачки за еталонами (K181, K203); поле друку Ricoh - зі специфікації, bizhub і
+  аркуші sborka й Fastprint виведені з чисел - ПРИПУЩЕННЯ; вильоти й проміжки за замовчуванням - ПРИПУЩЕННЯ (параметри
+  картки техпроцесу, CALC-TECH-PROCESS-CARD)
+authority: PROPOSAL_SPEC - the engine's sheet geometry (CALC-ENGINE-V1-GEOMETRY, the narrow scope stage N2) and the data of the layout cubes (CALC-SCREEN-LAYOUT-CUBES, K215); every example becomes a test
+prepared_on: '2026-11-28'
+prepared_by: Claude Code (forprint-ai@s01), Blueprint caretaker - the analyst's front 3 of 2026-11-28 22:15, task 2
+equipment: calculator_equipment_and_formats_v0_1.yaml
+human_view: calculator_data_v0_1.md
+rule:
+  cell: 'the piece plus a bleed on every side: (width + 2 x bleed) x (height + 2 x bleed)'
+  gap: 'between cells 0 by default - neighbouring bleeds are cut apart with two cuts (ПРИПУЩЕННЯ); a gap > 0 is a parameter of the technical card'
+  count: 'floor((print_area_width + gap) / (cell_width + gap)) x floor((print_area_height + gap) / (cell_height + gap))'
+  rotation: 'both orientations are counted, the larger count wins; equal counts keep the piece as is'
+  mixed_orientation: 'not in v0 - one orientation per sheet (the cubes show one grid)'
+  sheets: 'ceil(run / per_sheet) + waste sheets of the technical card (the norm of K171)'
+  out_of_bounds: 'per_sheet = 0 on every sheet engine - the answer out_of_bounds with the rule name, never an error (CALC-ENGINE-V7-OUT-OF-BOUNDS); the wide-format engine is offered when the piece fits the roll'
+  cubes: 'the layout cubes of K215 are exactly the grid of this rule - columns x rows on the sheet outline'
+defaults:
+  bleed_mm: {value: 2, mark: ПРИПУЩЕННЯ, note: 'the reference numbers (25 at sborka, 30 at Fastprint, 8 x A6, 4 x A5, 2 x A4) come out with 2 mm'}
+  gap_mm: {value: 0, mark: ПРИПУЩЕННЯ}
+  wide_format_bleed_mm: {value: 5, mark: ПРИПУЩЕННЯ, note: 'a field for the eyelets and the hem of a banner'}
+print_areas:
+  - {engine: EQP-0001, sheet_mm: '330 x 487', print_area_mm: '323 x 480', basis: 'Ricoh Pro C5100S specification (calculator_equipment_and_formats_v0_1.yaml)'}
+  - {engine: EQP-0002, sheet_mm: '320 x 450', print_area_mm: '312 x 442', basis: 'ПРИПУЩЕННЯ - 4 mm per side; the bizhub C368 print area was not found'}
+  - {engine: REF-SBORKA, sheet_mm: '330 x 487', print_area_mm: '320 x 470', basis: 'ПРИПУЩЕННЯ - inferred from their 25 business cards with 2 mm bleeds'}
+  - {engine: REF-FASTPRINT, sheet_mm: '330 x 488', print_area_mm: '326 x 480', basis: 'ПРИПУЩЕННЯ - inferred from their 30 business cards on SR-A3 MAX+'}
+house_layouts:
+  note: >-
+    How we really lay out (K251): the engine counts the cost on the house layout; the geometry rule above and the
+    references (sborka 25, Fastprint 30) stay for the comparison and for a new product without a house layout.
+  items:
+    - id: LAY-0001
+      product: business card 90x50
+      engine: EQP-0001
+      sheet_format: FMT-0002
+      per_sheet: 24
+      grid: '3 x 8'
+      orientation: as_is
+      reserve_rule: {min_spare_pieces: 4, mark: 'ПРИПУЩЕННЯ of the analyst - a parameter of the technical card'}
+      sheets: 'ceil((run + min_spare_pieces) / 24)'
+      basis: 'K251 - the owner 2026-11-29 01:10: 24 on a sheet, 5 sheets for 100 pieces, a small reserve for defects'
+      examples:
+        - {run: 100, sheets: 5, spare_pieces: 20, note: 'the owner''s 5 sheets'}
+        - {run: 200, sheets: 9, spare_pieces: 16}
+        - {run: 500, sheets: 21, spare_pieces: 4}
+        - {run: 1000, sheets: 42, spare_pieces: 8}
+      cost_of_the_simple_card_100: 'MAT-0008 5 x 6.90 + PRN-0001 5 x 16.11 = 115.05 (sborka rates, synthetic); the price 300.00 carries 160.8 % markup >= the minimal 50 % of runs up to 300 (POL-0005) - it holds'
+finding: >-
+  On our Ricoh a business card gives 25 per sheet with 2 mm bleeds and 30 with 1.5 mm or without bleeds: one millimetre
+  changes the sheet count by a fifth. The bleed is a lever of the technical card - the owner or the prepress names it.
+examples:
+  - {id: 'GEO-001', product: 'business card 90x50', piece_mm: '90x50', bleed_mm: 2, engine: 'REF-SBORKA', per_sheet: 25, orientation: 'rotated', grid: '5 x 5', note: 'sborka: 25 per sheet'}
+  - {id: 'GEO-002', product: 'business card 90x50', piece_mm: '90x50', bleed_mm: 2, engine: 'REF-FASTPRINT', per_sheet: 30, orientation: 'rotated', grid: '6 x 5', note: 'Fastprint: 30 per sheet SR-A3 MAX+'}
+  - {id: 'GEO-003', product: 'business card 90x50', piece_mm: '90x50', bleed_mm: 2, engine: 'EQP-0001', per_sheet: 25, orientation: 'rotated', grid: '5 x 5'}
+  - {id: 'GEO-004', product: 'business card 90x50, bleed 1.5 mm', piece_mm: '90x50', bleed_mm: 1.5, engine: 'EQP-0001', per_sheet: 30, orientation: 'rotated', grid: '6 x 5', note: 'one millimetre of bleed decides 25 or 30'}
+  - {id: 'GEO-005', product: 'business card 90x50, no bleed (white edges)', piece_mm: '90x50', bleed_mm: 0, engine: 'EQP-0001', per_sheet: 30, orientation: 'rotated', grid: '6 x 5', note: 'only for a design without background to the edge'}
+  - {id: 'GEO-006', product: 'euro business card 85x55', piece_mm: '85x55', bleed_mm: 2, engine: 'EQP-0001', per_sheet: 25, orientation: 'rotated', grid: '5 x 5'}
+  - {id: 'GEO-007', product: 'A6 105x148', piece_mm: '105x148', bleed_mm: 2, engine: 'EQP-0001', per_sheet: 8, orientation: 'rotated', grid: '2 x 4', note: 'sborka: 8 x A6'}
+  - {id: 'GEO-008', product: 'A5 148x210', piece_mm: '148x210', bleed_mm: 2, engine: 'EQP-0001', per_sheet: 4, orientation: 'as_is', grid: '2 x 2', note: 'sborka: 4 x A5'}
+  - {id: 'GEO-009', product: 'A4 210x297', piece_mm: '210x297', bleed_mm: 2, engine: 'EQP-0001', per_sheet: 2, orientation: 'rotated', grid: '1 x 2', note: 'sborka: 2 x A4'}
+  - {id: 'GEO-010', product: 'A3 297x420', piece_mm: '297x420', bleed_mm: 2, engine: 'EQP-0001', per_sheet: 1, orientation: 'as_is', grid: '1 x 1'}
+  - {id: 'GEO-011', product: 'euro flyer DL 99x210', piece_mm: '99x210', bleed_mm: 2, engine: 'EQP-0001', per_sheet: 6, orientation: 'as_is', grid: '3 x 2'}
+  - {id: 'GEO-012', product: 'postcard 100x150', piece_mm: '100x150', bleed_mm: 2, engine: 'EQP-0001', per_sheet: 9, orientation: 'as_is', grid: '3 x 3'}
+  - {id: 'GEO-013', product: 'card 100x70', piece_mm: '100x70', bleed_mm: 2, engine: 'EQP-0001', per_sheet: 18, orientation: 'as_is', grid: '3 x 6'}
+  - {id: 'GEO-014', product: 'sticker square 50x50', piece_mm: '50x50', bleed_mm: 2, engine: 'EQP-0001', per_sheet: 40, orientation: 'as_is', grid: '5 x 8'}
+  - {id: 'GEO-015', product: 'sticker square 60x60', piece_mm: '60x60', bleed_mm: 2, engine: 'EQP-0001', per_sheet: 35, orientation: 'as_is', grid: '5 x 7'}
+  - {id: 'GEO-016', product: 'sticker round d40 (cell 40x40)', piece_mm: '40x40', bleed_mm: 2, engine: 'EQP-0001', per_sheet: 70, orientation: 'as_is', grid: '7 x 10', note: 'a round piece takes its square cell'}
+  - {id: 'GEO-017', product: 'business card 90x50 on the bizhub', piece_mm: '90x50', bleed_mm: 2, engine: 'EQP-0002', per_sheet: 24, orientation: 'as_is', grid: '3 x 8'}
+  - {id: 'GEO-018', product: 'A4 210x297 on the bizhub', piece_mm: '210x297', bleed_mm: 2, engine: 'EQP-0002', per_sheet: 2, orientation: 'rotated', grid: '1 x 2'}
+  - {id: 'GEO-019', product: 'A6 105x148 on the bizhub', piece_mm: '105x148', bleed_mm: 2, engine: 'EQP-0002', per_sheet: 8, orientation: 'rotated', grid: '2 x 4'}
+  - {id: 'GEO-020', product: 'poster 340x500 (out of bounds)', piece_mm: '340x500', bleed_mm: 2, engine: 'EQP-0001', per_sheet: 0, orientation: 'as_is', grid: '0 x 0', note: 'larger than every sheet engine - the answer out_of_bounds names the rule (CALC-ENGINE-V7-OUT-OF-BOUNDS); wide format instead'}
+roll_examples:
+  - {id: 'GEO-021', product: 'wide format 500x500', bleed_mm: 5, engine: 'EQP-0003', roll_width_mm: 1600, across_as_is: 3, area_m2_each: 0.25}
+  - {id: 'GEO-022', product: 'wide format 1000x2000', bleed_mm: 5, engine: 'EQP-0003', roll_width_mm: 1600, across_as_is: 1, area_m2_each: 2.0}
+  - {id: 'GEO-023', product: 'wide format 700x1000', bleed_mm: 5, engine: 'EQP-0003', roll_width_mm: 1600, across_as_is: 2, area_m2_each: 0.7}

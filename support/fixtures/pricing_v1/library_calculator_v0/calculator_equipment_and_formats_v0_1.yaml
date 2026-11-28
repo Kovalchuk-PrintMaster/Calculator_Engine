@@ -1,0 +1,114 @@
+schema_version: forprint_calculator_equipment_and_formats_v0_1
+title_uk: Обладнання й формати для бібліотеки - таблиця v0
+status: working_v0
+mark: >-
+  Моделі записані зі слуху (K203) - де модель знайдено, дані з відкритих специфікацій виробника або дилера з посиланням;
+  де не знайдено або джерела розходяться - питання (question) і ПРИПУЩЕННЯ. Перевірити за паспортами на місці.
+authority: PROPOSAL_DATA - the library's equipment and sheet formats (library_machine_capabilities_print_modes_v0_6, CALC-ENGINE-V1-GEOMETRY); grants nothing
+prepared_on: '2026-11-28'
+prepared_by: Claude Code (forprint-ai@s01), Blueprint caretaker - the analyst's front 2 of 2026-11-28 21:05, task 7; web search 2026-11-28 ~21:40
+basis: [K203 (our equipment, all standard formats + an own format and material), K214 (wide format per m², 1.60 m), K181 (the sheet geometry), K140 (internal ids)]
+human_view: calculator_data_v0_1.md
+id_rule: EQP-NNNN and FMT-NNNN are assigned once and never reused
+equipment:
+  - id: EQP-0001
+    heard_as: Ricoh 5100S
+    model: Ricoh Pro C5100S (colour production press, cut sheet)
+    role: digital press - the main sheet engine
+    max_sheet_mm: '330 x 487 (13" x 19.2", SRA3+) from trays 2-3 and the bypass'
+    print_area_mm: '323 x 480'
+    weight_gsm: '52-300 (system); duplex up to 256; the large-capacity tray RT4030 up to 300'
+    sources:
+      - https://www.ricoh-americalatina.com/en/products/pd/equipment/production-print/cutsheet/pro-c5100s-color-laser-production-printer
+      - https://cdn.shopify.com/s/files/1/0794/4070/7905/files/Pro-C5110S-5100S-LR.pdf
+    question: 'чи є банерний лоток або довгий аркуш (330 x 700 тощо) - у специфікаціях C5100S не знайдено; які щільності реально йдуть (350?)'
+  - id: EQP-0002
+    heard_as: Konica Minolta 368
+    model: Konica Minolta bizhub C368 (colour office multifunction, A3/SRA3)
+    role: second colour digital printer
+    max_sheet_mm: 'SRA3 (tray 2 and the bypass); banner up to 11.75" x 47.25" (298 x 1200)'
+    weight_gsm: '52-300; duplex 52-256'
+    sources:
+      - https://www.konicaminolta.com.au/products/discontinued-products/bizhub-c368
+      - https://manuals.konicaminolta.eu/bizhub-C368-C308-C258/EN/contents/id13-_101675613.html
+    question: 'власник назвав його «повноколірною цифровою машиною» - так, але це офісний апарат; чи рахуємо на ньому продукцію'
+  - id: EQP-0003
+    heard_as: Epson 3610 (eco-solvent, width 1.60 m)
+    model: 'Epson SureColor SC-S40610 - ПРИПУЩЕННЯ (64" class, UltraChrome GS3 ink)'
+    role: wide format, a rate per m² (K214)
+    max_width_mm: '1626 media; the print width taken as 1600 (K214)'
+    sources:
+      - https://www.epson.eu/products/printers/large-format/surecolor-s40610/p/19444
+      - https://cdn.shopify.com/s/files/1/0281/0744/0225/files/surecolor-sc-s40610-datasheet.pdf
+    question: 'точна модель (SC-S40610?) і найбільша ширина друку - за паспортом'
+  - id: EQP-0004
+    heard_as: Epson L11160 A3+
+    model: Epson EcoTank L11160 (A3+ ink tank)
+    role: small inkjet A3+
+    max_sheet_mm: 'A3+ (329 x 483); duplex A4 and A3 plain paper'
+    weight_gsm: '64-255'
+    sources:
+      - https://www.epson.eu/en_EU/products/printers/inkjet/consumer/ecotank-l11160/p/30051
+  - id: EQP-0005
+    heard_as: hot roll laminator 330 mm
+    model: not named
+    role: lamination of sheets up to 330 mm wide
+    max_width_mm: 330
+    question: 'модель і найбільша товщина плівки'
+  - id: EQP-0006
+    heard_as: cold wide-format laminator 1.60 m (maybe 1.80)
+    model: not named
+    role: lamination of wide-format prints
+    max_width_mm: '1600 (to be confirmed, maybe 1800)'
+    question: 'ширина 1.60 чи 1.80 м і модель'
+  - id: EQP-0007
+    heard_as: Morgana DigiFold Pro
+    model: 'Morgana DigiFold Pro (creaser-folder; the variant - Pro, Pro 385 or Pro XL - is not known)'
+    role: creasing, folding, perforation
+    max_sheet_mm: 'Pro: 381 x 700 (15" x 27.5"), 900 with the extension table; Pro XL: 385 x 700, 1300 with the extension table'
+    min_sheet_mm: '210 x 140'
+    weight_gsm: 'up to about 400 (Pro XL listing: 80-400; Pro: 0.015" ~ 150 lb cover, laminated included)'
+    limits: 'up to 9 creases and 2 folds per sheet (Pro manual); 30 creases with the DynaCrease tool (Pro XL)'
+    sources:
+      - https://www.mybinding.com/media/manuals/Morgana-DigiFold-Pro-Spec-Sheet.pdf
+      - https://plockmaticgroup.com/morgana/product/morgana-digifold-pro-xl
+    question: 'який саме варіант DigiFold Pro (на шильдику)'
+  - id: EQP-0008
+    heard_as: Impress Bind
+    model: not found
+    role: metal channel binding
+    question: 'модель; найбільша товщина блоку'
+  - id: EQP-0009
+    heard_as: spiral binders for metal and plastic, A3, manual
+    model: not named
+    role: spiral binding up to A3
+  - id: EQP-0010
+    heard_as: guillotine 720 mm (depth about 700)
+    model: not named
+    role: cutting stacks
+    max_width_mm: 720
+    question: 'глибина подачі (~700?) і висота стопи'
+  - id: EQP-0011
+    heard_as: manual cutter 1.30 m
+    model: not named
+    role: cutting wide-format prints
+    max_width_mm: 1300
+  - id: EQP-0012
+    heard_as: small office mono laser Samsung
+    model: not named
+    role: office printing; not a production engine
+formats:
+  note: >-
+    Усі стандартні формати аркуша цифрової машини одразу плюс «свій формат» і «свій матеріал» (K203). Поле друку й
+    техвідхід - у картці техпроцесу (CALC-TECH-PROCESS-CARD); тут лише розміри.
+  items:
+    - {id: FMT-0001, name: SRA3, size_mm: '320 x 450', engines: [EQP-0001, EQP-0002]}
+    - {id: FMT-0002, name: SRA3+, size_mm: '330 x 487', engines: [EQP-0001]}
+    - {id: FMT-0003, name: A3, size_mm: '297 x 420', engines: [EQP-0001, EQP-0002, EQP-0004]}
+    - {id: FMT-0004, name: A3+, size_mm: '329 x 483', engines: [EQP-0004]}
+    - {id: FMT-0005, name: A4, size_mm: '210 x 297', engines: [EQP-0001, EQP-0002, EQP-0004]}
+    - {id: FMT-0006, name: A5, size_mm: '148 x 210', engines: [EQP-0001, EQP-0002, EQP-0004]}
+    - {id: FMT-0007, name: 'A3 wide (12 x 18")', size_mm: '304.8 x 457.2', engines: [EQP-0002]}
+    - {id: FMT-0008, name: banner sheet, size_mm: 'up to 298 x 1200', engines: [EQP-0002], note: 'Konica Minolta banner paper; on the Ricoh not confirmed'}
+    - {id: FMT-0009, name: roll, size_mm: 'width up to 1600, length by the order', engines: [EQP-0003], note: 'wide format per m² (K214)'}
+    - {id: FMT-0010, name: own format, size_mm: 'any, within the engine limits', engines: [EQP-0001, EQP-0002, EQP-0003, EQP-0004], note: 'the function of K203 - the owner adds his own format and material'}

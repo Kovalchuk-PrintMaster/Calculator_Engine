@@ -1,0 +1,26 @@
+# sborka.ua, 28.11.2026 між 12:15 і 12:28. Візитівки 90x50, крейдована матова 350, 3 дні. Грн за наклад 25 (один аркуш) і 500 (20 аркушів).
+kind,sborka_id,name,q25,q500
+coating_with_print_4+0,7,gloss 1+0 25 mkm,33.74,519.16
+coating_with_print_4+0,8,gloss 1+1 25 mkm,33.74,593.88
+coating_with_print_4+0,9,matt 1+0 25 mkm,33.74,526.34
+coating_with_print_4+0,10,matt 1+1 25 mkm,33.74,607.91
+coating_with_print_4+0,28,AntiScuff 1+0 25 mkm,52.49,686.22
+coating_with_print_4+0,29,AntiScuff 1+1 25 mkm,52.49,928.36
+coating_with_print_4+0,30,Soft touch 1+0 25 mkm,61.86,793.27
+coating_with_print_4+0,31,Soft touch 1+1 25 mkm,61.86,1141.94
+coating_with_print_4+0,51,thick film (75 mkm and more) id 51,102.15,1145.92
+coating_with_print_4+0,56,thick film id 56,109.56,1234.83
+coating_with_print_4+0,61,thick film id 61,109.88,1238.72
+coating_with_print_4+0,66,thick film id 66,125.58,1427.16
+coating_with_print_4+0,71,thick film id 71,145.04,1660.69
+coating_with_print_4+0,73,thick film id 73,133.81,1525.91
+coating_with_print_4+0,75,thick film id 75,143.23,1638.92
+coating_with_print_4+0,77,thick film id 77,152.67,1752.19
+coating_with_print_4+0,79,thick film id 79,197.23,2286.92
+coating_with_print_4+0,81,thick film id 81,199.56,2314.92
+coating_with_print_4+0,123,no coating,24.36,444.09
+print_no_coating,0,no print,16.15,306.77
+print_no_coating,1,full colour 4+0,24.36,444.09
+print_no_coating,2,full colour 4+4,40.47,731.37
+print_no_coating,3,black 1+0,17.76,337.38
+print_no_coating,4,black 1+1,27.26,517.96

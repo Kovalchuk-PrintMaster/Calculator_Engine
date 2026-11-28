@@ -1,0 +1,155 @@
+schema_version: forprint_calculator_price_policies_v0_1
+title_uk: Політики ціни калькулятора - специфікація з числовими прикладами v0
+status: working_v0
+revision: r5 (2026-11-29 01:10 - POL-0009 on the rounded price K250, POL-0010 the standard term K252-K254; r4 - 2026-11-29 00:25 the analyst - up only near the corridor floor, EX-0307; the two-sided corridor accepted; r3 - POL-0009 two-sided +25 %, K235; r2 - the business card corridor COR-0001; the readings and the tolerances accepted by the analyst as they are, 22:15)
+mark: >-
+  Правила - рішення власника (посилання в кожному); числа прикладів - СИНТЕТИКА (K73); там, де правило власника
+  допускає два прочитання, обране позначено ПРИПУЩЕННЯ і винесене в пакет питань
+authority: PROPOSAL_SPEC - the policies of the calculator engine (CALC-POLICY-GROUPS, CALC-ROUNDING, CALC-PRICE-FLOOR-RULE, CALC-MIN-MARKUP-BY-RUN, CALC-BELOW-COST-APPROVAL, CALC-LATER-OWN-PRICES, CALC-PRICE-LIST-AND-DEVIATION-REPORT, CALC-RECALC-ON-NEW-DATA); every example becomes a test
+prepared_on: '2026-11-28'
+prepared_by: Claude Code (forprint-ai@s01), Blueprint caretaker - the analyst's front 2 of 2026-11-28 21:05, task 8
+price_lists: calculator_price_lists_v0_1.yaml
+reference_calculations: calculator_reference_calculations_v0_1.yaml
+human_view: calculator_data_v0_1.md
+order_of_layers:
+  basis: [K198, K221, 'the analyst five layers - working, the owner accepted them with the clarifications']
+  layers:
+    - {n: 1, id: base, what: 'the engine price - materials, print, coatings, operations, levers (LEV-0001..0004)'}
+    - {n: 2, id: group, what: 'a permanent policy of a group - price and speed; it covers the individual ones while active'}
+    - {n: 3, id: promotion, what: 'a temporary policy with a start and an end date on a group or a product'}
+    - {n: 4, id: product, what: 'a product rule; the tick ignore_group_policies switches layers 2 and 3 off for this product'}
+    - {n: 5, id: client, what: 'a client fixed price with its threshold (K199) - last, it overrides the calculated price'}
+  then: 'rounding (K200), then the checks - corridor (K176, K205), minimal markup by run (K206), below cost (K207)'
+policies:
+  - id: POL-0001
+    name: layers_group_promotion_product
+    rule_uk: >-
+      Групова політика - на всю групу одразу; у товару галочка «ігнорувати групові політики». Тимчасова акція сильніша
+      за постійну; з двох акцій - вигідніша клієнтові; товар може бути у двох групах.
+    basis: [K198, K221]
+    assumptions:
+      - '«сильніша» прочитано як «заміняє постійну, поки діє», не додається до неї - ПРИПУЩЕННЯ'
+      - 'товар у двох групах із різними політиками - діє вигідніша клієнтові, як із двома акціями - ПРИПУЩЕННЯ'
+    examples:
+      - {id: EX-0101, given: 'base 100.00; group New Year -10 % permanent; the product has no tick', expect: 90.00}
+      - {id: EX-0102, given: 'the same; the product has the tick ignore_group_policies', expect: 100.00}
+      - {id: EX-0103, given: 'group -10 % permanent; promotion -5 % from 2026-12-20 to 2026-12-31; order on 2026-12-25', expect: 95.00}
+      - {id: EX-0104, given: 'the same; order on 2027-01-05 (the promotion is over)', expect: 90.00}
+      - {id: EX-0105, given: 'two promotions active - -15 % and -20 %', expect: 80.00}
+      - {id: EX-0106, given: 'a notebook in two groups - Notebooks (no policy) and New Year (-10 %)', expect: 90.00}
+  - id: POL-0002
+    name: client_fixed_price
+    rule_uk: >-
+      Фіксована ціна клієнта тримається, поки середня розрахована ціна в межах змінного порогу (типово 25 %); понад поріг
+      - повідомлення при новому замовленні переглянути його стандартну ціну. Сама ціна не міняється.
+    basis: [K199, K201]
+    examples:
+      - {id: EX-0201, given: 'fixed 100 business cards = 320.00; threshold 25 %; average calculated 330.00 (+3.1 %)', expect: '320.00, no notice'}
+      - {id: EX-0202, given: 'the same; average calculated 410.00 (+28.1 %)', expect: '320.00, a notice "review the standard price" at the new order'}
+      - {id: EX-0203, given: 'the same; average calculated 250.00 (-21.9 %)', expect: '320.00, no notice'}
+      - {id: EX-0204, given: 'threshold changed to 10 %; average calculated 360.00 (+12.5 %)', expect: '320.00, a notice'}
+  - id: POL-0003
+    name: rounding_with_a_step
+    rule_uk: >-
+      Без копійок: округлювач із кроком - груповий або на товар (візитки - крок 50 грн). Правило можна вимкнути або
+      змінити діапазони; вимикач округлення вниз.
+    basis: [K200]
+    assumptions:
+      - 'типовий режим - до найближчого кроку, рівно посередині - вгору - ПРИПУЩЕННЯ'
+      - 'вимикач «без округлення вниз» дає округлення лише вгору; власник сказав, що 300.15 -> 350 теж недобре, тому для таких випадків - діапазони з меншим кроком - ПРИПУЩЕННЯ'
+      - 'біля підлоги коридору - лише вгору: ціна, піднята до підлоги (POL-0004), не опускається округленням нижче за неї (аналітикиня 29.11 00:25, відповідь 2; так вона казала власникові, він прийняв)'
+    examples:
+      - {id: EX-0301, given: 'step 50, nearest; 347.00', expect: 350.00}
+      - {id: EX-0302, given: 'step 50, nearest; 318.00', expect: 300.00}
+      - {id: EX-0303, given: 'step 50, nearest; 325.00', expect: 350.00}
+      - {id: EX-0304, given: 'step 50, rounding down switched off; 318.00', expect: 350.00}
+      - {id: EX-0305, given: 'ranges - below 200.00 step 10, from 200.00 step 50; 187.40', expect: 190.00}
+      - {id: EX-0306, given: 'the rule switched off; 347.12', expect: 347.12}
+      - {id: EX-0307, given: 'step 50; the price was raised to the corridor floor 255.87 (POL-0004)', expect: '300.00 - up only near the floor, never 250.00'}
+  - id: POL-0004
+    name: corridor_to_the_comparison_price
+    rule_uk: >-
+      Націнка - у середньому вдвічі від sborka; коридор за групою, товаром і накладом. Типово: не нижче за sborka й наших
+      підрядників (Fastprint, Вольф); понад 3 рази вище за sborka - на переоцінку. Коридор товару перекриває «3 рази».
+    basis: [K176, K205]
+    default_corridor: {floor: 'max(sborka, the subcontractors prices)', ceiling: '3 x sborka - a trigger for re-evaluation, not a block'}
+    product_corridors:
+      - {id: COR-0001, product: business_card, runs: '1-300', floor: '3 x sborka', ceiling: '4 x sborka', basis: 'K205 - the owner 2026-11-28 20:03 (section 11), the analyst''s answer 2 of 22:15', note: 'the general "about twice" (LEV-0001) stays the default; this corridor overrides it and the three times for business cards up to 300 pcs; a price below the floor is raised to it'}
+    examples:
+      - {id: EX-0401, given: 'run 100: sborka 97.45, Fastprint 186.00, Wolf (96 pcs) 302.00; ours 2 x sborka = 194.90', expect: 'below_subcontractor_floor - the case REF-051'}
+      - {id: EX-0402, given: 'run 500: sborka 444.09, Fastprint 384.00, Wolf 565.00; ours 888.18', expect: 'in_corridor - REF-052'}
+      - {id: EX-0403, given: 'run 100: ours 3.5 x sborka = 341.07, default corridor', expect: 'above_corridor - a re-evaluation (REF-055)'}
+      - {id: EX-0404, given: 'the same with the product corridor COR-0001 (3-4 x sborka up to 300 pcs)', expect: 'in_corridor (REF-056)'}
+      - {id: EX-0405, given: 'run 100, ours 2 x sborka = 194.90 with COR-0001', expect: 'raised to the floor 3 x 97.45 = 292.35, then rounded (POL-0003) - 300.00'}
+  - id: POL-0005
+    name: minimal_markup_by_run
+    rule_uk: >-
+      Мінімальна націнка за накладом на товар (умовно: візитки до 300 шт - не нижче 50 %, 500-1000 - 25 %, 1000-10000 -
+      15 %); база перевіряє її при виставленні рахунку, і ручної ціни теж.
+    basis: [K206]
+    table_business_cards: [{runs: '1-300', min_markup: 0.50}, {runs: '301-499', min_markup: 0.50, assumption: 'проміжок власник не назвав - ПРИПУЩЕННЯ: вища націнка менших накладів'}, {runs: '500-1000', min_markup: 0.25}, {runs: '1001-10000', min_markup: 0.15, assumption: '1000 належить рядку 500-1000 - ПРИПУЩЕННЯ'}]
+    examples:
+      - {id: EX-0501, given: 'run 200, cost 100.00, price 160.00 (markup 60 %)', expect: 'issued'}
+      - {id: EX-0502, given: 'run 200, cost 100.00, price 140.00 (markup 40 % < 50 %)', expect: 'held - below the minimal markup, the responsible person confirms'}
+      - {id: EX-0503, given: 'run 1000, cost 400.00, price 480.00 (20 % < 25 %)', expect: 'held'}
+      - {id: EX-0504, given: 'run 5000, cost 1000.00, price 1200.00 (20 % >= 15 %)', expect: 'issued'}
+    assumptions:
+      - 'нижче мінімальної націнки - той самий шлях підтвердження, що й нижче собівартості - ПРИПУЩЕННЯ'
+  - id: POL-0006
+    name: at_or_below_cost_only_with_confirmation
+    rule_uk: >-
+      Продаж за собівартістю й нижче - лише з підтвердженням відповідальної особи (зараз власник, K165); рядовий
+      менеджер такий рахунок не виставить. Попередження градаціями нижче прийнятої в компанії маржі.
+    basis: [K207, K165]
+    grades: [{markup: '>= the accepted margin', grade: none}, {markup: '0 < markup < the accepted margin', grade: warning, assumption: 'прийнята маржа - параметр компанії, у прикладах 25 % - ПРИПУЩЕННЯ'}, {markup: '<= 0', grade: confirmation_required}]
+    examples:
+      - {id: EX-0601, given: 'cost 300.00, price 300.00', expect: 'confirmation_required - only the responsible person issues it'}
+      - {id: EX-0602, given: 'cost 300.00, price 0.00, reason a defect remade at our expense', expect: 'confirmation_required, the reason kept with the invoice'}
+      - {id: EX-0603, given: 'cost 300.00, price 330.00 (10 % < 25 %)', expect: 'warning - the manager may issue it'}
+      - {id: EX-0604, given: 'cost 300.00, price 420.00 (40 %)', expect: 'none'}
+  - id: POL-0007
+    name: simple_price_list_and_deviation_report
+    rule_uk: >-
+      Простий прайс для клієнта (базові позиції, 100 і 1000 шт). Калькулятор тримає точну ціну; коли округлена ціна
+      раз у раз випадає з прайсу (наприклад, тричі) - звітний бланк власнику в Telegram; ціна сама не міняється.
+    basis: [K201]
+    examples:
+      - {id: EX-0701, given: 'list 100 pcs = 350.00; three orders in a row - rounded 400.00, 400.00, 400.00', expect: 'a report after the third; the owner confirms a new price or observes 1-3 months or a number of days'}
+      - {id: EX-0702, given: 'list 350.00; rounded 400.00 once, then 350.00 and 350.00', expect: 'no report - a one-off is ignored'}
+      - {id: EX-0703, given: 'the owner chose "observe 1 month"', expect: 'no new report about this position for a month; the list price stays 350.00'}
+  - id: POL-0008
+    name: recalculation_on_new_data
+    rule_uk: 'Розрахована вартість перераховується, коли входять нові дані (нова закупівельна ціна, змінений параметр), а не постійно.'
+    basis: [K208]
+    examples:
+      - {id: EX-0801, given: 'the purchase price of MAT-0009 changes', expect: 'every product using MAT-0009 is recalculated once; the others are not'}
+      - {id: EX-0802, given: 'nothing changed for a week', expect: 'no recalculation'}
+      - {id: EX-0803, given: 'LEV-0001 changed from 2.0 to 2.2', expect: 'every price is recalculated once; the client fixed prices (POL-0002) stay'}
+  - id: POL-0009
+    name: two_sided_business_card_ratio
+    rule_uk: 'Двостороння візитка - приблизно на 25 % дорожча за односторонню (поки синтетично, окремий важіль LEV-0005).'
+    basis: [K235]
+    applies: 'on the rounded one-sided price of the same card, then the rounding runs again: 300 -> 375 -> 400 (K250 - the owner accepted it; r2 replaces the reading "before the rounding", 345.15 -> 350)'
+    assumptions:
+      - 'the corridor of a two-sided card compares with the one-sided sborka price x LEV-0005 - ПРИПУЩЕННЯ accepted by the analyst 2026-11-29 00:25 (answer 7): with sborka''s own 4+4 price (161.89 at 100 pcs) COR-0001 would lift it to 3 x 161.89 = 485.67 and the +25 % would never show'
+    examples:
+      - {id: EX-0901, given: 'one-sided 100 business cards 300 g - 300.00 (BCV-0001)', expect: 'two-sided 375.00, rounded -> 400.00 (BCV-0002, K250)'}
+      - {id: EX-0902, given: 'one-sided 500 business cards 300 g - 900.00', expect: 'two-sided 1125.00, rounded (half up) -> 1150.00'}
+      - {id: EX-0903, given: 'the engine reproduces sborka (LEV-0001 = 1.0, the reference cases)', expect: 'LEV-0005 off - the base 4+4 numbers of sborka are compared as they are'}
+  - id: POL-0010
+    name: standard_term_and_wanted_date
+    rule_uk: >-
+      Один стандартний термін продукту (візитки - 2-3 робочі дні); сталий прайс. Драбина «довше чекаєш - дешевше» закладена,
+      але прихована й вимкнена для всієї цифри. Бажана дата клієнта - поле запиту, відповідь «встигнемо / ні» дає людина;
+      доплата за швидкість - параметр, початково 0, прихований.
+    basis: [K252, K253, K254]
+    standard_terms:
+      - {product_class: business_card, term_working_days: {from: 2, to: 3}, basis: K252}
+      - {product_class: leaflet_flyer, term_working_days: {from: 2, to: 3}, mark: 'ПРИПУЩЕННЯ - the same digital sheet engine'}
+      - {product_class: sticker, term_working_days: {from: 2, to: 3}, mark: ПРИПУЩЕННЯ}
+    term_ladder: {lever: LEV-0002, visible: false, enabled_for: [], disabled_for: ['every digital product'], candidates: ['offset', 'some wide format'], basis: K254}
+    speed_surcharge: {value_pct: 0, visible: false, free_for_regular_clients: possible, status: 'temporarily not closed (K87, K253)'}
+    examples:
+      - {id: EX-1001, given: 'order on Tuesday 2026-12-01, business cards', expect: 'ready 2026-12-03 to 2026-12-04; no term ladder shown'}
+      - {id: EX-1002, given: 'the same, the client wants it today', expect: 'the engine answers the standard term and marks the wanted date for a person; the price is unchanged (surcharge 0)'}
+      - {id: EX-1003, given: 'an offset product later with LEV-0002 switched on for it', expect: 'the ladder applies to that product only'}

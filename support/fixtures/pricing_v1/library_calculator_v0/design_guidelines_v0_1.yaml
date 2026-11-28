@@ -1,0 +1,52 @@
+schema_version: forprint_design_guidelines_v0_1
+title_uk: Орієнтири дизайну - три рівні за класами продуктів v0
+status: working_v0
+mark: >-
+  Клас «візитка / листівка / флаєр» - слова власника 29.11 00:47 (K244); класи «багатосторінкові» й «постер» і всі їхні
+  числа - СИНТЕТИКА доглядачки (K73), власник сказав: «ти маєш сама це синтетично доповнити»
+authority: PROPOSAL_DATA - the rough orientation the bot always gives (K244) and the design service of the price lists; grants nothing
+prepared_on: '2026-11-29'
+prepared_by: Claude Code (forprint-ai@s01), Blueprint caretaker - the analyst's front 5 of 2026-11-29 00:48, task 4
+basis: [K244 (three levels, the bot always gives a rough price and term), K245 (the story cards of the bot), K177 (every product group at once), K196 (names do not hold the system), K140 (internal ids)]
+human_view: telegram_bot_existing_chain_v0_1.md
+rules:
+  - 'the bot never hands the conversation over at once: it names the level, the price from-to and the term first; the designer agrees the details (K244)'
+  - 'a shorter term than the lower bound is kept in mind and never named; a longer one is said plainly for a demanding client'
+  - 'the level is chosen from what the client has: a ready file not fit for print -> L1; the logo and the text, a clear picture -> L2; only an idea -> L3'
+  - 'the prices are UAH for one design of one product; a print run is priced by the calculator separately'
+id_rule: DCL-, DLV- are assigned once and never reused
+levels:
+  - {id: DLV-0001, n: 1, name_uk: 'Макет є, але не готовий до друку', when_uk: 'повний макет із будь-якого вебконструктора (Canva, Figma та інших), не підготовлений до друку', basis: K249}
+  - {id: DLV-0002, n: 2, name_uk: 'Додрукарська підготовка й дрібні правки', when_uk: 'є логотип і текст, чітке бачення (текст і логотип на білому чи на сірому, бежевому тлі); замінити QR, адресу, ім''я, переставити елементи'}
+  - {id: DLV-0003, n: 3, name_uk: 'Базова розробка з задуму', when_uk: 'лише задум; немає векторного логотипа (фото, скан, невідомий файл), немає концепції'}
+classes:
+  - id: DCL-0001
+    name_uk: 'Візитка, листівка, флаєр'
+    products: [business_card, leaflet_flyer, sticker]
+    basis: 'K244 - the owner''s numbers; sticker added by the caretaker (a one-sided small sheet product) - ПРИПУЩЕННЯ'
+    prices:
+      - {level: DLV-0001, price_uah: {from: 0, to: 200}, term: 'день у день', note: 'безкоштовно, якщо все гаразд; символічно близько 200, якщо просять невеликі зміни'}
+      - {level: DLV-0002, price_uah: {from: 400, to: 500}, term: '1-2 дні', note: 'залежно від завантаження дизайнера'}
+      - {level: DLV-0003, price_uah: {from: 500, to: 1000}, term: '3-5 робочих днів', note: 'може бути довше, якщо клієнт вибагливий; швидше - не озвучувати'}
+  - id: DCL-0002
+    name_uk: 'Багатосторінкові: буклет, брошура, каталог'
+    products: [brochure, booklet, catalogue]
+    basis: 'СИНТЕТИКА (K73) - the owner: "a booklet of 24 pages is a quite different format, price and terms"; the numbers wait for him'
+    prices:
+      - {level: DLV-0001, price_uah: {from: 200, to: 600}, term: '1-2 дні', note: 'залежить від кількості сторінок'}
+      - {level: DLV-0002, price_uah: {from: 1000, to: 2500}, term: '3-5 робочих днів'}
+      - {level: DLV-0003, price_uah: {from: 3000, to: 8000}, term: '7-15 робочих днів', note: 'для 8-24 сторінок; більше - окрема оцінка людиною'}
+  - id: DCL-0003
+    name_uk: 'Постер (А3 і більше, зокрема широкоформатний)'
+    products: [poster, wide_format_poster]
+    basis: 'СИНТЕТИКА (K73) - the owner: a poster laid out as A3 and enlarged to A2 goes to wide format - one class whatever the size'
+    prices:
+      - {level: DLV-0001, price_uah: {from: 0, to: 300}, term: 'день у день'}
+      - {level: DLV-0002, price_uah: {from: 500, to: 800}, term: '1-2 дні'}
+      - {level: DLV-0003, price_uah: {from: 800, to: 1500}, term: '3-5 робочих днів', note: 'може бути довше'}
+bot_phrase_examples:
+  - {class: DCL-0001, level: DLV-0003, text_uk: 'Якщо макета немає, наш дизайнер розробить його з вашого задуму: орієнтовно 500–1000 грн і 3–5 робочих днів. Деталі він уточнить з вами.'}
+  - {class: DCL-0001, level: DLV-0001, text_uk: 'Макет із вебконструктора (Canva, Figma тощо) перевіримо й підготуємо до друку — найчастіше безкоштовно або близько 200 грн, того самого дня.'}
+open_points:
+  - 'the numbers of DCL-0002 and DCL-0003 - the owner confirms or changes them'
+  - 'whether the design price enters the calculator answer as a component (the engine contract) or stays a separate line of the order'

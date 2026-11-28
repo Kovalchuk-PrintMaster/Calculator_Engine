@@ -1,0 +1,20 @@
+schema_version: forprint_library_calculator_data_provenance_v0_1
+title_uk: Звідки дані калькулятора v0 - копія з Blueprint байт у байт
+source_repository: Forprint_System_Blueprint
+source_folder: coordination/roadmaps/direction
+source_branch: claude/bp-keeper-front-6-20261129 (fronts 3-6 of the caretaker, on the analyst's review; not yet in Blueprint main)
+source_commit: bf83fa09fa2929a969a0abb75e549d297994e627
+rule: >-
+  The library owns the calculator's data (K97). These files are the Blueprint proposals copied byte for byte; the
+  relative paths inside them (sources, human_view) point into Blueprint. A change is made here, in the library, and
+  Blueprint records it later; the test tests/contract/test_calculator_data_v0.py checks every hash below.
+files:
+  - {file: calculator_compatibility_rules_v0_1.yaml, sha256: 64ebc0755e58b9e366c1656593f80f7eaa888ec5828816dd8031bf373856b0e3}
+  - {file: calculator_equipment_and_formats_v0_1.yaml, sha256: 37963e08a480eb17383248f4ec757b7978ff96904623e74e4c5132e4e0f783dc}
+  - {file: calculator_offset_wide_prices_v0_1.yaml, sha256: a1c4ef534696f5d8dc0236677d5c3789de1744c453d3aa35dab2be47203b25c1}
+  - {file: calculator_price_lists_v0_1.yaml, sha256: c286eef5f50db5f7c2e90861929b2812e12183e1f441a072f1838bde550b3cfd}
+  - {file: calculator_price_policies_v0_1.yaml, sha256: e45df5b05767bbb86d148fafc6eec66a189e70c89f7bcab3a5055d6488e895a6}
+  - {file: calculator_ready_variants_business_cards_v0_1.yaml, sha256: 1d4ceb2417c991f6d585e487f8563d70005f72bb14e3655b8357d84b0a69d19f}
+  - {file: calculator_rollout_order_v0_1.yaml, sha256: f415e7ebd8766f5a92d4b0977d22cae47fb007147a07baf31affc6259ea95cde}
+  - {file: calculator_sheet_geometry_v0_1.yaml, sha256: f741355e3a60b7c2a6621a28aa73b0cd758b9b0d72b81540801e68a0ade8ed7c}
+  - {file: design_guidelines_v0_1.yaml, sha256: eb2675b5f00d59899a965c7e998ea2acccd26b0995f5847519f3d320e5fe93f2}
