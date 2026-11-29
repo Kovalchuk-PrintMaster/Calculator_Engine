@@ -2,6 +2,7 @@
 
     python -m calculator_engine.pricing_v1.cli variants [--mode client|manager]
     python -m calculator_engine.pricing_v1.cli quote < request.json
+    python -m calculator_engine.pricing_v1.cli page sections|variants|card [--variant BCV-...] [--mode ...]
 
 JSON in, JSON out, by the draft contract calculator.engine_quote.v0_1. The command answers only from a committed
 revision of the module: a checkout with uncommitted changes is refused (K19 - services read committed revisions; the
@@ -135,6 +136,10 @@ def main(argv: list[str] | None = None, stdin: Any = None, stdout: Any = None) -
     v = sub.add_parser("variants")
     v.add_argument("--mode", choices=["client", "manager"], default="client")
     sub.add_parser("quote")
+    pg = sub.add_parser("page")
+    pg.add_argument("screen", choices=["sections", "variants", "card"])
+    pg.add_argument("--mode", choices=["client", "manager"], default="client")
+    pg.add_argument("--variant", default="BCV-0001")
     args = parser.parse_args(argv)
     try:
         revision = engine_revision()
@@ -146,6 +151,12 @@ def main(argv: list[str] | None = None, stdin: Any = None, stdout: Any = None) -
     try:
         if args.command == "variants":
             answer = variants(data, args.mode) | {"engine_revision": revision}
+        elif args.command == "page":
+            from calculator_engine.pricing_v1 import page_model
+            body: Any = {"sections": page_model.sections, "variants": page_model.variants}.get(args.screen)
+            body = body(data, args.mode) if body else page_model.variant_card(data, args.variant, args.mode)
+            answer = {"contract": CONTRACT, "page": args.screen, "mode": args.mode, "body": body,
+                      "engine_revision": revision}
         else:
             answer = quote(data, json.load(stdin), revision)
     except (BadRequest, json.JSONDecodeError) as error:
