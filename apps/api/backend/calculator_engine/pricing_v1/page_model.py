@@ -82,3 +82,22 @@ def variant_card(
     if mode == "manager":
         card["inactive_functions"] = INACTIVE_FUNCTIONS
     return card
+
+
+SCREENS = ("sections", "variants", "card")
+
+
+def page(
+    data: CalculatorData, screen: str, mode: str = "client", variant: str = "BCV-0001", own_run: int | None = None,
+    on: date | None = None,
+) -> Any:
+    """One screen's body - the same for the local command and the HTTP route."""
+    if screen == "sections":
+        return sections(data, mode, on)
+    if screen == "variants":
+        return variants(data, mode, on)
+    if screen == "card":
+        if mode != "manager" and data.variant(variant)["status"] != "shown":
+            raise ValueError(f"variant {variant!r} is not shown to the client")   # K268: hidden ones - manager only
+        return variant_card(data, variant, mode, on, own_run)
+    raise ValueError(f"unknown screen {screen!r}; one of {', '.join(SCREENS)}")

@@ -14,7 +14,10 @@
   `calculator.engine_quote.v0_1`; it answers only from a committed checkout and names the engine commit.
 - One chain, step 1 (29.11): `POST /price/engine-quote` - the one price from `pricing_v1` by the contract, the same
   answer as the local command; the old `/price/quote` stub is marked deprecated and still works (nothing deleted).
-- Tests: ok (`234 passed, 1 skipped` - the brochure case waits for its prices).
+- N5 without the console login (29.11, TD-009): the phone page model (`pricing_v1/page_model.py`; the local command
+  `page sections|variants|card`) and `GET /price/page/{screen}` - client mode only, the manager mode waits for the
+  login (403); hidden variants never reach the client.
+- Tests: ok (`242 passed, 1 skipped` - the brochure case waits for its prices).
 
 ## 1. Module current status
 Calculator Engine is in a controlled temporary pause.

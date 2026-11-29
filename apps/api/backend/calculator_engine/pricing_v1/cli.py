@@ -153,8 +153,7 @@ def main(argv: list[str] | None = None, stdin: Any = None, stdout: Any = None) -
             answer = variants(data, args.mode) | {"engine_revision": revision}
         elif args.command == "page":
             from calculator_engine.pricing_v1 import page_model
-            body: Any = {"sections": page_model.sections, "variants": page_model.variants}.get(args.screen)
-            body = body(data, args.mode) if body else page_model.variant_card(data, args.variant, args.mode)
+            body = page_model.page(data, args.screen, args.mode, args.variant)
             answer = {"contract": CONTRACT, "page": args.screen, "mode": args.mode, "body": body,
                       "engine_revision": revision}
         else:

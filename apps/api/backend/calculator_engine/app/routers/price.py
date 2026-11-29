@@ -8,6 +8,8 @@ Purpose:
 Contract:
     POST /price/engine-quote - the one price of the calculator (the one-chain plan, step 1; K309): the answer of
         calculator.engine_quote.v0_1 from the engine pricing_v1, the same as the local command for the bot.
+    GET /price/page/{screen} - the phone page data (N5 without the console login, TD-009): client mode only; the
+        manager mode waits for the login and is refused with 403.
     POST /price/quote - DEPRECATED, the old stub core (domain/pricing/core.py); kept working until its consumers move,
         then it goes to the module archive (nothing deleted, K264).
 
@@ -24,7 +26,8 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
 from calculator_engine.domain.pricing.core import QuoteInput, compute_quote
-from calculator_engine.pricing_v1 import cli as engine_cli, load as load_engine_data
+from calculator_engine.pricing_v1 import cli as engine_cli, load as load_engine_data, page_model
+from calculator_engine.pricing_v1.data import UnknownId
 from calculator_engine.shared.constants import SUPPORTED_AUDIENCES
 
 router = APIRouter(
@@ -80,6 +83,30 @@ def post_engine_quote(request: dict[str, Any]) -> dict[str, Any]:
         return engine_cli.quote(load_engine_data(engine_cli.DEFAULT_DATA), request, revision)
     except engine_cli.BadRequest as error:
         raise HTTPException(status_code=400, detail=str(error)) from error
+
+
+@router.get("/page/{screen}", summary="The phone page data from the engine (N5, client mode until TD-009)")
+def get_page(screen: str, mode: str = "client", variant: str = "BCV-0001", own_run: int | None = None) -> dict[str, Any]:
+    """The body of one screen of the calculator's phone page; every price from the engine (K268, K269).
+
+    The manager mode shows costs and hidden variants, so without the console login it is refused (403, TD-009).
+    """
+    if mode != "client":
+        raise HTTPException(status_code=403, detail="the manager mode waits for the console login (TD-009)")
+    if screen not in page_model.SCREENS:
+        raise HTTPException(status_code=404, detail=f"unknown screen {screen!r}")
+    if own_run is not None and own_run < 1:
+        raise HTTPException(status_code=400, detail="own_run must be >= 1")
+    try:
+        revision = engine_cli.engine_revision()
+    except RuntimeError as error:
+        raise HTTPException(status_code=503, detail=str(error)) from error
+    data = load_engine_data(engine_cli.DEFAULT_DATA)
+    try:
+        body = page_model.page(data, screen, mode, variant, own_run)
+    except (UnknownId, ValueError) as error:
+        raise HTTPException(status_code=400, detail=str(error) or f"unknown variant {variant!r}") from error
+    return {"contract": engine_cli.CONTRACT, "page": screen, "mode": mode, "body": body, "engine_revision": revision}
 
 
 @router.post("/quote", summary="DEPRECATED - the old stub core; use /price/engine-quote", response_model=QuoteResponse,
