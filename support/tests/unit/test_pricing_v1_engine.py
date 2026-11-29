@@ -196,3 +196,13 @@ def test_n3_the_fixed_price_is_not_discounted_again(data: CalculatorData) -> Non
     )["items"][0]
     assert item["price_total"] == 320.00
     assert "POL-0001" not in _policy_refs(item)
+
+
+def test_bcv_0004_is_the_matt_board_with_the_gloss_lamination_and_keeps_its_price() -> None:
+    """K346, the analyst's front 37 item 6: MAT-0056 -> MAT-0009; the sheet price is the same, so the price is too."""
+    data = load(DATA_DIR)
+    variant = data.variant("BCV-0004")
+    assert (variant["material"], variant["coating"]) == ("MAT-0009", "COT-0002")
+    assert data.material("MAT-0009")["base_uah"] == data.material("MAT-0056")["base_uah"]
+    item = quote_ready_variant(data, "BCV-0004", 100, order_date=date(2026, 12, 1))["items"][0]
+    assert item["price_total"] == 500.0
