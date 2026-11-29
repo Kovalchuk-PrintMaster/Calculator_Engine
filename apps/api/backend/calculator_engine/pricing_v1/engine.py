@@ -5,6 +5,8 @@ sheet with a reserve, K251), the sborka rates of the price lists (synthetic, K73
 "about twice" (LEV-0001, K205), the business card corridor COR-0001 (3-4 x sborka up to 300 pcs),
 the rounding (step 50, up only near the floor), the two-sided ratio on the rounded price (K250),
 the minimal markup and the below-cost grade, the compatibility rules and the standard term (K252).
+Stage N3 adds the client layer: the group and promotion layers (POL-0001) and the client fixed price
+(POL-0002), each one visible as a component and a check.
 """
 
 from __future__ import annotations
@@ -28,6 +30,10 @@ ONE_SIDED = {"PRN-0002": "PRN-0001", "PRN-0004": "PRN-0003"}
 ROUNDING_STEP = 50.0
 SMALL_RUN_CORRIDOR = {"floor_x": 3.0, "ceiling_x": 4.0, "max_run": 300}  # COR-0001
 STANDARD_TERM_DAYS = (2, 3)  # K252
+LAYER_ASSUMPTION = (
+    "POL-0001 applies to the exact price before the rounding, the rounding then goes to the nearest step;"
+    " a discount is not raised back to the corridor floor - ПРИПУЩЕННЯ (N3)"
+)
 
 
 def add_working_days(start: date, days: int) -> date:
@@ -108,9 +114,15 @@ def quote_business_card(
     operations: list[str] | None = None,
     mode: str = "client",
     order_date: date | None = None,
+    layers: list[policies.GroupPolicy] | None = None,
+    ignore_group_policies: bool = False,
+    client_fixed_total: float | None = None,
+    fixed_threshold: float = 0.25,
 ) -> dict[str, Any]:
     """One business card for one run - an item of calculator.engine_quote.v0_1."""
     operations = list(operations or [])
+    start = order_date or date.today()
+    assumptions: list[str] = []
     verdict = evaluate(data, "business_card", material, print_id, operations, coating)
     blocked = {b["option"] for b in verdict.blocked}
     priced_operations = [op for op in operations if op not in blocked] + [
@@ -125,7 +137,14 @@ def quote_business_card(
         components.append({"kind": "operation", "ref": op, "amount": amount})
         one["exact"] = r2(one["exact"] + amount * float(data.lever("LEV-0001")["value"]))
         one["cost"] = r2(one["cost"] + amount)
-    total = policies.round_step(one["exact"], ROUNDING_STEP, up_only=one["raised"])
+    up_only = one["raised"]
+    if layers and client_fixed_total is None:
+        layered = policies.apply_layers(one["exact"], layers, start, ignore_group_policies)
+        if layered != one["exact"]:
+            components.append({"kind": "policy", "ref": "POL-0001", "amount": r2(layered - one["exact"])})
+            assumptions.append(LAYER_ASSUMPTION)
+            one["exact"], up_only = layered, False
+    total = policies.round_step(one["exact"], ROUNDING_STEP, up_only=up_only)
     components.append({"kind": "rounding", "ref": "POL-0003", "amount": r2(total - one["exact"])})
     exact = one["exact"]
     if base_print != print_id:
@@ -133,6 +152,16 @@ def quote_business_card(
         two = policies.two_sided_price(total, ratio, ROUNDING_STEP)
         components.append({"kind": "lever", "ref": "LEV-0005", "amount": r2(two - total)})
         exact, total = r2(total * ratio), two
+    fixed_check: dict[str, Any] | None = None
+    if client_fixed_total is not None:
+        fixed, review = policies.client_fixed_price(client_fixed_total, total, fixed_threshold)
+        components.append({"kind": "policy", "ref": "POL-0002", "amount": r2(fixed - total)})
+        fixed_check = {
+            "rule": "POL-0002",
+            "flag": "review_standard_price" if review else "kept",
+            "needs_confirmation": False,
+        }
+        total = fixed
     table = next(p for p in data.policies["policies"] if p["id"] == "POL-0005")["table_business_cards"]
     checks = [
         {"rule": "POL-0004", "flag": one["flag"], "needs_confirmation": False},
@@ -142,10 +171,11 @@ def quote_business_card(
             "needs_confirmation": False,
         },
     ]
+    if fixed_check:
+        checks.append(fixed_check)
     grade = policies.below_cost_grade(one["cost"], total)
     if grade != "none":
         checks.append({"rule": "POL-0006", "flag": grade, "needs_confirmation": True})
-    start = order_date or date.today()
     item: dict[str, Any] = {
         "run": run,
         "term": "standard - 2-3 working days (K252)",
@@ -177,6 +207,7 @@ def quote_business_card(
         "items": [item],
         "blocked": verdict.blocked,
         "advice": verdict.advice,
+        "assumptions": assumptions,
         "data_revisions": {name: data.revision(name) for name in ("prices", "policies", "geometry")},
     }
 

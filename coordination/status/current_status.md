@@ -5,7 +5,9 @@
   `calculator_engine.pricing_v1` (the sheet geometry, the price assembly, the policies, the compatibility rules,
   the answer of `calculator.engine_quote.v0_1`), tests on the 57 reference calculations (`support/fixtures/pricing_v1`).
 - Every number is synthetic (sborka rates, K73). The old pricing service and the configurator are kept (K213).
-- Tests: ok (`208 passed, 1 skipped` - the brochure case waits for its prices).
+- N3 (29.11): the group and promotion layers (POL-0001) and the client fixed price (POL-0002) are in the quote, each a
+  component and a check; the layer before the rounding is an assumption shown in the answer.
+- Tests: ok (`214 passed, 1 skipped` - the brochure case waits for its prices).
 
 ## 1. Module current status
 Calculator Engine is in a controlled temporary pause.

@@ -72,7 +72,7 @@ open_questions:
 - Which parts of CalculationOutputPackage should later be standardized system-wide
   versus kept module-specific?
 recommended_next_step:
-- N3 the policies in the answer (layers, client fixed price - the functions exist, not yet wired into the quote)
+- N3 done 2026-11-29 - the layers and the client fixed price in the quote (POL-0001, POL-0002)
 - N4 offset and wide format in the quote (the price functions exist)
 - N5 the console page after the console's own login (TD-009)
 risks:

@@ -147,3 +147,52 @@ def test_client_mode_hides_the_manager_fields(data: CalculatorData) -> None:
 def test_poster_is_out_of_bounds_of_the_sheet_engines(data: CalculatorData) -> None:
     assert fits_sheet_engine(data, (210, 297))
     assert not fits_sheet_engine(data, (340, 500))
+
+
+def _policy_refs(item: dict) -> list[str]:
+    return [c["ref"] for c in item["components"] if c["kind"] == "policy"]
+
+
+def test_n3_group_layer_applies_before_the_rounding(data: CalculatorData) -> None:
+    answer = quote_ready_variant(data, "BCV-0001", 100, order_date=TUESDAY, layers=[pol.GroupPolicy(10)])
+    item = answer["items"][0]
+    assert item["price_total"] == 250.00
+    assert "POL-0001" in _policy_refs(item)
+    assert answer["assumptions"]
+
+
+def test_n3_the_product_tick_ignores_the_group_layer(data: CalculatorData) -> None:
+    answer = quote_ready_variant(
+        data, "BCV-0001", 100, order_date=TUESDAY, layers=[pol.GroupPolicy(10)],
+        ignore_group_policies=True,
+    )
+    assert answer["items"][0]["price_total"] == 300.00
+    assert "POL-0001" not in _policy_refs(answer["items"][0])
+    assert answer["assumptions"] == []
+
+
+def test_n3_a_promotion_replaces_the_permanent_group_policy(data: CalculatorData) -> None:
+    promo = pol.GroupPolicy(5, True, date(2026, 11, 25), date(2026, 12, 5))
+    plain = quote_ready_variant(data, "BCV-0001", 100, order_date=TUESDAY)["items"][0]
+    item = quote_ready_variant(
+        data, "BCV-0001", 100, order_date=TUESDAY, layers=[pol.GroupPolicy(10), promo]
+    )["items"][0]
+    assert item["price_exact"] == round(plain["price_exact"] * 0.95, 2)
+
+
+@pytest.mark.parametrize(("fixed", "flag"), [(320.00, "kept"), (230.00, "review_standard_price")])
+def test_n3_the_client_fixed_price_is_kept(data: CalculatorData, fixed: float, flag: str) -> None:
+    item = quote_ready_variant(data, "BCV-0001", 100, order_date=TUESDAY, client_fixed_total=fixed)[
+        "items"
+    ][0]
+    assert item["price_total"] == fixed
+    assert {"rule": "POL-0002", "flag": flag, "needs_confirmation": False} in item["checks"]
+
+
+def test_n3_the_fixed_price_is_not_discounted_again(data: CalculatorData) -> None:
+    item = quote_ready_variant(
+        data, "BCV-0001", 100, order_date=TUESDAY, client_fixed_total=320.00,
+        layers=[pol.GroupPolicy(10)],
+    )["items"][0]
+    assert item["price_total"] == 320.00
+    assert "POL-0001" not in _policy_refs(item)
