@@ -1,0 +1,11 @@
+schema_version: forprint_module_toolbox_v0_1_draft
+module: calculator_engine
+status: active
+authority: module_record_not_release_or_execution_authority
+updated_at: "2026-11-29"
+purpose: >-
+  Every tool the calculator module installs (K122); the analyst's "так" of 2026-11-29 02:07 - one line per module.
+  Tools live in the module's runtime folder (/srv/software_development/forprint-runtime/calculator_engine/), never in git.
+tools:
+  - {id: module_venv, what: 'the module venv - pytest, ruff and the app libraries from requirements/app.txt and requirements/dev.txt', version: 'Python 3.11.2', where: '<runtime>/venv/', why: 'the module checks (make test, make check) without the root checkout', license: 'per package (all permissive)', replacement: 'none - rebuilt from the requirements', status: in_use}
+needs_root: []
