@@ -50,11 +50,11 @@ def test_variant_card_has_the_run_switch_and_manager_extras(data: CalculatorData
     card = page_model.variant_card(data, "BCV-0001", on=ON)
     assert [r["run"] for r in card["runs"]] == [100, 500, 1000]
     assert card["runs"][0]["price_total"] == _engine_total(data, "BCV-0001", 100)
-    assert "inactive_functions" not in card and "checks" not in card["runs"][0]
+    assert "functions" not in card and "checks" not in card["runs"][0]
     own = page_model.variant_card(data, "BCV-0001", "manager", ON, own_run=300)
     assert [r["run"] for r in own["runs"]] == [100, 500, 1000, 300]
     assert {"checks", "components", "layout", "manager_only"} <= set(own["runs"][0])
-    assert all(f["state"] == "planned" for f in own["inactive_functions"])
+    assert all(f["state"] == "planned" and f["look"] == "grey" and f["hint_uk"] for f in own["functions"])
     assert page_model.variant_card(data, "BCV-0001", "manager", ON, own_run=500)["runs"][1]["run"] == 500
 
 
@@ -67,4 +67,4 @@ def test_the_page_command_answers_by_the_contract(monkeypatch: pytest.MonkeyPatc
     assert answer["engine_revision"] == "abc" and answer["body"][0]["id"] == "business_card"
     out = io.StringIO()
     assert cli.main(["page", "card", "--variant", "BCV-0001", "--mode", "manager"], stdout=out) == 0
-    assert "inactive_functions" in json.loads(out.getvalue())["body"]
+    assert "functions" in json.loads(out.getvalue())["body"]

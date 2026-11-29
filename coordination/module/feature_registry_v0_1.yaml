@@ -1,0 +1,14 @@
+schema_version: forprint_module_feature_registry_v0_1
+module: calculator_engine
+title_uk: Функції калькулятора та їхні стани - власні рядки модуля
+standard: support/fixtures/library_standards/feature_states_v0_1.yaml (the library's feature_states_v0_1, rule R5 - every module keeps its own rows)
+source: >-
+  The first rows FEAT-0003..FEAT-0008 were kept by the Blueprint caretaker in coordination/roadmaps/direction/
+  feature_state_registry_v0_1.yaml (R5 until the module keeps its own); taken over here unchanged on 2026-11-29.
+rows:
+  - {id: FEAT-0003, module: calculator_engine, name_uk: '«Зберегти як мій» на екрані калькулятора', state: planned, reason_uk: 'запропоновано на екран; вмикає власник', basis: [K190, K268], step: CALC-SCREEN-HIDDEN-FEATURES, since: '2026-11-28', who_may_change: the owner}
+  - {id: FEAT-0004, module: calculator_engine, name_uk: '«Повторити» замовлення на екрані калькулятора', state: planned, reason_uk: 'запропоновано на екран; вмикає власник', basis: [K190, K268], step: CALC-SCREEN-HIDDEN-FEATURES, since: '2026-11-28', who_may_change: the owner}
+  - {id: FEAT-0005, module: calculator_engine, name_uk: '«Порівняти» варіанти на екрані калькулятора', state: planned, reason_uk: 'запропоновано на екран; вмикає власник', basis: [K190, K268], step: CALC-SCREEN-HIDDEN-FEATURES, since: '2026-11-28', who_may_change: the owner}
+  - {id: FEAT-0006, module: calculator_engine, name_uk: '«Поділитися посиланням» на розрахунок', state: planned, reason_uk: 'запропоновано на екран; вмикає власник', basis: [K190, K268], step: CALC-SCREEN-HIDDEN-FEATURES, since: '2026-11-28', who_may_change: the owner}
+  - {id: FEAT-0007, module: calculator_engine, name_uk: 'Розкладка «кубиками» для клієнта', state: planned, reason_uk: 'менеджер її бачить; клієнтові - коли ввімкне власник', basis: [K190, K268], step: CALC-SCREEN-HIDDEN-FEATURES, since: '2026-11-28', who_may_change: the owner}
+  - {id: FEAT-0008, module: calculator_engine, name_uk: 'Готові варіанти візиток 8-10 (фольга, тиснення, каширування)', state: in_development, reason_uk: 'прайси ще не рахують ці операції', basis: [K190, K195, K268], data_ref: 'calculator_ready_variants_business_cards_v0_1.yaml BCV-0008..BCV-0010 (status hidden)', since: '2026-11-28', who_may_change: the caretaker when the prices count them, the owner shows them}

@@ -17,7 +17,11 @@
 - N5 without the console login (29.11, TD-009): the phone page model (`pricing_v1/page_model.py`; the local command
   `page sections|variants|card`) and `GET /price/page/{screen}` - client mode only, the manager mode waits for the
   login (403); hidden variants never reach the client.
-- Tests: ok (`242 passed, 1 skipped` - the brochure case waits for its prices).
+- Feature states (29.11): the functions of the page come from the module's own rows
+  (`coordination/module/feature_registry_v0_1.yaml`) by the library standard `feature_states_v0_1` (a byte copy in
+  `support/fixtures/library_standards/`): inside grey with the hint, outside only active ones, an inactive function
+  refuses its action (K268, K269).
+- Tests: ok (`247 passed, 1 skipped` - the brochure case waits for its prices).
 
 ## 1. Module current status
 Calculator Engine is in a controlled temporary pause.

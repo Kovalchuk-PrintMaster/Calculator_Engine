@@ -1,0 +1,55 @@
+schema_version: forprint_library_standard_v0_1
+id: feature_states_v0_1
+title_uk: Стани функції - неактивне замість прихованого
+status: accepted  # the analyst's PASS 2026-11-29 18:45 (front 24, item 3); in main by the caretaker
+owner_module: forprint_library
+applies_to: every module with a screen, a bot answer or a page - the console, the calculator, the bot, the register, the website, the workshop helper
+basis:
+  - K268 (the owner 2026-11-29 02:02 - inside nothing is hidden, an inactive feature is grey with a mark and a hint; outside an inactive feature is not shown)
+  - K75 (common standards live in the library; every module keeps its own index)
+  - K269 (protection against wrong actions - an inactive feature refuses its action)
+  - K190 and K254 as they were - "hidden" there now reads "inactive inside, not shown outside"
+common_practice: >-
+  Feature flags (release and permission toggles) keep a ready function switched off without deleting it; the usability
+  rule for a disabled control is that it stays visible and says why it is disabled. This standard joins the two: the
+  state of a function is data, and the screen inside shows every state.
+states:
+  - id: planned
+    name_uk: Заплановано
+    inside: {shown: true, active: false, look: grey, mark: info}
+    outside: {shown: false}
+    hint_uk: 'заплановано: навіщо і де в роадмапі'
+  - id: in_development
+    name_uk: У розробці
+    inside: {shown: true, active: false, look: grey, mark: info}
+    outside: {shown: false}
+    hint_uk: 'у розробці: хто робить і який крок'
+  - id: ready_blocked
+    name_uk: Готово, тимчасово заблоковано
+    inside: {shown: true, active: false, look: grey, mark: info}
+    outside: {shown: false}
+    hint_uk: 'готово, але вимкнено: чому і хто може ввімкнути'
+  - id: pilot
+    name_uk: Пілот
+    inside: {shown: true, active: pilot_circle_only, look: normal, mark: pilot}
+    outside: {shown: pilot_circle_only}
+    hint_uk: 'пілот: для кого діє і до коли'
+  - id: active
+    name_uk: Діє
+    inside: {shown: true, active: true, look: normal, mark: none}
+    outside: {shown: when_meant_for_clients}
+    hint_uk: ''
+hint_fields:
+  required: [state, reason_uk, basis]
+  optional: [step, since, who_may_change, pilot_circle, until]
+  note: reason_uk is plain words for a person; basis is a K record or a roadmap step id
+rules:
+  - 'R1 inside: a logged-in staff member, the console and a manager''s screen see every function; a function in any state but active is grey, inactive and carries the info mark; a tap or a hover shows the hint'
+  - 'R2 outside: clients (the bot''s answers to clients, the website, a client screen) see only active functions and a pilot function only inside its pilot circle; an inactive function is not shown at all - no grey button for clients'
+  - 'R3 the state is data, not code: a row of the feature registry of the module; a change of state is recorded with who and when'
+  - 'R4 protection (K269): an inactive function refuses its action even when called directly, with the reason of its hint'
+  - 'R5 every module keeps its own rows (K75); until it does, the Blueprint caretaker keeps the first rows in one registry'
+  - 'R6 records are not functions: a client hidden after 24 months (K137) keeps its own data status; a ready variant marked hidden reads by R1 and R2 - grey inside, not shown outside'
+row_fields:
+  required: [id, module, name_uk, state, reason_uk, basis]
+  optional: [step, data_ref, since, who_may_change, pilot_circle, until]

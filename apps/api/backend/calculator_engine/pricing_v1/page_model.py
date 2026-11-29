@@ -3,7 +3,7 @@
 The console renders these models later; the calculator owns what they say (the screens of
 calculator_console_phone_page_v0_1 in Blueprint). Every price comes from the engine, never from the page.
 Client mode shows only what is shown and active; manager mode adds the hidden variants (grey, with the reason),
-the manager fields of the engine and the inactive functions with their state (K268).
+the manager fields of the engine and the inactive functions with their state by the library standard (K268).
 """
 
 from __future__ import annotations
@@ -11,6 +11,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Any
 
+from calculator_engine.pricing_v1 import feature_states
 from calculator_engine.pricing_v1.data import CalculatorData
 from calculator_engine.pricing_v1.engine import quote_ready_variant
 
@@ -20,14 +21,7 @@ SECTIONS = [  # the rollout order: business cards first; the others show when th
     {"id": "leaflet", "name_uk": "Листівки й флаєри"},
 ]
 RUN_SWITCH = (100, 500, 1000)
-# the first rows of the Blueprint feature registry for this page (feature_state_registry_v0_1.yaml, FEAT-0003..0007)
-INACTIVE_FUNCTIONS = [
-    {"id": "FEAT-0003", "name_uk": "Зберегти як мій", "state": "planned"},
-    {"id": "FEAT-0004", "name_uk": "Повторити", "state": "planned"},
-    {"id": "FEAT-0005", "name_uk": "Порівняти", "state": "planned"},
-    {"id": "FEAT-0006", "name_uk": "Поділитися посиланням", "state": "planned"},
-    {"id": "FEAT-0007", "name_uk": "Розкладка «кубиками» для клієнта", "state": "planned"},
-]
+# the functions and their states come from the module's own rows by the library standard (feature_states_v0_1, R5)
 
 
 def _total(data: CalculatorData, variant_id: str, run: int, mode: str, on: date | None) -> dict[str, Any]:
@@ -57,7 +51,11 @@ def variants(data: CalculatorData, mode: str = "client", on: date | None = None)
             continue
         card = {"id": v["id"], "name_uk": v["name_uk"], "what_uk": v["what_uk"], "default_run": v["default_run"]}
         if hidden:
-            card |= {"active": False, "state": "in_development", "hint_uk": "прайси ще не рахують цей варіант"}
+            row = feature_states.data_row_for_variant(v["id"])          # R6: by its data row, grey inside
+            state = row["state"] if row else "in_development"
+            reason = row["reason_uk"] if row else "прайси ще не рахують цей варіант"
+            card |= {"active": False, "state": state, "look": "grey", "mark": "info",
+                     "hint_uk": f"{feature_states.standard()[state]['name_uk']}: {reason}"}
         else:
             card |= {"active": True, "price_uah": _total(data, v["id"], int(v["default_run"]), "client", on)["price_total"]}
         out.append(card)
@@ -79,8 +77,9 @@ def variant_card(
                     "components": item["components"], "layout": item["layout"]}
         rows.append(row)
     card: dict[str, Any] = {"variant": variant_id, "runs": rows, "buttons": ["Замовити", "Змінити щось"]}
-    if mode == "manager":
-        card["inactive_functions"] = INACTIVE_FUNCTIONS
+    functions = feature_states.screen_functions(mode)          # R1 inside every state, R2 outside only active ones
+    if functions:
+        card["functions"] = functions
     return card
 
 

@@ -1,0 +1,10 @@
+schema_version: forprint_library_standard_copy_provenance_v0_1
+title_uk: Звідки стандарт станів функції - копія з бібліотеки байт у байт
+source_repository: Forprint_Library
+source_path: catalog/standards/feature_states_v0_1.yaml
+source_commit: 30a4999
+rule: >-
+  The library owns common standards (K75). This file is its copy byte for byte; a change is made in the library and
+  copied here again with its new hash; the test support/tests/unit/test_feature_states.py checks the hash.
+files:
+  - {file: feature_states_v0_1.yaml, sha256: 322b8708b132947deb9719ad7d9281628424e2ac956af42f8dc11164f795dd96}
