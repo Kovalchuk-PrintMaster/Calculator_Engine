@@ -1,7 +1,7 @@
 schema_version: forprint_calculator_price_lists_v0_1
 title_uk: Прайси калькулятора v0 - синтетика зі sborka
 status: synthetic_v0
-revision: r3 (2026-11-29 - LEV-0003 the derived point at 500 sheets; r2 - LEV-0002 hidden and off for digital, K254)
+revision: r4 (2026-11-30 - OPS-0012..0014 from the analyst's notes, СИНТЕТИКА, the analyst's front 37 item 4; r3 - 2026-11-29 - LEV-0003 the derived point at 500 sheets; r2 - LEV-0002 hidden and off for digital, K254)
 mark: СИНТЕТИКА (K73) - числа зі sborka, доки немає наших (K204); не ціни для клієнтів
 authority: PROPOSAL_DATA - the calculator's start data for the engine tests (the narrow scope Work Front, stage N1); grants nothing
 prepared_on: '2026-11-28'
@@ -212,6 +212,9 @@ operations:
     - {id: 'OPS-0009', name: 'fold_1_on_cards', setup_uah: 71.43, rate_uah: 0.4448, unit: 'per piece', minimum_uah: null, note: 'на візитівці згин іде разом із бігом (2 x 35.71); на А4 з паперу 130 г: 35.71 + 0.0556 за згин за штуку', source: 'sborka operation formulas (the analyst''s fit)'}
     - {id: 'OPS-0010', name: 'selective_varnish_digital', setup_uah: 25.0, rate_uah: 0.0, unit: 'flat in the sample', minimum_uah: null, note: 'add_cl: лице / зворот / 2 сторони; +25.00 і на 25, і на 1000 штук (перевірити на більших накладах)', source: 'sborka operation formulas (the analyst''s fit)'}
     - {id: 'OPS-0011', name: 'plotter_cut_simple_sticker_50x50', setup_uah: 0.0, rate_uah: 0.3312, unit: 'per piece', minimum_uah: 20.58, note: 'наліпка 50x50 на плівці: 20.58, 33.12, 331.20, 1656.00 для 10, 100, 1000, 5000 шт; складна форма дорожча приблизно на 0.165 за штуку', source: 'sborka operation formulas (the analyst''s fit)'}
+    - {id: 'OPS-0012', name: 'plotter_cut_complex_sticker', setup_uah: 0.0, rate_uah: 0.4962, unit: 'per piece', minimum_uah: 20.58, note: 'складна форма за контуром: проста порізка OPS-0011 0.3312 + приблизно 0.165 за штуку з нотатки аналітикині; мінімум як у простої', source: 'the analyst''s note on OPS-0011', mark: 'СИНТЕТИКА (K73) - з нотатки, не з таблиці sborka; фронт 37 аналітикині, п. 4'}
+    - {id: 'OPS-0013', name: 'contour_cut_sticker_sheet', setup_uah: 0.0, rate_uah: 34.65, unit: 'per sheet', minimum_uah: null, note: 'аркуш наліпок - контурна порізка за аркушем за ставкою OPS-0006 (складна форма - 51.98 за аркуш)', source: 'OPS-0006 rate applied to a sheet of stickers', mark: 'СИНТЕТИКА (K73) - ставка візиток на аркуш наліпок; фронт 37 аналітикині, п. 4'}
+    - {id: 'OPS-0014', name: 'fold_a4_thin_two_folds', setup_uah: 35.71, rate_uah: 0.1112, unit: 'per piece', minimum_uah: null, note: 'буклет А4 на тонкому папері з двома згинами: 35.71 + 0.0556 за згин за штуку x 2 згини (нотатка в OPS-0009)', source: 'the note in OPS-0009', mark: 'СИНТЕТИКА (K73) - з нотатки, не з таблиці sborka; фронт 37 аналітикині, п. 4'}
 offset:
   note: the offset tariff grid by runs and terms (K214) - totals per run, the engine interpolates nothing outside the grid
   grids:

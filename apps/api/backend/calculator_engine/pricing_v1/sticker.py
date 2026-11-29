@@ -27,10 +27,7 @@ ASSUMPTIONS = {
     "cut": "the plotter cut OPS-0011 is priced per piece for every size (its rate was taken at 50 x 50) - ПРИПУЩЕННЯ (N2.A2)",
     "term": "the standard term of stickers 2-3 working days (POL-0010, marked ПРИПУЩЕННЯ in the policies)",
 }
-NOT_YET = {
-    "SKV-0005": "фігурні за контуром - складна форма ще не окрема операція; рахує менеджер",
-    "SKV-0006": "аркуш наліпок - порізка за аркушем для наліпок ще не підтверджена; рахує менеджер",
-}
+SYNTHETIC = "an operation from the analyst's notes (OPS-0012..0014, СИНТЕТИКА) - the price is not a working one (K73)"
 
 
 def sborka_sticker_total(data: CalculatorData, size_mm: tuple[float, float], run: int, material: str, print_id: str) -> float:
@@ -45,13 +42,17 @@ def quote_sticker(
     runs: list[int],
     mode: str = "client",
     order_date: date | None = None,
+    operations: list[str] | None = None,
 ) -> dict[str, Any]:
     """Stickers of one size for one or more runs - the items of calculator.engine_quote.v0_1."""
     if material not in STICKER_MATERIALS:
         raise StickerRequestError(f"{material} is not a sticker film ({', '.join(sorted(STICKER_MATERIALS))})")
     _, shape = parse_size(size)
+    operations = operations or [CUT]
     notes = [ASSUMPTIONS["cut"], ASSUMPTIONS["term"]] + ([ASSUMPTIONS["round"]] if shape == "round" else [])
-    return sheet_product.quote(data, "sticker", size, material, print_id, runs, [CUT], notes, mode, order_date)
+    if any("СИНТЕТИКА" in str(data.operation(op).get("mark", "")) for op in operations):
+        notes.append(SYNTHETIC)
+    return sheet_product.quote(data, "sticker", size, material, print_id, runs, operations, notes, mode, order_date)
 
 
 def quote_sticker_variant(
@@ -64,12 +65,11 @@ def quote_sticker_variant(
         raise UnknownId(variant_id)
     if variant["status"] != "shown":
         answer = sheet_product.hidden_answer(data, variant, mode)
-    elif variant_id in NOT_YET:
-        answer = sheet_product.answer(data, [], [{"option": variant_id, "rule": "N2.A2", "text_uk": NOT_YET[variant_id]}], [])
     else:
         answer = quote_sticker(
             data, variant["size_mm"], variant["material"], variant["print"],
             runs or [int(variant["default_run"])], mode=mode, order_date=order_date,
+            operations=[op for op in variant["operations"] if str(op).startswith("OPS-")],
         )
         if variant.get("assumption"):
             answer["assumptions"].append(f"{variant_id}: {variant['assumption']}")

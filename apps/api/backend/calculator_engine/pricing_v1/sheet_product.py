@@ -52,6 +52,14 @@ def parse_size(text: str) -> tuple[tuple[float, float], str]:
     rect = re.fullmatch(r"(\d+(?:\.\d+)?)\s*[x×]\s*(\d+(?:\.\d+)?)", value)
     if rect:
         return (float(rect.group(1)), float(rect.group(2))), "rectangle"
+    # The library's descriptive sizes: «own, up to 100 x 100» (a figured sticker, laid out by its bounding box) and
+    # «210 x 297 sheet» (a sheet of stickers).
+    bounded = re.fullmatch(r"own, up to (\d+(?:\.\d+)?)\s*[x×]\s*(\d+(?:\.\d+)?)", value)
+    if bounded:
+        return (float(bounded.group(1)), float(bounded.group(2))), "figured"
+    sheet = re.fullmatch(r"(\d+(?:\.\d+)?)\s*[x×]\s*(\d+(?:\.\d+)?) sheet", value)
+    if sheet:
+        return (float(sheet.group(1)), float(sheet.group(2))), "sheet"
     raise SheetRequestError(f"unknown size {text!r} - give 'W x H' or 'd D' in mm")
 
 
@@ -140,6 +148,7 @@ def quote(
         for op in operations:
             components.append({"kind": "operation", "ref": op, "amount": r2(operation_cost(data, op, run, sheets))})
         cost = r2(sum(c["amount"] for c in components))
+        synthetic = [op for op in operations if "СИНТЕТИКА" in str(data.operation(op).get("mark", ""))]
         exact = r2(cost * lever)
         components.append({"kind": "lever", "ref": "LEV-0001", "amount": r2(exact - cost)})
         sborka = r2(sborka_total(data, size_mm, run, material, print_id, operations))
@@ -159,6 +168,10 @@ def quote(
         if raised:
             flag = "raised_to_floor"
         checks = [{"rule": "POL-0004", "flag": flag, "needs_confirmation": False}]
+        if synthetic:
+            # An operation taken from a note, not from a price table (K73): the price is shown, never as a working one
+            # (the analyst 2026-11-30 01:40 - the bot must not show it as a working price).
+            checks.append({"rule": "K73", "flag": "synthetic_operation_not_a_working_price", "needs_confirmation": True})
         grade = policies.below_cost_grade(cost, total)
         if grade != "none":
             checks.append({"rule": "POL-0006", "flag": grade, "needs_confirmation": True})
@@ -182,6 +195,7 @@ def quote(
                 "cubes_visible_to_client": False,
             },
             "checks": checks,
+            "working_price": not synthetic,
         }
         if mode == "manager":
             item["manager_only"] = {

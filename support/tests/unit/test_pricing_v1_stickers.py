@@ -32,8 +32,10 @@ def test_sizes_are_read_as_rectangles_or_rounds() -> None:
     assert parse_size("50 x 50") == ((50.0, 50.0), "rectangle")
     assert parse_size("100×70") == ((100.0, 70.0), "rectangle")
     assert parse_size("d 40") == ((40.0, 40.0), "round")
+    assert parse_size("own, up to 100 x 100") == ((100.0, 100.0), "figured")
+    assert parse_size("210 x 297 sheet") == ((210.0, 297.0), "sheet")
     with pytest.raises(StickerRequestError):
-        parse_size("own, up to 100 x 100")
+        parse_size("big")
 
 
 def test_the_cut_alone_reproduces_sborka_refs_034_037(data: CalculatorData) -> None:
@@ -95,8 +97,21 @@ def test_a_round_sticker_names_its_assumption(data: CalculatorData) -> None:
     assert any(a.startswith("SKV-0003:") for a in answer["assumptions"])
 
 
-def test_hidden_and_not_yet_variants_are_answers_without_a_price(data: CalculatorData) -> None:
-    for variant in ("SKV-0005", "SKV-0006", "SKV-0007", "SKV-0008"):
+def test_synthetic_operations_give_a_price_that_is_never_a_working_one(data: CalculatorData) -> None:
+    # OPS-0012 (figured) and OPS-0013 (a sheet of stickers) come from the analyst's notes (СИНТЕТИКА, K73).
+    for variant, op in (("SKV-0005", "OPS-0012"), ("SKV-0006", "OPS-0013")):
+        answer = quote_sticker_variant(data, variant, order_date=TUESDAY)
+        item = answer["items"][0]
+        assert answer["status"] == "ok" and item["working_price"] is False
+        assert any(c["ref"] == op for c in item["components"])
+        assert {"rule": "K73", "flag": "synthetic_operation_not_a_working_price",
+                "needs_confirmation": True} in item["checks"]
+        assert any("not a working one" in a for a in answer["assumptions"])
+    assert quote_sticker_variant(data, "SKV-0001", order_date=TUESDAY)["items"][0]["working_price"] is True
+
+
+def test_hidden_variants_are_answers_without_a_price(data: CalculatorData) -> None:
+    for variant in ("SKV-0007", "SKV-0008"):
         for mode in ("client", "manager"):
             answer = quote_sticker_variant(data, variant, mode=mode, order_date=TUESDAY)
             assert answer["status"] == "out_of_bounds" and answer["items"] == []

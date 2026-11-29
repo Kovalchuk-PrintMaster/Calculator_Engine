@@ -65,11 +65,13 @@ def test_the_offset_flyer_goes_by_its_grid(data: CalculatorData) -> None:
     assert any(a.startswith("LFV-0007:") for a in answer["assumptions"])
 
 
-def test_the_booklet_with_folds_stays_hidden(data: CalculatorData) -> None:
-    for mode in ("client", "manager"):
-        answer = quote_leaflet_variant(data, "LFV-0008", mode=mode)
-        assert answer["status"] == "out_of_bounds" and answer["items"] == []
-    assert "fold" in quote_leaflet_variant(data, "LFV-0008", mode="manager")["blocked"][0]["text_uk"]
+def test_the_booklet_with_two_folds_is_priced_but_never_as_a_working_price(data: CalculatorData) -> None:
+    answer = quote_leaflet_variant(data, "LFV-0008", [100], order_date=TUESDAY)
+    item = answer["items"][0]
+    assert answer["status"] == "ok" and item["working_price"] is False
+    assert any(c["ref"] == "OPS-0014" for c in item["components"])
+    assert any(c["flag"] == "synthetic_operation_not_a_working_price" for c in item["checks"])
+    assert quote_leaflet_variant(data, "LFV-0001", [100], order_date=TUESDAY)["items"][0]["working_price"] is True
     with pytest.raises(UnknownId):
         quote_leaflet_variant(data, "LFV-9999")
 

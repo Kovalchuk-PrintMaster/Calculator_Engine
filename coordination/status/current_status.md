@@ -34,7 +34,10 @@
   to 300 pcs like business cards, a lower price raised to the floor and rounded up only; the library data r6 (main
   `14c4e06`) copied byte for byte.
 - BCV-0004 (30.11, K346): the matt board 350 with the gloss lamination; the same sheet price, the same prices.
-- Tests: ok (`279 passed, 1 skipped` - the brochure case waits for its prices).
+- Synthetic operations (30.11, the analyst 01:40): the figured stickers SKV-0005 (OPS-0012), the sticker sheet SKV-0006
+  (OPS-0013) and the folded booklet LFV-0008 (OPS-0014) are priced from the library's notes (СИНТЕТИКА) with
+  `working_price: false` and a check that needs confirmation - the bot never shows them as working prices.
+- Tests: ok (`280 passed, 1 skipped` - the brochure case waits for its prices).
 
 ## 1. Module current status
 Calculator Engine is in a controlled temporary pause.
