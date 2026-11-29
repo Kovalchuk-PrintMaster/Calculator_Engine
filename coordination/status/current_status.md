@@ -7,7 +7,9 @@
 - Every number is synthetic (sborka rates, K73). The old pricing service and the configurator are kept (K213).
 - N3 (29.11): the group and promotion layers (POL-0001) and the client fixed price (POL-0002) are in the quote, each a
   component and a check; the layer before the rounding is an assumption shown in the answer.
-- Tests: ok (`214 passed, 1 skipped` - the brochure case waits for its prices).
+- N4 (29.11): offset (the 5-day grid) and wide format (the 3-day rate) in the answer - twice sborka, the default
+  corridor, the rounding with ranges, the standard term only; the assumptions are named in the answer (`pricing_v1.subcontract`).
+- Tests: ok (`219 passed, 1 skipped` - the brochure case waits for its prices).
 
 ## 1. Module current status
 Calculator Engine is in a controlled temporary pause.

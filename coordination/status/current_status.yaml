@@ -73,7 +73,7 @@ open_questions:
   versus kept module-specific?
 recommended_next_step:
 - N3 done 2026-11-29 - the layers and the client fixed price in the quote (POL-0001, POL-0002)
-- N4 offset and wide format in the quote (the price functions exist)
+- N4 done 2026-11-29 - offset and wide format in the quote (pricing_v1.subcontract)
 - N5 the console page after the console's own login (TD-009)
 risks:
 - continuing functional growth before Blueprint checkpoint closure may create avoidable
