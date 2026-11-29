@@ -9,7 +9,10 @@
   component and a check; the layer before the rounding is an assumption shown in the answer.
 - N4 (29.11): offset (the 5-day grid) and wide format (the 3-day rate) in the answer - twice sborka, the default
   corridor, the rounding with ranges, the standard term only; the assumptions are named in the answer (`pricing_v1.subcontract`).
-- Tests: ok (`219 passed, 1 skipped` - the brochure case waits for its prices).
+- The local command for the bot (29.11, the first game slice, before N5 and the gateway):
+  `PYTHONPATH=apps/api/backend python -m calculator_engine.pricing_v1.cli variants|quote` - JSON in, JSON out by
+  `calculator.engine_quote.v0_1`; it answers only from a committed checkout and names the engine commit.
+- Tests: ok (`229 passed, 1 skipped` - the brochure case waits for its prices).
 
 ## 1. Module current status
 Calculator Engine is in a controlled temporary pause.

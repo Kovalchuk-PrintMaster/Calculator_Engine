@@ -1,0 +1,161 @@
+"""The local command of the calculator for the bot (the first game slice, before the gateway; K197 later).
+
+    python -m calculator_engine.pricing_v1.cli variants [--mode client|manager]
+    python -m calculator_engine.pricing_v1.cli quote < request.json
+
+JSON in, JSON out, by the draft contract calculator.engine_quote.v0_1. The command answers only from a committed
+revision of the module: a checkout with uncommitted changes is refused (K19 - services read committed revisions; the
+protection against wrong actions, K269). Every answer names the engine revision and the data revisions, and the same
+request gives the same calculation_id. A forbidden combination is an answer, never a crash (V7); a bad request is an
+answer with status "bad_request" and exit code 2.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import subprocess
+import sys
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+from calculator_engine.pricing_v1 import load, policies
+from calculator_engine.pricing_v1.data import CalculatorData
+from calculator_engine.pricing_v1.engine import quote_business_card, quote_ready_variant
+
+REPO = Path(__file__).resolve().parents[5]
+DEFAULT_DATA = REPO / "support" / "fixtures" / "pricing_v1" / "library_calculator_v0"
+CONTRACT = "calculator.engine_quote.v0_1"
+STATUS_ORDER = ["ok", "partly_blocked", "out_of_bounds"]
+
+
+class BadRequest(ValueError):
+    pass
+
+
+def engine_revision(repo: Path = REPO) -> str:
+    """The commit of the checkout; refuses a dirty tree so an answer always maps to a commit."""
+    def git(*args: str) -> str:
+        return subprocess.run(["git", "-C", str(repo), *args], text=True, capture_output=True, check=True).stdout
+
+    try:
+        commit = git("rev-parse", "HEAD").strip()
+        dirty = git("status", "--porcelain").strip()
+    except (OSError, subprocess.CalledProcessError) as error:
+        raise RuntimeError(f"not a git checkout of the calculator: {error}") from error
+    if dirty:
+        raise RuntimeError("the checkout has uncommitted changes - the command answers only from a committed revision")
+    return commit
+
+
+def variants(data: CalculatorData, mode: str = "client") -> dict[str, Any]:
+    """The ready variants - outside only the shown ones (K268); the manager also sees the rest with their status."""
+    rows = []
+    for v in sorted(data.variants["variants"], key=lambda v: v["order"]):
+        if mode == "client" and v["status"] != "shown":
+            continue
+        row = {k: v[k] for k in ("id", "order", "name_uk", "what_uk", "default_run")}
+        if mode == "manager":
+            row["status"] = v["status"]
+        rows.append(row)
+    return {"contract": CONTRACT, "variants": rows}
+
+
+def _layers(raw: list[dict[str, Any]]) -> list[policies.GroupPolicy]:
+    out = []
+    for item in raw:
+        start, end = item.get("start"), item.get("end")
+        out.append(policies.GroupPolicy(
+            float(item["pct"]), bool(item.get("temporary", False)),
+            date.fromisoformat(start) if start else None, date.fromisoformat(end) if end else None,
+        ))
+    return out
+
+
+def quote(data: CalculatorData, request: dict[str, Any], revision: str) -> dict[str, Any]:
+    if not isinstance(request, dict) or not request.get("request_id"):
+        raise BadRequest("request_id is required")
+    runs = request.get("runs") or []
+    if not runs or not all(isinstance(r, int) and r > 0 for r in runs):
+        raise BadRequest("runs must be a list of positive integers")
+    mode = request.get("mode", "client")
+    if mode not in ("client", "manager"):
+        raise BadRequest("mode is client or manager")
+    order_date = date.fromisoformat(str(request["order_date"])[:10]) if request.get("order_date") else None
+    terms = request.get("client_terms") or {}
+    kwargs: dict[str, Any] = {
+        "mode": mode,
+        "order_date": order_date,
+        "layers": _layers(terms.get("layers", [])),
+        "ignore_group_policies": bool(terms.get("ignore_group_policies", False)),
+        "client_fixed_total": terms.get("client_fixed_total"),
+    }
+    params = request.get("parameters") or {}
+    answers = []
+    for run in runs:
+        if request.get("ready_variant"):
+            try:
+                data.variant(request["ready_variant"])
+            except (KeyError, StopIteration, ValueError) as error:
+                raise BadRequest(f"unknown ready_variant {request['ready_variant']}") from error
+            answers.append(quote_ready_variant(data, request["ready_variant"], run, **kwargs))
+        elif params.get("material") and params.get("print"):
+            answers.append(quote_business_card(
+                data, params["material"], params["print"], run, coating=params.get("coating"),
+                operations=params.get("operations") or [], **kwargs,
+            ))
+        else:
+            raise BadRequest("give ready_variant or parameters.material and parameters.print")
+    status = max((a["status"] for a in answers), key=STATUS_ORDER.index)
+    canonical = json.dumps({"request": {k: v for k, v in request.items() if k != "request_id"},
+                            "data": answers[0]["data_revisions"], "engine": revision},
+                           sort_keys=True, ensure_ascii=False)
+    return {
+        "contract": CONTRACT,
+        "request_id": request["request_id"],
+        "calculation_id": "calc-" + hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16],
+        "engine_revision": revision,
+        "status": status,
+        "items": [item for a in answers for item in a["items"]],
+        "blocked": answers[0]["blocked"],
+        "advice": answers[0]["advice"],
+        "assumptions": sorted({x for a in answers for x in a["assumptions"]}),
+        "data_revisions": answers[0]["data_revisions"],
+        "ready_variant": request.get("ready_variant"),
+    }
+
+
+def main(argv: list[str] | None = None, stdin: Any = None, stdout: Any = None) -> int:
+    stdin, stdout = stdin or sys.stdin, stdout or sys.stdout
+    parser = argparse.ArgumentParser(prog="calculator_engine.pricing_v1.cli")
+    parser.add_argument("--data", type=Path, default=DEFAULT_DATA)
+    sub = parser.add_subparsers(dest="command", required=True)
+    v = sub.add_parser("variants")
+    v.add_argument("--mode", choices=["client", "manager"], default="client")
+    sub.add_parser("quote")
+    args = parser.parse_args(argv)
+    try:
+        revision = engine_revision()
+    except RuntimeError as error:
+        json.dump({"contract": CONTRACT, "status": "refused", "error": str(error)}, stdout, ensure_ascii=False)
+        stdout.write("\n")
+        return 3
+    data = load(args.data)
+    try:
+        if args.command == "variants":
+            answer = variants(data, args.mode) | {"engine_revision": revision}
+        else:
+            answer = quote(data, json.load(stdin), revision)
+    except (BadRequest, json.JSONDecodeError) as error:
+        json.dump({"contract": CONTRACT, "status": "bad_request", "error": str(error)}, stdout, ensure_ascii=False)
+        stdout.write("\n")
+        return 2
+    json.dump(answer, stdout, ensure_ascii=False, sort_keys=True)
+    stdout.write("\n")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
