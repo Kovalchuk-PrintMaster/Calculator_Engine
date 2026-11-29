@@ -26,7 +26,11 @@
   ranges, the default corridor against sborka; the ready variants SKV-0001..0004 of the library, the figured and the
   sheet ones (SKV-0005/6) and the hidden ones answer without a price; the local command takes `ready_variant: SKV-...`
   or `parameters.product: sticker`; every assumption is named in the answer.
-- Tests: ok (`267 passed, 1 skipped` - the brochure case waits for its prices).
+- Leaflets and flyers v0, N2.A3 (30.11): the common digital sheet product `pricing_v1/sheet_product.py` (stickers
+  now on it too) - `pricing_v1/leaflet.py`: LFV-0001..0006 on the house sheet without operations (the sborka
+  comparison reproduces REF-020..022), the large A6 run LFV-0007 by the offset grid OFS-0002 (N4), the folded booklet
+  LFV-0008 hidden; the local command takes `ready_variant: LFV-...` or `parameters.product: leaflet`.
+- Tests: ok (`276 passed, 1 skipped` - the brochure case waits for its prices).
 
 ## 1. Module current status
 Calculator Engine is in a controlled temporary pause.

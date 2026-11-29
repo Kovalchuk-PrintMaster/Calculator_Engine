@@ -22,9 +22,10 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-from calculator_engine.pricing_v1 import load, policies, sticker
+from calculator_engine.pricing_v1 import leaflet, load, policies, sticker
 from calculator_engine.pricing_v1.data import CalculatorData, UnknownId
 from calculator_engine.pricing_v1.engine import quote_business_card, quote_ready_variant
+from calculator_engine.pricing_v1.sheet_product import SheetRequestError
 
 REPO = Path(__file__).resolve().parents[5]
 DEFAULT_DATA = REPO / "support" / "fixtures" / "pricing_v1" / "library_calculator_v0"
@@ -94,8 +95,11 @@ def quote(data: CalculatorData, request: dict[str, Any], revision: str) -> dict[
         "client_fixed_total": terms.get("client_fixed_total"),
     }
     params = request.get("parameters") or {}
-    if str(request.get("ready_variant") or "").startswith("SKV-") or params.get("product") == "sticker":
-        return _envelope(request, revision, [_sticker(data, request, params, runs, mode, order_date)])
+    variant_id = str(request.get("ready_variant") or "")
+    if variant_id.startswith("SKV-") or params.get("product") == "sticker":
+        return _envelope(request, revision, [_sheet(data, request, params, runs, mode, order_date, "sticker")])
+    if variant_id.startswith("LFV-") or params.get("product") == "leaflet":
+        return _envelope(request, revision, [_sheet(data, request, params, runs, mode, order_date, "leaflet")])
     answers = []
     for run in runs:
         if request.get("ready_variant"):
@@ -114,20 +118,22 @@ def quote(data: CalculatorData, request: dict[str, Any], revision: str) -> dict[
     return _envelope(request, revision, answers)
 
 
-def _sticker(
+def _sheet(
     data: CalculatorData, request: dict[str, Any], params: dict[str, Any], runs: list[int], mode: str,
-    order_date: date | None,
+    order_date: date | None, product: str,
 ) -> dict[str, Any]:
-    """Stickers (N2.A2): a ready SKV variant or parameters size, material, print; the client terms come later."""
+    """Stickers (N2.A2) and leaflets (N2.A3): a ready variant or parameters size, material, print."""
+    by_variant = {"sticker": sticker.quote_sticker_variant, "leaflet": leaflet.quote_leaflet_variant}[product]
+    by_params = {"sticker": sticker.quote_sticker, "leaflet": leaflet.quote_leaflet}[product]
     try:
         if request.get("ready_variant"):
-            return sticker.quote_sticker_variant(data, request["ready_variant"], runs, mode, order_date)
+            return by_variant(data, request["ready_variant"], runs, mode, order_date)
         if not (params.get("size") and params.get("material") and params.get("print")):
-            raise BadRequest("a sticker needs parameters.size, parameters.material and parameters.print")
-        return sticker.quote_sticker(data, params["size"], params["material"], params["print"], runs, mode, order_date)
+            raise BadRequest(f"a {product} needs parameters.size, parameters.material and parameters.print")
+        return by_params(data, params["size"], params["material"], params["print"], runs, mode, order_date)
     except UnknownId as error:
         raise BadRequest(f"unknown id {error}") from error
-    except sticker.StickerRequestError as error:
+    except SheetRequestError as error:
         raise BadRequest(str(error)) from error
 
 
