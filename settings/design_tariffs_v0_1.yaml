@@ -1,7 +1,7 @@
 schema_version: forprint_calculator_design_tariffs_v0_1
 title_uk: Тарифи дизайну - налаштування калькулятора
 status: working_v0
-basis: K348 (the owner 2026-11-29 22:57 - three base tariffs; the designer's hour = the freelance average + 50 %)
+basis: K348 (the owner 2026-11-29 22:57 - three base tariffs; the designer's hour = the freelance average + 50 %), K357 (the owner 2026-11-30 00:44 - the rate 300 UAH approved)
 tariffs:
   - id: DES-0001
     name_uk: Готовий макет із конструктора - друкарська підготовка
@@ -18,7 +18,8 @@ tariffs:
     est_hours: 3.33
 hourly:
   market_average_uah: 200
-  market_average_status: 'ПРИПУЩЕННЯ доглядачки 2026-11-29 - з джерел звіту docs/one_chain/design_rate_research_v0_1.md; переглядати раз на квартал'
+  market_average_status: 'погоджено власником 2026-11-30 00:44 (K357) - джерела у docs/one_chain/design_rate_research_v0_1.md; переглядати раз на квартал'
+  rate_status: 'затверджено власником 2026-11-30 00:44 (K357)'
   markup: 0.5
   rate_uah: 300
   rounding_uah: 50
