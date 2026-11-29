@@ -15,6 +15,7 @@ FILES = {
     "variants": "calculator_ready_variants_business_cards_v0_1.yaml",
     "geometry": "calculator_sheet_geometry_v0_1.yaml",
     "compatibility": "calculator_compatibility_rules_v0_1.yaml",
+    "rollout": "calculator_rollout_order_v0_1.yaml",
 }
 
 
@@ -30,6 +31,7 @@ class CalculatorData:
     variants: dict[str, Any]
     geometry: dict[str, Any]
     compatibility: dict[str, Any]
+    rollout: dict[str, Any]
 
     def _find(self, items: list[dict[str, Any]], key: str, value: str) -> dict[str, Any]:
         for item in items:
@@ -74,7 +76,7 @@ class CalculatorData:
 
 
 def load(directory: Path) -> CalculatorData:
-    """Read the six data files of the library's catalog/calculator_v0 folder."""
+    """Read the seven data files of the library's catalog/calculator_v0 folder."""
     docs = {
         name: yaml.safe_load((Path(directory) / file).read_text(encoding="utf-8"))
         for name, file in FILES.items()

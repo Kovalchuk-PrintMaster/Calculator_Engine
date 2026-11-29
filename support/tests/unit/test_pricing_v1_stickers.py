@@ -1,0 +1,127 @@
+"""Stage N2.A2: stickers v0 in the answer of calculator.engine_quote.v0_1 (K123, synthetic K73, assumptions K194)."""
+
+from __future__ import annotations
+
+import io
+import json
+from datetime import date
+
+import pytest
+
+from calculator_engine.pricing_v1 import cli, load, policies as pol
+from calculator_engine.pricing_v1.data import CalculatorData
+from calculator_engine.pricing_v1.prices import operation_cost
+from calculator_engine.pricing_v1.sticker import (
+    ROUNDING_RANGES,
+    StickerRequestError,
+    parse_size,
+    quote_sticker,
+    quote_sticker_variant,
+    sborka_sticker_total,
+)
+
+TUESDAY = date(2026, 12, 1)
+
+
+@pytest.fixture(scope="module")
+def data() -> CalculatorData:
+    return load(cli.DEFAULT_DATA)
+
+
+def test_sizes_are_read_as_rectangles_or_rounds() -> None:
+    assert parse_size("50 x 50") == ((50.0, 50.0), "rectangle")
+    assert parse_size("100×70") == ((100.0, 70.0), "rectangle")
+    assert parse_size("d 40") == ((40.0, 40.0), "round")
+    with pytest.raises(StickerRequestError):
+        parse_size("own, up to 100 x 100")
+
+
+def test_the_cut_alone_reproduces_sborka_refs_034_037(data: CalculatorData) -> None:
+    # REF-034..037: the plotter cut of a 50 x 50 sticker for 10, 100, 1000, 5000 pieces.
+    for run, want in ((10, 20.58), (100, 33.12), (1000, 331.20), (5000, 1656.00)):
+        assert operation_cost(data, "OPS-0011", run, 1) == pytest.approx(want, abs=0.02)
+
+
+def test_a_square_sticker_is_twice_its_cost_rounded(data: CalculatorData) -> None:
+    answer = quote_sticker(data, "50 x 50", "MAT-0026", "PRN-0001", [100], mode="manager", order_date=TUESDAY)
+    item = answer["items"][0]
+    assert answer["status"] == "ok"
+    assert item["layout"]["per_sheet"] == 40
+    assert item["layout"]["sheets"] == 3  # ceil((100 + 4) / 40)
+    parts = {c["ref"]: c["amount"] for c in item["components"]}
+    assert item["manager_only"]["cost"] == pytest.approx(parts["MAT-0026"] + parts["PRN-0001"] + parts["OPS-0011"])
+    assert item["price_exact"] == pytest.approx(2 * item["manager_only"]["cost"], abs=0.01)
+    assert item["price_total"] == pol.round_with_ranges(item["price_exact"], ROUNDING_RANGES)
+    assert item["price_total"] == 350.0
+    assert item["ready_date_from"] == "2026-12-03" and item["ready_date_to"] == "2026-12-04"
+    assert item["checks"][0] == {"rule": "POL-0004", "flag": "in_corridor", "needs_confirmation": False}
+    assert len(answer["assumptions"]) == 5
+
+
+def test_the_price_per_piece_falls_with_the_run(data: CalculatorData) -> None:
+    answer = quote_sticker(data, "50 x 50", "MAT-0027", "PRN-0001", [10, 100, 500, 1000], order_date=TUESDAY)
+    per_piece = [i["price_per_piece"] for i in answer["items"]]
+    assert per_piece == sorted(per_piece, reverse=True)
+    assert all("manager_only" not in i for i in answer["items"])
+
+
+def test_the_sborka_comparison_stays_inside_the_default_corridor(data: CalculatorData) -> None:
+    for size in ("50 x 50", "d 40", "100 x 70"):
+        sborka = sborka_sticker_total(data, parse_size(size)[0], 500, "MAT-0026", "PRN-0001")
+        item = quote_sticker(data, size, "MAT-0026", "PRN-0001", [500], order_date=TUESDAY)["items"][0]
+        assert sborka <= item["price_total"] <= 3 * sborka
+
+
+def test_a_round_sticker_names_its_assumption(data: CalculatorData) -> None:
+    answer = quote_sticker_variant(data, "SKV-0003", order_date=TUESDAY)
+    assert answer["items"][0]["layout"]["shape"] == "round"
+    assert any("round sticker" in a for a in answer["assumptions"])
+    assert any(a.startswith("SKV-0003:") for a in answer["assumptions"])
+
+
+def test_hidden_and_not_yet_variants_are_answers_without_a_price(data: CalculatorData) -> None:
+    for variant in ("SKV-0005", "SKV-0006", "SKV-0007", "SKV-0008"):
+        for mode in ("client", "manager"):
+            answer = quote_sticker_variant(data, variant, mode=mode, order_date=TUESDAY)
+            assert answer["status"] == "out_of_bounds" and answer["items"] == []
+    client = quote_sticker_variant(data, "SKV-0007")["blocked"][0]["text_uk"]
+    manager = quote_sticker_variant(data, "SKV-0007", mode="manager")["blocked"][0]["text_uk"]
+    assert "white print" not in client and "white print" in manager
+
+
+def test_a_sticker_larger_than_the_sheet_is_blocked_not_an_error(data: CalculatorData) -> None:
+    answer = quote_sticker(data, "500 x 500", "MAT-0026", "PRN-0001", [10])
+    assert answer["status"] == "out_of_bounds"
+    assert answer["blocked"][0]["rule"] == "geometry EQP-0001"
+
+
+def test_only_a_sticker_film_is_accepted(data: CalculatorData) -> None:
+    with pytest.raises(StickerRequestError):
+        quote_sticker(data, "50 x 50", "MAT-0003", "PRN-0001", [100])
+
+
+def test_the_command_quotes_stickers_by_variant_and_by_parameters(data: CalculatorData) -> None:
+    by_variant = cli.quote(data, {"request_id": "s1", "ready_variant": "SKV-0001", "runs": [100],
+                                  "order_date": "2026-12-01"}, "abc")
+    by_params = cli.quote(data, {"request_id": "s2", "runs": [100], "order_date": "2026-12-01",
+                                 "parameters": {"product": "sticker", "size": "50 x 50", "material": "MAT-0026",
+                                                "print": "PRN-0001"}}, "abc")
+    assert by_variant["items"][0]["price_total"] == by_params["items"][0]["price_total"] == 350.0
+    assert by_variant["contract"] == "calculator.engine_quote.v0_1"
+    assert by_variant["ready_variant"] == "SKV-0001"
+    assert "rollout" in by_variant["data_revisions"]
+
+
+@pytest.mark.parametrize("request_", [
+    {"request_id": "x", "runs": [100], "ready_variant": "SKV-9999"},
+    {"request_id": "x", "runs": [100], "parameters": {"product": "sticker", "size": "50 x 50"}},
+    {"request_id": "x", "runs": [100], "parameters": {"product": "sticker", "size": "big", "material": "MAT-0026",
+                                                      "print": "PRN-0001"}},
+    {"request_id": "x", "runs": [100], "parameters": {"product": "sticker", "size": "50 x 50", "material": "MAT-0003",
+                                                      "print": "PRN-0001"}},
+])
+def test_bad_sticker_requests_are_answers_not_crashes(monkeypatch: pytest.MonkeyPatch, request_: dict) -> None:
+    monkeypatch.setattr(cli, "engine_revision", lambda: "abc")
+    out = io.StringIO()
+    assert cli.main(["quote"], stdin=io.StringIO(json.dumps(request_)), stdout=out) == 2
+    assert json.loads(out.getvalue())["status"] == "bad_request"

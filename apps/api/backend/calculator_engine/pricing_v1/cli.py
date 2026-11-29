@@ -22,8 +22,8 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-from calculator_engine.pricing_v1 import load, policies
-from calculator_engine.pricing_v1.data import CalculatorData
+from calculator_engine.pricing_v1 import load, policies, sticker
+from calculator_engine.pricing_v1.data import CalculatorData, UnknownId
 from calculator_engine.pricing_v1.engine import quote_business_card, quote_ready_variant
 
 REPO = Path(__file__).resolve().parents[5]
@@ -94,6 +94,8 @@ def quote(data: CalculatorData, request: dict[str, Any], revision: str) -> dict[
         "client_fixed_total": terms.get("client_fixed_total"),
     }
     params = request.get("parameters") or {}
+    if str(request.get("ready_variant") or "").startswith("SKV-") or params.get("product") == "sticker":
+        return _envelope(request, revision, [_sticker(data, request, params, runs, mode, order_date)])
     answers = []
     for run in runs:
         if request.get("ready_variant"):
@@ -109,6 +111,27 @@ def quote(data: CalculatorData, request: dict[str, Any], revision: str) -> dict[
             ))
         else:
             raise BadRequest("give ready_variant or parameters.material and parameters.print")
+    return _envelope(request, revision, answers)
+
+
+def _sticker(
+    data: CalculatorData, request: dict[str, Any], params: dict[str, Any], runs: list[int], mode: str,
+    order_date: date | None,
+) -> dict[str, Any]:
+    """Stickers (N2.A2): a ready SKV variant or parameters size, material, print; the client terms come later."""
+    try:
+        if request.get("ready_variant"):
+            return sticker.quote_sticker_variant(data, request["ready_variant"], runs, mode, order_date)
+        if not (params.get("size") and params.get("material") and params.get("print")):
+            raise BadRequest("a sticker needs parameters.size, parameters.material and parameters.print")
+        return sticker.quote_sticker(data, params["size"], params["material"], params["print"], runs, mode, order_date)
+    except UnknownId as error:
+        raise BadRequest(f"unknown id {error}") from error
+    except sticker.StickerRequestError as error:
+        raise BadRequest(str(error)) from error
+
+
+def _envelope(request: dict[str, Any], revision: str, answers: list[dict[str, Any]]) -> dict[str, Any]:
     status = max((a["status"] for a in answers), key=STATUS_ORDER.index)
     canonical = json.dumps({"request": {k: v for k, v in request.items() if k != "request_id"},
                             "data": answers[0]["data_revisions"], "engine": revision},

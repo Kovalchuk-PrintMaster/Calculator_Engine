@@ -21,7 +21,12 @@
   (`coordination/module/feature_registry_v0_1.yaml`) by the library standard `feature_states_v0_1` (a byte copy in
   `support/fixtures/library_standards/`): inside grey with the hint, outside only active ones, an inactive function
   refuses its action (K268, K269).
-- Tests: ok (`247 passed, 1 skipped` - the brochure case waits for its prices).
+- Stickers v0, N2.A2 (30.11, K123; only on `pricing_v1`, the one-chain condition 4): `pricing_v1/sticker.py` - the
+  film and the print per house sheet with the sheet steps, the plotter cut per piece, twice the cost, the rounding with
+  ranges, the default corridor against sborka; the ready variants SKV-0001..0004 of the library, the figured and the
+  sheet ones (SKV-0005/6) and the hidden ones answer without a price; the local command takes `ready_variant: SKV-...`
+  or `parameters.product: sticker`; every assumption is named in the answer.
+- Tests: ok (`267 passed, 1 skipped` - the brochure case waits for its prices).
 
 ## 1. Module current status
 Calculator Engine is in a controlled temporary pause.
