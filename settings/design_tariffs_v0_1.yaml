@@ -1,0 +1,25 @@
+schema_version: forprint_calculator_design_tariffs_v0_1
+title_uk: Тарифи дизайну - налаштування калькулятора
+status: working_v0
+basis: K348 (the owner 2026-11-29 22:57 - three base tariffs; the designer's hour = the freelance average + 50 %)
+tariffs:
+  - id: DES-0001
+    name_uk: Готовий макет із конструктора - друкарська підготовка
+    price_uah: 200
+    est_hours: 0.67
+  - id: DES-0002
+    name_uk: Об'ємніша друкарська підготовка, матеріали здебільшого є
+    price_uah_from: 400
+    price_uah_to: 500
+    est_hours: 1.5
+  - id: DES-0003
+    name_uk: Лише ідея, більшість візуальних елементів є, але не в друкарській якості
+    price_uah: 1000
+    est_hours: 3.33
+hourly:
+  market_average_uah: 200
+  market_average_status: 'ПРИПУЩЕННЯ доглядачки 2026-11-29 - з джерел звіту docs/one_chain/design_rate_research_v0_1.md; переглядати раз на квартал'
+  markup: 0.5
+  rate_uah: 300
+  rounding_uah: 50
+  formula: 'ціна = max(найближчий базовий тариф, години x ставка), округлення вгору до 50 грн; ставка = середня ринку x 1,5'
