@@ -12,7 +12,9 @@
 - The local command for the bot (29.11, the first game slice, before N5 and the gateway):
   `PYTHONPATH=apps/api/backend python -m calculator_engine.pricing_v1.cli variants|quote` - JSON in, JSON out by
   `calculator.engine_quote.v0_1`; it answers only from a committed checkout and names the engine commit.
-- Tests: ok (`229 passed, 1 skipped` - the brochure case waits for its prices).
+- One chain, step 1 (29.11): `POST /price/engine-quote` - the one price from `pricing_v1` by the contract, the same
+  answer as the local command; the old `/price/quote` stub is marked deprecated and still works (nothing deleted).
+- Tests: ok (`234 passed, 1 skipped` - the brochure case waits for its prices).
 
 ## 1. Module current status
 Calculator Engine is in a controlled temporary pause.
