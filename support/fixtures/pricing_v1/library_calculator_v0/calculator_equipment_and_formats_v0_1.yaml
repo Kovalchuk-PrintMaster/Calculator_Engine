@@ -51,13 +51,17 @@ equipment:
       - https://www.epson.eu/en_EU/products/printers/inkjet/consumer/ecotank-l11160/p/30051
   - id: EQP-0005
     heard_as: hot roll laminator 330 mm
+    working_name_uk: Ламінатор «цифровий» (рулонний, 330 мм, китайський)
     model: not named
+    model_check: by_photo (K347 - the owner sends photos, the assistants name the model)
     role: lamination of sheets up to 330 mm wide
     max_width_mm: 330
     question: 'модель і найбільша товщина плівки'
   - id: EQP-0006
-    heard_as: cold wide-format laminator 1.60 m (maybe 1.80)
+    heard_as: cold wide-format laminator 1.60 m (maybe 1.80); 2026-11-29 - cold and hot, 1.60 m (K347)
+    working_name_uk: Ламінатор «широкоформатний» (1,60 м, холодне й гаряче ламінування, китайський)
     model: not named
+    model_check: by_photo (K347)
     role: lamination of wide-format prints
     max_width_mm: '1600 (to be confirmed, maybe 1800)'
     question: 'ширина 1.60 чи 1.80 м і модель'
@@ -74,13 +78,17 @@ equipment:
       - https://plockmaticgroup.com/morgana/product/morgana-digifold-pro-xl
     question: 'який саме варіант DigiFold Pro (на шильдику)'
   - id: EQP-0008
-    heard_as: Impress Bind
-    model: not found
+    heard_as: Impress Bind; 2026-11-29 - «німецька машинка hate для зборки на канал» (K347)
+    working_name_uk: Машинка для збирання на канал (німецька)
+    model: 'not found - ПРИПУЩЕННЯ: «hate» може бути Hefter (німецький виробник); уточнити за фото'
+    model_check: by_photo (K347)
     role: metal channel binding
     question: 'модель; найбільша товщина блоку'
   - id: EQP-0009
-    heard_as: spiral binders for metal and plastic, A3, manual
+    heard_as: spiral binders for metal and plastic, A3, manual; 2026-11-29 - two binders, one for the plastic coil and one for the metal coil (K347)
+    working_name_uk: Брошурувальники (два - на пластикову й на металеву пружину)
     model: not named
+    model_check: 'by_photo (K347); ПРИПУЩЕННЯ - одним записом, доки не відомо, чи це дві різні машини з різними межами'
     role: spiral binding up to A3
   - id: EQP-0010
     heard_as: guillotine 720 mm (depth about 700)
@@ -95,7 +103,9 @@ equipment:
     max_width_mm: 1300
   - id: EQP-0012
     heard_as: small office mono laser Samsung
+    working_name_uk: Чорно-білий цифровий Samsung
     model: not named
+    model_check: by_photo or later from the owner (K347)
     role: office printing; not a production engine
 formats:
   note: >-

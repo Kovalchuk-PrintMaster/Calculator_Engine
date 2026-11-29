@@ -25,16 +25,24 @@ def test_the_sborka_comparison_reproduces_refs_020_022(data: CalculatorData, siz
     assert sborka_total(data, size, run, "MAT-0003", "PRN-0001", []) == pytest.approx(want, rel=0.005)
 
 
-def test_an_a6_flyer_is_twice_its_cost_on_the_house_sheet(data: CalculatorData) -> None:
-    answer = quote_leaflet(data, "105 x 148", "MAT-0003", "PRN-0001", [100], mode="manager", order_date=TUESDAY)
+def test_an_a6_flyer_is_twice_its_cost_above_300(data: CalculatorData) -> None:
+    answer = quote_leaflet(data, "105 x 148", "MAT-0003", "PRN-0001", [500], mode="manager", order_date=TUESDAY)
     item = answer["items"][0]
     assert answer["status"] == "ok"
-    assert item["layout"]["per_sheet"] == 8 and item["layout"]["sheets"] == 13
+    assert item["layout"]["per_sheet"] == 8 and item["layout"]["sheets"] == 63
     assert item["price_exact"] == pytest.approx(2 * item["manager_only"]["cost"], abs=0.01)
-    assert item["price_total"] == 500.0
+    assert item["price_total"] == 2050.0
     assert item["checks"][0]["flag"] == "in_corridor"
     assert item["term"].startswith("standard - 2-3")
     assert not [c for c in item["components"] if c["kind"] == "operation"]
+
+
+def test_a_small_run_is_raised_to_three_times_sborka_cor_0003(data: CalculatorData) -> None:
+    item = quote_leaflet(data, "105 x 148", "MAT-0003", "PRN-0001", [100], mode="manager", order_date=TUESDAY)["items"][0]
+    assert item["layout"]["sheets"] == 13
+    assert item["price_exact"] == pytest.approx(3 * item["manager_only"]["comparison"]["sborka"], abs=0.01)
+    assert item["price_total"] == 750.0
+    assert item["checks"][0]["flag"] == "raised_to_floor"
 
 
 def test_two_sides_cost_more_than_one(data: CalculatorData) -> None:
@@ -47,7 +55,7 @@ def test_every_shown_digital_variant_is_priced_inside_the_corridor(data: Calcula
     for variant in ("LFV-0001", "LFV-0002", "LFV-0003", "LFV-0004", "LFV-0005", "LFV-0006"):
         answer = quote_leaflet_variant(data, variant, [50, 500], order_date=TUESDAY)
         assert answer["status"] == "ok", variant
-        assert all(i["checks"][0]["flag"] == "in_corridor" for i in answer["items"])
+        assert [i["checks"][0]["flag"] for i in answer["items"]] == ["raised_to_floor", "in_corridor"]
 
 
 def test_the_offset_flyer_goes_by_its_grid(data: CalculatorData) -> None:
@@ -72,5 +80,5 @@ def test_the_command_quotes_leaflets_by_variant_and_by_parameters(data: Calculat
     by_params = cli.quote(data, {"request_id": "l2", "runs": [100], "order_date": "2026-12-01",
                                  "parameters": {"product": "leaflet", "size": "105 x 148", "material": "MAT-0003",
                                                 "print": "PRN-0001"}}, "abc")
-    assert by_variant["items"][0]["price_total"] == by_params["items"][0]["price_total"] == 500.0
+    assert by_variant["items"][0]["price_total"] == by_params["items"][0]["price_total"] == 750.0
     assert by_variant["ready_variant"] == "LFV-0001"

@@ -2,9 +2,10 @@
 
 One sheet product of one size: the house sheets of the run (the geometry rule on our print area EQP-0001 with the
 bleed, a reserve for defects), the material and the print per sheet with the volume steps of sheet products (LEV-0003),
-the per-piece or per-sheet operations of the product, the lever "about twice" (LEV-0001, K205), the rounding with
-ranges (POL-0003) and the default corridor against sborka on its own print area (POL-0004, K176), the standard term of
-the product class (POL-0010). The numbers are synthetic (K73); the choices the data does not settle are assumptions
+the per-piece or per-sheet operations of the product, the lever "about twice" (LEV-0001, K205), the product corridor
+of small runs (POL-0004: COR-0002 stickers, COR-0003 leaflets - 3-4 x sborka up to 300 pcs, a lower price raised to the
+floor; the owner 2026-11-30, section 45), the rounding with ranges (POL-0003, up only after a raise) and the default
+corridor against sborka above the small runs (K176), the standard term of the product class (POL-0010). The numbers are synthetic (K73); the choices the data does not settle are assumptions
 named in every answer (K194).
 """
 
@@ -62,6 +63,30 @@ def standard_term(data: CalculatorData, product_class: str) -> tuple[int, int]:
     raise KeyError(product_class)
 
 
+def product_corridor(data: CalculatorData, product_class: str) -> dict[str, Any] | None:
+    """POL-0004 product corridor of the class (COR-0002 stickers, COR-0003 leaflets; the owner 30.11, section 45)."""
+    policy = next(p for p in data.policies["policies"] if p["id"] == "POL-0004")
+    for row in policy.get("product_corridors", []):
+        if row["product"] == product_class:
+            low, high = (int(x) for x in str(row["runs"]).split("-"))
+            return {
+                "id": row["id"],
+                "min_run": low,
+                "max_run": high,
+                "floor_x": float(str(row["floor"]).split(" x ")[0]),
+                "ceiling_x": float(str(row["ceiling"]).split(" x ")[0]),
+            }
+    return None
+
+
+def round_with_ranges(value: float, up_only: bool = False) -> float:
+    """POL-0003 with ranges; up only when the price was raised to the corridor floor (EX-0307)."""
+    for item in ROUNDING_RANGES:
+        if "below" not in item or value < item["below"]:
+            return policies.round_step(value, item["step"], up_only=up_only)
+    return value
+
+
 def sborka_total(
     data: CalculatorData, size_mm: tuple[float, float], run: int, material: str, print_id: str, operations: list[str]
 ) -> float:
@@ -102,6 +127,7 @@ def quote(
         }]
         return answer(data, [], blocked, notes)
     lever = float(data.lever("LEV-0001")["value"])
+    corridor = product_corridor(data, product_class)
     spare = int(data.house_layout("LAY-0001")["reserve_rule"]["min_spare_pieces"])
     items = []
     for run in runs:
@@ -115,11 +141,24 @@ def quote(
             components.append({"kind": "operation", "ref": op, "amount": r2(operation_cost(data, op, run, sheets))})
         cost = r2(sum(c["amount"] for c in components))
         exact = r2(cost * lever)
-        total = policies.round_with_ranges(exact, ROUNDING_RANGES)
         components.append({"kind": "lever", "ref": "LEV-0001", "amount": r2(exact - cost)})
-        components.append({"kind": "rounding", "ref": "POL-0003", "amount": r2(total - exact)})
         sborka = r2(sborka_total(data, size_mm, run, material, print_id, operations))
-        checks = [{"rule": "POL-0004", "flag": policies.corridor_flag(total, sborka), "needs_confirmation": False}]
+        raised = False
+        if corridor and corridor["min_run"] <= run <= corridor["max_run"]:
+            floor = r2(corridor["floor_x"] * sborka)
+            if exact < floor:
+                components.append({"kind": "policy", "ref": "POL-0004", "amount": r2(floor - exact)})
+                exact, raised = floor, True
+            flag = policies.corridor_flag(exact, sborka, floor_x=corridor["floor_x"], ceiling_x=corridor["ceiling_x"])
+        else:
+            flag = None
+        total = round_with_ranges(exact, up_only=raised)
+        components.append({"kind": "rounding", "ref": "POL-0003", "amount": r2(total - exact)})
+        if flag is None:
+            flag = policies.corridor_flag(total, sborka)
+        if raised:
+            flag = "raised_to_floor"
+        checks = [{"rule": "POL-0004", "flag": flag, "needs_confirmation": False}]
         grade = policies.below_cost_grade(cost, total)
         if grade != "none":
             checks.append({"rule": "POL-0006", "flag": grade, "needs_confirmation": True})

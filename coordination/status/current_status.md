@@ -30,7 +30,10 @@
   now on it too) - `pricing_v1/leaflet.py`: LFV-0001..0006 on the house sheet without operations (the sborka
   comparison reproduces REF-020..022), the large A6 run LFV-0007 by the offset grid OFS-0002 (N4), the folded booklet
   LFV-0008 hidden; the local command takes `ready_variant: LFV-...` or `parameters.product: leaflet`.
-- Tests: ok (`276 passed, 1 skipped` - the brochure case waits for its prices).
+- Small-run corridors (30.11, the owner 00:44, section 45): stickers COR-0002 and leaflets COR-0003 - 3-4 x sborka up
+  to 300 pcs like business cards, a lower price raised to the floor and rounded up only; the library data r6 (main
+  `14c4e06`) copied byte for byte.
+- Tests: ok (`278 passed, 1 skipped` - the brochure case waits for its prices).
 
 ## 1. Module current status
 Calculator Engine is in a controlled temporary pause.

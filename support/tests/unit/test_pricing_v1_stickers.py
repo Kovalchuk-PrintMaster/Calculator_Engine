@@ -42,20 +42,35 @@ def test_the_cut_alone_reproduces_sborka_refs_034_037(data: CalculatorData) -> N
         assert operation_cost(data, "OPS-0011", run, 1) == pytest.approx(want, abs=0.02)
 
 
-def test_a_square_sticker_is_twice_its_cost_rounded(data: CalculatorData) -> None:
-    answer = quote_sticker(data, "50 x 50", "MAT-0026", "PRN-0001", [100], mode="manager", order_date=TUESDAY)
+def test_a_large_run_is_twice_its_cost_rounded(data: CalculatorData) -> None:
+    answer = quote_sticker(data, "50 x 50", "MAT-0026", "PRN-0001", [1000], mode="manager", order_date=TUESDAY)
     item = answer["items"][0]
     assert answer["status"] == "ok"
     assert item["layout"]["per_sheet"] == 40
-    assert item["layout"]["sheets"] == 3  # ceil((100 + 4) / 40)
+    assert item["layout"]["sheets"] == 26  # ceil((1000 + 4) / 40)
     parts = {c["ref"]: c["amount"] for c in item["components"]}
     assert item["manager_only"]["cost"] == pytest.approx(parts["MAT-0026"] + parts["PRN-0001"] + parts["OPS-0011"])
     assert item["price_exact"] == pytest.approx(2 * item["manager_only"]["cost"], abs=0.01)
     assert item["price_total"] == pol.round_with_ranges(item["price_exact"], ROUNDING_RANGES)
-    assert item["price_total"] == 350.0
+    assert item["price_total"] == 2700.0
     assert item["ready_date_from"] == "2026-12-03" and item["ready_date_to"] == "2026-12-04"
     assert item["checks"][0] == {"rule": "POL-0004", "flag": "in_corridor", "needs_confirmation": False}
     assert len(answer["assumptions"]) == 5
+
+
+def test_a_small_run_is_raised_to_three_times_sborka_cor_0002(data: CalculatorData) -> None:
+    # The owner 2026-11-30 00:44 (section 45): stickers 3-4 x sborka up to 300 pcs, like business cards.
+    answer = quote_sticker(data, "50 x 50", "MAT-0026", "PRN-0001", [100, 300, 301], mode="manager",
+                           order_date=TUESDAY)
+    small, edge, above = answer["items"]
+    for item in (small, edge):
+        sborka = item["manager_only"]["comparison"]["sborka"]
+        assert item["price_exact"] == pytest.approx(3 * sborka, abs=0.01)
+        assert item["price_total"] >= item["price_exact"]  # up only after the raise
+        assert item["checks"][0]["flag"] == "raised_to_floor"
+        assert any(c["ref"] == "POL-0004" for c in item["components"])
+    assert small["price_total"] == 550.0
+    assert not any(c["ref"] == "POL-0004" for c in above["components"])
 
 
 def test_the_price_per_piece_falls_with_the_run(data: CalculatorData) -> None:
@@ -65,11 +80,12 @@ def test_the_price_per_piece_falls_with_the_run(data: CalculatorData) -> None:
     assert all("manager_only" not in i for i in answer["items"])
 
 
-def test_the_sborka_comparison_stays_inside_the_default_corridor(data: CalculatorData) -> None:
+def test_the_sborka_comparison_stays_inside_the_corridors(data: CalculatorData) -> None:
     for size in ("50 x 50", "d 40", "100 x 70"):
-        sborka = sborka_sticker_total(data, parse_size(size)[0], 500, "MAT-0026", "PRN-0001")
-        item = quote_sticker(data, size, "MAT-0026", "PRN-0001", [500], order_date=TUESDAY)["items"][0]
-        assert sborka <= item["price_total"] <= 3 * sborka
+        for run, low, high in ((500, 1, 3), (100, 3, 4)):
+            sborka = sborka_sticker_total(data, parse_size(size)[0], run, "MAT-0026", "PRN-0001")
+            item = quote_sticker(data, size, "MAT-0026", "PRN-0001", [run], order_date=TUESDAY)["items"][0]
+            assert low * sborka - 0.01 <= item["price_total"] <= high * sborka
 
 
 def test_a_round_sticker_names_its_assumption(data: CalculatorData) -> None:
@@ -106,7 +122,7 @@ def test_the_command_quotes_stickers_by_variant_and_by_parameters(data: Calculat
     by_params = cli.quote(data, {"request_id": "s2", "runs": [100], "order_date": "2026-12-01",
                                  "parameters": {"product": "sticker", "size": "50 x 50", "material": "MAT-0026",
                                                 "print": "PRN-0001"}}, "abc")
-    assert by_variant["items"][0]["price_total"] == by_params["items"][0]["price_total"] == 350.0
+    assert by_variant["items"][0]["price_total"] == by_params["items"][0]["price_total"] == 550.0
     assert by_variant["contract"] == "calculator.engine_quote.v0_1"
     assert by_variant["ready_variant"] == "SKV-0001"
     assert "rollout" in by_variant["data_revisions"]

@@ -1,7 +1,7 @@
 schema_version: forprint_calculator_price_policies_v0_1
 title_uk: Політики ціни калькулятора - специфікація з числовими прикладами v0
 status: working_v0
-revision: r5 (2026-11-29 01:10 - POL-0009 on the rounded price K250, POL-0010 the standard term K252-K254; r4 - 2026-11-29 00:25 the analyst - up only near the corridor floor, EX-0307; the two-sided corridor accepted; r3 - POL-0009 two-sided +25 %, K235; r2 - the business card corridor COR-0001; the readings and the tolerances accepted by the analyst as they are, 22:15)
+revision: r6 (2026-11-30 01:10 - COR-0002 stickers and COR-0003 leaflets and flyers 3-4 x sborka up to 300 pcs, the owner 00:44, section 45; r5 - 2026-11-29 01:10 - POL-0009 on the rounded price K250, POL-0010 the standard term K252-K254; r4 - 2026-11-29 00:25 the analyst - up only near the corridor floor, EX-0307; the two-sided corridor accepted; r3 - POL-0009 two-sided +25 %, K235; r2 - the business card corridor COR-0001; the readings and the tolerances accepted by the analyst as they are, 22:15)
 mark: >-
   Правила - рішення власника (посилання в кожному); числа прикладів - СИНТЕТИКА (K73); там, де правило власника
   допускає два прочитання, обране позначено ПРИПУЩЕННЯ і винесене в пакет питань
@@ -75,6 +75,8 @@ policies:
     default_corridor: {floor: 'max(sborka, the subcontractors prices)', ceiling: '3 x sborka - a trigger for re-evaluation, not a block'}
     product_corridors:
       - {id: COR-0001, product: business_card, runs: '1-300', floor: '3 x sborka', ceiling: '4 x sborka', basis: 'K205 - the owner 2026-11-28 20:03 (section 11), the analyst''s answer 2 of 22:15', note: 'the general "about twice" (LEV-0001) stays the default; this corridor overrides it and the three times for business cards up to 300 pcs; a price below the floor is raised to it'}
+      - {id: COR-0002, product: sticker, runs: '1-300', floor: '3 x sborka', ceiling: '4 x sborka', basis: 'the owner 2026-11-30 00:44 (section 45, the evening list 85) - like business cards', note: 'a price below the floor is raised to it, then rounded up only; above 300 pcs the default corridor'}
+      - {id: COR-0003, product: leaflet_flyer, runs: '1-300', floor: '3 x sborka', ceiling: '4 x sborka', basis: 'the owner 2026-11-30 00:44 (section 45, the evening list 85) - "листівки" like business cards', note: 'flyers taken together with postcards and leaflets (one product class leaflet_flyer) - ПРИПУЩЕННЯ; the offset run (OFS-0002) keeps the default corridor'}
     examples:
       - {id: EX-0401, given: 'run 100: sborka 97.45, Fastprint 186.00, Wolf (96 pcs) 302.00; ours 2 x sborka = 194.90', expect: 'below_subcontractor_floor - the case REF-051'}
       - {id: EX-0402, given: 'run 500: sborka 444.09, Fastprint 384.00, Wolf 565.00; ours 888.18', expect: 'in_corridor - REF-052'}
