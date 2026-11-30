@@ -1,47 +1,29 @@
-"""Роутер для роботи з каталогом матеріалів (/materials).
+"""The materials list (/materials) from the library data of the engine pricing_v1.
 
-Поточна мета (мінімальний крок):
-    - Повернути порожній список з БД (якщо таблиця порожня).
-    - Переконатися, що таблиця існує (після міграцій).
-    - Дати людинозрозумілу помилку, якщо міграції не виконані.
-
-Нотатка:
-    Тут свідомо не визначаємо ORM-модель і не серіалізуємо рядки з таблиці —
-    ми лише "пінгуємо" наявність таблиці й повертаємо []. Наступним кроком
-    додамо Pydantic-схеми й ORM-модель під реальні колонки.
+One chain, step 2 (coordination/roadmaps/direction/calculator_one_chain_note_v0_1.md in Blueprint): the route no longer
+touches the old SQLAlchemy layer. That layer's table ``materials`` (``name``, ``price_per_unit``, Alembic 2025-11-09)
+is not the table the calculator's database holds - the Django admin owns ``materials`` there (``name_uk``,
+``category_id``, ...) - so the old route could only ping the table and return []. The real materials live in the
+library (K97); pricing_v1 reads its copy (support/fixtures/pricing_v1/library_calculator_v0). The list shows what a
+material is, not what it costs: the sborka base price stays inside the engine.
 """
 
 from __future__ import annotations
 
-from fastapi import APIRouter, HTTPException
-from sqlalchemy.exc import SQLAlchemyError
+from fastapi import APIRouter
 
-from calculator_engine.adapters.db.engine import get_engine
+from calculator_engine.pricing_v1 import cli as engine_cli, load as load_engine_data
 
 router = APIRouter(prefix="/materials", tags=["materials"])
 
+PUBLIC_FIELDS = ("id", "name", "family", "density_gsm", "unit")
 
-@router.get("", summary="Список матеріалів (мінімальний скелет)")
+
+@router.get("", summary="The library materials the engine prices with (no prices)")
 def list_materials() -> list[dict]:
-    """Повертає список матеріалів.
-
-    Поточна реалізація:
-        - Перевіряє, що таблиця `materials` існує і до неї можна звернутися.
-        - НЕ читає реальні рядки, а повертає порожній список.
-        - Якщо міграцію ще не прогнали — віддає 503 з підказкою.
-    """
-    eng = get_engine()
-    try:
-        with eng.connect() as conn:
-            # Легка перевірка: якщо таблиця є — SELECT 1 LIMIT 1 відпрацює.
-            conn.exec_driver_sql("SELECT 1 FROM materials LIMIT 1")
-    except SQLAlchemyError as exc:
-        raise HTTPException(
-            status_code=503,
-            detail=(
-                "Таблиця 'materials' недоступна. Переконайтесь, що виконано міграції "
-                f"(make alembic-up). Помилка: {exc}"
-            ),
-        ) from exc
-    # На цьому кроці навмисно повертаємо порожній список — API вже стабільне.
-    return []
+    data = load_engine_data(engine_cli.DEFAULT_DATA)
+    revision = data.revision("prices")
+    return [
+        {**{field: item.get(field) for field in PUBLIC_FIELDS}, "source_revision": revision}
+        for item in data.prices["materials"]["items"]
+    ]
