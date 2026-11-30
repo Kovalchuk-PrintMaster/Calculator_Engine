@@ -1,0 +1,160 @@
+# The calculator passport (schema forprint_module_passport_v0_2 of Blueprint; the analyst's front 50, 2026-11-30).
+# Written by the calculator's assistant (the Blueprint caretaker's line, K211). The roadmap states are read by the page
+# generator from Blueprint's portfolio model; the screen functions follow coordination/module/feature_registry_v0_1.yaml.
+schema_version: forprint_module_passport_v0_2
+module_id: calculator_engine
+name_uk: Калькулятор
+language: uk
+updated_on: '2026-11-30'
+goal:
+  text_uk: >-
+    Рахує ціну, матеріали й терміни виробництва за типом продукту — для бота, сайту й працівників. Формули перерахунку
+    належать калькулятору; довідники, варіанти й форми — бібліотеці. Назви виробничих файлів ідуть із затверджених
+    форм. Перший продукт — візитки з варіантами; основа — повний функціонал калькулятора sborka на всі групи продуктів.
+  basis: agreed
+  sources: [K64, K109, K110, K114, K123, K167, K211]
+  synthetic_uk: >-
+    Сімейство конструкторів для персоналізованих продуктів і аутсорс друку партнерам через адаптери — напрям погоджено
+    (K48), окремі кроки — синтетика.
+roadmap:
+  source: blueprint:coordination/roadmaps/direction/portfolio_model_roadmaps_v0_1.yaml
+  module_id: calculator_engine
+  note_uk: план «один ланцюжок» (K309) — кроки 1–5 у записці calculator_one_chain_note_v0_1.md Blueprint
+functions:
+  - id: CALC-ENGINE-QUOTE
+    name_uk: Ціна від рушія pricing_v1 (POST /price/engine-quote, команда для бота)
+    state: active
+    reason_uk: одне джерело ціни за контрактом calculator.engine_quote.v0_1; старе ядро позначене застарілим
+    basis: agreed
+    sources: [K309, K211, 'module:apps/api/backend/calculator_engine/app/routers/price.py']
+  - id: CALC-BUSINESS-CARDS
+    name_uk: Готові варіанти візиток BCV-0001…0007
+    state: active
+    reason_uk: рахуються з даних бібліотеки, з коридором проти sborka
+    basis: agreed
+    sources: [K123, K346, K175, 'module:support/fixtures/pricing_v1/library_calculator_v0/calculator_ready_variants_business_cards_v0_1.yaml']
+  - id: CALC-STICKERS-LEAFLETS
+    name_uk: Наліпки й листівки з коридором малих тиражів (до 300 шт)
+    state: active
+    reason_uk: межа «до 300» — прочитання аналітикині слів власника «на малих тиражах»
+    basis: agreed
+    sources: [K355, 'module:apps/api/backend/calculator_engine/pricing_v1/sticker.py']
+  - id: CALC-OFFSET-WIDE
+    name_uk: Офсет і широкоформатний друк, підрядні роботи
+    state: active
+    reason_uk: прайси офсету й широкоформату з бібліотеки (N4)
+    basis: agreed
+    sources: [K48, 'module:apps/api/backend/calculator_engine/pricing_v1/subcontract.py']
+  - id: CALC-DESIGN-TARIFFS
+    name_uk: Тарифи дизайну й ставка дизайнера 300 грн/год
+    state: active
+    reason_uk: ставку затвердив власник
+    basis: agreed
+    sources: [K357]
+  - id: CALC-MATERIALS-LIST
+    name_uk: Список матеріалів бібліотеки (GET /materials, без цін)
+    state: active
+    reason_uk: крок 2 «одного ланцюжка» — без старої бази й без собівартості
+    basis: agreed
+    sources: [K309, K97, 'module:docs/one_chain/schema_reconciliation_v0_1.md']
+  - id: CALC-PHONE-PAGE
+    name_uk: Сторінка калькулятора на телефоні (N5)
+    state: ready_blocked
+    reason_uk: дані сторінки готові в режимі клієнта; режим менеджера — після входу в консоль (TD-009)
+    basis: agreed
+    sources: [TD-009, 'module:apps/api/backend/calculator_engine/app/routers/price.py']
+  - id: CALC-SYNTHETIC-OPERATIONS
+    name_uk: Фігурна порізка наліпок і згин тонкого А4 (OPS-0012…0014)
+    state: pilot
+    reason_uk: синтетичні операції з нотаток — рахуються, але з позначкою «не робоча ціна»; бот їх як робочі не покаже
+    basis: synthetic
+    sources: [K73]
+  - id: FEAT-0008
+    name_uk: Готові варіанти візиток 8–10 (фольга, тиснення, каширування)
+    state: in_development
+    reason_uk: прайси ще не рахують ці операції
+    basis: agreed
+    sources: [K268, 'module:coordination/module/feature_registry_v0_1.yaml']
+  - id: FEAT-0003
+    name_uk: «Зберегти як мій», «Повторити», «Порівняти», «Поділитися» на екрані калькулятора (FEAT-0003…0006)
+    state: planned
+    reason_uk: запропоновано на екран; вмикає власник
+    basis: agreed
+    sources: [K268, 'module:coordination/module/feature_registry_v0_1.yaml']
+  - id: CALC-TERM-LADDER
+    name_uk: Драбина термінів «довше чекаєш — дешевше»
+    state: ready_blocked
+    reason_uk: закладено; для цифрового друку не вмикаємо, кандидати — офсет і широкоформат
+    basis: agreed
+    sources: [K254, K268]
+  - id: CALC-SPEED-SURCHARGE
+    name_uk: Доплата за швидший термін
+    state: planned
+    reason_uk: доплата чи безкоштовно для постійних — ще не вирішено; зараз 0
+    basis: temporarily_not_closed
+    sources: [K253]
+  - id: CALC-1C-REFERENCE
+    name_uk: Звірка з еталонними цінами 1С і sborka
+    state: in_development
+    reason_uk: таблиця «стара ціна проти pricing_v1» готова; стара база калькулятора — лише демо, робочих цін у ній немає
+    basis: agreed
+    sources: [K114, K175, K176, 'module:docs/one_chain/price_table_v0_1.md']
+behaviour:
+  - id: CALC-B-PRICE-ASKED
+    situation_uk: Бот або працівник просить ціну готового варіанта на тираж і дату
+    response_uk: Рушій рахує з даних бібліотеки й повертає ціну, позиції й ревізію даних; ціна округлюється лише вгору
+    basis: agreed
+    sources: [K64, K109, K355]
+  - id: CALC-B-BELOW-COST
+    situation_uk: Ціна виходить на рівні собівартості або нижче
+    response_uk: Продаж лише з підтвердження відповідальної особи; звичайний менеджер такий рахунок не виставить
+    basis: agreed
+    sources: [K207]
+  - id: CALC-B-OFF-PRICE-LIST
+    situation_uk: Розрахована ціна раз у раз виходить за простий прайс
+    response_uk: Звіт про відхилення приходить у Telegram з фактами — на переоцінку
+    basis: agreed
+    sources: [K201]
+  - id: CALC-B-ABOVE-CORRIDOR
+    situation_uk: Наша ціна нижча за sborka або втричі вища
+    response_uk: Нижча за sborka — не допускається; понад 3 рази — позначка «на переоцінку»
+    basis: agreed
+    sources: [K175, K176]
+  - id: CALC-B-SYNTHETIC
+    situation_uk: Ціна спирається на синтетичну операцію
+    response_uk: Відповідь має working_price false і перевірку K73; бот не показує її як робочу
+    basis: agreed
+    sources: [K73]
+works_with:
+  - module_id: forprint_library
+    what_uk: довідники, матеріали, варіанти, бланк і стандарти — з бібліотеки; калькулятор не тримає своєї копії
+    basis: agreed
+    sources: [K97, K222, K340]
+  - module_id: telegram_bot
+    what_uk: віддає боту ціну й терміни за контрактом відповіді рушія
+    basis: agreed
+    sources: [K64, K162]
+  - module_id: forprint_accounting_registry_service
+    what_uk: еталонні ціни й ключі продуктів — з 1С через облік
+    basis: agreed
+    sources: [K114, K123]
+  - module_id: forprint_operator_console
+    what_uk: сторінка калькулятора в консолі; режим менеджера — після входу (TD-009)
+    basis: agreed
+    sources: [TD-009]
+degradation:
+  - id: CALC-D-NO-LIBRARY
+    condition_uk: Бібліотека недоступна
+    response_uk: Рушій рахує з копії даних бібліотеки в модулі (з хешами й комітом бібліотеки); нова ревізія — коли бібліотека повернеться
+    basis: agreed
+    sources: [K97, 'module:support/fixtures/pricing_v1/library_calculator_v0/provenance.yaml']
+  - id: CALC-D-NO-INTERNET
+    condition_uk: Немає інтернету
+    response_uk: Ціна рахується локально на s01 — рушію не потрібні зовнішні служби
+    basis: synthetic
+    sources: []
+  - id: CALC-D-OLD-DB-DOWN
+    condition_uk: Стара база калькулятора (calc_pg) не працює
+    response_uk: Ціна й список матеріалів не страждають — вони більше не читають базу; страждає лише адмінка Django
+    basis: agreed
+    sources: [K309, 'module:docs/one_chain/schema_reconciliation_v0_1.md']
