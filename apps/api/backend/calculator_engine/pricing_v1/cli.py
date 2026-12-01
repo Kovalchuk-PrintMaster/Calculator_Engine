@@ -1,6 +1,6 @@
 """The local command of the calculator for the bot (the first game slice, before the gateway; K197 later).
 
-    python -m calculator_engine.pricing_v1.cli variants [--mode client|manager]
+    python -m calculator_engine.pricing_v1.cli variants [--mode client|manager] [--product business_card|sticker]
     python -m calculator_engine.pricing_v1.cli quote < request.json
     python -m calculator_engine.pricing_v1.cli page sections|variants|card [--variant BCV-...] [--mode ...]
 
@@ -52,17 +52,26 @@ def engine_revision(repo: Path = REPO) -> str:
     return commit
 
 
-def variants(data: CalculatorData, mode: str = "client") -> dict[str, Any]:
-    """The ready variants - outside only the shown ones (K268); the manager also sees the rest with their status."""
+PRODUCTS = ("business_card", "sticker")
+
+
+def variants(data: CalculatorData, mode: str = "client", product: str = "business_card") -> dict[str, Any]:
+    """The ready variants of one product - outside only the shown ones (K268); the manager also sees the rest with
+    their status. Stickers (the game 2, front 91): the library's ready sticker variants SKV-..., priced by `quote`."""
+    if product not in PRODUCTS:
+        raise BadRequest(f"unknown product {product}")
+    source = data.variants["variants"] if product == "business_card" else data.rollout["sticker_variants"]["variants"]
     rows = []
-    for v in sorted(data.variants["variants"], key=lambda v: v["order"]):
+    for v in sorted(source, key=lambda v: v["order"]):
         if mode == "client" and v["status"] != "shown":
             continue
-        row = {k: v[k] for k in ("id", "order", "name_uk", "what_uk", "default_run")}
+        row = {k: v[k] for k in ("id", "order", "name_uk", "default_run")}
+        row["what_uk"] = v.get("what_uk") or v.get("size_mm") or ""
+        row["product"] = product
         if mode == "manager":
             row["status"] = v["status"]
         rows.append(row)
-    return {"contract": CONTRACT, "variants": rows}
+    return {"contract": CONTRACT, "product": product, "variants": rows}
 
 
 def _layers(raw: list[dict[str, Any]]) -> list[policies.GroupPolicy]:
@@ -164,6 +173,7 @@ def main(argv: list[str] | None = None, stdin: Any = None, stdout: Any = None) -
     sub = parser.add_subparsers(dest="command", required=True)
     v = sub.add_parser("variants")
     v.add_argument("--mode", choices=["client", "manager"], default="client")
+    v.add_argument("--product", choices=list(PRODUCTS), default="business_card")
     sub.add_parser("quote")
     pg = sub.add_parser("page")
     pg.add_argument("screen", choices=["sections", "variants", "card"])
@@ -179,7 +189,7 @@ def main(argv: list[str] | None = None, stdin: Any = None, stdout: Any = None) -
     data = load(args.data)
     try:
         if args.command == "variants":
-            answer = variants(data, args.mode) | {"engine_revision": revision}
+            answer = variants(data, args.mode, args.product) | {"engine_revision": revision}
         elif args.command == "page":
             from calculator_engine.pricing_v1 import page_model
             body = page_model.page(data, args.screen, args.mode, args.variant)

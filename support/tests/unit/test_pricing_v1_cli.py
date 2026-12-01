@@ -28,6 +28,21 @@ def test_client_variants_hide_what_is_not_shown(data: CalculatorData) -> None:
     assert len(manager) == 10 and {"status"} <= set(manager[7])
 
 
+def test_sticker_variants_for_the_game_2(data: CalculatorData) -> None:
+    """Front 91: the bot lists the library's shown sticker variants; each one is priced by quote."""
+    answer = cli.variants(data, product="sticker")
+    ids = [v["id"] for v in answer["variants"]]
+    assert answer["product"] == "sticker" and ids[:2] == ["SKV-0001", "SKV-0002"]
+    assert "SKV-0007" not in ids and "SKV-0008" not in ids  # hidden: no price (K268)
+    assert all(v["product"] == "sticker" and v["what_uk"] for v in answer["variants"])
+    quoted = cli.quote(data, {"request_id": "s1", "ready_variant": ids[0], "runs": [100],
+                              "order_date": "2026-12-01"}, "abc")  # fmt: skip
+    assert quoted["items"][0]["price_total"] > 0
+    assert cli.variants(data)["product"] == "business_card"  # the default stays
+    with pytest.raises(cli.BadRequest):
+        cli.variants(data, product="banner")
+
+
 def test_quote_gives_one_item_per_run_and_a_stable_calculation_id(data: CalculatorData) -> None:
     first = cli.quote(data, REQUEST, "abc")
     again = cli.quote(data, REQUEST | {"request_id": "r2"}, "abc")
