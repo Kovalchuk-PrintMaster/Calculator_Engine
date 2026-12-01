@@ -89,9 +89,8 @@ DOCKER_DIR = PROJECT_ROOT / "docker"
 DOCKER_COMPOSE = DOCKER_DIR / "docker-compose.yml"
 
 DB_INFRA_DIR = INFRA_DIR / "db"
-ALEMBIC_DIR = DB_INFRA_DIR / "alembic"
-ALEMBIC_INI = DB_INFRA_DIR / "alembic.ini"
-ALEMBIC_VERSIONS = ALEMBIC_DIR / "versions"
+# The Alembic layer (infra/db/alembic, alembic.ini) is in archive/2026-12-01__sqlalchemy_alembic_layer/ (K264):
+# the live calc_pg schema is Django's (docs/one_chain/schema_reconciliation_v0_1.md).
 DB_SEEDS_INFRA = DB_INFRA_DIR / "seeds"
 
 # -----------------------------------------------------------------------------

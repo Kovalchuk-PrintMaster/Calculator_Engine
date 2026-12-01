@@ -26,7 +26,7 @@ calculator_engine/
 Правильно
 from calculator_engine.app.routers.meta import router as meta_router
 from calculator_engine.domain.pricing.core import QuoteInput, compute_quote
-from calculator_engine.adapters.db.engine import get_engine
+# (архів 2026-12-01: шару adapters.db більше немає - базою володіє Django)
 from calculator_engine.shared.config import app_config
 Неправильно
 from .routers.meta import router as meta_router

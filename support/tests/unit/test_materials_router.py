@@ -23,11 +23,9 @@ def test_materials_are_the_library_materials_without_prices() -> None:
     assert all("base_uah" not in row and "price_per_unit" not in row for row in body)
 
 
-def test_materials_need_no_database(monkeypatch) -> None:
-    import calculator_engine.adapters.db.engine as db_engine
+def test_materials_need_no_database() -> None:
+    """The SQLAlchemy layer is archived (one chain, step 2, K264): the route answers without it."""
+    import importlib.util
 
-    def no_database():
-        raise AssertionError("the materials route must not open the database")
-
-    monkeypatch.setattr(db_engine, "get_engine", no_database)
+    assert importlib.util.find_spec("calculator_engine.adapters.db") is None
     assert TestClient(app).get("/materials").status_code == 200
