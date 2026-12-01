@@ -43,6 +43,14 @@ def test_sticker_variants_for_the_game_2(data: CalculatorData) -> None:
         cli.variants(data, product="banner")
 
 
+def test_the_a4_sticker_sheet_has_the_owner_conditional_price(data: CalculatorData) -> None:
+    """The owner 2026-12-01 ~19:25: 300 UAH a sheet for now - the library's data, not the formula."""
+    quoted = cli.quote(data, {"request_id": "s6", "ready_variant": "SKV-0006", "runs": [1, 10],
+                              "order_date": "2026-12-01"}, "abc")  # fmt: skip
+    assert [(i["run"], i["price_total"]) for i in quoted["items"]] == [(1, 300.0), (10, 3000.0)]
+    assert any("conditional retail price" in a for a in quoted["assumptions"])
+
+
 def test_quote_gives_one_item_per_run_and_a_stable_calculation_id(data: CalculatorData) -> None:
     first = cli.quote(data, REQUEST, "abc")
     again = cli.quote(data, REQUEST | {"request_id": "r2"}, "abc")

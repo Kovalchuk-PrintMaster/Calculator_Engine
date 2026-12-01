@@ -73,5 +73,11 @@ def quote_sticker_variant(
         )
         if variant.get("assumption"):
             answer["assumptions"].append(f"{variant_id}: {variant['assumption']}")
+        owner_price = variant.get("owner_price_uah_per_unit")
+        if owner_price is not None:  # the owner's conditional price wins over the formula (the library's data)
+            for item in answer["items"]:
+                total = round(float(owner_price) * int(item["run"]), 2)
+                item.update(price_total=total, price_exact=total, price_per_piece=float(owner_price))
+            answer["assumptions"].append(f"{variant_id}: {variant.get('owner_price_note') or 'the owner price'}")
     answer["ready_variant"] = variant_id
     return answer
