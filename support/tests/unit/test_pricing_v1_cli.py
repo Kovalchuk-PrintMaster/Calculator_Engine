@@ -35,6 +35,9 @@ def test_sticker_variants_for_the_game_2(data: CalculatorData) -> None:
     assert answer["product"] == "sticker" and ids[:2] == ["SKV-0001", "SKV-0002"]
     assert "SKV-0007" not in ids and "SKV-0008" not in ids  # hidden: no price (K268)
     assert all(v["product"] == "sticker" and v["what_uk"] for v in answer["variants"])
+    units = {v["id"]: v["unit"] for v in answer["variants"]}
+    assert units["SKV-0006"] == "sheet" and units["SKV-0001"] == "piece"
+    assert {v["unit"] for v in cli.variants(data)["variants"]} == {"piece"}
     quoted = cli.quote(data, {"request_id": "s1", "ready_variant": ids[0], "runs": [100],
                               "order_date": "2026-12-01"}, "abc")  # fmt: skip
     assert quoted["items"][0]["price_total"] > 0

@@ -68,6 +68,8 @@ def variants(data: CalculatorData, mode: str = "client", product: str = "busines
         row = {k: v[k] for k in ("id", "order", "name_uk", "default_run")}
         row["what_uk"] = v.get("what_uk") or v.get("size_mm") or ""
         row["product"] = product
+        # the unit of a run: a sheet of stickers is ordered by sheets (the owner 2026-12-01: 1, 5, 10, 20)
+        row["unit"] = "sheet" if "sheet" in str(v.get("size_mm") or "") else "piece"
         if mode == "manager":
             row["status"] = v["status"]
         rows.append(row)
