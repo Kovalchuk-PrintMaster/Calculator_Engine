@@ -30,10 +30,11 @@ sticker_variants:
     - {id: SKV-0007, order: 7, name_uk: 'Прозорі з білою підкладкою', size_mm: '50 x 50', material: MAT-0028, print: PRN-0001, operations: [OPS-0011, print_white], default_run: 100, status: hidden, hidden_reason: 'the white print has no price in the tables'}
     - {id: SKV-0008, order: 8, name_uk: 'Паперові самоклейні', size_mm: '50 x 50', material: null, print: PRN-0001, operations: [OPS-0011], default_run: 100, status: hidden, hidden_reason: 'self-adhesive paper is not in the price lists v0'}
 sticker_sheet_formats:
-  basis: 'ТИМЧАСОВО (the owner 2026-12-02 23:34, Blueprint words 77: the retail base of one sheet A3 300, A4 150, A5 75 and so on, halving; not bound to the equipment; the least shipped is one A4 sheet; confirmation - evening question 120; TD-089 r2)'
+  basis: 'ТИМЧАСОВО (the owner 2026-12-02 23:34, Blueprint words 77: the retail base of one sheet A3 300, A4 150, A5 75 and so on, halving; not bound to the equipment; the least shipped is one A4 sheet - confirmed 2026-12-03 00:46, words 79, question 120; the rounding above the minimum - question 120-a, ТИМЧАСОВО; TD-089)'
   price_base_variant: SKV-0006
+  minimum_order: {quantity: 1, unit: A4 sheet, basis: 'the owner 2026-12-03 00:46 (Blueprint words 79, question 120 - yes): less than one A4 sheet is never sold; a smaller order is priced as the minimum (his general rule - almost every product has a minimum below which the price does not fall)'}
   price_rule: 'one home for the price: every format is priced as whole A4 sheets of SKV-0006 (its owner price and run tiers); a format''s A4 sheets = billed units / units_per_a4_sheet, so A3 = 2 x A4, A5 = A4 / 2 and so on'
-  rounding: 'a smaller format is billed in whole A4 sheets - its quantity rounds up to a multiple of units_per_a4_sheet (as sborka.ua bills business cards in whole sheets: 90 ordered, 100 counted); the owner named a higher price as the other option - question 120'
+  rounding: 'ТИМЧАСОВО (question 120-a): above the minimum a smaller format is billed in whole A4 sheets - its quantity rounds up to a multiple of units_per_a4_sheet (as sborka.ua bills business cards in whole sheets: 90 ordered, 100 counted); the unit and the rounding above the minimum are not closed yet'
   tiers_counted_in: 'A4 sheets - ПРИПУЩЕННЯ: 3 A3 sheets are 6 A4 sheets and already get the 5-sheet tier'
   assortment: 'not set here - the owner assigns the assortment (sticker pack, label, ...); no variant uses these formats yet'
   formats:

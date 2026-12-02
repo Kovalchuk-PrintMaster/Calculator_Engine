@@ -66,6 +66,15 @@ def owner_run_total(owner_price: Any, tiers: list[dict[str, Any]] | None, run: i
     return total, per_unit
 
 
+def apply_minimum(requested: int, minimum: dict[str, Any] | None) -> int:
+    """The owner's general rule (2026-12-03 00:46, Blueprint words 79): almost every product has a minimum below which the
+    price does not fall - a smaller order is priced as the minimum. The library holds it as minimum_order {quantity, unit,
+    basis}; the quantity is in the unit the caller prices in."""
+    if not minimum:
+        return requested
+    return max(requested, int(minimum["quantity"]))
+
+
 def sticker_sheet_format_price(data: CalculatorData, sheet_format: str, requested: int) -> dict[str, Any]:
     """A sticker sheet of a paper format (A3..A7) priced as whole A4 sheets of the library's price base (words 77,
     question 120: ТИМЧАСОВО). Returns the requested and the billed quantity - a smaller format rounds up to whole A4
@@ -77,8 +86,12 @@ def sticker_sheet_format_price(data: CalculatorData, sheet_format: str, requeste
     if requested < 1:
         raise StickerRequestError(f"the quantity {requested} is below one sheet")
     per_a4 = Fraction(str(row["units_per_a4_sheet"]))
-    step = max(1, math.ceil(per_a4))
-    billed = math.ceil(requested / step) * step
+    minimum = table.get("minimum_order")
+    if minimum and minimum.get("unit") != "A4 sheet":
+        raise StickerRequestError(f"the minimum of the sticker formats is in {minimum.get('unit')!r}, not in A4 sheets")
+    least = math.ceil(apply_minimum(0, minimum) * per_a4)  # the minimum in units of this format
+    step = max(1, math.ceil(per_a4))  # ТИМЧАСОВО (question 120-a): above the minimum - whole A4 sheets
+    billed = math.ceil(max(requested, least) / step) * step
     a4_sheets = billed / per_a4
     if a4_sheets.denominator != 1:
         raise StickerRequestError(f"{sheet_format}: {billed} units are not whole A4 sheets")
@@ -91,7 +104,9 @@ def sticker_sheet_format_price(data: CalculatorData, sheet_format: str, requeste
     return {
         "format": sheet_format, "requested": requested, "billed": billed, "a4_sheets": int(a4_sheets),
         "price_total": total, "price_per_unit": per_unit,
-        "assumptions": [table["basis"], table["rounding"], table["tiers_counted_in"]],
+        "minimum_applied": billed > requested and requested < least,
+        "assumptions": [table["basis"], table["rounding"], table["tiers_counted_in"]]
+        + ([f"minimum: {minimum['quantity']} {minimum['unit']} - {minimum['basis']}"] if minimum else []),
     }
 
 

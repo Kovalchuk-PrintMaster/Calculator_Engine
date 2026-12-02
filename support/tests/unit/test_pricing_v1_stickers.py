@@ -217,3 +217,33 @@ def test_sheet_formats_count_the_run_tiers_in_a4_sheets(data: CalculatorData) ->
     assert price(data, "A4", 20)["price_total"] == 2566.2  # the same total as the variant SKV-0006
     with pytest.raises(StickerRequestError):
         price(data, "A5", 0)
+
+
+def test_the_minimum_is_one_a4_sheet_and_a_smaller_order_is_priced_as_it(data: CalculatorData) -> None:
+    # The owner 2026-12-03 00:46 (Blueprint words 79, question 120 - yes): less than one A4 sheet is never sold.
+    from calculator_engine.pricing_v1.sticker import (
+        apply_minimum,
+        sticker_sheet_format_price as price,
+    )
+
+    one_a7 = price(data, "A7", 1)
+    assert (one_a7["billed"], one_a7["a4_sheets"], one_a7["price_total"], one_a7["minimum_applied"]) == (8, 1, 150.0, True)
+    assert price(data, "A4", 1)["minimum_applied"] is False and price(data, "A7", 9)["minimum_applied"] is False
+    assert any(a.startswith("minimum: 1 A4 sheet") for a in one_a7["assumptions"])
+    assert apply_minimum(3, {"quantity": 5}) == 5 and apply_minimum(7, {"quantity": 5}) == 7 and apply_minimum(2, None) == 2
+
+
+def test_a_minimum_in_another_unit_is_refused(data: CalculatorData) -> None:
+    from calculator_engine.pricing_v1.sticker import (
+        StickerRequestError,
+        sticker_sheet_format_price as price,
+    )
+
+    table = data.rollout["sticker_sheet_formats"]
+    saved = table["minimum_order"]
+    table["minimum_order"] = {**saved, "unit": "piece"}
+    try:
+        with pytest.raises(StickerRequestError, match="not in A4 sheets"):
+            price(data, "A5", 1)
+    finally:
+        table["minimum_order"] = saved

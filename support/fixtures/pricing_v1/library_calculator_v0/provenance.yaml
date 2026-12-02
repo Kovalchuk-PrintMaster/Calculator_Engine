@@ -15,6 +15,6 @@ files:
   - {file: calculator_price_lists_v0_1.yaml, sha256: 95027d74e7b0ecedefa7177fad9c8f1450c8b34e38154d1905f65d648aaedb1c}
   - {file: calculator_price_policies_v0_1.yaml, sha256: 020ea0179da7d5a9fc70aae004138937ca8946e857ad0ddfb56bec8ebda968f8}
   - {file: calculator_ready_variants_business_cards_v0_1.yaml, sha256: 9b883be696f541fc61999894cefae4e5fdee97a362f1fbda8713a0e607d2acb0}
-  - {file: calculator_rollout_order_v0_1.yaml, sha256: e29e77f041381d819e7b51da522e0eb907aabc27f648223753e2f560ad157560}
+  - {file: calculator_rollout_order_v0_1.yaml, sha256: 411b3cea2a3a230376eca2a4460eda35fcbb63a13f03da9faace15006baad2f2}
   - {file: calculator_sheet_geometry_v0_1.yaml, sha256: f741355e3a60b7c2a6621a28aa73b0cd758b9b0d72b81540801e68a0ade8ed7c}
   - {file: design_guidelines_v0_1.yaml, sha256: eb2675b5f00d59899a965c7e998ea2acccd26b0995f5847519f3d320e5fe93f2}
