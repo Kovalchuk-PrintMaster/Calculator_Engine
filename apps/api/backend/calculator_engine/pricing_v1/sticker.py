@@ -67,7 +67,7 @@ def owner_run_total(owner_price: Any, tiers: list[dict[str, Any]] | None, run: i
 
 
 def apply_minimum(requested: int, minimum: dict[str, Any] | None) -> int:
-    """The owner's general rule (2026-12-03 00:46, Blueprint words 79): almost every product has a minimum below which the
+    """The owner's general rule (2026-12-03 00:46 and 00:52, Blueprint words 79-80): almost every product has a minimum below which the
     price does not fall - a smaller order is priced as the minimum. The library holds it as minimum_order {quantity, unit,
     basis}; the quantity is in the unit the caller prices in."""
     if not minimum:
@@ -76,8 +76,8 @@ def apply_minimum(requested: int, minimum: dict[str, Any] | None) -> int:
 
 
 def sticker_sheet_format_price(data: CalculatorData, sheet_format: str, requested: int) -> dict[str, Any]:
-    """A sticker sheet of a paper format (A3..A7) priced as whole A4 sheets of the library's price base (words 77,
-    question 120: ТИМЧАСОВО). Returns the requested and the billed quantity - a smaller format rounds up to whole A4
+    """A sticker sheet of a paper format (A3..A7) priced as whole A4 sheets of the library's price base (the owner's
+    words 77, 79 and 80 - agreed; the run tiers on the base stay TD-089's temporary sborka.ua base). Returns the requested and the billed quantity - a smaller format rounds up to whole A4
     sheets. Not part of the quote answer yet: no variant uses the formats until the owner assigns the assortment."""
     table = data.rollout["sticker_sheet_formats"]
     row = next((f for f in table["formats"] if f["format"] == sheet_format), None)
@@ -90,7 +90,7 @@ def sticker_sheet_format_price(data: CalculatorData, sheet_format: str, requeste
     if minimum and minimum.get("unit") != "A4 sheet":
         raise StickerRequestError(f"the minimum of the sticker formats is in {minimum.get('unit')!r}, not in A4 sheets")
     least = math.ceil(apply_minimum(0, minimum) * per_a4)  # the minimum in units of this format
-    step = max(1, math.ceil(per_a4))  # ТИМЧАСОВО (question 120-a): above the minimum - whole A4 sheets
+    step = max(1, math.ceil(per_a4))  # above the minimum - whole A4 sheets (words 80, question 120-a)
     billed = math.ceil(max(requested, least) / step) * step
     a4_sheets = billed / per_a4
     if a4_sheets.denominator != 1:

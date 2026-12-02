@@ -186,7 +186,7 @@ def test_without_run_tiers_the_owner_price_stays_flat() -> None:
 
 
 def test_sheet_formats_follow_the_owners_base_a3_300_a4_150_a5_75(data: CalculatorData) -> None:
-    # The owner 2026-12-02 23:34 (Blueprint words 77): A3 300, A4 150, A5 75 and so on, halving; ТИМЧАСОВО (question 120).
+    # The owner 2026-12-02 23:34 (Blueprint words 77): A3 300, A4 150, A5 75 and so on, halving (agreed, words 79-80).
     from calculator_engine.pricing_v1.sticker import sticker_sheet_format_price as price
 
     one_a4 = {"A3": 1, "A4": 1, "A5": 2, "A6": 4, "A7": 8}
@@ -203,7 +203,9 @@ def test_a_smaller_format_rounds_up_to_whole_a4_sheets(data: CalculatorData) -> 
     five_a6 = price(data, "A6", 5)
     assert (five_a6["billed"], five_a6["a4_sheets"], five_a6["price_total"]) == (8, 2, 300.0)
     assert price(data, "A7", 9)["billed"] == 16
-    assert any("ТИМЧАСОВО" in a for a in one["assumptions"])
+    assert any(a.startswith("AGREED") and "words 80" in a for a in one["assumptions"])
+    two_a7 = price(data, "A7", 2)  # the owner's own example (words 80): two A7 stickers are counted as one A4 sheet
+    assert (two_a7["billed"], two_a7["a4_sheets"], two_a7["price_total"]) == (8, 1, 150.0)
 
 
 def test_sheet_formats_count_the_run_tiers_in_a4_sheets(data: CalculatorData) -> None:
