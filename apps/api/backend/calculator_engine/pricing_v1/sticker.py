@@ -9,6 +9,7 @@ condition 4). Every choice the data does not settle is named in the answer as an
 from __future__ import annotations
 
 from datetime import date
+from decimal import ROUND_HALF_UP, Decimal
 from typing import Any
 
 from calculator_engine.pricing_v1 import sheet_product
@@ -28,6 +29,39 @@ ASSUMPTIONS = {
     "term": "the standard term of stickers 2-3 working days (POL-0010, marked ПРИПУЩЕННЯ in the policies)",
 }
 SYNTHETIC = "an operation from the analyst's notes (OPS-0012..0014, СИНТЕТИКА) - the price is not a working one (K73)"
+
+
+def owner_run_factor(tiers: list[dict[str, Any]] | None, run: int) -> Decimal:
+    """The factor of the owner's sheet price for a run: the last tier whose from_run the run reaches (1 without tiers).
+
+    The tiers are the library's owner_price_run_tiers (the owner 2026-12-02 23:10, Blueprint words 75: the sheet price
+    falls with the run, a temporary base on sborka.ua's progression; TD-089).
+    """
+    factor = Decimal(1)
+    for tier in sorted(tiers or [], key=lambda t: int(t["from_run"])):
+        if run >= int(tier["from_run"]):
+            factor = Decimal(str(tier["factor"]))
+    return factor
+
+
+def owner_price_per_unit(owner_price: Any, tiers: list[dict[str, Any]] | None, run: int) -> float:
+    """The owner's per-unit price at a run, rounded half up to a kopiyka."""
+    exact = Decimal(str(owner_price)) * owner_run_factor(tiers, run)
+    return float(exact.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+
+
+def owner_run_total(owner_price: Any, tiers: list[dict[str, Any]] | None, run: int) -> tuple[float, float]:
+    """The total and the per-unit price of a run at the owner's price; a run never costs more in total than the start of
+    a larger tier (the cap, ПРИПУЩЕННЯ in the library's rule) - the per-unit price then is the capped total / run."""
+    total = round(owner_price_per_unit(owner_price, tiers, run) * run, 2)
+    for tier in tiers or []:
+        start = int(tier["from_run"])
+        if start > run:
+            total = min(total, round(owner_price_per_unit(owner_price, tiers, start) * start, 2))
+    per_unit = owner_price_per_unit(owner_price, tiers, run)
+    if total < round(per_unit * run, 2):
+        per_unit = float((Decimal(str(total)) / run).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+    return total, per_unit
 
 
 def sborka_sticker_total(data: CalculatorData, size_mm: tuple[float, float], run: int, material: str, print_id: str) -> float:
@@ -75,9 +109,12 @@ def quote_sticker_variant(
             answer["assumptions"].append(f"{variant_id}: {variant['assumption']}")
         owner_price = variant.get("owner_price_uah_per_unit")
         if owner_price is not None:  # the owner's conditional price wins over the formula (the library's data)
+            run_tiers = variant.get("owner_price_run_tiers") or {}
             for item in answer["items"]:
-                total = round(float(owner_price) * int(item["run"]), 2)
-                item.update(price_total=total, price_exact=total, price_per_piece=float(owner_price))
+                total, per_unit = owner_run_total(owner_price, run_tiers.get("tiers"), int(item["run"]))
+                item.update(price_total=total, price_exact=total, price_per_piece=per_unit)
             answer["assumptions"].append(f"{variant_id}: {variant.get('owner_price_note') or 'the owner price'}")
+            if run_tiers:
+                answer["assumptions"].append(f"{variant_id}: the run tiers - {run_tiers.get('basis')}; {run_tiers.get('rule')}")
     answer["ready_variant"] = variant_id
     return answer

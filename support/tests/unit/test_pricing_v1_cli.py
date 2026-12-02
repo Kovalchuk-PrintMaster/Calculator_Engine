@@ -50,7 +50,8 @@ def test_the_a4_sticker_sheet_has_the_owner_conditional_price(data: CalculatorDa
     """The owner 2026-12-02 16:31 (words 73): 150 UAH an A4 sheet - the library's data, not the formula."""
     quoted = cli.quote(data, {"request_id": "s6", "ready_variant": "SKV-0006", "runs": [1, 10],
                               "order_date": "2026-12-02"}, "abc")  # fmt: skip
-    assert [(i["run"], i["price_total"]) for i in quoted["items"]] == [(1, 150.0), (10, 1500.0)]
+    # The sheet price falls with the run (the owner 2026-12-02 23:10, words 75; the sborka.ua tiers, TD-089): 10 -> x0.9671.
+    assert [(i["run"], i["price_total"]) for i in quoted["items"]] == [(1, 150.0), (10, 1450.7)]
     assert any("one A4 sheet 150 UAH" in a for a in quoted["assumptions"])
 
 

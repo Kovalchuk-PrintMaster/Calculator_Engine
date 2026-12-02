@@ -156,3 +156,30 @@ def test_bad_sticker_requests_are_answers_not_crashes(monkeypatch: pytest.Monkey
     out = io.StringIO()
     assert cli.main(["quote"], stdin=io.StringIO(json.dumps(request_)), stdout=out) == 2
     assert json.loads(out.getvalue())["status"] == "bad_request"
+
+
+def test_the_a4_sheet_price_falls_with_the_run_on_the_sborka_tiers(data: CalculatorData) -> None:
+    # The owner 2026-12-02 23:10 (Blueprint words 75, answer 113): a temporary base on sborka.ua's progression (TD-089).
+    runs = [1, 4, 5, 9, 10, 15, 16, 18, 19, 20, 49, 50, 97, 98, 99, 100, 835, 836, 999, 1000]
+    answer = quote_sticker_variant(data, "SKV-0006", runs=runs, order_date=TUESDAY)
+    per_sheet = {i["run"]: i["price_per_piece"] for i in answer["items"]}
+    totals = {i["run"]: i["price_total"] for i in answer["items"]}
+    # The measured tier starts and the bot's buttons 1/5/10/20 are exact; 19, 98-99 and 836-999 are capped at the next tier.
+    assert {r: per_sheet[r] for r in (1, 4, 5, 9, 10, 15, 16, 18, 20, 49, 50, 97, 100, 835, 1000)} == {
+        1: 150.0, 4: 150.0, 5: 147.53, 9: 147.53, 10: 145.07, 15: 145.07, 16: 142.25, 18: 142.25, 20: 128.31,
+        49: 128.31, 50: 125.93, 97: 125.93, 100: 122.19, 835: 122.19, 1000: 102.15}
+    assert totals[1] == 150.0 and totals[5] == 737.65 and totals[10] == 1450.7 and totals[20] == 2566.2
+    assert totals[19] == totals[20] and per_sheet[19] == 135.06
+    assert totals[98] == totals[99] == totals[100] == 12219.0
+    assert totals[836] == totals[999] == totals[1000] == 102150.0 and totals[835] == 102028.65
+    assert all(totals[a] <= totals[b] for a, b in zip(runs, runs[1:], strict=False))  # a larger run never costs less in total
+    assert any("ТИМЧАСОВА БАЗА" in a and "words 75" in a for a in answer["assumptions"])
+
+
+def test_without_run_tiers_the_owner_price_stays_flat() -> None:
+    from calculator_engine.pricing_v1.sticker import owner_price_per_unit, owner_run_total
+
+    assert owner_price_per_unit(150, None, 1000) == 150.0
+    assert owner_price_per_unit(150, [{"from_run": 5, "factor": 0.9671}], 4) == 150.0
+    assert owner_price_per_unit(150, [{"from_run": 5, "factor": 0.9671}], 5) == 145.07  # half up, not 145.06
+    assert owner_run_total(150, None, 30) == (4500.0, 150.0)
