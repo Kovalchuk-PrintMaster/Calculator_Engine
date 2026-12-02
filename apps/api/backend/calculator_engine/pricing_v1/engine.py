@@ -178,6 +178,7 @@ def quote_business_card(
         checks.append({"rule": "POL-0006", "flag": grade, "needs_confirmation": True})
     item: dict[str, Any] = {
         "run": run,
+        "billed_run": run,  # the run priced (the analyst 2026-12-03 01:25: billed_run beside run; a minimum or multiples raise it)
         "term": "standard - 2-3 working days (K252)",
         "ready_date_from": add_working_days(start, STANDARD_TERM_DAYS[0]).isoformat(),
         "ready_date_to": add_working_days(start, STANDARD_TERM_DAYS[1]).isoformat(),

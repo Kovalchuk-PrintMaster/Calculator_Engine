@@ -112,3 +112,11 @@ def test_main_refuses_without_a_committed_revision(monkeypatch: pytest.MonkeyPat
     out = io.StringIO()
     assert cli.main(["variants"], stdout=out) == 3
     assert json.loads(out.getvalue())["status"] == "refused"
+
+
+def test_every_quote_item_names_its_billed_run(data: CalculatorData) -> None:
+    # The analyst 2026-12-03 01:25: billed_run beside run in calculator.engine_quote (ordered and priced may differ - the
+    # product's minimum and multiples, the owner's words 79-80); today every path prices the ordered run.
+    for request in (REQUEST, {"request_id": "s7", "ready_variant": "SKV-0006", "runs": [1, 20], "order_date": "2026-12-02"}):
+        quoted = cli.quote(data, request, "abc")
+        assert quoted["items"] and all(i["billed_run"] == i["run"] for i in quoted["items"])

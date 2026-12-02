@@ -24,7 +24,7 @@ sticker_variants:
     - {id: SKV-0003, order: 3, name_uk: 'Круглі Ø 40 на білій матовій', size_mm: 'd 40', material: MAT-0026, print: PRN-0001, operations: [OPS-0011], default_run: 100, status: shown, assumption: 'the round cut priced as the simple plotter cut - ПРИПУЩЕННЯ'}
     - {id: SKV-0004, order: 4, name_uk: 'Етикетка 100 × 70 на білій матовій', size_mm: '100 x 70', material: MAT-0026, print: PRN-0001, operations: [OPS-0011], default_run: 100, status: shown, assumption: null}
     - {id: SKV-0005, order: 5, name_uk: 'Фігурні за контуром логотипа', size_mm: 'own, up to 100 x 100', material: MAT-0026, print: PRN-0001, operations: [OPS-0012], default_run: 100, status: shown, assumption: 'the complex shape cut OPS-0012 from the analyst''s note - СИНТЕТИКА; laid out by its bounding 100 x 100'}
-    - {id: SKV-0006, order: 6, name_uk: 'Аркуш наліпок А4 — багато на одному аркуші', size_mm: '210 x 297 sheet', material: MAT-0026, print: PRN-0001, operations: [OPS-0013], default_run: 10, status: shown, assumption: 'the contour cut of a sticker sheet OPS-0013 at the business card sheet rate - СИНТЕТИКА',
+    - {id: SKV-0006, order: 6, name_uk: 'Комплект наліпок А4', name_note: 'the client''s name - the owner 2026-12-03 00:55, Blueprint words 81 (116-1: yes); before it «Аркуш наліпок А4 — багато на одному аркуші»', size_mm: '210 x 297 sheet', material: MAT-0026, print: PRN-0001, operations: [OPS-0013], default_run: 10, status: shown, assumption: 'the contour cut of a sticker sheet OPS-0013 at the business card sheet rate - СИНТЕТИКА',
        owner_price_uah_per_unit: 150, owner_price_note: 'the owner 2026-12-02 16:31 (the simulator session, words 73): one A4 sheet 150 UAH, one A3 sheet 300 UAH; replaces the conditional 300 of 2026-12-01; the run discount below - the owner 2026-12-02 23:10, words 75',
        owner_price_run_tiers: {basis: 'ТИМЧАСОВА БАЗА (the owner 2026-12-02 23:10, Blueprint words 75, answer 113: the sheet price falls with the run, take sborka.ua''s progression, the formulas corrected later; TD-089)', source: 'calculator_engine support/fixtures/pricing_v1/reference_calculators_2026_11_28/sborka_digital_sheet_step_table_v0_1.csv (sborka.ua 28.11.2026, digital sheet 297x420, 1-sheet 19.19 UAH)', rule: 'factor = sborka''s per-sheet price at the run / its 1-sheet price, from the first measured run with the lower price; unmeasured runs in between keep the higher price - ПРИПУЩЕННЯ; a sticker run curve is not measured, the sheet table is the nearest - ПРИПУЩЕННЯ; a run never costs more in total than a larger tier''s run (the total is capped at the cheapest larger tier start, so 19 sheets cost as 20, 98-99 as 100 and 836-999 as 1000) - ПРИПУЩЕННЯ', tiers: [{from_run: 1, factor: 1.0}, {from_run: 5, factor: 0.9835}, {from_run: 10, factor: 0.9671}, {from_run: 16, factor: 0.9483}, {from_run: 20, factor: 0.8554}, {from_run: 50, factor: 0.8395}, {from_run: 100, factor: 0.8146}, {from_run: 1000, factor: 0.681}]}}
     - {id: SKV-0007, order: 7, name_uk: 'Прозорі з білою підкладкою', size_mm: '50 x 50', material: MAT-0028, print: PRN-0001, operations: [OPS-0011, print_white], default_run: 100, status: hidden, hidden_reason: 'the white print has no price in the tables'}
@@ -36,13 +36,13 @@ sticker_sheet_formats:
   price_rule: 'one home for the price: every format is priced as whole A4 sheets of SKV-0006 (its owner price and run tiers); a format''s A4 sheets = billed units / units_per_a4_sheet, so A3 = 2 x A4, A5 = A4 / 2 and so on'
   rounding: 'AGREED (the owner 2026-12-03 00:52, words 80, question 120-a): above the minimum a smaller format is billed in whole A4 sheets - its quantity rounds up to a multiple of units_per_a4_sheet, as sborka.ua bills business cards in whole sheets'
   tiers_counted_in: 'A4 sheets - ПРИПУЩЕННЯ: 3 A3 sheets are 6 A4 sheets and already get the 5-sheet tier'
-  assortment: 'not set here - the owner assigns the assortment (sticker pack, label, ...); no variant uses these formats yet'
+  assortment: 'the client''s name of a format - «Комплект наліпок А3/А4/А5…» (the owner 2026-12-03 00:55, words 81: different sets); further assortment (labels, ...) - the owner assigns; no variant uses the formats except A4 (SKV-0006)'
   formats:
-    - {format: A3, size_mm: '297 x 420', units_per_a4_sheet: 0.5}
-    - {format: A4, size_mm: '210 x 297', units_per_a4_sheet: 1}
-    - {format: A5, size_mm: '148 x 210', units_per_a4_sheet: 2}
-    - {format: A6, size_mm: '105 x 148', units_per_a4_sheet: 4}
-    - {format: A7, size_mm: '74 x 105', units_per_a4_sheet: 8}
+    - {format: A3, name_uk: 'Комплект наліпок А3', size_mm: '297 x 420', units_per_a4_sheet: 0.5}
+    - {format: A4, name_uk: 'Комплект наліпок А4', size_mm: '210 x 297', units_per_a4_sheet: 1}
+    - {format: A5, name_uk: 'Комплект наліпок А5', size_mm: '148 x 210', units_per_a4_sheet: 2}
+    - {format: A6, name_uk: 'Комплект наліпок А6', size_mm: '105 x 148', units_per_a4_sheet: 4}
+    - {format: A7, name_uk: 'Комплект наліпок А7', size_mm: '74 x 105', units_per_a4_sheet: 8}
 leaflet_variants:
   section: leaflets and flyers
   template: sheet_product (the library template)

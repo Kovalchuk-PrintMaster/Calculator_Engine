@@ -34,6 +34,7 @@ def _item(
     total = policies.round_with_ranges(exact, ROUNDING_RANGES)
     item: dict[str, Any] = {
         "run": run,
+        "billed_run": run,  # the run priced (the analyst 2026-12-03 01:25: billed_run beside run; a minimum or multiples raise it)
         "term": f"standard - {term_days[0]}-{term_days[1]} working days",
         "ready_date_from": add_working_days(start, term_days[0]).isoformat(),
         "ready_date_to": add_working_days(start, term_days[1]).isoformat(),

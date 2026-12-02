@@ -177,6 +177,7 @@ def quote(
             checks.append({"rule": "POL-0006", "flag": grade, "needs_confirmation": True})
         item: dict[str, Any] = {
             "run": run,
+            "billed_run": run,  # the run priced (the analyst 2026-12-03 01:25: billed_run beside run; a minimum or multiples raise it)
             "term": f"standard - {days[0]}-{days[1]} working days (POL-0010)",
             "ready_date_from": add_working_days(start, days[0]).isoformat(),
             "ready_date_to": add_working_days(start, days[1]).isoformat(),
