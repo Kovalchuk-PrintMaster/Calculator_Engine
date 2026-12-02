@@ -183,3 +183,37 @@ def test_without_run_tiers_the_owner_price_stays_flat() -> None:
     assert owner_price_per_unit(150, [{"from_run": 5, "factor": 0.9671}], 4) == 150.0
     assert owner_price_per_unit(150, [{"from_run": 5, "factor": 0.9671}], 5) == 145.07  # half up, not 145.06
     assert owner_run_total(150, None, 30) == (4500.0, 150.0)
+
+
+def test_sheet_formats_follow_the_owners_base_a3_300_a4_150_a5_75(data: CalculatorData) -> None:
+    # The owner 2026-12-02 23:34 (Blueprint words 77): A3 300, A4 150, A5 75 and so on, halving; ТИМЧАСОВО (question 120).
+    from calculator_engine.pricing_v1.sticker import sticker_sheet_format_price as price
+
+    one_a4 = {"A3": 1, "A4": 1, "A5": 2, "A6": 4, "A7": 8}
+    per_unit = {f: price(data, f, n)["price_per_unit"] for f, n in one_a4.items()}
+    assert per_unit == {"A3": 300.0, "A4": 150.0, "A5": 75.0, "A6": 37.5, "A7": 18.75}
+    assert price(data, "A3", 1)["a4_sheets"] == 2 and price(data, "A3", 1)["price_total"] == 300.0
+
+
+def test_a_smaller_format_rounds_up_to_whole_a4_sheets(data: CalculatorData) -> None:
+    from calculator_engine.pricing_v1.sticker import sticker_sheet_format_price as price
+
+    one = price(data, "A5", 1)
+    assert (one["requested"], one["billed"], one["a4_sheets"], one["price_total"]) == (1, 2, 1, 150.0)
+    five_a6 = price(data, "A6", 5)
+    assert (five_a6["billed"], five_a6["a4_sheets"], five_a6["price_total"]) == (8, 2, 300.0)
+    assert price(data, "A7", 9)["billed"] == 16
+    assert any("ТИМЧАСОВО" in a for a in one["assumptions"])
+
+
+def test_sheet_formats_count_the_run_tiers_in_a4_sheets(data: CalculatorData) -> None:
+    from calculator_engine.pricing_v1.sticker import (
+        StickerRequestError,
+        sticker_sheet_format_price as price,
+    )
+
+    three_a3 = price(data, "A3", 3)  # 6 A4 sheets reach the 5-sheet tier (x0.9835) - ПРИПУЩЕННЯ in the library's data
+    assert three_a3["a4_sheets"] == 6 and three_a3["price_total"] == 885.18
+    assert price(data, "A4", 20)["price_total"] == 2566.2  # the same total as the variant SKV-0006
+    with pytest.raises(StickerRequestError):
+        price(data, "A5", 0)

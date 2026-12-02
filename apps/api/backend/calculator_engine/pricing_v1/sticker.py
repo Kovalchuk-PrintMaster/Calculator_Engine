@@ -8,8 +8,10 @@ condition 4). Every choice the data does not settle is named in the answer as an
 
 from __future__ import annotations
 
+import math
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
+from fractions import Fraction
 from typing import Any
 
 from calculator_engine.pricing_v1 import sheet_product
@@ -62,6 +64,35 @@ def owner_run_total(owner_price: Any, tiers: list[dict[str, Any]] | None, run: i
     if total < round(per_unit * run, 2):
         per_unit = float((Decimal(str(total)) / run).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
     return total, per_unit
+
+
+def sticker_sheet_format_price(data: CalculatorData, sheet_format: str, requested: int) -> dict[str, Any]:
+    """A sticker sheet of a paper format (A3..A7) priced as whole A4 sheets of the library's price base (words 77,
+    question 120: ТИМЧАСОВО). Returns the requested and the billed quantity - a smaller format rounds up to whole A4
+    sheets. Not part of the quote answer yet: no variant uses the formats until the owner assigns the assortment."""
+    table = data.rollout["sticker_sheet_formats"]
+    row = next((f for f in table["formats"] if f["format"] == sheet_format), None)
+    if row is None:
+        raise UnknownId(sheet_format)
+    if requested < 1:
+        raise StickerRequestError(f"the quantity {requested} is below one sheet")
+    per_a4 = Fraction(str(row["units_per_a4_sheet"]))
+    step = max(1, math.ceil(per_a4))
+    billed = math.ceil(requested / step) * step
+    a4_sheets = billed / per_a4
+    if a4_sheets.denominator != 1:
+        raise StickerRequestError(f"{sheet_format}: {billed} units are not whole A4 sheets")
+    base = sheet_product.find_variant(data, SECTION, table["price_base_variant"])
+    if base is None:
+        raise UnknownId(table["price_base_variant"])
+    tiers = (base.get("owner_price_run_tiers") or {}).get("tiers")
+    total, _ = owner_run_total(base["owner_price_uah_per_unit"], tiers, int(a4_sheets))
+    per_unit = float((Decimal(str(total)) / billed).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+    return {
+        "format": sheet_format, "requested": requested, "billed": billed, "a4_sheets": int(a4_sheets),
+        "price_total": total, "price_per_unit": per_unit,
+        "assumptions": [table["basis"], table["rounding"], table["tiers_counted_in"]],
+    }
 
 
 def sborka_sticker_total(data: CalculatorData, size_mm: tuple[float, float], run: int, material: str, print_id: str) -> float:
